@@ -331,7 +331,7 @@ function home(){
         <button class="mode" data-mode="dict"><b>③ 听写</b><span>听一句，把德语完整打出来。大小写、变音都会检查。</span></button>
         <button class="mode" data-mode="people"><b>④ 听人物介绍 → 填档案</b><span>听一段采访或自我介绍，填出姓、国家、城市、婚姻、孩子、语言……（${nDone}/${PEOPLE.length} 已完成）</span></button>
         <button class="mode" data-mode="abc"><b>⑤ 字母听辨：L/R · E/I</b><span>20 道题，由易到难：先听单个字母，再听拼写选名字，最后听拼写打出名字。</span></button>
-        ${ANT.size ? `<button class="mode" data-mode="opp"><b>⑥ 听单词 → 选反义词</b><span>只听一个形容词（不显示），从 4 个德语词里选出它的反义词。共 ${ANT.size} 个词，错得多的会多出现。</span></button>` : ""}
+        ${ANT.size ? `<button class="mode" data-mode="opp"><b>⑥ 听单词 → 选反义词</b><span>只听一个形容词（不显示），从 4 个德语词里选出它的反义词。每轮 ${OPP_ROUND} 题，共 ${ANT.size} 个词，错得多的会多出现。</span></button>` : ""}
       </div>
       <div class="tips">
         <p><b>E / I / L / R 的德语读法</b>（点按钮对比听）：
@@ -354,7 +354,7 @@ function home(){
 }
 
 /* ================= ①②③ 题目 ================= */
-const ROUND = 10;
+const ROUND = 10, OPP_ROUND = 30;
 function weightPick(items, keyOf, n){ // 错得多的更容易被抽到，没听过的也优先
   const w = items.map(it => { const t = mem.stats[keyOf(it)]; return { it, w: (t ? 1 + 3 * t.wrong - 0.3 * Math.min(t.seen, 3) : 2) + Math.random() * 1.5 }; });
   return w.sort((a,b) => b.w - a.w).slice(0, n).map(x => x.it);
@@ -364,7 +364,7 @@ function startQuiz(mode){
   if (mode === "abc") items = ABC_ITEMS.map(([kind, a, opts]) => ({ mode, kind, answer:a,
     de: kind === "one" ? a + "." : spell(a), zh: kind === "one" ? "字母" : "名字：" + a, options: opts ? shuffle(opts.slice()) : null }));
   else if (mode === "dict") items = shuffle(weightPick(DICT, x => x.de, ROUND)).map(d => ({ mode, de:d.de, zh:d.zh }));
-  else if (mode === "opp") items = shuffle(weightPick([...ANT.keys()], w => w, ROUND)).map(makeOpp);
+  else if (mode === "opp") items = shuffle(weightPick([...ANT.keys()], w => w, OPP_ROUND)).map(makeOpp);
   else items = shuffle(weightPick(QA, q => q.de, ROUND)).map(q => makeQ(mode, q));
   S = { mode, items, i:0, right:0, wrongs:[], fb:null };
   renderQ();

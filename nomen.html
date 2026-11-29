@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>名词表</title>
+<style>
+  :root {
+    --bg:#faf8f3; --card:#fff; --text:#1f2328; --muted:#6b7280; --border:#e6e1d6;
+    --accent:#2f6fdb; --accent-soft:#e8f0ff; --bad:#dc2626; --bad-soft:#fee2e2; --good:#16a34a; --good-soft:#dcfce7;
+    --m:#2563eb; --m-soft:#e0ebff; --f:#db2777; --f-soft:#fde4f0; --n:#15803d; --n-soft:#dcf5e3; --pl:#7c3aed; --pl-soft:#ede5ff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#18181b; --card:#232327; --text:#ececec; --muted:#9a9aa2; --border:#36363c;
+      --accent:#7aa7ff; --accent-soft:#273349; --bad:#f87171; --bad-soft:#4a1d1d; --good:#4ade80; --good-soft:#163a24;
+      --m:#7aa7ff; --m-soft:#1f2c47; --f:#f472b6; --f-soft:#45192f; --n:#4ade80; --n-soft:#163a24; --pl:#b794ff; --pl-soft:#2e2147; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+    font-family:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif; line-height:1.5; }
+  .wrap { max-width:820px; margin:0 auto; padding:0 16px 60px; }
+  header { border-bottom:1px solid var(--border); }
+  header .wrap { display:flex; align-items:center; gap:12px; padding-top:10px; padding-bottom:10px; }
+  header h1 { font-size:1.1rem; margin:0 auto 0 0; }
+  a { color:var(--accent); }
+  button, select, input { font:inherit; color:var(--text); background:var(--card); border:1px solid var(--border); border-radius:10px; padding:7px 12px; }
+  button { cursor:pointer; } button:hover { border-color:var(--accent); }
+  button.on { background:var(--accent-soft); border-color:var(--accent); }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px 18px; margin-top:16px; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .muted { color:var(--muted); }
+  h2 { font-size:1.05rem; margin:0 0 8px; display:flex; align-items:center; gap:8px; }
+  table { width:100%; border-collapse:collapse; }
+  td { padding:7px 6px; border-bottom:1px solid var(--border); vertical-align:top; }
+  tr:last-child td { border-bottom:0; }
+  td.art { width:48px; font-weight:700; }
+  td.de { font-weight:600; }
+  td.pl { color:var(--muted); font-size:.92rem; }
+  td.zh { font-size:.95rem; }
+  td.lv { width:64px; text-align:right; white-space:nowrap; }
+  .m { color:var(--m); } .f { color:var(--f); } .n { color:var(--n); } .plc { color:var(--pl); }
+  .tag { display:inline-block; font-size:.75rem; padding:1px 8px; border-radius:99px; }
+  .tag.m { background:var(--m-soft); } .tag.f { background:var(--f-soft); } .tag.n { background:var(--n-soft); } .tag.plc { background:var(--pl-soft); }
+  .lvl { font-size:.75rem; padding:1px 7px; border-radius:99px; border:1px solid var(--border); color:var(--muted); }
+  .lvl.bad { background:var(--bad-soft); border-color:var(--bad); color:var(--bad); }
+  .lvl.ok { background:var(--good-soft); border-color:var(--good); color:var(--good); }
+  .spk { border:0; background:none; padding:0 4px; cursor:pointer; font-size:.95rem; }
+  .hidezh td.zh span { filter:blur(6px); cursor:pointer; }
+  .hidezh td.zh span.show { filter:none; }
+  .hideart td.art span { visibility:hidden; }
+  .hideart td.art { cursor:pointer; }
+  .hideart td.art.show span { visibility:visible; }
+  .tip { font-size:.85rem; }
+  @media (max-width:560px) { td.pl { display:block; padding-top:0; } td.lv { width:auto; } }
+  @media print {
+    header, .controls, .spk, td.lv { display:none !important; }
+    body { background:#fff; color:#000; } .card { border:0; padding:0; margin-top:10px; break-inside:auto; }
+    .hidezh td.zh span { filter:none; } .hideart td.art span { visibility:visible; }
+  }
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>📚 名词表</h1><a href="index.html">← 回到每日复习</a></div></header>
+<div class="wrap">
+  <div class="card controls">
+    <div class="row"><input id="q" placeholder="搜索德语或中文" style="flex:1;min-width:160px">
+      <select id="group"><option value="gender">按词性分组</option><option value="lesson">按课程分组</option><option value="abc">按字母排序</option></select></div>
+    <div class="row" id="gchips" style="margin-top:10px"></div>
+    <div class="row" style="margin-top:10px">
+      <button id="hideArt">🙈 遮住冠词（自测）</button>
+      <button id="hideZh">🙈 遮住中文（自测）</button>
+      <button id="weakOnly">❗ 只看不熟的</button>
+      <button onclick="window.print()">🖨 打印</button>
+    </div>
+    <p class="muted tip" style="margin:10px 0 0">颜色：<b class="m">der 阳性</b> · <b class="f">die 阴性</b> · <b class="n">das 中性</b> · <b class="plc">die 只有复数</b>。点 🔊 读“单数 + 复数”。遮住时点一下即可看答案。熟悉度来自本浏览器里的复习记录。</p>
+  </div>
+  <div id="list"></div>
+</div>
+<script src="data/lessons.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ART = { m:"der", f:"die", n:"das", pl:"die" };
+const GNAME = { m:"der · 阳性", f:"die · 阴性", n:"das · 中性", pl:"die · 只有复数" };
+const GCLS = { m:"m", f:"f", n:"n", pl:"plc" };
+
+/* 复数：把 "-e" "-n" "-" 这类写法展开成完整形式 */
+function pluralOf(v){
+  const p = (v.plural || "").trim();
+  if (!p) return { form:"", note:"" };
+  const m = p.match(/^([^（(]*)\s*[（(](.*)[）)]\s*$/);
+  const core = (m ? m[1] : p).trim(), note = m ? m[2] : "";
+  if (!core) return { form:"", note };
+  if (core === "-") return { form:v.de, note: note || "单复同形" };
+  if (core.startsWith("-")) return { form:v.de + core.slice(1), note };
+  return { form:core, note };
+}
+
+/* 本浏览器的复习记录 → 熟悉度 */
+let store = { cards:{}, stats:{} };
+try { const s = JSON.parse(localStorage.getItem("deutsch-srs-v1")); if (s) store = { cards:s.cards || {}, stats:s.stats || {} }; } catch(e) {}
+function levelOf(ids){
+  let seen = 0, wrong = 0, lapses = 0, states = [];
+  ids.forEach(pre => {
+    Object.keys(store.stats).forEach(k => { if (k.startsWith(pre)) { seen += store.stats[k].seen || 0; wrong += store.stats[k].wrong || 0; } });
+    Object.keys(store.cards).forEach(k => { if (k.startsWith(pre)) states.push(store.cards[k]); });
+  });
+  states.forEach(s => lapses += s.lapses || 0);
+  if (!states.length && !seen) return 0;
+  if ((wrong >= 2 && wrong / seen >= 0.3) || lapses >= 2 || states.some(s => s.reps === 0)) return 1;
+  const m = states.length ? Math.min(...states.map(s => s.ivl || 0)) : 0;
+  return m >= 21 ? 4 : m >= 7 ? 3 : 2;
+}
+const LV = [["未学",""],["不熟","bad"],["学习中",""],["熟悉","ok"],["已掌握","ok"]];
+
+/* 收集名词（同一个词出现在多课时合并） */
+const NOUNS = (() => {
+  const map = new Map();
+  (window.LESSONS || []).forEach(L => (L.vocab || []).forEach(v => {
+    if (!v.gender) return;
+    const pre = [L.id + ":v:" + v.de + ":"].concat(v.was ? [L.id + ":v:" + v.was + ":"] : []);
+    if (!map.has(v.de)) map.set(v.de, { v, lesson:L, lessons:[L], pre });
+    else { const x = map.get(v.de); x.lessons.push(L); x.pre.push(...pre); }
+  }));
+  return [...map.values()].map(x => Object.assign(x, { pl:pluralOf(x.v), level:levelOf(x.pre) }));
+})();
+
+const synth = window.speechSynthesis;
+function speak(t){
+  if (!synth) return; synth.cancel();
+  const u = new SpeechSynthesisUtterance(t); u.lang = "de-DE"; u.rate = 0.9;
+  const v = synth.getVoices().find(v => /^de/i.test(v.lang)); if (v) u.voice = v;
+  synth.speak(u);
+}
+const sayText = x => ART[x.v.gender] + " " + x.v.de + (x.pl.form && x.v.gender !== "pl" ? ", die " + x.pl.form : "");
+
+let st = { q:"", group:"gender", g:new Set(["m","f","n","pl"]), hideArt:false, hideZh:false, weak:false };
+try { Object.assign(st, JSON.parse(localStorage.getItem("deutsch-nomen") || "{}")); st.g = new Set(st.g || ["m","f","n","pl"]); st.q = ""; } catch(e) {}
+const saveSt = () => { try { localStorage.setItem("deutsch-nomen", JSON.stringify(Object.assign({}, st, { g:[...st.g] }))); } catch(e) {} };
+
+function row(x){
+  const g = x.v.gender, c = GCLS[g], lv = LV[x.level];
+  const plTxt = g === "pl" ? "（只有复数）" : x.pl.form ? "die " + esc(x.pl.form) + (x.pl.note ? ` <span class="muted">（${esc(x.pl.note)}）</span>` : "") : `<span class="muted">${esc(x.pl.note || "")}</span>`;
+  return `<tr>
+    <td class="art ${c}"><span>${ART[g]}</span></td>
+    <td class="de ${c}">${esc(x.v.de)} <button class="spk" data-say="${esc(sayText(x))}" title="朗读">🔊</button></td>
+    <td class="pl">${plTxt}</td>
+    <td class="zh"><span>${esc(x.v.zh)}</span></td>
+    <td class="lv">${x.level ? `<span class="lvl ${lv[1]}">${lv[0]}</span>` : ""}</td></tr>`;
+}
+function render(){
+  const q = st.q.trim().toLowerCase();
+  const items = NOUNS.filter(x => st.g.has(x.v.gender) && (!st.weak || x.level === 1) &&
+    (!q || x.v.de.toLowerCase().includes(q) || (x.pl.form || "").toLowerCase().includes(q) || (x.v.zh || "").includes(q)));
+  const cnt = g => NOUNS.filter(x => x.v.gender === g).length;
+  $("#gchips").innerHTML = ["m","f","n","pl"].map(g => `<button data-g="${g}" class="${st.g.has(g) ? "on" : ""}"><span class="${GCLS[g]}">${ART[g]}</span> ${cnt(g)}</button>`).join("") +
+    `<span class="muted" style="margin-left:auto">共 ${NOUNS.length} 个名词，显示 ${items.length} 个</span>`;
+  ["hideArt","hideZh","weakOnly"].forEach(id => $("#" + id).classList.toggle("on", id === "weakOnly" ? st.weak : st[id]));
+  $("#weakOnly").textContent = `❗ 只看不熟的（${NOUNS.filter(x => x.level === 1).length}）`;
+  $("#group").value = st.group;
+
+  const coll = (a,b) => a.v.de.localeCompare(b.v.de, "de");
+  let groups;
+  if (st.group === "gender") groups = ["m","f","n","pl"].map(g => [`<span class="tag ${GCLS[g]}">${GNAME[g]}</span>`, items.filter(x => x.v.gender === g).sort(coll)]);
+  else if (st.group === "lesson") groups = (window.LESSONS || []).map(L => [`${esc(L.date || L.id)} <span class="muted" style="font-weight:400;font-size:.85rem">${esc(L.title || "")}</span>`, items.filter(x => x.lesson === L)]).reverse();
+  else groups = [["全部名词（A–Z）", items.slice().sort(coll)]];
+  groups = groups.filter(([, xs]) => xs.length);
+  $("#list").className = (st.hideZh ? "hidezh " : "") + (st.hideArt ? "hideart" : "");
+  $("#list").innerHTML = groups.length ? groups.map(([h, xs]) => `<div class="card"><h2>${h} <span class="muted" style="font-weight:400;font-size:.85rem">${xs.length} 个</span></h2>
+    <table>${xs.map(row).join("")}</table></div>`).join("") : `<div class="card muted">没有符合条件的名词。</div>`;
+}
+$("#q").oninput = e => { st.q = e.target.value; render(); };
+$("#group").onchange = e => { st.group = e.target.value; saveSt(); render(); };
+$("#hideArt").onclick = () => { st.hideArt = !st.hideArt; saveSt(); render(); };
+$("#hideZh").onclick = () => { st.hideZh = !st.hideZh; saveSt(); render(); };
+$("#weakOnly").onclick = () => { st.weak = !st.weak; saveSt(); render(); };
+document.addEventListener("click", e => {
+  const g = e.target.closest("[data-g]");
+  if (g) { const k = g.dataset.g; st.g.has(k) && st.g.size > 1 ? st.g.delete(k) : st.g.add(k); saveSt(); render(); return; }
+  const s = e.target.closest("[data-say]"); if (s) { speak(s.dataset.say); return; }
+  const a = e.target.closest(".hideart td.art"); if (a) { a.classList.toggle("show"); speak(a.parentNode.querySelector("[data-say]").dataset.say); return; }
+  const z = e.target.closest(".hidezh td.zh span"); if (z) z.classList.toggle("show");
+});
+if (synth) synth.onvoiceschanged = () => {};
+render();
+</script>
+</body>
+</html>

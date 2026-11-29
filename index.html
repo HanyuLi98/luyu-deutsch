@@ -562,6 +562,7 @@ function home(){
         <button id="mixed">🎯 综合练习（随机 20 题）</button>
         ${CARDS.some(c => c.type === "conj") ? `<button id="conjBtn">🔤 动词变位表（${CARDS.filter(c => c.type === "conj").length} 个）</button>` : ""}
         ${LESSONS.some(L => L.drill) ? `<button onclick="location.href='antonyme.html'">🔁 反义词闯关</button>` : ""}
+        <button onclick="location.href='nomen.html'">📚 名词表</button>
         ${[...new Map(LESSONS.filter(L => L.listen).map(L => [L.listen, L])).values()].map(L => `<button onclick="location.href='${esc(L.listen)}'">🎧 ${esc(L.listenTitle || "听力练习")}</button>`).join("")}
         ${nWrong ? `<button id="wrongBtn">🔁 练习错题（${nWrong}）</button>` : ""}
       </div>

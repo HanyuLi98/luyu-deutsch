@@ -1,0 +1,2058 @@
+// 课程数据：每天的课一条。由 Claude 根据你拍的课堂照片整理后追加到这里。
+// 字段说明见项目根目录 CLAUDE.md。
+window.LESSONS = [
+  {
+    id: "2026-11-17",
+    date: "2026-11-17",
+    title: "自我介绍 · 婚姻状况 · 语言 · 形容词反义词",
+    topics: ["Wie heißen Sie?", "Woher / Wo", "Sind Sie verheiratet?", "Muttersprache & Sprachen", "形容词反义词", "ch 的两种读法"],
+    drill: "antonyme.html",
+    // 反义词配对（给“反义词闯关”页用，不影响复习卡）
+    pairs: [["groß","klein"],["gut","schlecht"],["richtig","falsch"],["neu","alt"],["jung","alt"],["schnell","langsam"],
+      ["teuer","billig"],["lang","kurz"],["schwer","leicht"],["schwierig","einfach"],["voll","leer"],["schmutzig","sauber"],
+      ["laut","leise"],["schön","hässlich"],["glücklich","traurig"],["klug","dumm"],["krank","gesund"],["nett","böse"],
+      ["freundlich","böse"],["heiß","kalt"],["süß","sauer"]],
+    notes: "笔记里几处拼写更正：\n• **Ja**（不是 Ya）· **wohnen**（不是 wohen）· **schlecht** · **falsch**\n• **hässlich**：现在拼写用 ss（ä 是短元音），häßlich 是旧拼法\n• 对 **Sie（您）** 说话时，动词就是原形：Sie **heißen** / **kommen** / **wohnen**，不是 heißet / kommet / wohnet（见语法第 1 条）",
+    vocab: [
+      // 动词
+      { de: "heißen", pos: "Verb", zh: "叫（名字）", example: "Ich heiße Hanyu.", exampleZh: "我叫 Hanyu。" },
+      { de: "kommen", pos: "Verb", zh: "来；来自（aus）", example: "Ich komme aus China.", exampleZh: "我来自中国。" },
+      { de: "wohnen", pos: "Verb", zh: "居住", example: "Ich wohne in Aachen.", exampleZh: "我住在亚琛。" },
+      { de: "sprechen", pos: "Verb", zh: "说（语言）；讲话", example: "Ich spreche Chinesisch und Englisch.", exampleZh: "我说中文和英语。", notes: "du **sprichst**, er/sie **spricht**（e→i 变音）" },
+      { de: "lernen", pos: "Verb", zh: "学习", example: "Ich lerne Deutsch.", exampleZh: "我在学德语。" },
+      { de: "leben", pos: "Verb", zh: "生活；住", example: "Ich lebe mit meiner Partnerin zusammen.", exampleZh: "我和我的（女）伴侣住在一起。" },
+      // 名词
+      { de: "Name", gender: "m", plural: "-n", zh: "名字", example: "Wie ist Ihr Name?", exampleZh: "您叫什么名字？" },
+      { de: "Muttersprache", gender: "f", plural: "-n", zh: "母语", example: "Meine Muttersprache ist Chinesisch.", exampleZh: "我的母语是中文。", notes: "Mutter（母亲）+ Sprache（语言）" },
+      { de: "Sprache", gender: "f", plural: "-n", zh: "语言", example: "Welche Sprachen sprechen Sie?", exampleZh: "您会说哪些语言？" },
+      { de: "Partner", gender: "m", plural: "-", zh: "（男）伴侣", example: "Ich lebe mit meinem Partner zusammen.", exampleZh: "我和我的伴侣住在一起。" },
+      { de: "Partnerin", gender: "f", plural: "-nen", zh: "（女）伴侣", example: "Ich lebe mit meiner Partnerin zusammen.", exampleZh: "我和我的（女）伴侣住在一起。", notes: "-in 结尾的女性名词都是 die，复数 -innen" },
+      // 语言
+      { de: "Chinesisch", pos: "语言", zh: "中文", example: "Meine Muttersprache ist Chinesisch.", exampleZh: "我的母语是中文。", notes: "语言名首字母大写，一般不加冠词" },
+      { de: "Deutsch", pos: "语言", zh: "德语", example: "Ich lerne Deutsch.", exampleZh: "我在学德语。" },
+      { de: "Englisch", pos: "语言", zh: "英语", example: "Ich spreche ein bisschen Englisch.", exampleZh: "我会说一点英语。" },
+      { de: "Russisch", pos: "语言", zh: "俄语" },
+      { de: "Spanisch", pos: "语言", zh: "西班牙语" },
+      { de: "Norwegisch", pos: "语言", zh: "挪威语" },
+      // 婚姻状况
+      { de: "verheiratet", pos: "Adj", zh: "已婚的", example: "Sind Sie verheiratet?", exampleZh: "您结婚了吗？" },
+      { de: "ledig", pos: "Adj", zh: "单身的；未婚的", example: "Nein, ich bin ledig.", exampleZh: "没有，我单身。" },
+      { de: "geschieden", pos: "Adj", zh: "离婚的", example: "Ich bin geschieden.", exampleZh: "我离婚了。" },
+      { de: "getrennt", pos: "Adj", zh: "分居的；分开的", example: "Ich lebe getrennt.", exampleZh: "我（和配偶）分居了。", notes: "课上说 Ich bin getrennt.（口语）；更标准：Ich lebe getrennt." },
+      { de: "verlobt", pos: "Adj", zh: "订婚的", example: "Ich bin verlobt.", exampleZh: "我订婚了。" },
+      // 小词
+      { de: "ein bisschen", pos: "Adv", zh: "一点儿", example: "Ich spreche ein bisschen Englisch.", exampleZh: "我会说一点英语。", notes: "= etwas" },
+      { de: "etwas", pos: "Adv", zh: "一点儿；某物", example: "Ich spreche etwas Spanisch.", exampleZh: "我会说一点西班牙语。", notes: "= ein bisschen" },
+      { de: "zusammen", pos: "Adv", zh: "一起", example: "Wir leben zusammen.", exampleZh: "我们住在一起。" },
+      { de: "nicht", pos: "Adv", zh: "不（否定）", example: "Ich bin nicht verheiratet.", exampleZh: "我没结婚。" },
+      // 形容词反义词
+      { de: "groß", pos: "Adj", zh: "大的；高的", notes: "↔ klein" },
+      { de: "klein", pos: "Adj", zh: "小的；矮的", notes: "↔ groß" },
+      { de: "gut", pos: "Adj", zh: "好的", notes: "↔ schlecht" },
+      { de: "schlecht", pos: "Adj", zh: "坏的；差的", notes: "↔ gut" },
+      { de: "richtig", pos: "Adj", zh: "正确的", notes: "↔ falsch" },
+      { de: "falsch", pos: "Adj", zh: "错误的", notes: "↔ richtig" },
+      { de: "neu", pos: "Adj", zh: "新的", notes: "↔ alt" },
+      { de: "alt", pos: "Adj", zh: "旧的；老的", notes: "neu ↔ alt（旧）· jung ↔ alt（老）", example: "Wie alt sind Sie?", exampleZh: "您多大了？" },
+      { de: "jung", pos: "Adj", zh: "年轻的", notes: "↔ alt" },
+      { de: "schnell", pos: "Adj", zh: "快的", notes: "↔ langsam" },
+      { de: "langsam", pos: "Adj", zh: "慢的", notes: "↔ schnell", example: "Bitte langsam!", exampleZh: "请慢一点！" },
+      { de: "heiß", pos: "Adj", zh: "炎热的；烫的", notes: "heiß → warm → kühl → kalt" },
+      { de: "warm", pos: "Adj", zh: "温暖的", notes: "heiß → warm → kühl → kalt" },
+      { de: "kühl", pos: "Adj", zh: "凉爽的", notes: "heiß → warm → kühl → kalt" },
+      { de: "kalt", pos: "Adj", zh: "寒冷的", notes: "heiß → warm → kühl → kalt" },
+      { de: "teuer", pos: "Adj", zh: "贵的", notes: "↔ billig" },
+      { de: "billig", pos: "Adj", zh: "便宜的", notes: "↔ teuer" },
+      { de: "lang", pos: "Adj", zh: "长的", notes: "↔ kurz" },
+      { de: "kurz", pos: "Adj", zh: "短的", notes: "↔ lang" },
+      { de: "schwer", pos: "Adj", zh: "重的；难的", notes: "↔ leicht" },
+      { de: "leicht", pos: "Adj", zh: "轻的；容易的", notes: "↔ schwer" },
+      { de: "schwierig", pos: "Adj", zh: "困难的", notes: "↔ einfach" },
+      { de: "einfach", pos: "Adj", zh: "简单的", notes: "↔ schwierig" },
+      { de: "voll", pos: "Adj", zh: "满的", notes: "↔ leer" },
+      { de: "leer", pos: "Adj", zh: "空的", notes: "↔ voll" },
+      { de: "schmutzig", pos: "Adj", zh: "脏的", notes: "↔ sauber" },
+      { de: "sauber", pos: "Adj", zh: "干净的", notes: "↔ schmutzig" },
+      { de: "laut", pos: "Adj", zh: "吵闹的；大声的", notes: "↔ leise" },
+      { de: "leise", pos: "Adj", zh: "安静的；小声的", notes: "↔ laut" },
+      { de: "schön", pos: "Adj", zh: "好看的；美的", notes: "↔ hässlich" },
+      { de: "hässlich", pos: "Adj", zh: "丑的", notes: "↔ schön（注意拼写 ss）" },
+      { de: "glücklich", pos: "Adj", zh: "幸福的；开心的", notes: "↔ traurig" },
+      { de: "traurig", pos: "Adj", zh: "难过的；悲伤的", notes: "↔ glücklich / lustig" },
+      { de: "lustig", pos: "Adj", zh: "有趣的；好笑的", notes: "↔ traurig" },
+      { de: "klug", pos: "Adj", zh: "聪明的", notes: "↔ dumm / blöd" },
+      { de: "dumm", pos: "Adj", zh: "笨的", notes: "↔ klug" },
+      { de: "blöd", pos: "Adj", zh: "傻的；蠢的（口语，不太礼貌）", notes: "≈ dumm" },
+      { de: "krank", pos: "Adj", zh: "生病的", notes: "↔ gesund" },
+      { de: "gesund", pos: "Adj", zh: "健康的", notes: "↔ krank" },
+      { de: "nett", pos: "Adj", zh: "（人）好的；和善的", notes: "≈ freundlich ↔ böse / sauer" },
+      { de: "freundlich", pos: "Adj", zh: "友好的；亲切的", notes: "≈ nett ↔ böse / sauer" },
+      { de: "böse", pos: "Adj", zh: "凶的；生气的", notes: "↔ nett / freundlich" },
+      { de: "sauer", pos: "Adj", zh: "酸的；（口语）生气的", notes: "味道：sauer ↔ süß；情绪：sauer ≈ böse" },
+      { de: "süß", pos: "Adj", zh: "甜的；可爱的", notes: "↔ sauer" },
+      { de: "bitter", pos: "Adj", zh: "苦的" },
+      { de: "scharf", pos: "Adj", zh: "辣的" }
+    ],
+    phrases: [
+      { de: "Wie heißen Sie?", zh: "您叫什么名字？" },
+      { de: "Wie ist Ihr Name? – Mein Name ist …", zh: "您叫什么名字？– 我的名字是……" },
+      { de: "Wie ist dein Name?", zh: "你叫什么名字？（非正式）" },
+      { de: "Woher kommen Sie? – Ich komme aus China.", zh: "您来自哪里？– 我来自中国。" },
+      { de: "Wo wohnen Sie? – Ich wohne in Aachen.", zh: "您住在哪里？– 我住在亚琛。" },
+      { de: "Sind Sie verheiratet?", zh: "您结婚了吗？" },
+      { de: "Ja, ich bin verheiratet.", zh: "是的，我已婚。" },
+      { de: "Nein, ich bin nicht verheiratet.", zh: "不，我没有结婚。" },
+      { de: "Ich lebe mit meinem Partner zusammen.", zh: "我和我的伴侣住在一起。" },
+      { de: "Was ist Ihre Muttersprache?", zh: "您的母语是什么？" },
+      { de: "Welche Sprachen sprechen Sie?", zh: "您会说哪些语言？" },
+      { de: "Ich spreche Deutsch, Russisch und ein bisschen Englisch.", zh: "我会说德语、俄语和一点英语。" },
+      { de: "Und ich lerne Deutsch.", zh: "并且我正在学德语。" }
+    ],
+    grammar: [
+      {
+        title: "动词变位：ich / du / Sie",
+        explanation: "去掉词尾 -en 得到词干，再加人称词尾：\n**ich** -e：ich heiß**e**, komm**e**, wohn**e**, sprech**e**\n**du** -st：du komm**st**, wohn**st**（heißen → du heiß**t**；sprechen → du **sprichst**）\n**Sie（您）= 原形**：Sie **heißen**, **kommen**, **wohnen**, **sprechen**\n⚠ 笔记里的 \"Sie heißet / kommet / wohnet\" 不对——对\"您\"说话，动词就用原形。",
+        examples: ["Ich heiße Lea. – Wie heißen Sie?", "Ich komme aus China. – Woher kommen Sie?", "Ich wohne in Aachen. – Wo wohnen Sie?"]
+      },
+      {
+        title: "W-问句 vs. 是非问句",
+        explanation: "**W-问句**：疑问词 + 动词（第 2 位）+ 主语\nWie（怎样）· Woher（从哪里）· Wo（在哪里）· Was（什么）· Welche（哪些）\n**是非问句**：动词放第 1 位 → 回答 Ja / Nein\n否定用 **nicht**，放在形容词前：Ich bin **nicht** verheiratet.",
+        examples: ["Woher kommen Sie?", "Was ist Ihre Muttersprache?", "Sind Sie verheiratet? – Nein, ich bin nicht verheiratet."]
+      },
+      {
+        title: "Ihr / dein / mein（您的 / 你的 / 我的）",
+        explanation: "阳性、中性名词：**Ihr** Name · **mein** Name · **dein** Name\n阴性名词加 -e：**Ihre** Muttersprache · **meine** Muttersprache\n「您的」Ihr 永远大写；mit 后面要变格：mit mein**em** Partner / mit mein**er** Partnerin（这是第三格 Dativ，以后会详细学）。",
+        examples: ["Wie ist Ihr Name? – Mein Name ist …", "Was ist Ihre Muttersprache? – Meine Muttersprache ist Chinesisch."]
+      },
+      {
+        title: "发音：ch 的两种读法 · W 读 [v]",
+        explanation: "**a, o, u, au 后面**的 ch → 喉音 [x]（像用力的\"赫\"）：Na**ch**t, a**ch**t, Bu**ch**\n**i, e, ä, ö, ü 后面**（以及辅音后）的 ch → 软音 [ç]（像轻声\"希\"）：ni**ch**t, e**ch**t, i**ch**\n**Nachricht** 两种都有：Na**ch**（[x]）+ ri**ch**t（[ç]）\n**W** 读 [v]：**W**as, **W**ie, **W**o",
+        examples: ["Nachricht", "nicht – echt – ich", "acht – Buch", "Was? Wie? Wo?"]
+      },
+      {
+        title: "温度梯度",
+        explanation: "**heiß**（炎热）→ **warm**（温暖）→ **kühl**（凉爽）→ **kalt**（寒冷）",
+        examples: ["Heute ist es heiß.", "Der Kaffee ist kalt."]
+      }
+    ],
+    exercises: [
+      { type: "cloze", q: "Woher ___ Sie?", a: ["kommen"], hint: "kommen" },
+      { type: "cloze", q: "Ich ___ aus China.", a: ["komme"], hint: "kommen" },
+      { type: "cloze", q: "Wo ___ Sie? – Ich wohne in Aachen.", a: ["wohnen"], hint: "wohnen" },
+      { type: "cloze", q: "Wie ___ Sie? – Ich heiße Lea.", a: ["heißen"], hint: "heißen" },
+      { type: "cloze", q: "Welche Sprachen ___ Sie?", a: ["sprechen"], hint: "sprechen" },
+      { type: "cloze", q: "Du ___ sehr gut Deutsch!", a: ["sprichst"], hint: "sprechen（注意变音）" },
+      { type: "cloze", q: "Nein, ich bin ___ verheiratet.", a: ["nicht"], hint: "否定" },
+      { type: "cloze", q: "Was ist ___ Muttersprache?（您的）", a: ["Ihre"], hint: "Ihr + 阴性" },
+      { type: "cloze", q: "Meine ___ ist Chinesisch.（母语）", a: ["Muttersprache"] },
+      { type: "cloze", q: "Ich lebe mit meinem Partner ___.", a: ["zusammen"], hint: "一起" },
+      { type: "choice", q: "___ Sie verheiratet?", options: ["Bin", "Sind", "Ist"], a: "Sind", explain: "Sie 搭配 sind" },
+      { type: "choice", q: "___ wohnen Sie? – In Aachen.", options: ["Wie", "Wo", "Woher"], a: "Wo" },
+      { type: "choice", q: "___ kommen Sie? – Aus China.", options: ["Wo", "Woher", "Was"], a: "Woher" },
+      { type: "choice", q: "heiß → warm → ___ → kalt", options: ["kühl", "kurz", "klein"], a: "kühl" },
+      { type: "choice", q: "teuer ↔ ?", options: ["leicht", "billig", "leise"], a: "billig" },
+      { type: "choice", q: "laut ↔ ?", options: ["leer", "lang", "leise"], a: "leise" },
+      { type: "choice", q: "schwierig ↔ ?", options: ["einfach", "schwer", "schlecht"], a: "einfach" },
+      { type: "choice", q: "schmutzig ↔ ?", options: ["süß", "sauber", "sauer"], a: "sauber" },
+      { type: "choice", q: "jung ↔ ?", options: ["neu", "alt", "krank"], a: "alt" },
+      { type: "choice", q: "Die Zitrone ist ___.（柠檬是酸的）", options: ["süß", "sauer", "scharf"], a: "sauer" },
+      { type: "choice", q: "\"nicht\" 里的 ch 读：", options: ["[x] 喉音", "[ç] 软音"], a: "[ç] 软音", explain: "i 后面 → 软音" },
+      { type: "choice", q: "\"Nacht\" 里的 ch 读：", options: ["[x] 喉音", "[ç] 软音"], a: "[x] 喉音", explain: "a 后面 → 喉音" },
+      { type: "translate", q: "您来自哪里？– 我来自中国。", a: "Woher kommen Sie? – Ich komme aus China." },
+      { type: "translate", q: "我会说中文、英语和一点德语。", a: "Ich spreche Chinesisch, Englisch und ein bisschen Deutsch." },
+      { type: "translate", q: "不，我单身。", a: "Nein, ich bin ledig." },
+      { type: "translate", q: "我的母语是中文，并且我在学德语。", a: "Meine Muttersprache ist Chinesisch und ich lerne Deutsch." },
+
+      // —— 连词成句（练语序：W-问句动词在第 2 位，是非问句动词在第 1 位）——
+      { type: "order", q: "您来自哪里？", a: "Woher kommen Sie?" },
+      { type: "order", q: "您住在哪里？", a: "Wo wohnen Sie?" },
+      { type: "order", q: "我住在亚琛。", a: "Ich wohne in Aachen." },
+      { type: "order", q: "您结婚了吗？", a: "Sind Sie verheiratet?", explain: "是非问句：动词放第 1 位" },
+      { type: "order", q: "我没有结婚。", a: "Ich bin nicht verheiratet.", explain: "nicht 放在形容词前面" },
+      { type: "order", q: "您的母语是什么？", a: "Was ist Ihre Muttersprache?" },
+      { type: "order", q: "您会说哪些语言？", a: "Welche Sprachen sprechen Sie?" },
+      { type: "order", q: "我会说一点英语。", a: "Ich spreche ein bisschen Englisch." },
+      { type: "order", q: "我和我的伴侣住在一起。", a: "Ich lebe mit meinem Partner zusammen.", explain: "zusammen 放在句末" },
+
+      // —— 动词变位 ——
+      { type: "cloze", q: "Wie ___ du?（你叫什么）", a: ["heißt"], hint: "heißen → du", explain: "heißen 词干以 ß 结尾，du 只加 -t：du heißt" },
+      { type: "cloze", q: "Woher ___ du?", a: ["kommst"], hint: "kommen → du" },
+      { type: "cloze", q: "Wo ___ du?", a: ["wohnst"], hint: "wohnen → du" },
+      { type: "cloze", q: "Ich ___ Deutsch.（学）", a: ["lerne"], hint: "lernen → ich" },
+      { type: "cloze", q: "Ich ___ verheiratet.", a: ["bin"], hint: "sein → ich" },
+      { type: "choice", q: "Sie（您）___ in Aachen.", options: ["wohnst", "wohnen", "wohnet"], a: "wohnen", explain: "对\"您\"说话动词用原形；wohnet 这个形式不存在" },
+      { type: "choice", q: "Wie ___ Sie?（您叫什么）", options: ["heißen", "heißt", "heißet"], a: "heißen" },
+      { type: "choice", q: "Er ___ Chinesisch.（他说中文）", options: ["sprecht", "spricht", "sprechen"], a: "spricht", explain: "sprechen：du sprichst, er spricht（e → i）" },
+
+      // —— 物主代词 ——
+      { type: "cloze", q: "Wie ist ___ Name?（您的）", a: ["Ihr"], explain: "Name 是阳性 → Ihr（不加 -e）" },
+      { type: "cloze", q: "Wie ist ___ Name?（你的）", a: ["dein"] },
+      { type: "choice", q: "Ich lebe mit ___ Partnerin zusammen.", options: ["meinem", "meiner", "meine"], a: "meiner", explain: "mit + 阴性 → meiner；mit + 阳性 → meinem" },
+
+      // —— 婚姻状况 ——
+      { type: "choice", q: "Ich bin ___.（我订婚了）", options: ["verheiratet", "verlobt", "geschieden"], a: "verlobt" },
+      { type: "choice", q: "Ich bin ___.（我离婚了）", options: ["getrennt", "ledig", "geschieden"], a: "geschieden" },
+      { type: "choice", q: "Nein, ich bin ___.（我单身）", options: ["ledig", "leer", "leicht"], a: "ledig" },
+
+      // —— 形容词 ——
+      { type: "choice", q: "gesund ↔ ?", options: ["krank", "klug", "kalt"], a: "krank" },
+      { type: "choice", q: "klug ↔ ?", options: ["dumm", "kurz", "klein"], a: "dumm" },
+      { type: "choice", q: "glücklich ↔ ?", options: ["lustig", "traurig", "freundlich"], a: "traurig" },
+      { type: "choice", q: "voll ↔ ?", options: ["leer", "leise", "laut"], a: "leer" },
+      { type: "choice", q: "schnell ↔ ?", options: ["schlecht", "langsam", "lang"], a: "langsam" },
+      { type: "choice", q: "nett ↔ ?", options: ["böse", "bitter", "billig"], a: "böse" },
+      { type: "cloze", q: "Schokolade ist ___.（甜）", a: ["süß"] },
+      { type: "cloze", q: "Die Suppe ist sehr ___.（辣）", a: ["scharf"] },
+      { type: "cloze", q: "Der Kaffee ist ___.（苦）", a: ["bitter"] },
+      { type: "cloze", q: "Deutsch ist nicht ___, Deutsch ist einfach!", a: ["schwierig", "schwer"], explain: "schwierig ↔ einfach；schwer 也可以表示\"难\"" },
+
+      // —— 发音 ——
+      { type: "choice", q: "\"ich\" 里的 ch 读：", options: ["[x] 喉音", "[ç] 软音"], a: "[ç] 软音", explain: "i 后面 → 软音" },
+      { type: "choice", q: "\"Buch\" 里的 ch 读：", options: ["[x] 喉音", "[ç] 软音"], a: "[x] 喉音", explain: "u 后面 → 喉音" },
+      { type: "choice", q: "\"echt\" 里的 ch 读：", options: ["[x] 喉音", "[ç] 软音"], a: "[ç] 软音", explain: "e 后面 → 软音" },
+
+      // —— 翻译 ——
+      { type: "translate", q: "你叫什么名字？（对朋友）", a: "Wie heißt du?" },
+      { type: "translate", q: "我叫……，我来自中国，我住在亚琛。", a: "Ich heiße …, ich komme aus China und ich wohne in Aachen." },
+      { type: "translate", q: "我没有结婚，我和我的女朋友（伴侣）住在一起。", a: "Ich bin nicht verheiratet. Ich lebe mit meiner Partnerin zusammen." },
+      { type: "translate", q: "德语难吗？– 不，德语很简单！", a: "Ist Deutsch schwierig? – Nein, Deutsch ist einfach!" }
+    ]
+  },
+  {
+    id: "2026-11-18",
+    date: "2026-11-18",
+    title: "课文：Ein schöner Tag mit Freunden",
+    topics: ["日常一天", "可分动词", "ein / eine / einen（第四格）", "不规则变位 e→i, a→ä", "um / am 表示时间", "nach Hause / zu Hause"],
+    reading: "ein-ganz-normaler-tag.html#freunde",
+    notes: "课文朗读页已加上这篇（页面顶部可以切换两篇课文）。\n" +
+      "你在课文上标的发音都对：**freut** 的 eu 读“奥伊”[ɔʏ]；**Bad** 词尾 d 读成 t。\n" +
+      "几个容易读错的词：**sechs** 的 chs 读 [ks]（“泽克斯”）· **Pullover** 的 v 读 [v] · **Café** 重音在后：Ca-FÉ · **Familie** 读 Fa-mi-li-e · **Mädchen** 的 d 读 t。\n" +
+      "照片里 Familie 和 Freund 后面被你的笔画盖住了，我按上下文补成 “Familie, ihre Arbeit” 和 “einen Freund. Er heißt …”。\n" +
+      "**zwei Stück Kuchen**：Stück 表示数量单位时不加复数。",
+    vocab: [
+      // 名词
+      { de: "Samstag", gender: "m", plural: "-e", zh: "星期六", example: "Heute ist Samstag.", exampleZh: "今天是星期六。", notes: "星期几都是阳性 der" },
+      { de: "Wetter", gender: "n", plural: "（一般不用复数）", zh: "天气", example: "Das Wetter ist schön.", exampleZh: "天气很好。" },
+      { de: "Sonne", gender: "f", plural: "-n", zh: "太阳", example: "Die Sonne scheint.", exampleZh: "阳光明媚。" },
+      { de: "Himmel", gender: "m", plural: "-", zh: "天空", example: "Der Himmel ist blau.", exampleZh: "天空是蓝色的。" },
+      { de: "Tag", gender: "m", plural: "-e", zh: "天；白天", example: "Das war ein wirklich schöner Tag!", exampleZh: "那真是美好的一天！" },
+      { de: "Uhr", gender: "f", plural: "-en", zh: "点钟；钟表", example: "Sie steht um sieben Uhr auf.", exampleZh: "她七点起床。" },
+      { de: "Bad", gender: "n", plural: "Bäder", zh: "浴室", example: "Zuerst geht sie ins Bad.", exampleZh: "她先去浴室。" },
+      { de: "Zahn", gender: "m", plural: "Zähne", zh: "牙齿", example: "Sie putzt ihre Zähne.", exampleZh: "她刷牙。" },
+      { de: "Haar", gender: "n", plural: "-e", zh: "头发", example: "Sie kämmt ihre Haare.", exampleZh: "她梳头发。" },
+      { de: "Hose", gender: "f", plural: "-n", zh: "裤子", example: "Sie zieht eine blaue Hose an.", exampleZh: "她穿上一条蓝裤子。" },
+      { de: "Pullover", gender: "m", plural: "-", zh: "毛衣；套头衫", example: "Sie zieht einen weißen Pullover an.", exampleZh: "她穿上一件白毛衣。", notes: "v 读 [v]（外来词）" },
+      { de: "Schuh", gender: "m", plural: "-e", zh: "鞋", example: "Sie zieht schwarze Schuhe an.", exampleZh: "她穿上黑鞋。" },
+      { de: "Küche", gender: "f", plural: "-n", zh: "厨房", example: "In der Küche macht Lisa Frühstück.", exampleZh: "Lisa 在厨房做早饭。" },
+      { de: "Frühstück", gender: "n", plural: "-e", zh: "早餐", example: "In der Küche macht Lisa Frühstück.", exampleZh: "Lisa 在厨房做早饭。" },
+      { de: "Ei", gender: "n", plural: "-er", zh: "鸡蛋", example: "Sie isst ein Ei.", exampleZh: "她吃一个鸡蛋。" },
+      { de: "Stück", gender: "n", plural: "-e", zh: "块；份", example: "Sie isst ein Stück Käse.", exampleZh: "她吃一块奶酪。", notes: "做数量单位时不变：zwei Stück Kuchen" },
+      { de: "Käse", gender: "m", plural: "-", zh: "奶酪", example: "Sie isst ein Stück Käse.", exampleZh: "她吃一块奶酪。" },
+      { de: "Brötchen", gender: "n", plural: "-", zh: "小面包", example: "Sie isst ein frisches Brötchen.", exampleZh: "她吃一个新鲜的小面包。", notes: "-chen 结尾 → das" },
+      { de: "Tasse", gender: "f", plural: "-n", zh: "（带把的）杯子", example: "Sie trinkt eine Tasse Tee.", exampleZh: "她喝一杯茶。" },
+      { de: "Tee", gender: "m", plural: "-s", zh: "茶", example: "Sie trinkt eine Tasse Tee.", exampleZh: "她喝一杯茶。" },
+      { de: "Tisch", gender: "m", plural: "-e", zh: "桌子", example: "Auf dem Tisch steht eine Flasche Wasser.", exampleZh: "桌上有一瓶水。" },
+      { de: "Flasche", gender: "f", plural: "-n", zh: "瓶子", example: "Auf dem Tisch steht eine Flasche Wasser.", exampleZh: "桌上有一瓶水。" },
+      { de: "Wasser", gender: "n", plural: "（一般不用复数）", zh: "水", example: "Sie trinkt ein Glas Wasser.", exampleZh: "她喝一杯水。" },
+      { de: "Schüssel", gender: "f", plural: "-n", zh: "碗；盆", example: "Auf dem Tisch steht eine kleine Schüssel mit Obst.", exampleZh: "桌上有一小碗水果。" },
+      { de: "Obst", gender: "n", plural: "（一般不用复数）", zh: "水果", example: "eine kleine Schüssel mit Obst", exampleZh: "一小碗水果" },
+      { de: "Freundin", gender: "f", plural: "-nen", zh: "女性朋友；女朋友", example: "Um zehn Uhr trifft sie ihre Freundin Anna.", exampleZh: "十点她和朋友 Anna 见面。" },
+      { de: "Freund", gender: "m", plural: "-e", zh: "朋友；男朋友", example: "Am Nachmittag besuchen sie einen Freund.", exampleZh: "下午她们去拜访一个朋友。" },
+      { de: "Stadt", gender: "f", plural: "Städte", zh: "城市；市中心", example: "Die beiden gehen zusammen in die Stadt.", exampleZh: "两人一起进城。" },
+      { de: "Weg", gender: "m", plural: "-e", zh: "路；路上", example: "Auf dem Weg sehen sie einen kleinen Hund.", exampleZh: "路上她们看到一只小狗。" },
+      { de: "Hund", gender: "m", plural: "-e", zh: "狗", example: "Paul hat auch einen Hund.", exampleZh: "Paul 也有一只狗。" },
+      { de: "Ball", gender: "m", plural: "Bälle", zh: "球", example: "Der Hund spielt mit einem roten Ball.", exampleZh: "狗在玩一个红球。" },
+      { de: "Wiese", gender: "f", plural: "-n", zh: "草地", example: "Er läuft schnell über die Wiese.", exampleZh: "它飞快地跑过草地。" },
+      { de: "Mädchen", gender: "n", plural: "-", zh: "女孩", example: "Die Mädchen bleiben stehen und lachen.", exampleZh: "女孩们停下来笑了。", notes: "-chen → das（语法性别≠自然性别）" },
+      { de: "Apfel", gender: "m", plural: "Äpfel", zh: "苹果", example: "In der Stadt kaufen sie Äpfel.", exampleZh: "她们在城里买苹果。" },
+      { de: "Milch", gender: "f", plural: "（一般不用复数）", zh: "牛奶" },
+      { de: "Brot", gender: "n", plural: "-e", zh: "面包" },
+      { de: "Blume", gender: "f", plural: "-n", zh: "花", example: "Sie kaufen ein paar Blumen.", exampleZh: "她们买了几枝花。" },
+      { de: "Café", gender: "n", plural: "-s", zh: "咖啡馆", example: "Danach gehen sie in ein kleines Café.", exampleZh: "然后她们去一家小咖啡馆。", notes: "重音在后：Ca-FÉ" },
+      { de: "Kuchen", gender: "m", plural: "-", zh: "蛋糕", example: "Sie bestellen zwei Stück Kuchen.", exampleZh: "她们点了两块蛋糕。" },
+      { de: "Kaffee", gender: "m", plural: "-s", zh: "咖啡", example: "Sie bestellen einen Kaffee.", exampleZh: "她们点了一杯咖啡。" },
+      { de: "Apfelsaft", gender: "m", plural: "Apfelsäfte", zh: "苹果汁", example: "Anna nimmt einen Apfelsaft.", exampleZh: "Anna 要了一杯苹果汁。", notes: "Apfel + Saft（果汁）" },
+      { de: "Fenster", gender: "n", plural: "-", zh: "窗户", example: "Sie sitzen am Fenster.", exampleZh: "她们坐在窗边。" },
+      { de: "Familie", gender: "f", plural: "-n", zh: "家庭；家人", example: "Sie sprechen über ihre Familie.", exampleZh: "她们聊各自的家庭。", notes: "读 Fa-mi-li-e" },
+      { de: "Arbeit", gender: "f", plural: "-en", zh: "工作", example: "Sie sprechen über ihre Arbeit.", exampleZh: "她们聊工作。" },
+      { de: "Urlaub", gender: "m", plural: "-e", zh: "假期；休假", example: "Sie sprechen über den nächsten Urlaub.", exampleZh: "她们聊下一次度假。" },
+      { de: "Nachmittag", gender: "m", plural: "-e", zh: "下午", example: "Am Nachmittag besuchen sie einen Freund.", exampleZh: "下午她们去拜访一个朋友。" },
+      { de: "Haus", gender: "n", plural: "Häuser", zh: "房子", example: "Er wohnt in einem schönen Haus.", exampleZh: "他住在一栋漂亮的房子里。" },
+      { de: "Garten", gender: "m", plural: "Gärten", zh: "花园", example: "Im Garten stehen viele Blumen.", exampleZh: "花园里有很多花。" },
+      { de: "Baum", gender: "m", plural: "Bäume", zh: "树", example: "Im Garten stehen kleine Bäume.", exampleZh: "花园里有几棵小树。" },
+      { de: "Musik", gender: "f", plural: "（一般不用复数）", zh: "音乐", example: "Sie hören Musik.", exampleZh: "她们听音乐。", notes: "重音在后：Mu-SIK" },
+      { de: "Karte", gender: "f", plural: "-n", zh: "卡片；纸牌", example: "Später spielen sie Karten.", exampleZh: "后来她们打牌。" },
+      { de: "Spiel", gender: "n", plural: "-e", zh: "游戏；比赛", example: "Anna gewinnt das Spiel.", exampleZh: "Anna 赢了这局。" },
+      { de: "Spaß", gender: "m", plural: "Späße", zh: "乐趣；玩笑", example: "Sie hat viel Spaß.", exampleZh: "她玩得很开心。" },
+      { de: "Abendessen", gender: "n", plural: "-", zh: "晚饭", example: "Zu Hause macht sie sich ein warmes Abendessen.", exampleZh: "在家她给自己做一顿热乎的晚饭。" },
+      { de: "Kartoffel", gender: "f", plural: "-n", zh: "土豆", example: "Sie isst Kartoffeln mit Gemüse.", exampleZh: "她吃土豆配蔬菜。" },
+      { de: "Gemüse", gender: "n", plural: "（一般不用复数）", zh: "蔬菜", example: "Sie isst Kartoffeln mit Gemüse.", exampleZh: "她吃土豆配蔬菜。" },
+      { de: "Glas", gender: "n", plural: "Gläser", zh: "玻璃杯；玻璃", example: "Sie trinkt ein Glas Wasser.", exampleZh: "她喝一杯水。" },
+      { de: "Abend", gender: "m", plural: "-e", zh: "晚上", example: "Am Abend liest sie noch ein Buch.", exampleZh: "晚上她还看了会儿书。" },
+      { de: "Buch", gender: "n", plural: "Bücher", zh: "书", example: "Am Abend liest sie noch ein Buch.", exampleZh: "晚上她还看了会儿书。" },
+      { de: "Bett", gender: "n", plural: "-en", zh: "床", example: "Um zehn Uhr geht sie ins Bett.", exampleZh: "十点她上床睡觉。" },
+      { de: "Auge", gender: "n", plural: "-n", zh: "眼睛", example: "Sie schließt die Augen.", exampleZh: "她闭上眼睛。" },
+      // 动词
+      { de: "scheinen", pos: "Verb", zh: "照耀；看起来", example: "Die Sonne scheint.", exampleZh: "阳光明媚。" },
+      { de: "sich freuen auf", pos: "Verb", zh: "期待；盼望（+ 第四格）", example: "Lisa freut sich auf den Tag.", exampleZh: "Lisa 很期待这一天。", notes: "ich freue mich, du freust dich, sie freut sich" },
+      { de: "aufstehen", pos: "Verb", zh: "起床（可分）", example: "Sie steht um sieben Uhr auf.", exampleZh: "她七点起床。", notes: "可分动词：auf 放到句末" },
+      { de: "gehen", pos: "Verb", zh: "走；去", example: "Zuerst geht sie ins Bad.", exampleZh: "她先去浴室。" },
+      { de: "duschen", pos: "Verb", zh: "淋浴", example: "Sie geht ins Bad und duscht.", exampleZh: "她去浴室洗澡。" },
+      { de: "putzen", pos: "Verb", zh: "清洁；刷（牙）", example: "Sie putzt ihre Zähne.", exampleZh: "她刷牙。" },
+      { de: "kämmen", pos: "Verb", zh: "梳（头）", example: "Sie kämmt ihre Haare.", exampleZh: "她梳头发。" },
+      { de: "anziehen", pos: "Verb", zh: "穿上（可分）", example: "Sie zieht eine blaue Hose an.", exampleZh: "她穿上一条蓝裤子。", notes: "可分动词：an 放到句末" },
+      { de: "machen", pos: "Verb", zh: "做", example: "In der Küche macht Lisa Frühstück.", exampleZh: "Lisa 在厨房做早饭。" },
+      { de: "essen", pos: "Verb", zh: "吃", example: "Sie isst ein Ei.", exampleZh: "她吃一个鸡蛋。", notes: "du **isst**, er/sie **isst**（e → i）" },
+      { de: "trinken", pos: "Verb", zh: "喝", example: "Dazu trinkt sie eine Tasse Tee.", exampleZh: "她还配了一杯茶。" },
+      { de: "stehen", pos: "Verb", zh: "站；（立着）放着", example: "Auf dem Tisch stehen eine Flasche Wasser und eine Schüssel.", exampleZh: "桌上放着一瓶水和一个碗。" },
+      { de: "treffen", pos: "Verb", zh: "遇见；和……见面", example: "Um zehn Uhr trifft sie ihre Freundin Anna.", exampleZh: "十点她和朋友 Anna 见面。", notes: "du **triffst**, er/sie **trifft**（e → i）" },
+      { de: "sehen", pos: "Verb", zh: "看见", example: "Auf dem Weg sehen sie einen kleinen Hund.", exampleZh: "路上她们看到一只小狗。", notes: "du **siehst**, er/sie **sieht**（e → ie）" },
+      { de: "spielen", pos: "Verb", zh: "玩；玩（牌、游戏）", example: "Später spielen sie Karten.", exampleZh: "后来她们打牌。" },
+      { de: "springen", pos: "Verb", zh: "跳", example: "Er springt und läuft schnell über die Wiese.", exampleZh: "它跳着飞快地跑过草地。" },
+      { de: "laufen", pos: "Verb", zh: "跑；走", example: "Er läuft schnell über die Wiese.", exampleZh: "它飞快地跑过草地。", notes: "du **läufst**, er/sie **läuft**（au → äu）" },
+      { de: "bleiben", pos: "Verb", zh: "停留；保持", example: "Die Mädchen bleiben stehen.", exampleZh: "女孩们停了下来。", notes: "stehen bleiben = 停下脚步" },
+      { de: "lachen", pos: "Verb", zh: "笑", example: "Die Mädchen bleiben stehen und lachen.", exampleZh: "女孩们停下来笑了。" },
+      { de: "kaufen", pos: "Verb", zh: "买", example: "In der Stadt kaufen sie Äpfel.", exampleZh: "她们在城里买苹果。" },
+      { de: "bestellen", pos: "Verb", zh: "点（菜）；订购", example: "Sie bestellen zwei Stück Kuchen.", exampleZh: "她们点了两块蛋糕。" },
+      { de: "nehmen", pos: "Verb", zh: "拿；要（点餐）", example: "Anna nimmt einen Apfelsaft.", exampleZh: "Anna 要了一杯苹果汁。", notes: "du **nimmst**, er/sie **nimmt**（不规则）" },
+      { de: "sitzen", pos: "Verb", zh: "坐着", example: "Sie sitzen am Fenster.", exampleZh: "她们坐在窗边。" },
+      { de: "besuchen", pos: "Verb", zh: "拜访；看望", example: "Am Nachmittag besuchen sie einen Freund.", exampleZh: "下午她们去拜访一个朋友。" },
+      { de: "hören", pos: "Verb", zh: "听", example: "Am Abend hört sie leise Musik.", exampleZh: "晚上她听着轻柔的音乐。" },
+      { de: "haben", pos: "Verb", zh: "有", example: "Paul hat auch einen Hund.", exampleZh: "Paul 也有一只狗。", notes: "ich habe, du **hast**, er/sie **hat**" },
+      { de: "gewinnen", pos: "Verb", zh: "赢", example: "Anna gewinnt das Spiel.", exampleZh: "Anna 赢了这局。" },
+      { de: "lesen", pos: "Verb", zh: "读；看（书）", example: "Am Abend liest sie noch ein Buch.", exampleZh: "晚上她还看了会儿书。", notes: "du **liest**, er/sie **liest**（e → ie）" },
+      { de: "schließen", pos: "Verb", zh: "关上；闭上", example: "Sie schließt die Augen.", exampleZh: "她闭上眼睛。" },
+      { de: "denken", pos: "Verb", zh: "想；认为", example: "Sie denkt: Das war ein wirklich schöner Tag!", exampleZh: "她想：今天真是美好的一天！" },
+      // 形容词
+      { de: "blau", pos: "Adj", zh: "蓝色的", example: "Der Himmel ist blau.", exampleZh: "天空是蓝色的。" },
+      { de: "weiß", pos: "Adj", zh: "白色的", example: "einen weißen Pullover", exampleZh: "一件白毛衣" },
+      { de: "schwarz", pos: "Adj", zh: "黑色的", example: "schwarze Schuhe", exampleZh: "黑鞋" },
+      { de: "rot", pos: "Adj", zh: "红色的", example: "mit einem roten Ball", exampleZh: "（玩）一个红球" },
+      { de: "frisch", pos: "Adj", zh: "新鲜的", example: "ein frisches Brötchen", exampleZh: "一个新鲜的小面包" },
+      { de: "müde", pos: "Adj", zh: "累的；困的", example: "Lisa ist müde, aber glücklich.", exampleZh: "Lisa 很累，但很开心。" },
+      // 副词 / 小词
+      { de: "heute", pos: "Adv", zh: "今天", example: "Heute ist Samstag.", exampleZh: "今天是星期六。" },
+      { de: "zuerst", pos: "Adv", zh: "首先", example: "Zuerst geht sie ins Bad.", exampleZh: "她先去浴室。" },
+      { de: "danach", pos: "Adv", zh: "然后；之后", example: "Danach putzt sie ihre Zähne.", exampleZh: "然后她刷牙。" },
+      { de: "dazu", pos: "Adv", zh: "另外；配着", example: "Dazu trinkt sie eine Tasse Tee.", exampleZh: "她还配了一杯茶。" },
+      { de: "später", pos: "Adv", zh: "后来；以后", example: "Später spielen sie Karten.", exampleZh: "后来她们打牌。" },
+      { de: "noch", pos: "Adv", zh: "还；仍然", example: "Am Abend liest sie noch ein Buch.", exampleZh: "晚上她还看了会儿书。" },
+      { de: "wirklich", pos: "Adv", zh: "真的；确实", example: "Das war ein wirklich schöner Tag!", exampleZh: "那真是美好的一天！" },
+      { de: "zu", pos: "Adv", zh: "太（+ 形容词）", example: "Es ist warm, aber nicht zu heiß.", exampleZh: "天气暖和，但不太热。" },
+      { de: "ein paar", pos: "Adv", zh: "几个；一些", example: "Sie kaufen ein paar Blumen.", exampleZh: "她们买了几枝花。" }
+    ],
+    phrases: [
+      { de: "Lisa freut sich auf den Tag.", zh: "Lisa 很期待这一天。" },
+      { de: "Sie steht um sieben Uhr auf.", zh: "她七点起床。" },
+      { de: "Es ist warm, aber nicht zu heiß.", zh: "天气暖和，但不太热。" },
+      { de: "Die Mädchen bleiben stehen.", zh: "女孩们停了下来。" },
+      { de: "Sie hat viel Spaß.", zh: "她玩得很开心。" },
+      { de: "Um sechs Uhr gehen die Mädchen nach Hause.", zh: "六点女孩们回家。" },
+      { de: "Zu Hause macht sie sich ein warmes Abendessen.", zh: "在家她给自己做了一顿热乎的晚饭。" },
+      { de: "Das war ein wirklich schöner Tag!", zh: "那真是美好的一天！" }
+    ],
+    grammar: [
+      {
+        title: "可分动词：aufstehen, anziehen",
+        explanation: "有些动词前面有个“小尾巴”（auf, an …），用的时候要**拆开**：动词变位放第 2 位，小尾巴放**句末**。\n" +
+          "auf|stehen → Sie **steht** um sieben Uhr **auf**.\n" +
+          "an|ziehen → Sie **zieht** eine blaue Hose **an**.\n" +
+          "重音落在小尾巴上：**AUF**stehen, **AN**ziehen。",
+        examples: ["Sie steht um sieben Uhr auf.", "Sie zieht eine blaue Hose, einen weißen Pullover und schwarze Schuhe an."]
+      },
+      {
+        title: "ein / eine / einen（第四格宾语）",
+        explanation: "东西被吃、被买、被看到时用第四格。**只有阳性变**：ein → **einen**。\n" +
+          "阳性：Sie sehen **einen** Hund. · Sie bestellen **einen** Kaffee. · Anna nimmt **einen** Apfelsaft.\n" +
+          "阴性：Sie zieht **eine** Hose an.（不变）\n" +
+          "中性：Sie isst **ein** Ei.（不变）\n" +
+          "复习一下“问题本”里的规则：做事的用 der / ein，被做的阳性用 den / einen。",
+        examples: ["Auf dem Weg sehen sie einen kleinen Hund.", "Sie isst ein Ei.", "Dazu trinkt sie eine Tasse Tee."]
+      },
+      {
+        title: "不规则变位：e → i / ie，a(u) → ä(u)",
+        explanation: "这些动词只在 **du** 和 **er/sie/es** 时元音变：\n" +
+          "essen → sie **isst** · treffen → sie **trifft** · nehmen → sie **nimmt**\n" +
+          "sehen → sie **sieht** · lesen → sie **liest**\n" +
+          "laufen → er **läuft**\n" +
+          "ich 和复数不变：ich esse, wir essen, sie（她们）essen。",
+        examples: ["Sie isst Kartoffeln mit Gemüse.", "Um zehn Uhr trifft sie ihre Freundin Anna.", "Anna nimmt einen Apfelsaft.", "Er läuft schnell über die Wiese."]
+      },
+      {
+        title: "时间：um … Uhr / am + 时段",
+        explanation: "几点钟用 **um**：**um** sieben Uhr · **um** zehn Uhr\n" +
+          "一天中的时段用 **am**（= an dem）：**am** Nachmittag · **am** Abend\n" +
+          "时间放句首时，动词仍在第 2 位：**Um zehn Uhr trifft** sie Anna.",
+        examples: ["Um zehn Uhr geht sie ins Bett.", "Am Nachmittag besuchen sie einen Freund.", "Am Abend liest sie noch ein Buch."]
+      },
+      {
+        title: "nach Hause（回家）/ zu Hause（在家）",
+        explanation: "**nach Hause** = 往家去（配 gehen 等表示移动的动词）\n**zu Hause** = 在家里（表示位置）",
+        examples: ["Um sechs Uhr gehen die Mädchen nach Hause.", "Zu Hause macht sie sich ein warmes Abendessen."]
+      }
+    ],
+    exercises: [
+      // 可分动词
+      { type: "cloze", q: "Sie ___ um sieben Uhr auf.", a: ["steht"], hint: "aufstehen" },
+      { type: "cloze", q: "Sie zieht eine blaue Hose ___.", a: ["an"], hint: "anziehen", explain: "可分动词的小尾巴放句末" },
+      { type: "order", q: "她七点起床。", a: "Sie steht um sieben Uhr auf." },
+      // 不规则变位
+      { type: "cloze", q: "Sie ___ ein Ei.（吃）", a: ["isst"], hint: "essen → sie" },
+      { type: "cloze", q: "Um zehn Uhr ___ sie ihre Freundin Anna.", a: ["trifft"], hint: "treffen → sie" },
+      { type: "cloze", q: "Anna ___ einen Apfelsaft.", a: ["nimmt"], hint: "nehmen → sie" },
+      { type: "cloze", q: "Am Abend ___ sie noch ein Buch.", a: ["liest"], hint: "lesen → sie" },
+      { type: "choice", q: "Der Hund ___ schnell über die Wiese.", options: ["lauft", "läuft", "laufen"], a: "läuft", explain: "laufen → er läuft（au → äu）" },
+      // 第四格 ein/eine/einen（复习“格”的问题）
+      { type: "cloze", q: "Auf dem Weg sehen sie ___ kleinen Hund.", a: ["einen"], hint: "Hund 是阳性 · 第四格", explain: "被看到 → 第四格；阳性 ein → einen" },
+      { type: "choice", q: "Sie bestellen ___ Kaffee.", options: ["ein", "eine", "einen"], a: "einen", explain: "Kaffee 是阳性 → einen" },
+      { type: "choice", q: "Sie zieht ___ blaue Hose an.", options: ["ein", "eine", "einen"], a: "eine", explain: "Hose 是阴性 → 第四格还是 eine" },
+      { type: "choice", q: "Sie isst ___ Ei.", options: ["ein", "eine", "einen"], a: "ein", explain: "Ei 是中性 → 第四格还是 ein" },
+      { type: "choice", q: "Sie putzt ___ Zähne.（她的）", options: ["ihr", "ihre", "Ihre"], a: "ihre", explain: "复数加 -e；小写 ihre = 她的（大写 Ihre = 您的）" },
+      // 时间 / 地点
+      { type: "choice", q: "___ zehn Uhr geht sie ins Bett.", options: ["Um", "Am", "Im"], a: "Um" },
+      { type: "choice", q: "___ Nachmittag besuchen sie einen Freund.", options: ["Um", "Am", "Zu"], a: "Am" },
+      { type: "choice", q: "Um sechs Uhr gehen die Mädchen ___.", options: ["nach Hause", "zu Hause"], a: "nach Hause", explain: "gehen 表示移动 → nach Hause" },
+      { type: "choice", q: "___ macht sie sich ein warmes Abendessen.", options: ["Nach Hause", "Zu Hause"], a: "Zu Hause", explain: "在家里 → zu Hause" },
+      // 词性
+      { type: "choice", q: "___ Mädchen", options: ["der", "die", "das"], a: "das", explain: "-chen → das" },
+      { type: "choice", q: "___ Café", options: ["der", "die", "das"], a: "das" },
+      // 复习第 1 天的形容词
+      { type: "cloze", q: "Lisa ist müde, aber ___.（开心）", a: ["glücklich"] },
+      { type: "cloze", q: "Es ist warm, aber nicht zu ___.（热）", a: ["heiß"] },
+      { type: "choice", q: "Anna gewinnt das Spiel, aber Lisa ist nicht ___.", options: ["traurig", "lustig", "teuer"], a: "traurig" },
+      // 发音
+      { type: "choice", q: "\"sechs\" 里的 chs 读：", options: ["[ks]", "[ç] + s", "[ʃ]"], a: "[ks]" },
+      { type: "choice", q: "\"Pullover\" 里的 v 读：", options: ["[f]", "[v]"], a: "[v]", explain: "外来词；德语本族词（viel, viele）的 v 才读 [f]" },
+      // 连词成句 / 翻译
+      { type: "order", q: "两人一起进城。", a: "Die beiden gehen zusammen in die Stadt." },
+      { type: "order", q: "狗在玩一个红球。", a: "Der Hund spielt mit einem roten Ball." },
+      { type: "translate", q: "今天是星期六，天气很好。", a: "Heute ist Samstag. Das Wetter ist schön." },
+      { type: "translate", q: "她喝一杯茶。", a: "Sie trinkt eine Tasse Tee." },
+      { type: "translate", q: "那真是美好的一天！", a: "Das war ein wirklich schöner Tag!" }
+    ]
+  },
+  {
+    id: "2026-11-19",
+    date: "2026-11-19",
+    title: "sprechen · 反义词（二）· 问候语 · sein · Haben Sie Kinder?",
+    topics: ["sprechen：e → i", "形容词反义词 24 组", "前缀 un- = 不", "一词多义：sicher / dünn / dick / eng", "一天里的问候语", "ab / bis + 时间", "sein 的变位", "ein Kind / keine Kinder", "课堂常用语"],
+    drill: "antonyme.html",
+    notes: "笔记核对：\n" +
+      "• **hart**（硬的）——你已经用红笔把 hard 改成 hart，对！英语 hard，德语词尾是 t。\n" +
+      "• **langweilig**（无聊的）——拼写是 lang + **w**eilig，别写成 langueilig。\n" +
+      "• **lustig / witzig** 更准确是「好笑的、风趣的」；「有意思的」是 **interessant**。\n" +
+      "• **nah ↔ weit** 课上这样配对没问题；书面里 nah 的标准反义词是 **fern**（远的）。\n" +
+      "• **eng** = 窄、挤、（衣服）紧——你红笔写的「空间拥挤」对；**schmal** 只是「窄、细」。\n" +
+      "• **müde** 和 **lustig** 前两天已经学过，这里不重复建卡，但「反义词闯关」里会一起练。\n" +
+      "• sprechen 变位表全对 ✓（du sprichst，er spricht，ihr sprecht）。\n" +
+      "• sein 变位表也全对 ✓（注意 ihr **seid** 是 d 结尾）。\n" +
+      "\n**后两页笔记的更正：**\n" +
+      "• 「是」是 **Ja**，不是 ya（第 1 天也写成过 Ya，要记住 J 读 [j]）。\n" +
+      "• **Kinder** 要大写——德语所有名词首字母都大写：das Kind, die Kinder, die Zeit, die Seite。\n" +
+      "• **Kursbuch** = 课本（Kurs 课程 + Buch 书），不是「阅读书」；**Arbeitsbuch** = 练习册。KB, S. 10 = 课本第 10 页（S. = Seite）。\n" +
+      "• **Tut mir leid.** 句首大写；意思是「对不起 / 很遗憾」。\n" +
+      "• **warten** 是动词原形「等待」。叫别人「等一下！」要说 **Warte!**（对 du）/ **Warten Sie!**（对 Sie）/ **Moment!**\n" +
+      "• **Gute Nacht** 只在睡前或深夜告别时说；晚上见面打招呼用 **Guten Abend**。\n" +
+      "• **Tschüs** 和 **Tschüss** 两种拼法都对。**noch mal** = noch einmal；**Mach's** = Mach es。\n" +
+      "• **ganz** 在 ganz einfach 里是「完全、非常」；**doch** 表示「明明、其实」的语气。",
+    pairs: [["stark","schwach"],["müde","fit"],["hart","weich"],["früh","spät"],["hell","dunkel"],["nass","trocken"],
+      ["faul","fleißig"],["lustig","ernst"],["witzig","ernst"],["offen","geschlossen"],["reich","arm"],["normal","verrückt"],
+      ["nah","weit"],["hoch","niedrig"],["breit","eng"],["breit","schmal"],["dünn","dick"],["interessant","langweilig"],
+      ["gefährlich","sicher"],["sicher","unsicher"],["viel","wenig"],["möglich","unmöglich"],["höflich","unhöflich"],["wichtig","unwichtig"]],
+    vocab: [
+      { de: "stark", pos: "Adj", zh: "强壮的；（咖啡）浓的", example: "Er ist sehr stark.", exampleZh: "他很强壮。", notes: "↔ schwach · 联想英语 strong" },
+      { de: "schwach", pos: "Adj", zh: "虚弱的；弱的", example: "Er ist krank und schwach.", exampleZh: "他病了，很虚弱。", notes: "↔ stark" },
+      { de: "fit", pos: "Adj", zh: "精力充沛的；状态好的", example: "Ich bin nicht müde, ich bin fit!", exampleZh: "我不累，我精神得很！", notes: "↔ müde · 和英语 fit 一样" },
+      { de: "hart", pos: "Adj", zh: "硬的；艰苦的", example: "Das Brot ist hart.", exampleZh: "面包很硬。", notes: "↔ weich · 英语 hard，德语词尾是 **t**" },
+      { de: "weich", pos: "Adj", zh: "软的", example: "Das Bett ist weich.", exampleZh: "床很软。", notes: "↔ hart · ei 读「爱」" },
+      { de: "früh", pos: "Adj", zh: "早的", example: "Es ist noch früh.", exampleZh: "还早呢。", notes: "↔ spät · ü 后面的 h 不发音，只拉长 ü" },
+      { de: "spät", pos: "Adj", zh: "晚的；迟的", example: "Es ist schon spät.", exampleZh: "已经很晚了。", notes: "↔ früh · Wie spät ist es? = 几点了？" },
+      { de: "hell", pos: "Adj", zh: "明亮的；（颜色）浅的", example: "Die Küche ist hell.", exampleZh: "厨房很亮。", notes: "↔ dunkel" },
+      { de: "dunkel", pos: "Adj", zh: "黑暗的；（颜色）深的", example: "Am Abend ist es dunkel.", exampleZh: "晚上天黑。", notes: "↔ hell" },
+      { de: "nass", pos: "Adj", zh: "湿的", example: "Die Wiese ist nass.", exampleZh: "草地是湿的。", notes: "↔ trocken · 双 s" },
+      { de: "trocken", pos: "Adj", zh: "干的；干燥的", example: "Das Brot ist trocken.", exampleZh: "面包很干。", notes: "↔ nass · ck 读 [k]" },
+      { de: "faul", pos: "Adj", zh: "懒惰的", example: "Der Hund ist faul.", exampleZh: "这只狗很懒。", notes: "↔ fleißig · au 读「傲」" },
+      { de: "fleißig", pos: "Adj", zh: "勤奋的", example: "Lisa ist sehr fleißig.", exampleZh: "Lisa 很勤奋。", notes: "↔ faul · 词尾 -ig 读「希」[ɪç]" },
+      { de: "witzig", pos: "Adj", zh: "风趣的；好笑的", example: "Paul ist sehr witzig.", exampleZh: "Paul 很风趣。", notes: "≈ lustig ↔ ernst · tz 读 [ts]" },
+      { de: "ernst", pos: "Adj", zh: "严肃的；认真的", example: "Warum bist du so ernst?", exampleZh: "你为什么这么严肃？", notes: "↔ lustig / witzig" },
+      { de: "offen", pos: "Adj", zh: "开着的；打开的", example: "Das Fenster ist offen.", exampleZh: "窗户开着。", notes: "↔ geschlossen · 联想英语 open" },
+      { de: "geschlossen", pos: "Adj", zh: "关着的；关闭的", example: "Das Café ist geschlossen.", exampleZh: "咖啡馆关门了。", notes: "↔ offen · 来自 schließen（关上）" },
+      { de: "reich", pos: "Adj", zh: "富有的", example: "Er ist reich.", exampleZh: "他很有钱。", notes: "↔ arm · 联想英语 rich" },
+      { de: "arm", pos: "Adj", zh: "贫穷的", example: "Er ist nicht arm.", exampleZh: "他不穷。", notes: "↔ reich · 大写的 der Arm 是「胳膊」" },
+      { de: "normal", pos: "Adj", zh: "正常的；普通的", example: "Das ist ganz normal.", exampleZh: "这很正常。", notes: "↔ verrückt" },
+      { de: "verrückt", pos: "Adj", zh: "疯狂的；发疯的", example: "Du bist verrückt!", exampleZh: "你疯了！", notes: "↔ normal" },
+      { de: "nah", pos: "Adj", zh: "近的", example: "Das Café ist ganz nah.", exampleZh: "咖啡馆很近。", notes: "↔ weit（书面也说 fern）· 联想英语 near" },
+      { de: "weit", pos: "Adj", zh: "远的；宽松的", example: "Ist es weit? – Nein, nicht weit.", exampleZh: "远吗？– 不远。", notes: "↔ nah" },
+      { de: "hoch", pos: "Adj", zh: "高的", example: "Der Baum ist hoch.", exampleZh: "这棵树很高。", notes: "↔ niedrig · 放在名词前要去掉 c：ein **hoher** Baum" },
+      { de: "niedrig", pos: "Adj", zh: "低的；矮的（物体）", example: "Der Tisch ist niedrig.", exampleZh: "桌子很矮。", notes: "↔ hoch · 人矮用 klein" },
+      { de: "breit", pos: "Adj", zh: "宽的", example: "Das Bett ist breit.", exampleZh: "床很宽。", notes: "↔ eng / schmal · 联想英语 broad" },
+      { de: "eng", pos: "Adj", zh: "窄的；拥挤的；（衣服）紧的", example: "Die Hose ist zu eng.", exampleZh: "裤子太紧了。", notes: "↔ breit / weit" },
+      { de: "schmal", pos: "Adj", zh: "窄的；细长的", example: "Der Weg ist schmal.", exampleZh: "这条路很窄。", notes: "↔ breit" },
+      { de: "dünn", pos: "Adj", zh: "薄的；瘦的", example: "Das Buch ist dünn.", exampleZh: "这本书很薄。", notes: "↔ dick · 联想英语 thin" },
+      { de: "dick", pos: "Adj", zh: "厚的；胖的", example: "Das Buch ist dick.", exampleZh: "这本书很厚。", notes: "↔ dünn · 联想英语 thick" },
+      { de: "interessant", pos: "Adj", zh: "有意思的；有趣的", example: "Das Buch ist sehr interessant.", exampleZh: "这本书很有意思。", notes: "↔ langweilig · 重音在后：inte-res-SANT" },
+      { de: "langweilig", pos: "Adj", zh: "无聊的", example: "Das Spiel ist langweilig.", exampleZh: "这个游戏很无聊。", notes: "↔ interessant · lang（长）+ Weile（一段时间）→「时间好长」= 无聊" },
+      { de: "gefährlich", pos: "Adj", zh: "危险的", example: "Der Hund ist gefährlich.", exampleZh: "这只狗很危险。", notes: "↔ sicher · ä 后的 h 不发音" },
+      { de: "sicher", pos: "Adj", zh: "安全的；确定的", example: "Bist du sicher?", exampleZh: "你确定吗？", notes: "↔ gefährlich（安全）/ unsicher（确定）" },
+      { de: "unsicher", pos: "Adj", zh: "不安全的；不确定的", example: "Ich bin unsicher.", exampleZh: "我不确定。", notes: "un- = 不" },
+      { de: "viel", pos: "Adj", zh: "多的", example: "Sie hat viel Spaß.", exampleZh: "她玩得很开心。", notes: "↔ wenig · v 读 [f]：「菲尔」" },
+      { de: "wenig", pos: "Adj", zh: "少的", example: "Ich spreche wenig Deutsch.", exampleZh: "我德语说得很少。", notes: "↔ viel" },
+      { de: "möglich", pos: "Adj", zh: "可能的", example: "Das ist möglich.", exampleZh: "这有可能。", notes: "↔ unmöglich" },
+      { de: "unmöglich", pos: "Adj", zh: "不可能的", example: "Das ist unmöglich!", exampleZh: "这不可能！", notes: "un- = 不" },
+      { de: "höflich", pos: "Adj", zh: "有礼貌的", example: "Anna ist sehr höflich.", exampleZh: "Anna 很有礼貌。", notes: "↔ unhöflich" },
+      { de: "unhöflich", pos: "Adj", zh: "没礼貌的", example: "Das ist unhöflich.", exampleZh: "这样很没礼貌。", notes: "un- = 不" },
+      { de: "wichtig", pos: "Adj", zh: "重要的", example: "Deutsch ist wichtig.", exampleZh: "德语很重要。", notes: "↔ unwichtig" },
+      { de: "unwichtig", pos: "Adj", zh: "不重要的", example: "Das ist unwichtig.", exampleZh: "这不重要。", notes: "un- = 不" },
+      // —— 问候语 / 时间 ——
+      { de: "Morgen", gender: "m", plural: "-", zh: "早晨；上午", example: "Guten Morgen!", exampleZh: "早上好！", notes: "小写 morgen = 明天" },
+      { de: "Nacht", gender: "f", plural: "Nächte", zh: "夜晚", example: "Gute Nacht!", exampleZh: "晚安！", notes: "阴性 → Gut**e** Nacht" },
+      { de: "ab", pos: "Präp", zh: "从……起（+ 时间）", example: "Ab elf Uhr sagt man „Guten Tag“.", exampleZh: "从十一点起说 Guten Tag。" },
+      { de: "bis", pos: "Präp", zh: "到……为止（+ 时间）", example: "Das Café ist bis sechs Uhr offen.", exampleZh: "咖啡馆开到六点。", notes: "Bis morgen! = 明天见！" },
+      // —— 家庭 / sein ——
+      { de: "sein", pos: "Verb", zh: "是；在", example: "Ich bin müde.", exampleZh: "我累了。", notes: "ich bin, du bist, er ist, wir sind, ihr seid, Sie sind" },
+      { de: "Kind", gender: "n", plural: "-er", zh: "孩子", example: "Ich habe ein Kind.", exampleZh: "我有一个孩子。", notes: "复数 Kinder" },
+      { de: "schwanger", pos: "Adj", zh: "怀孕的", example: "Nein, aber ich bin schwanger.", exampleZh: "没有，不过我怀孕了。" },
+      { de: "kein", pos: "Artikel", zh: "没有；不是一个（否定名词）", example: "Ich habe keine Kinder.", exampleZh: "我没有孩子。", notes: "否定**名词**用 kein；否定形容词/动词用 nicht" },
+      { de: "Zeit", gender: "f", plural: "-en", zh: "时间", example: "Tut mir leid, ich habe keine Zeit.", exampleZh: "对不起，我没时间。" },
+      // —— 课堂 ——
+      { de: "Kursbuch", gender: "n", plural: "Kursbücher", zh: "课本（KB）", example: "Kursbuch, Seite zehn.", exampleZh: "课本第 10 页。", notes: "Kurs（课程）+ Buch（书）" },
+      { de: "Arbeitsbuch", gender: "n", plural: "Arbeitsbücher", zh: "练习册（AB）", notes: "Arbeit（工作）+ s + Buch" },
+      { de: "Seite", gender: "f", plural: "-n", zh: "页", example: "Seite zehn", exampleZh: "第 10 页", notes: "缩写 S.：KB, S. 10" },
+      // —— 小词 ——
+      { de: "ja", pos: "Partikel", zh: "是；对", example: "Ja, ich habe ein Kind.", exampleZh: "是的，我有一个孩子。", notes: "拼写是 J，不是 Y" },
+      { de: "nein", pos: "Partikel", zh: "不；不是", example: "Nein, ich habe keine Kinder.", exampleZh: "不，我没有孩子。" },
+      { de: "bitte", pos: "Partikel", zh: "请；不客气", example: "Noch mal, bitte!", exampleZh: "请再来一次！", notes: "Danke! – Bitte! = 谢谢！– 不客气！" },
+      { de: "doch", pos: "Partikel", zh: "其实；明明（加强语气）", example: "Das ist doch ganz einfach!", exampleZh: "这其实很简单嘛！" },
+      { de: "ganz", pos: "Adv", zh: "完全；非常", example: "Das ist ganz einfach.", exampleZh: "这非常简单。" },
+      { de: "sehr", pos: "Adv", zh: "很；非常", example: "Das ist sehr einfach.", exampleZh: "这很简单。" },
+      { de: "oder", pos: "Konj", zh: "或者；还是", example: "Tee oder Kaffee?", exampleZh: "茶还是咖啡？" },
+      { de: "dann", pos: "Adv", zh: "然后；那么", example: "Zuerst ich, dann du.", exampleZh: "先我，然后你。" },
+      { de: "jetzt", pos: "Adv", zh: "现在", example: "Jetzt aber du!", exampleZh: "现在轮到你了！" },
+      { de: "hier", pos: "Adv", zh: "这里", example: "Hier ist es sicher.", exampleZh: "这里很安全。" },
+      { de: "also", pos: "Adv", zh: "那么；所以", example: "Also, noch mal!", exampleZh: "那么，再来一次！", notes: "≈ so（这样、那么）· 不是英语的 also（也）！" },
+      { de: "super", pos: "Adj", zh: "太棒了；超级", example: "Super!", exampleZh: "太棒了！" },
+      { de: "warten", pos: "Verb", zh: "等；等待", example: "Warte mal!", exampleZh: "等一下！", notes: "du wartest, er wartet · 对 Sie：Warten Sie!" },
+      { de: "Tschüss", pos: "Gruß", zh: "再见（非正式）", example: "Tschüss, Anna!", exampleZh: "拜拜，Anna！", notes: "也可写 Tschüs · 正式：Auf Wiedersehen" }
+    ],
+    phrases: [
+      { de: "Sprichst du Deutsch?", zh: "你会说德语吗？" },
+      { de: "Wie spät ist es?", zh: "几点了？" },
+      { de: "Bist du sicher?", zh: "你确定吗？" },
+      { de: "Das ist unmöglich!", zh: "这不可能！" },
+      // 问候
+      { de: "Guten Morgen!", zh: "早上好！（到 11 点左右）" },
+      { de: "Guten Tag!", zh: "你好 / 日安！（11 点到 17 点左右）" },
+      { de: "Guten Abend!", zh: "晚上好！（17 点以后）" },
+      { de: "Gute Nacht!", zh: "晚安！（睡前告别）" },
+      { de: "Auf Wiedersehen!", zh: "再见！（正式）" },
+      // 孩子
+      { de: "Haben Sie Kinder?", zh: "您有孩子吗？" },
+      { de: "Ja, ich habe ein Kind.", zh: "是的，我有一个孩子。" },
+      { de: "Ja, ich habe zwei Kinder.", zh: "是的，我有两个孩子。" },
+      { de: "Nein, ich habe keine Kinder.", zh: "不，我没有孩子。" },
+      { de: "Nein, aber ich bin schwanger.", zh: "没有，不过我怀孕了。" },
+      // 课堂常用语
+      { de: "Das ist doch ganz einfach!", zh: "这其实很简单嘛！" },
+      { de: "Tut mir leid.", zh: "对不起。/ 很遗憾。" },
+      { de: "Na, los!", zh: "来吧，开始吧！" },
+      { de: "Na gut.", zh: "好吧。" },
+      { de: "Noch mal!", zh: "再来一次！" },
+      { de: "Keine Zeit!", zh: "没时间！" },
+      { de: "Jetzt aber du!", zh: "现在轮到你了！" },
+      { de: "Ach komm! Mach's richtig!", zh: "哎呀，来嘛！做对！" },
+      { de: "Du zuerst!", zh: "你先来！" },
+      { de: "Moment, bitte!", zh: "请稍等！" }
+    ],
+    grammar: [
+      {
+        title: "sprechen 的变位（e → i）",
+        explanation: "ich sprech**e** · du spr**i**ch**st** · er/sie/es spr**i**ch**t**\nwir sprech**en** · ihr sprech**t** · Sie/sie sprech**en**\n只有 **du** 和 **er/sie/es** 把 e 变成 **i**，其他人称不变。\n同一类：essen → du **isst** · nehmen → du **nimmst** · treffen → du **triffst**",
+        examples: ["Ich spreche Chinesisch.", "Sprichst du Deutsch?", "Er spricht sehr langsam.", "Ihr sprecht gut Deutsch."]
+      },
+      {
+        title: "前缀 un- = 不",
+        explanation: "形容词前加 **un-** 就变成反义：\nsicher → **un**sicher · möglich → **un**möglich · höflich → **un**höflich · wichtig → **un**wichtig\n⚠ 不是每个词都能加：「不好」是 schlecht，不是 ungut。",
+        examples: ["Das ist möglich. – Nein, das ist unmöglich!", "Das ist wichtig. – Nein, das ist unwichtig."]
+      },
+      {
+        title: "一个词，几个意思",
+        explanation: "**sicher**：安全的（↔ gefährlich）/ 确定的（↔ unsicher）\n**dünn**：薄的 / 瘦的　**dick**：厚的 / 胖的\n**eng**：窄的 / 挤的 / 紧的　**schmal**：窄的、细的\n**lustig / witzig** = 好笑、风趣；**interessant** = 有意思",
+        examples: ["Hier ist es sicher.", "Bist du sicher?", "Die Hose ist zu eng."]
+      },
+      {
+        title: "一天里的问候语 · ab / bis",
+        explanation: "**Guten Morgen!** —— 早上，大约**到** 11 点（**bis** elf Uhr）\n**Guten Tag!** —— 大约 11 点到 17 点\n**Guten Abend!** —— 大约**从** 17 点起（**ab** siebzehn Uhr）\n**Gute Nacht!** —— 只在睡前 / 深夜告别时说\n为什么是 Gut**en** 和 Gut**e**？Morgen、Tag、Abend 是阳性（der），Nacht 是阴性（die）。\n**ab** + 时间 = 从……起 · **bis** + 时间 = 到……为止",
+        examples: ["Guten Morgen!", "Guten Tag!", "Guten Abend!", "Gute Nacht!", "Das Café ist ab acht Uhr offen.", "Bis morgen!"]
+      },
+      {
+        title: "sein 的变位（是）",
+        explanation: "ich **bin** · du **bist** · er/sie/es **ist**\nwir **sind** · ihr **seid** · Sie/sie **sind**\n完全不规则，要背下来。⚠ ihr **seid**（d 结尾）",
+        examples: ["Ich bin nett.", "Du bist klug.", "Er ist gesund.", "Wir sind glücklich.", "Ihr seid schnell.", "Sie sind jung."]
+      },
+      {
+        title: "ein Kind / keine Kinder · kein 和 nicht",
+        explanation: "一个孩子：ich habe **ein** Kind（das Kind → 第四格还是 ein）\n两个以上：zwei, drei, vier Kind**er**（复数 -er）\n没有：ich habe **keine** Kinder\n**否定名词用 kein**：keine Kinder · keine Zeit\n**否定形容词 / 动词用 nicht**：ich bin **nicht** verheiratet",
+        examples: ["Haben Sie Kinder?", "Ja, ich habe ein Kind.", "Nein, ich habe keine Kinder.", "Ich habe keine Zeit."]
+      }
+    ],
+    exercises: [
+      // sprechen 变位（你之前 "Du ___ sehr gut Deutsch!" 错了 3 次，这里多练）
+      { type: "cloze", q: "Du ___ sehr schnell.（说）", a: ["sprichst"], hint: "sprechen → du", explain: "du：e 变 i，再加 -st → sprichst" },
+      { type: "cloze", q: "Er ___ Deutsch und Englisch.", a: ["spricht"], hint: "sprechen → er", explain: "er/sie/es：e 变 i，再加 -t → spricht" },
+      { type: "cloze", q: "Ihr ___ gut Deutsch!", a: ["sprecht"], hint: "sprechen → ihr", explain: "ihr 不变音：sprecht" },
+      { type: "cloze", q: "Wir ___ Chinesisch.", a: ["sprechen"], hint: "sprechen → wir" },
+      { type: "choice", q: "___ du Deutsch?", options: ["Sprechst", "Sprichst", "Spricht"], a: "Sprichst" },
+      // 反义词
+      { type: "choice", q: "stark ↔ ?", options: ["schwach", "schwer", "schnell"], a: "schwach" },
+      { type: "choice", q: "faul ↔ ?", options: ["freundlich", "fleißig", "früh"], a: "fleißig" },
+      { type: "choice", q: "nass ↔ ?", options: ["traurig", "teuer", "trocken"], a: "trocken" },
+      { type: "choice", q: "hoch ↔ ?", options: ["niedrig", "nett", "nah"], a: "niedrig" },
+      { type: "choice", q: "dünn ↔ ?", options: ["dumm", "dick", "dunkel"], a: "dick" },
+      { type: "choice", q: "offen ↔ ?", options: ["getrennt", "geschieden", "geschlossen"], a: "geschlossen", explain: "getrennt（分居）、geschieden（离婚）是第 1 天的词" },
+      { type: "choice", q: "viel ↔ ?", options: ["weit", "wenig", "wichtig"], a: "wenig" },
+      { type: "cloze", q: "Ich bin nicht müde, ich bin ___!", a: ["fit"] },
+      { type: "cloze", q: "Das Brot ist nicht weich, es ist ___.", a: ["hart"], explain: "注意词尾是 t，不是英语的 d" },
+      { type: "cloze", q: "Das Buch ist nicht interessant, es ist ___.", a: ["langweilig"], explain: "lang + weilig" },
+      { type: "cloze", q: "Es ist nicht früh, es ist ___.", a: ["spät"] },
+      { type: "cloze", q: "Das ist nicht möglich, das ist ___!", a: ["unmöglich"] },
+      { type: "cloze", q: "Die Küche ist nicht dunkel, sie ist ___.", a: ["hell"] },
+      // 复习前几天的薄弱词：langsam、ledig
+      { type: "choice", q: "Er spricht sehr ___.（慢）", options: ["lang", "langsam", "leise"], a: "langsam", explain: "langsam = 慢；lang = 长" },
+      { type: "choice", q: "Sind Sie verheiratet? – Nein, ich bin ___.", options: ["leer", "ledig", "leicht"], a: "ledig" },
+      // 连词成句 / 翻译
+      { type: "order", q: "他说得很慢。", a: "Er spricht sehr langsam." },
+      { type: "order", q: "咖啡馆关门了。", a: "Das Café ist geschlossen." },
+      { type: "order", q: "这本书很有意思。", a: "Das Buch ist sehr interessant." },
+      { type: "translate", q: "你会说德语吗？", a: "Sprichst du Deutsch?" },
+      { type: "translate", q: "我不累，我精神得很！", a: "Ich bin nicht müde, ich bin fit!" },
+      { type: "translate", q: "德语很重要。", a: "Deutsch ist wichtig." },
+      // —— 问候语 ——
+      { type: "choice", q: "早上 8 点见到老师，你说：", options: ["Guten Morgen!", "Guten Abend!", "Gute Nacht!"], a: "Guten Morgen!" },
+      { type: "choice", q: "晚上 19 点在咖啡馆见到朋友，你说：", options: ["Guten Tag!", "Guten Abend!", "Gute Nacht!"], a: "Guten Abend!", explain: "见面打招呼用 Guten Abend；Gute Nacht 只用于睡前告别" },
+      { type: "choice", q: "___ Nacht!", options: ["Guten", "Gute", "Gut"], a: "Gute", explain: "Nacht 是阴性 → Gute；Morgen / Tag / Abend 是阳性 → Guten" },
+      { type: "cloze", q: "Das Café ist ___ acht Uhr offen.（从……起）", a: ["ab"] },
+      { type: "cloze", q: "Das Café ist ___ sechs Uhr offen.（到……为止）", a: ["bis"] },
+      // —— sein ——
+      { type: "cloze", q: "Du ___ klug.", a: ["bist"], hint: "sein → du" },
+      { type: "cloze", q: "Ihr ___ schnell.", a: ["seid"], hint: "sein → ihr", explain: "ihr seid（d 结尾）" },
+      { type: "cloze", q: "Er ___ gesund.", a: ["ist"], hint: "sein → er" },
+      { type: "choice", q: "Wir ___ glücklich.", options: ["sind", "seid", "ist"], a: "sind" },
+      // —— Kinder / kein ——
+      { type: "cloze", q: "Ja, ich habe zwei ___.（孩子）", a: ["Kinder"], explain: "名词大写；Kind 复数 Kinder" },
+      { type: "cloze", q: "Nein, ich habe ___ Kinder.", a: ["keine"] },
+      { type: "choice", q: "Tut mir leid, ich habe ___ Zeit.", options: ["nicht", "keine", "kein"], a: "keine", explain: "否定名词用 kein；Zeit 是阴性 → keine" },
+      { type: "choice", q: "Ich bin ___ verheiratet.", options: ["nicht", "keine", "kein"], a: "nicht", explain: "否定形容词用 nicht" },
+      { type: "order", q: "您有孩子吗？", a: "Haben Sie Kinder?" },
+      { type: "order", q: "不，我没有孩子。", a: "Nein, ich habe keine Kinder." },
+      { type: "order", q: "这其实很简单嘛！", a: "Das ist doch ganz einfach!" },
+      // —— 课堂常用语 ——
+      { type: "choice", q: "老师说「再来一次！」：", options: ["Na gut!", "Noch mal!", "Na, los!"], a: "Noch mal!" },
+      { type: "choice", q: "Danke! – ___!（不客气）", options: ["Bitte", "Super", "Also"], a: "Bitte" },
+      { type: "translate", q: "对不起，我没时间。", a: "Tut mir leid, ich habe keine Zeit." },
+      { type: "translate", q: "现在轮到你了！", a: "Jetzt aber du!" },
+      { type: "translate", q: "茶还是咖啡？", a: "Tee oder Kaffee?" }
+    ]
+  },
+  {
+    id: "2026-11-21",
+    date: "2026-11-21",
+    title: "名词词性与复数 · 国家和城市 · Wer? · Herr / Frau · 不规则动词总复习",
+    topics: ["名词 + 词性 + 复数", "复合名词看最后一个词", "das Land / die Stadt", "Wer sind Sie? / Wer ist das?", "疑问词总复习", "Herr / Frau + 姓", "不规则动词总复习"],
+    notes: "笔记核对：\n" +
+      "• **Tablette** 其实有单数：die Tablette，复数 die Tabletten。只是平常吃药多说复数，所以容易以为「只有复数」。吃药用动词 **nehmen**：Ich nehme eine Tablette.\n" +
+      "• **Jacke**：你已经把 Yake 改成 Jacke，对 ✓。德语的 J 读 [j]（像「耶」），跟 ja 一样。\n" +
+      "• **Italien**（意大利）——笔记写成了 Italian，那是英语拼法。\n" +
+      "• **Regal** 是「架子、书架」（开放的）；带门的「柜子」是 **der Schrank**。\n" +
+      "• **Lampe** 是一般的「灯」；「台灯」准确说是 Schreibtischlampe。\n" +
+      "• 名词一律大写：**Lampe**、**Kugelschreiber**（笔记里写成小写了）。Kugelschreiber 拼写是 Kugel + schreiber。\n" +
+      "• **Handy** 是德国特有说法，英语里并不这么叫手机。\n" +
+      "• **Stadt / Städte**、**Flasche**、**Tasse**、**Tee**、**Apfel** 前几天已经学过，不重复建卡，但今天的练习里会一起练。\n" +
+      "• 你问的「不规则动词」见语法「不规则动词总复习」：把学过的 10 个不规则动词放在一张表里，练习里也多出了这些题。\n" +
+      "\n**第 4 张笔记的更正：**\n" +
+      "• sehen / geben / nehmen / lesen / essen 五张变位表全对 ✓（ihr seht, gebt, nehmt, lest, esst）。\n" +
+      "• **schreiben**（写）——笔记写成了 schreiten，那是另一个词（迈步走），别混。\n" +
+      "• **das Verb**（动词）要大写；Verb、Adjektiv、Nomen 都是中性 das。\n" +
+      "• **hässlich**：现在拼写用 ss，häßlich 是旧拼法（第 1 天也提过）。\n" +
+      "• **der Tisch**：你把 das 改成 der，改得对 ✓。\n" +
+      "• **Schere** 和 **Pullover / Pulli** 要大写（名词）。\n" +
+      "• 「90% die」：**-e 结尾的名词大约 90% 是 die**（Schere, Tasche, Jacke, Lampe, Flasche, Tasse …）。例外要单独记：der Käse, der Name, das Auge。\n" +
+      "• **usw.** = und so weiter（等等），写的时候带点。\n" +
+      "• **Heft** = 本子、练习本；**Buch**、**Pullover** 前几天学过，不重复建卡。",
+    vocab: [
+      // —— 物品 ——
+      { de: "Tablette", gender: "f", plural: "-n", zh: "药片", example: "Ich nehme eine Tablette.", exampleZh: "我吃一片药。", notes: "常用复数 Tabletten · 吃药用 nehmen" },
+      { de: "Regal", gender: "n", plural: "-e", zh: "架子；书架", example: "Das Regal ist hoch.", exampleZh: "这个架子很高。", notes: "带门的柜子是 der Schrank" },
+      { de: "Auto", gender: "n", plural: "-s", zh: "汽车", example: "Das Auto ist neu.", exampleZh: "这辆车是新的。" },
+      { de: "Handy", gender: "n", plural: "-s", zh: "手机", example: "Hast du ein Handy?", exampleZh: "你有手机吗？", notes: "德国特有说法 · 外来词复数多为 -s" },
+      { de: "Kugelschreiber", gender: "m", plural: "-", zh: "圆珠笔", example: "Ich habe keinen Kugelschreiber.", exampleZh: "我没有圆珠笔。", notes: "口语叫 Kuli · Kugel（球）+ Schreiber（写的东西）" },
+      { de: "Kuli", gender: "m", plural: "-s", zh: "圆珠笔（口语）", example: "Hast du einen Kuli?", exampleZh: "你有圆珠笔吗？", notes: "= Kugelschreiber" },
+      { de: "Jacke", gender: "f", plural: "-n", zh: "夹克；外套", example: "Die Jacke ist warm.", exampleZh: "这件外套很暖和。", notes: "J 读 [j]，不是 Y" },
+      { de: "Kinderwagen", gender: "m", plural: "-", zh: "婴儿车", example: "Der Kinderwagen ist neu.", exampleZh: "婴儿车是新的。", notes: "Kinder + **der** Wagen（车）→ der Kinderwagen" },
+      { de: "Lampe", gender: "f", plural: "-n", zh: "灯；台灯", example: "Die Lampe ist hell.", exampleZh: "这盏灯很亮。" },
+      // —— 国家 / 城市 ——
+      { de: "Land", gender: "n", plural: "Länder", zh: "国家；乡村", example: "Deutschland ist ein Land.", exampleZh: "德国是一个国家。", notes: "复数变音：Länder" },
+      { de: "Deutschland", pos: "国家", zh: "德国", example: "Ich wohne in Deutschland.", exampleZh: "我住在德国。", notes: "大多数国家名不加冠词" },
+      { de: "Spanien", pos: "国家", zh: "西班牙", example: "Sie kommt aus Spanien.", exampleZh: "她来自西班牙。", notes: "Spanisch = 西班牙语" },
+      { de: "Italien", pos: "国家", zh: "意大利", example: "Er kommt aus Italien.", exampleZh: "他来自意大利。", notes: "拼写 Italien，不是英语 Italian" },
+      { de: "München", pos: "城市", zh: "慕尼黑", example: "München ist eine Stadt in Deutschland.", exampleZh: "慕尼黑是德国的一个城市。" },
+      // —— 人 ——
+      { de: "Herr", gender: "m", plural: "-en", zh: "先生", example: "Guten Tag, Herr Müller!", exampleZh: "您好，Müller 先生！", notes: "Herr + 姓（不加名字）" },
+      { de: "Frau", gender: "f", plural: "-en", zh: "女士；妻子；女人", example: "Guten Tag, Frau Schmidt!", exampleZh: "您好，Schmidt 女士！", notes: "Frau + 姓" },
+      // —— 疑问词 ——
+      { de: "wer", pos: "疑问词", zh: "谁", example: "Wer ist das?", exampleZh: "这是谁？" },
+      { de: "was", pos: "疑问词", zh: "什么", example: "Was ist das? – Das ist ein Handy.", exampleZh: "这是什么？– 这是一部手机。" },
+      { de: "wie", pos: "疑问词", zh: "怎样；如何", example: "Wie heißen Sie?", exampleZh: "您叫什么名字？" },
+      { de: "wo", pos: "疑问词", zh: "在哪里", example: "Wo wohnen Sie?", exampleZh: "您住在哪里？" },
+      { de: "woher", pos: "疑问词", zh: "从哪里", example: "Woher kommen Sie?", exampleZh: "您来自哪里？" },
+      { de: "welche", pos: "疑问词", zh: "哪些；哪个", example: "Welche Sprachen sprechen Sie?", exampleZh: "您会说哪些语言？" },
+      { de: "das", pos: "代词", zh: "这；这个（指东西或人）", example: "Wer ist das? – Das ist Frau Müller.", exampleZh: "这是谁？– 这是 Müller 女士。", notes: "Das ist … = 这是……" },
+      // —— 第 4 张笔记 ——
+      { de: "geben", pos: "Verb", zh: "给", example: "Gibst du mir den Kuli?", exampleZh: "你把圆珠笔给我好吗？", notes: "du **gibst**, er **gibt**（e → i）· ihr gebt" },
+      { de: "schreiben", pos: "Verb", zh: "写", example: "Ich schreibe mit einem Bleistift.", exampleZh: "我用铅笔写字。", notes: "不是 schreiten · 规则变位：du schreibst, er schreibt" },
+      { de: "immer", pos: "Adv", zh: "总是", example: "Er ist immer müde.", exampleZh: "他总是很累。", notes: "↔ nie" },
+      { de: "nie", pos: "Adv", zh: "从不", example: "Sie ist nie müde.", exampleZh: "她从来不累。", notes: "↔ immer" },
+      { de: "Mann", gender: "m", plural: "Männer", zh: "男人；丈夫", example: "Wer ist der Mann? – Das ist Herr Müller.", exampleZh: "那个男人是谁？– 那是 Müller 先生。", notes: "mein Mann = 我丈夫" },
+      { de: "Verb", gender: "n", plural: "-en", zh: "动词", example: "Schreiben ist ein Verb.", exampleZh: "schreiben 是动词。", notes: "问：Was macht man?（做什么）" },
+      { de: "Adjektiv", gender: "n", plural: "-e", zh: "形容词", example: "Groß ist ein Adjektiv.", exampleZh: "groß 是形容词。", notes: "问：Wie ist etwas?（某物怎么样）" },
+      { de: "Nomen", gender: "n", plural: "-", zh: "名词", example: "Tisch ist ein Nomen.", exampleZh: "Tisch 是名词。", notes: "问：Was ist das? / Wer ist das? · 名词首字母大写" },
+      { de: "Satz", gender: "m", plural: "Sätze", zh: "句子", example: "Das Verb steht im Satz auf Position zwei.", exampleZh: "动词在句子里处于第二位。", notes: "Position im Satz = 在句中的位置" },
+      { de: "Bleistift", gender: "m", plural: "-e", zh: "铅笔", example: "Ich schreibe mit einem Bleistift.", exampleZh: "我用铅笔写字。" },
+      { de: "Bus", gender: "m", plural: "Busse", zh: "公交车", example: "Der Bus ist voll.", exampleZh: "公交车很满。", notes: "复数双 s：Busse" },
+      { de: "Fahrrad", gender: "n", plural: "Fahrräder", zh: "自行车", example: "Das Fahrrad ist neu.", exampleZh: "这辆自行车是新的。", notes: "Fahr（行驶）+ das Rad（轮子）" },
+      { de: "Schere", gender: "f", plural: "-n", zh: "剪刀", example: "Hast du eine Schere?", exampleZh: "你有剪刀吗？", notes: "-e 结尾 → 大多是 die" },
+      { de: "Pulli", gender: "m", plural: "-s", zh: "毛衣（口语）", example: "Der Pulli ist warm.", exampleZh: "这件毛衣很暖和。", notes: "= der Pullover" },
+      { de: "Zug", gender: "m", plural: "Züge", zh: "火车", example: "Der Zug ist schnell.", exampleZh: "火车很快。" },
+      { de: "Heft", gender: "n", plural: "-e", zh: "本子；练习本", example: "Ich schreibe ins Heft.", exampleZh: "我写在本子上。" },
+      { de: "Tasche", gender: "f", plural: "-n", zh: "包；口袋", example: "Die Tasche ist schwer.", exampleZh: "这个包很重。", notes: "-e 结尾 → die" },
+      { de: "und so weiter", pos: "缩写 usw.", zh: "等等", example: "Ich habe einen Kuli, ein Heft und so weiter.", exampleZh: "我有一支圆珠笔、一个本子等等。", notes: "缩写 usw." }
+    ],
+    phrases: [
+      { de: "Wer sind Sie?", zh: "您是谁？" },
+      { de: "Wer bist du?", zh: "你是谁？" },
+      { de: "Wer ist das? – Das ist Herr Müller.", zh: "这是谁？– 这是 Müller 先生。" },
+      { de: "Was ist das? – Das ist ein Kuli.", zh: "这是什么？– 这是一支圆珠笔。" },
+      { de: "Berlin, München und Hanau sind Städte.", zh: "柏林、慕尼黑和哈瑙是城市。" },
+      { de: "Deutschland, Spanien und Italien sind Länder.", zh: "德国、西班牙和意大利是国家。" }
+    ],
+    grammar: [
+      {
+        title: "名词：词性和复数一起记",
+        explanation: "每个名词都要连 **der / die / das** 和**复数**一起背。今天的几种复数：\n" +
+          "**-n / -en**：die Tablette → Tablette**n** · die Jacke → Jacke**n** · die Lampe → Lampe**n** · die Frau → Frau**en**\n" +
+          "**-s**（外来词）：das Auto → Auto**s** · das Handy → Handy**s** · der Kuli → Kuli**s**\n" +
+          "**-e**：das Regal → Regal**e**\n" +
+          "**不变**（-er / -en 结尾的阳性常这样）：der Kugelschreiber → die Kugelschreiber · der Kinderwagen → die Kinderwagen\n" +
+          "**变音 + 词尾**：das Land → L**ä**nd**er** · die Stadt → St**ä**dt**e**\n" +
+          "复数的冠词永远是 **die**。\n" +
+          "**复合名词看最后一个词**：Kinder + **der** Wagen → **der** Kinderwagen；Kurs + **das** Buch → **das** Kursbuch。",
+        examples: ["die Tablette – die Tabletten", "das Auto – die Autos", "das Land – die Länder", "die Stadt – die Städte", "der Kinderwagen"]
+      },
+      {
+        title: "国家和城市",
+        explanation: "**das Land / die Länder**（国家）：Deutschland, Spanien, Italien\n" +
+          "**die Stadt / die Städte**（城市）：Berlin, München, Hanau, London\n" +
+          "大多数国家名和所有城市名**不加冠词**：Ich wohne in Deutschland.\n" +
+          "**aus** + 国家/城市 = 来自：Ich komme **aus** China.\n" +
+          "**in** + 国家/城市 = 在：Ich wohne **in** Aachen.",
+        examples: ["Ich komme aus China.", "Ich wohne in Deutschland.", "München ist eine Stadt in Deutschland.", "Italien ist ein Land."]
+      },
+      {
+        title: "Wer? 谁 · 疑问词总复习",
+        explanation: "**Wer** sind Sie?（您是谁）· **Wer** bist du?（你是谁）· **Wer** ist das?（这是谁）\n" +
+          "回答：**Das ist** Frau Müller. / Ich bin …\n" +
+          "**wer** 问人，**was** 问东西：Was ist das? – Das ist ein Handy.\n" +
+          "**wie** 怎样 · **wo** 在哪里 · **woher** 从哪里 · **welche** 哪些\n" +
+          "W-问句：疑问词 + **动词（第 2 位）** + 主语。动词要跟主语变位：Wer **bist** du? / Wer **sind** Sie?",
+        examples: ["Wer sind Sie?", "Wer bist du?", "Wer ist das? – Das ist Herr Müller.", "Was ist das? – Das ist ein Kuli.", "Woher kommen Sie?", "Wo wohnst du?"]
+      },
+      {
+        title: "Herr / Frau + 姓",
+        explanation: "正式场合称呼人：**Herr** + 姓（先生）· **Frau** + 姓（女士）\n" +
+          "只加**姓**，不加名字：Herr Müller ✓ · Herr Thomas ✗\n" +
+          "这样称呼的人，要用 **Sie**（您）说话：Frau Schmidt, woher **kommen Sie**?\n" +
+          "Frau 还有「妻子」「女人」的意思：meine Frau = 我的妻子。",
+        examples: ["Guten Tag, Herr Müller!", "Guten Morgen, Frau Schmidt!", "Frau Schmidt, woher kommen Sie?"]
+      },
+      {
+        title: "不规则动词总复习",
+        explanation: "**只有 du 和 er/sie/es 变**，ich 和复数（wir / ihr / Sie）照常：\n" +
+          "**e → i**：sprechen → du spr**i**chst, er spr**i**cht · essen → du **isst**, er **isst** · nehmen → du **nimmst**, er **nimmt** · treffen → du tr**i**ffst, er tr**i**fft · geben → du g**i**bst, er g**i**bt\n" +
+          "**e → ie**：sehen → du s**ie**hst, er s**ie**ht · lesen → du l**ie**st, er l**ie**st\n" +
+          "**au → äu**：laufen → du l**äu**fst, er l**äu**ft\n" +
+          "**haben**：ich habe · du **hast** · er **hat** · wir haben · ihr habt · Sie haben\n" +
+          "**sein**（完全不规则）：ich **bin** · du **bist** · er **ist** · wir **sind** · ihr **seid** · Sie **sind**\n" +
+          "⚠ 小心：nehmen 的 du/er 形式里 h 没了、m 变成 mm；essen 的 du 形式只加 -t（du isst）。\n" +
+          "**ihr** 一律不变音：ihr seht · ihr gebt · ihr nehmt · ihr lest · ihr esst",
+        examples: ["Ich spreche Deutsch. – Du sprichst Deutsch. – Er spricht Deutsch.", "Ich esse einen Apfel. – Du isst einen Apfel.", "Ich nehme einen Tee. – Er nimmt einen Kaffee.", "Ich sehe ein Auto. – Siehst du das Auto?", "Ich lese ein Buch. – Sie liest ein Buch.", "Ich gebe – du gibst – er gibt – ihr gebt", "Ich habe ein Handy. – Hast du ein Handy?"]
+      },
+      {
+        title: "三大词类：Verb / Adjektiv / Nomen",
+        explanation: "**das Verb**（动词）：回答 **Was macht man?**（做什么）→ schreiben, sprechen, trinken, gehen, wohnen, kommen, essen …\n" +
+          "**das Adjektiv**（形容词）：回答 **Wie ist etwas?**（某物怎么样）→ groß, klein, neu, alt, schön, hässlich, stark, teuer …\n" +
+          "**das Nomen**（名词）：回答 **Was ist das? / Wer ist das?** → die Frau, der Mann, das Kind, das Auto, der Tisch …\n" +
+          "名词**首字母大写**，并且总有 der / die / das；动词和形容词小写。\n" +
+          "**Position im Satz**（在句中的位置）：陈述句和 W-问句里，变位动词在**第 2 位**。",
+        examples: ["Was macht man? – Man schreibt.", "Wie ist das Auto? – Das Auto ist neu.", "Was ist das? – Das ist ein Tisch.", "Wer ist das? – Das ist ein Mann."]
+      },
+      {
+        title: "-e 结尾的名词 → 大多是 die",
+        explanation: "以 **-e** 结尾的名词，大约 **90% 是阴性 die**，复数加 **-n**：\n" +
+          "die Schere → Schere**n** · die Tasche → Tasche**n** · die Jacke · die Lampe · die Flasche · die Tasse · die Tablette\n" +
+          "⚠ 学过的例外：**der** Käse · **der** Name · **das** Auge\n" +
+          "其他今天的名词要单独记：**der** Bleistift, **der** Bus, **der** Zug, **der** Pulli · **das** Fahrrad, **das** Heft",
+        examples: ["die Schere – die Scheren", "die Tasche – die Taschen", "der Name", "das Auge"]
+      }
+    ],
+    exercises: [
+      // —— 不规则动词（你点名要复习）——
+      { type: "cloze", q: "Du ___ ein Brötchen.（吃）", a: ["isst"], hint: "essen → du", explain: "essen：du isst（e → i，只加 -t）" },
+      { type: "cloze", q: "Was ___ du? – Einen Tee, bitte.（要）", a: ["nimmst"], hint: "nehmen → du", explain: "nehmen：du nimmst（h 去掉，m 变 mm）" },
+      { type: "cloze", q: "Er ___ eine Tablette.（吃药）", a: ["nimmt"], hint: "nehmen → er", explain: "吃药用 nehmen：er nimmt" },
+      { type: "cloze", q: "___ du das Auto?（看见）", a: ["Siehst"], hint: "sehen → du", explain: "sehen：du siehst（e → ie）" },
+      { type: "cloze", q: "Lisa ___ ein Buch.（读）", a: ["liest"], hint: "lesen → sie", explain: "lesen：sie liest（e → ie）" },
+      { type: "cloze", q: "Du ___ sehr schnell!（跑）", a: ["läufst"], hint: "laufen → du", explain: "laufen：du läufst（au → äu）" },
+      { type: "cloze", q: "Heute ___ du Anna.（和……见面）", a: ["triffst"], hint: "treffen → du", explain: "treffen：du triffst（e → i）" },
+      { type: "cloze", q: "Frau Müller ___ Deutsch und Spanisch.（说）", a: ["spricht"], hint: "sprechen → sie", explain: "sprechen：sie spricht（e → i）" },
+      { type: "cloze", q: "___ du ein Handy?（有）", a: ["Hast"], hint: "haben → du" },
+      { type: "cloze", q: "Herr Müller ___ ein Auto.（有）", a: ["hat"], hint: "haben → er" },
+      { type: "choice", q: "Ich ___ einen Apfel.", options: ["isse", "esse", "isst"], a: "esse", explain: "ich 不变音：ich esse" },
+      { type: "choice", q: "Wir ___ einen Kaffee.", options: ["nimmt", "nehmen", "nimmst"], a: "nehmen", explain: "复数不变音：wir nehmen" },
+      { type: "choice", q: "___ du Deutsch?（说）", options: ["Sprechst", "Sprichst", "Sprecht"], a: "Sprichst" },
+      { type: "choice", q: "Er ___ ein Buch.（读）", options: ["lest", "liest", "lesen"], a: "liest" },
+      // —— sein + Wer ——
+      { type: "cloze", q: "Wer ___ du?", a: ["bist"], hint: "sein → du" },
+      { type: "cloze", q: "Wer ___ Sie?", a: ["sind"], hint: "sein → Sie" },
+      { type: "cloze", q: "Wer ___ das? – Das ist Frau Schmidt.", a: ["ist"], hint: "sein → das" },
+      { type: "cloze", q: "Ihr ___ sehr nett.", a: ["seid"], hint: "sein → ihr", explain: "ihr seid（d 结尾）" },
+      { type: "choice", q: "___ ist das? – Das ist Herr Müller.", options: ["Wer", "Was", "Wo"], a: "Wer", explain: "问人用 wer" },
+      { type: "choice", q: "___ ist das? – Das ist ein Handy.", options: ["Wer", "Was", "Wie"], a: "Was", explain: "问东西用 was" },
+      { type: "choice", q: "___ kommen Sie? – Aus Italien.", options: ["Wo", "Woher", "Wer"], a: "Woher" },
+      { type: "choice", q: "___ wohnen Sie? – In München.", options: ["Wo", "Woher", "Was"], a: "Wo" },
+      { type: "choice", q: "Guten Tag, ___ Müller!（对男士）", options: ["Herr", "Frau", "Herren"], a: "Herr" },
+      // —— 名词词性 ——
+      { type: "choice", q: "___ Handy", options: ["der", "die", "das"], a: "das" },
+      { type: "choice", q: "___ Kugelschreiber", options: ["der", "die", "das"], a: "der" },
+      { type: "choice", q: "___ Jacke", options: ["der", "die", "das"], a: "die" },
+      { type: "choice", q: "___ Kinderwagen", options: ["der", "die", "das"], a: "der", explain: "复合词看最后一个词：der Wagen" },
+      { type: "choice", q: "___ Regal", options: ["der", "die", "das"], a: "das" },
+      { type: "choice", q: "___ Land", options: ["der", "die", "das"], a: "das" },
+      { type: "choice", q: "___ Flasche（复习）", options: ["der", "die", "das"], a: "die" },
+      { type: "choice", q: "___ Apfel（复习）", options: ["der", "die", "das"], a: "der" },
+      // —— 复数 ——
+      { type: "cloze", q: "Deutschland und Spanien sind ___.（Land 的复数）", a: ["Länder"], explain: "das Land → die Länder（变音 + er）" },
+      { type: "cloze", q: "Berlin und München sind ___.（Stadt 的复数）", a: ["Städte"], explain: "die Stadt → die Städte（变音 + e）" },
+      { type: "cloze", q: "Ich habe zwei ___.（Auto 的复数）", a: ["Autos"], explain: "外来词复数 -s" },
+      { type: "cloze", q: "Ich nehme zwei ___.（Tablette 的复数）", a: ["Tabletten"] },
+      { type: "cloze", q: "Das ist ein ___.（圆珠笔，口语）", a: ["Kuli"] },
+      // —— kein / Ihr 复习（之前错过的 nicht / Ihre）——
+      { type: "choice", q: "Ich habe ___ Handy.（没有）", options: ["nicht", "kein", "keine"], a: "kein", explain: "否定名词用 kein；Handy 是中性 → kein" },
+      { type: "choice", q: "Tut mir leid, ich habe ___ Jacke.（没有）", options: ["kein", "keine", "nicht"], a: "keine", explain: "Jacke 是阴性 → keine" },
+      { type: "choice", q: "Frau Müller, ist das ___ Handy?（您的）", options: ["Ihr", "Ihre", "ihre"], a: "Ihr", explain: "Handy 是中性 → Ihr（不加 -e）" },
+      { type: "choice", q: "Frau Müller, ist das ___ Jacke?（您的）", options: ["Ihr", "Ihre", "ihr"], a: "Ihre", explain: "Jacke 是阴性 → Ihre" },
+      // —— 复习前几天的薄弱词：ledig、verlobt、langsam、zusammen ——
+      { type: "cloze", q: "Herr Müller ist nicht verheiratet, er ist ___.（单身）", a: ["ledig"] },
+      { type: "choice", q: "Frau Schmidt ist ___.（订婚了）", options: ["verlobt", "verheiratet", "verrückt"], a: "verlobt" },
+      { type: "choice", q: "Er spricht sehr ___.（慢）", options: ["lang", "langsam", "leise"], a: "langsam" },
+      { type: "cloze", q: "Wir wohnen in München ___.（一起）", a: ["zusammen"], explain: "zusammen 放在句末" },
+      // —— 连词成句 ——
+      { type: "order", q: "这是谁？", a: "Wer ist das?" },
+      { type: "order", q: "她来自西班牙。", a: "Sie kommt aus Spanien." },
+      { type: "order", q: "慕尼黑是德国的一个城市。", a: "München ist eine Stadt in Deutschland." },
+      { type: "order", q: "你有手机吗？", a: "Hast du ein Handy?" },
+      { type: "order", q: "他吃一个苹果。", a: "Er isst einen Apfel." },
+      // —— 翻译 ——
+      { type: "translate", q: "您是谁？", a: "Wer sind Sie?" },
+      { type: "translate", q: "这是谁？– 这是 Müller 先生。", a: "Wer ist das? – Das ist Herr Müller." },
+      { type: "translate", q: "这是什么？– 这是一支圆珠笔。", a: "Was ist das? – Das ist ein Kugelschreiber." },
+      { type: "translate", q: "她在读一本书。", a: "Sie liest ein Buch." },
+      { type: "translate", q: "你看见那辆车了吗？", a: "Siehst du das Auto?" },
+      // —— 第 4 张：geben 及五个不规则动词 ——
+      { type: "cloze", q: "Du ___ mir das Heft.（给）", a: ["gibst"], hint: "geben → du", explain: "geben：du gibst（e → i）" },
+      { type: "cloze", q: "Er ___ mir eine Schere.（给）", a: ["gibt"], hint: "geben → er" },
+      { type: "cloze", q: "Ihr ___ mir den Bleistift.（给）", a: ["gebt"], hint: "geben → ihr", explain: "ihr 不变音：ihr gebt" },
+      { type: "cloze", q: "Ihr ___ ein Buch.（读）", a: ["lest"], hint: "lesen → ihr", explain: "ihr 不变音：ihr lest" },
+      { type: "cloze", q: "Ihr ___ einen Apfel.（吃）", a: ["esst"], hint: "essen → ihr", explain: "ihr 不变音：ihr esst" },
+      { type: "cloze", q: "Ihr ___ den Zug.（看见）", a: ["seht"], hint: "sehen → ihr" },
+      { type: "choice", q: "Sie（她）___ mir eine Tasche.", options: ["gebt", "gibt", "gibst"], a: "gibt" },
+      { type: "choice", q: "Ihr ___ einen Tee.", options: ["nimmt", "nehmt", "nehmen"], a: "nehmt", explain: "ihr nehmt（不变音）；nimmt 是 er/sie/es" },
+      { type: "choice", q: "Ich ___ ein Heft.（读）", options: ["liest", "lese", "lest"], a: "lese", explain: "ich 不变音：ich lese" },
+      { type: "order", q: "你把铅笔给我吗？", a: "Gibst du mir den Bleistift?" },
+      // —— immer / nie ——
+      { type: "cloze", q: "Er ist ___ müde.（总是）", a: ["immer"] },
+      { type: "cloze", q: "Sie ist ___ müde.（从不）", a: ["nie"] },
+      { type: "choice", q: "immer ↔ ?", options: ["nie", "nicht", "noch"], a: "nie" },
+      // —— 词类 ——
+      { type: "choice", q: "\"schreiben\" 是：", options: ["Verb", "Adjektiv", "Nomen"], a: "Verb" },
+      { type: "choice", q: "\"hässlich\" 是：", options: ["Verb", "Adjektiv", "Nomen"], a: "Adjektiv" },
+      { type: "choice", q: "\"Tisch\" 是：", options: ["Verb", "Adjektiv", "Nomen"], a: "Nomen", explain: "名词首字母大写" },
+      { type: "choice", q: "形容词回答哪个问题？", options: ["Was macht man?", "Wie ist etwas?", "Was ist das?"], a: "Wie ist etwas?" },
+      { type: "cloze", q: "Ich ___ mit einem Bleistift.（写）", a: ["schreibe"], hint: "schreiben → ich", explain: "注意是 schreiben，不是 schreiten" },
+      // —— 新名词词性 / 复数 ——
+      { type: "choice", q: "___ Schere", options: ["der", "die", "das"], a: "die", explain: "-e 结尾 → 大多是 die" },
+      { type: "choice", q: "___ Tasche", options: ["der", "die", "das"], a: "die" },
+      { type: "choice", q: "___ Fahrrad", options: ["der", "die", "das"], a: "das", explain: "Fahr + das Rad → das" },
+      { type: "choice", q: "___ Heft", options: ["der", "die", "das"], a: "das" },
+      { type: "choice", q: "___ Bleistift", options: ["der", "die", "das"], a: "der" },
+      { type: "choice", q: "___ Zug", options: ["der", "die", "das"], a: "der" },
+      { type: "choice", q: "___ Tisch（复习）", options: ["der", "die", "das"], a: "der" },
+      { type: "choice", q: "___ Name（-e 结尾的例外）", options: ["der", "die", "das"], a: "der" },
+      { type: "cloze", q: "zwei ___（Fahrrad 的复数）", a: ["Fahrräder"] },
+      { type: "cloze", q: "zwei ___（Zug 的复数）", a: ["Züge"] },
+      { type: "cloze", q: "zwei ___（Bus 的复数）", a: ["Busse"] },
+      { type: "cloze", q: "zwei ___（Mann 的复数）", a: ["Männer"] },
+      { type: "translate", q: "这个包很重。", a: "Die Tasche ist schwer." },
+      { type: "translate", q: "那个男人是谁？", a: "Wer ist der Mann?" }
+    ]
+  },
+  {
+    id: "2026-11-22",
+    date: "2026-11-22",
+    title: "六个强变化动词：完整变位表（sprechen · geben · essen · sehen · lesen · nehmen）",
+    topics: ["e → i：sprechen, geben, essen, nehmen", "e → ie：sehen, lesen", "nehmen：h 去掉、m 变 mm", "每个人称都要写对", "复习 sein / haben"],
+    notes: "笔记核对：\n" +
+      "• **geben 的 ihr 形式写错了**：笔记上是 ihr gebe，正确是 **ihr gebt**（ihr 一律加 -t，而且不变音）。gebe 只属于 ich。\n" +
+      "• sprechen 的 er/sie/es 那一格字迹像 spricho，正确是 **spricht**（结尾 -t）。\n" +
+      "• du **gibst**：你先写了 ge… 又划掉改成 gibst，改得对 ✓。du **nimmst**：划掉重写后也对了 ✓。\n" +
+      "• 红笔规律总结得对 ✓：sprechen / geben / essen / nehmen 是 **e → i**；sehen / lesen 是 **e → ie**；nehmen 还要 **hm → mm**。\n" +
+      "• 小提醒：**du liest**、**du isst** 只加 -t 不加 -st，因为词干本来就以 s 结尾（lies-, iss-），所以 du 和 er 形式长得一样。\n" +
+      "• 词义：**sehen** = 看见，**lesen** = 读、阅读，**nehmen** = 拿、要（点餐）、吃（药）、乘坐（车）。\n" +
+      "\n每张变位表点 🔊 可以逐个人称听发音；复习时会出现「变位表」卡：六个人称全部写对才算过。",
+    conj: [
+      { de: "sprechen", zh: "说；讲", rule: "e → i", forms: ["spreche", "sprichst", "spricht", "sprechen", "sprecht", "sprechen"] },
+      { de: "geben", zh: "给", rule: "e → i", forms: ["gebe", "gibst", "gibt", "geben", "gebt", "geben"], notes: "⚠ ihr gebt，不是 ihr gebe" },
+      { de: "essen", zh: "吃", rule: "e → i", forms: ["esse", "isst", "isst", "essen", "esst", "essen"], notes: "du isst 只加 -t（词干已经以 s 结尾）" },
+      { de: "nehmen", zh: "拿；要；吃（药）；乘坐", rule: "e → i，hm → mm", forms: ["nehme", "nimmst", "nimmt", "nehmen", "nehmt", "nehmen"], notes: "du/er 形式：h 去掉，m 变 mm" },
+      { de: "sehen", zh: "看见", rule: "e → ie", forms: ["sehe", "siehst", "sieht", "sehen", "seht", "sehen"] },
+      { de: "lesen", zh: "读；阅读", rule: "e → ie", forms: ["lese", "liest", "liest", "lesen", "lest", "lesen"], notes: "du liest 只加 -t（词干已经以 s 结尾）" },
+      { de: "haben", zh: "有（复习）", rule: "不规则", forms: ["habe", "hast", "hat", "haben", "habt", "haben"] },
+      { de: "sein", zh: "是（复习）", rule: "完全不规则", forms: ["bin", "bist", "ist", "sind", "seid", "sind"] }
+    ],
+    grammar: [
+      {
+        title: "e → i 还是 e → ie？六个动词分两组",
+        explanation: "**只有 du 和 er/sie/es 变**，ich、wir、ihr、Sie/sie 都用原来的 e。\n" +
+          "**e → i**：sprechen → du spr**i**chst · geben → du g**i**bst · essen → du **i**sst · nehmen → du n**imm**st\n" +
+          "**e → ie**：sehen → du s**ie**hst · lesen → du l**ie**st\n" +
+          "人称词尾不变：ich **-e** · du **-st** · er **-t** · wir **-en** · ihr **-t** · Sie/sie **-en**\n" +
+          "⚠ **ihr 永远加 -t、不变音**：ihr sprecht, ihr gebt, ihr esst, ihr nehmt, ihr seht, ihr lest",
+        examples: ["Ich spreche Deutsch. Du sprichst Deutsch. Er spricht Deutsch.", "Ich gebe, du gibst, er gibt, ihr gebt.", "Ich sehe, du siehst, er sieht.", "Ich lese, du liest, er liest."]
+      },
+      {
+        title: "两个特别容易写错的：nehmen 和 essen / lesen",
+        explanation: "**nehmen**：du **nimmst**，er **nimmt**——e 变 i，同时 **h 去掉、m 双写**（不是 nimst / nehmst）。\n" +
+          "**essen / lesen**：词干以 s 结尾，du 只加 **-t**：du **isst**，du **liest**（不是 issst / liesst）。所以 du 和 er 形式一样：du isst = er isst，du liest = er liest。",
+        examples: ["Du nimmst einen Tee.", "Er nimmt den Bus.", "Du isst ein Ei.", "Du liest ein Buch."]
+      }
+    ],
+    exercises: [
+      // —— sprechen ——
+      { type: "cloze", q: "Ich ___ Chinesisch.", a: ["spreche"], hint: "sprechen → ich" },
+      { type: "cloze", q: "___ du Englisch?", a: ["Sprichst"], hint: "sprechen → du", explain: "du：e → i，加 -st" },
+      { type: "cloze", q: "Anna ___ Spanisch.", a: ["spricht"], hint: "sprechen → sie（她）", explain: "er/sie/es：spricht，结尾是 -t" },
+      { type: "cloze", q: "Wir ___ Deutsch zusammen.", a: ["sprechen"], hint: "sprechen → wir" },
+      { type: "cloze", q: "Ihr ___ sehr leise.（说话小声）", a: ["sprecht"], hint: "sprechen → ihr", explain: "ihr 不变音：sprecht · leise = 小声 ↔ laut" },
+      { type: "cloze", q: "Frau Müller, ___ Sie Englisch?", a: ["sprechen"], hint: "sprechen → Sie" },
+      // —— geben ——
+      { type: "cloze", q: "Ich ___ dir einen Kuli.", a: ["gebe"], hint: "geben → ich" },
+      { type: "cloze", q: "___ du mir die Schere?", a: ["Gibst"], hint: "geben → du" },
+      { type: "cloze", q: "Herr Müller ___ mir ein Buch.", a: ["gibt"], hint: "geben → er" },
+      { type: "cloze", q: "Wir ___ Anna eine Tasche.", a: ["geben"], hint: "geben → wir" },
+      { type: "cloze", q: "Ihr ___ mir einen Tee.", a: ["gebt"], hint: "geben → ihr", explain: "笔记里写成了 ihr gebe ✗ —— ihr 加 -t：ihr gebt" },
+      { type: "cloze", q: "Die Kinder ___ mir ein Heft.", a: ["geben"], hint: "geben → sie（他们）" },
+      // —— essen ——
+      { type: "cloze", q: "Ich ___ einen Apfel.", a: ["esse"], hint: "essen → ich" },
+      { type: "cloze", q: "Du ___ ein Ei.", a: ["isst"], hint: "essen → du", explain: "du isst：e → i，只加 -t" },
+      { type: "cloze", q: "Er ___ ein Brötchen.", a: ["isst"], hint: "essen → er" },
+      { type: "cloze", q: "Wir ___ zusammen.", a: ["essen"], hint: "essen → wir" },
+      { type: "cloze", q: "Ihr ___ sehr schnell.", a: ["esst"], hint: "essen → ihr", explain: "ihr 不变音：esst" },
+      { type: "cloze", q: "Die Mädchen ___ einen Apfel.", a: ["essen"], hint: "essen → sie（她们）" },
+      // —— sehen ——
+      { type: "cloze", q: "Ich ___ einen Hund.", a: ["sehe"], hint: "sehen → ich" },
+      { type: "cloze", q: "___ du den Bus?", a: ["Siehst"], hint: "sehen → du", explain: "e → ie：siehst" },
+      { type: "cloze", q: "Sie ___ das Fahrrad.（她）", a: ["sieht"], hint: "sehen → sie（她）" },
+      { type: "cloze", q: "Wir ___ den Zug.", a: ["sehen"], hint: "sehen → wir" },
+      { type: "cloze", q: "___ ihr das Auto?", a: ["Seht"], hint: "sehen → ihr", explain: "ihr 不变音：seht" },
+      { type: "cloze", q: "Die Kinder ___ einen Hund.", a: ["sehen"], hint: "sehen → sie（他们）" },
+      // —— lesen ——
+      { type: "cloze", q: "Ich ___ ein Buch.", a: ["lese"], hint: "lesen → ich" },
+      { type: "cloze", q: "Du ___ sehr langsam.", a: ["liest"], hint: "lesen → du", explain: "du liest：e → ie，只加 -t · langsam = 慢" },
+      { type: "cloze", q: "Herr Müller ___ den Satz.", a: ["liest"], hint: "lesen → er" },
+      { type: "cloze", q: "Wir ___ einen Satz.", a: ["lesen"], hint: "lesen → wir" },
+      { type: "cloze", q: "Ihr ___ sehr laut.", a: ["lest"], hint: "lesen → ihr", explain: "ihr lest · laut = 大声 ↔ leise" },
+      { type: "cloze", q: "Frau Schmidt, ___ Sie das Buch?", a: ["lesen"], hint: "lesen → Sie" },
+      // —— nehmen ——
+      { type: "cloze", q: "Ich ___ einen Kaffee.", a: ["nehme"], hint: "nehmen → ich" },
+      { type: "cloze", q: "___ du einen Tee?", a: ["Nimmst"], hint: "nehmen → du", explain: "e → i，h 去掉，m 变 mm：nimmst" },
+      { type: "cloze", q: "Anna ___ den Bus.（乘坐）", a: ["nimmt"], hint: "nehmen → sie（她）", explain: "nehmen 也表示「乘坐」：den Bus nehmen" },
+      { type: "cloze", q: "Wir ___ den Zug.（乘坐）", a: ["nehmen"], hint: "nehmen → wir" },
+      { type: "cloze", q: "Was ___ ihr?", a: ["nehmt"], hint: "nehmen → ihr", explain: "ihr 不变音：nehmt" },
+      { type: "cloze", q: "Was ___ Sie, Herr Müller?", a: ["nehmen"], hint: "nehmen → Sie" },
+      // —— 易错选择 ——
+      { type: "choice", q: "Ihr ___ mir das Heft.（geben）", options: ["gebe", "gebt", "gibt"], a: "gebt", explain: "gebe 是 ich，gibt 是 er/sie/es，ihr → gebt" },
+      { type: "choice", q: "Du ___ einen Apfel.（nehmen）", options: ["nimst", "nimmst", "nehmst"], a: "nimmst", explain: "h 去掉，m 变 mm" },
+      { type: "choice", q: "Du ___ ein Buch.（lesen）", options: ["liesst", "liest", "lest"], a: "liest", explain: "词干 lies- 已以 s 结尾，只加 -t" },
+      { type: "choice", q: "Er ___ ein Ei.（essen）", options: ["esst", "isst", "esse"], a: "isst" },
+      { type: "choice", q: "Er ___ Deutsch.（sprechen）", options: ["spricht", "sprecht", "sprichst"], a: "spricht", explain: "sprecht 是 ihr，sprichst 是 du" },
+      { type: "choice", q: "___ du das Auto?（sehen）", options: ["Sehst", "Siehst", "Sieht"], a: "Siehst" },
+      // —— 连词成句 / 翻译 ——
+      { type: "order", q: "你要什么？", a: "Was nimmst du?" },
+      { type: "order", q: "他说话很小声。", a: "Er spricht sehr leise." },
+      { type: "order", q: "你们看见那只狗吗？", a: "Seht ihr den Hund?" },
+      { type: "translate", q: "你吃一个苹果吗？", a: "Isst du einen Apfel?" },
+      { type: "translate", q: "他把剪刀给我。", a: "Er gibt mir die Schere." },
+      { type: "translate", q: "我们坐火车。", a: "Wir nehmen den Zug." },
+      // —— 复习前几天的薄弱词（ledig, scharf, hässlich, gesund, sauber, einfach）——
+      { type: "cloze", q: "Er ist nicht verheiratet, er ist ___.（单身）", a: ["ledig"] },
+      { type: "choice", q: "Die Suppe ist sehr ___.（辣）", options: ["scharf", "sauer", "süß"], a: "scharf", explain: "scharf 辣 · sauer 酸 · süß 甜" },
+      { type: "cloze", q: "schön ↔ ___", a: ["hässlich"], explain: "注意拼写 ss" },
+      { type: "cloze", q: "krank ↔ ___", a: ["gesund"] },
+      { type: "cloze", q: "schmutzig ↔ ___", a: ["sauber"] },
+      { type: "cloze", q: "schwierig ↔ ___", a: ["einfach"] }
+    ]
+  },
+  {
+    id: "2026-11-23",
+    date: "2026-11-23",
+    title: "schlafen · fahren · helfen · treffen · Wie lange? – seit … · 姓名拼读 · 地址与德语国家",
+    topics: ["a → ä：schlafen, fahren", "e → i：helfen, treffen", "复数主语 → 动词用 -en 形式", "Wie lange? – seit + 第三格", "Buchstabieren Sie bitte …", "Vorname / Nachname / Familienname"],
+    listen: "hoeren.html",   // 自我介绍听力练习页
+    listenTitle: "自我介绍听力",
+    notes: "笔记核对：\n" +
+      "• 四张变位表（schlafen / helfen / treffen / fahren）全对 ✓；haben 变位表也全对 ✓（haben 的变位表卡 11-22 已经有了，这里不重复建卡，只在练习里练）。\n" +
+      "• **schlafen** 的 f 你写得很像 t（schlaten），书写时注意是 **f**。ich 那一格你改过一次，正确是 **ich schlafe**。\n" +
+      "• **Vornamen**：笔记写成了 Vornameh，结尾是 **n**。\n" +
+      "• **Jahren**：笔记写成了 yahren——又是 Y！德语「年」是 **das Jahr**，J 读 [j]（和 ja、Jacke 一样）。\n" +
+      "• ⚠ **seit einem Monaten** 是错的（复习页最后一句也这样写了）：\n" +
+      "　一个月 → seit **einem Monat**（单数，不加 -en）\n" +
+      "　五个月 → seit **fünf Monaten**（复数第三格加 -n）\n" +
+      "　einem 只能配单数，Monaten 只能配复数，不能混在一起。\n" +
+      "• 红笔「名词复数要用原形」：准确说是——主语是复数名词时，动词用 **sie（他们）形式**，大多数动词正好等于原形：Meine Eltern **heißen / wohnen / sprechen**。例外是 sein：Meine Eltern **sind** nett（不是 sein）。\n" +
+      "• **fahren** 不只是「开车」，而是「乘交通工具去」：坐公交、坐火车、骑自行车都用 fahren；走路去用 **gehen**。\n" +
+      "• **seit** 后面用第三格（Dativ），而且德语用**现在时**：Ich **bin** seit einem Monat in Deutschland.（中文说「已经……了」，德语不用过去时。）\n" +
+      "• **Buchstabieren Sie bitte Ihren Vornamen.** 里 Name 类的词（Name, Vorname, Nachname, Familienname）做宾语时加 **-n**：Ihren Vorname**n**。你笔记里 Vornamen / Nachnamen / Familiennamen 都写对了。\n" +
+      "\n**课本 E Adresse（名片、信封）：**\n" +
+      "• 国家和代码都配对对了 ✓：D = Deutschland，A = Österreich（奥地利），CH = **die** Schweiz（瑞士），FL = Liechtenstein（列支敦士登）。\n" +
+      "• ⚠ **die Schweiz 要带冠词**：in **der** Schweiz（在瑞士）· aus **der** Schweiz（来自瑞士）。Deutschland、Österreich、Liechtenstein 不带冠词。\n" +
+      "• 信封上写 **Herrn** Max Obermeier（Herr 加 n），因为信封上的意思是「寄给某某先生」；女士还是 **Frau**，不变。\n" +
+      "• 地址顺序和中文相反：**街道 + 门牌号**（Wilhelmstraße 5），下一行 **邮编 + 城市**（13595 Berlin）。**Str.** 是 Straße 的缩写。\n" +
+      "• 第 6 格你把 Stad 补成了 **Stadt** ✓（结尾是 dt）。\n" +
+      "• **Fribourg** 是瑞士的城市（德语也叫 Freiburg）。听力表格里的姓和名我看不清最终答案，以课堂核对为准。\n" +
+      "• 课本里的 **-gasse**（Hofgasse, Obergasse）= 小街、巷子，奥地利和瑞士地址里很常见。",
+    conj: [
+      { de: "schlafen", zh: "睡觉", rule: "a → ä", forms: ["schlafe", "schläfst", "schläft", "schlafen", "schlaft", "schlafen"] },
+      { de: "fahren", zh: "（乘车/开车）去；驾驶", rule: "a → ä", forms: ["fahre", "fährst", "fährt", "fahren", "fahrt", "fahren"], notes: "坐车、开车、骑车都用 fahren；走路用 gehen" },
+      { de: "helfen", zh: "帮助", rule: "e → i", forms: ["helfe", "hilfst", "hilft", "helfen", "helft", "helfen"] },
+      { de: "treffen", zh: "遇见；和……见面", rule: "e → i", forms: ["treffe", "triffst", "trifft", "treffen", "trefft", "treffen"], notes: "du/er 形式：e → i，ff 不变" }
+    ],
+    vocab: [
+      { de: "schlafen", pos: "Verb", zh: "睡觉", example: "Das Kind schläft.", exampleZh: "孩子在睡觉。", notes: "du **schläfst**, er **schläft**（a → ä）" },
+      { de: "fahren", pos: "Verb", zh: "（乘车/开车）去；驾驶", example: "Er fährt nach München.", exampleZh: "他（坐车）去慕尼黑。", notes: "du **fährst**, er **fährt**（a → ä）· 走路用 gehen" },
+      { de: "helfen", pos: "Verb", zh: "帮助", example: "Anna hilft Lisa.", exampleZh: "Anna 帮助 Lisa。", notes: "du **hilfst**, er **hilft**（e → i）" },
+      { de: "Eltern", gender: "pl", plural: "（只有复数）", zh: "父母", example: "Meine Eltern wohnen in China.", exampleZh: "我的父母住在中国。", notes: "只有复数 → 动词用 -en 形式：Meine Eltern heißen / wohnen / sind" },
+      { de: "buchstabieren", pos: "Verb", zh: "（逐个字母）拼读", example: "Buchstabieren Sie bitte Ihren Vornamen.", exampleZh: "请您拼一下您的名字。", notes: "Buch-sta-BIE-ren · st 读 [ʃt]" },
+      { de: "Vorname", gender: "m", plural: "-n", zh: "名（不含姓）", example: "Mein Vorname ist Hanyu.", exampleZh: "我的名字是 Hanyu。", notes: "vor（前面）+ Name · 做宾语加 -n：Ihren Vornamen" },
+      { de: "Nachname", gender: "m", plural: "-n", zh: "姓", example: "Mein Nachname ist Li.", exampleZh: "我姓李。", notes: "nach（后面）+ Name · = Familienname" },
+      { de: "Familienname", gender: "m", plural: "-n", zh: "姓（正式）", example: "Wie ist Ihr Familienname?", exampleZh: "您姓什么？", notes: "= Nachname · 表格上常见" },
+      { de: "Monat", gender: "m", plural: "-e", zh: "月；月份", example: "Ich bin seit einem Monat in Deutschland.", exampleZh: "我来德国一个月了。", notes: "复数 Monate；seit + 复数 → Monaten" },
+      { de: "Jahr", gender: "n", plural: "-e", zh: "年", example: "Ich lerne seit einem Jahr Deutsch.", exampleZh: "我学德语一年了。", notes: "J 读 [j]，不是 Y · seit + 复数 → Jahren" },
+      { de: "seit", pos: "Präp", zh: "自从；已经（多久）", example: "Ich bin seit zwei Monaten in Aachen.", exampleZh: "我在亚琛已经两个月了。", notes: "+ 第三格：seit einem Monat / seit drei Jahren · 动词用现在时" },
+      { de: "wie lange", pos: "疑问词", zh: "多久", example: "Wie lange sind Sie in Deutschland?", exampleZh: "您在德国多久了？" },
+      // —— 课本 E Adresse：国家 ——
+      { de: "Österreich", pos: "国家", zh: "奥地利（代码 A）", example: "Innsbruck ist eine Stadt in Österreich.", exampleZh: "因斯布鲁克是奥地利的一个城市。", notes: "读 **Ö**-ster-reich：ö 长音（发「e」时嘴唇撮圆）· ei 读「爱」· 词尾 ch 是软音 [ç] · 不带冠词" },
+      { de: "Schweiz", gender: "f", plural: "（无复数）", zh: "瑞士（代码 CH）", example: "Luzern ist eine Stadt in der Schweiz.", exampleZh: "卢塞恩是瑞士的一个城市。", notes: "读 [ʃvaɪts]「什外茨」：sch = sh，w 读 [v]，ei 读「爱」，z 读 [ts] · ⚠ 要带冠词：die Schweiz · in der Schweiz · aus der Schweiz" },
+      { de: "Liechtenstein", pos: "国家", zh: "列支敦士登（代码 FL）", example: "Liechtenstein ist ein Land.", exampleZh: "列支敦士登是一个国家。", notes: "读 LIECH-ten-schtein：ie 这里读短 i · ch 软音 [ç] · stein 的 st 在音节开头读 [ʃt]（「施特」）· ei 读「爱」" },
+      // —— 地址 ——
+      { de: "Adresse", gender: "f", plural: "-n", zh: "地址", example: "Wie ist Ihre Adresse?", exampleZh: "您的地址是什么？", notes: "-e 结尾 → die · 重音在后：a-DRES-se" },
+      { de: "Straße", gender: "f", plural: "-n", zh: "街道；马路", example: "Ich wohne in der Wilhelmstraße.", exampleZh: "我住在威廉街。", notes: "缩写 **Str.** · ß 读 [s]，a 读长音" },
+      { de: "Hausnummer", gender: "f", plural: "-n", zh: "门牌号", example: "Die Hausnummer ist fünf.", exampleZh: "门牌号是 5。", notes: "Haus（房子）+ **die** Nummer（号码）→ die · 写在街道名**后面**：Wilhelmstraße 5" },
+      { de: "Postleitzahl", gender: "f", plural: "-en", zh: "邮政编码", example: "Die Postleitzahl ist 13595.", exampleZh: "邮编是 13595。", notes: "缩写 **PLZ** · Post（邮政）+ leit（引导）+ **die** Zahl（数字）· 写在城市名**前面**：13595 Berlin" },
+      { de: "Visitenkarte", gender: "f", plural: "-n", zh: "名片", example: "Lesen Sie die Visitenkarte.", exampleZh: "请您读这张名片。", notes: "Visite（拜访）+ **die** Karte（卡片）" },
+      { de: "Brief", gender: "m", plural: "-e", zh: "信", example: "Ich schreibe einen Brief.", exampleZh: "我在写一封信。", notes: "ie 读长音 i" },
+      { de: "Briefumschlag", gender: "m", plural: "Briefumschläge", zh: "信封", example: "Schreiben Sie die Adresse auf den Briefumschlag.", exampleZh: "请把地址写在信封上。", notes: "Brief + **der** Umschlag（封套）→ der" },
+      { de: "Formular", gender: "n", plural: "-e", zh: "表格", example: "Füllen Sie bitte das Formular aus.", exampleZh: "请您填一下这张表格。", notes: "重音在后：for-mu-LAR · ausfüllen = 填写（可分动词）" },
+      { de: "Telefon", gender: "n", plural: "-e", zh: "电话", example: "Wie ist Ihre Telefonnummer?", exampleZh: "您的电话号码是多少？", notes: "重音在后：te-le-FON · Telefonnummer = 电话号码" },
+      { de: "E-Mail", gender: "f", plural: "-s", zh: "电子邮件", example: "Wie ist Ihre E-Mail-Adresse?", exampleZh: "您的邮箱地址是什么？" }
+    ],
+    phrases: [
+      { de: "Buchstabieren Sie bitte Ihren Vornamen.", zh: "请您拼一下您的名字。" },
+      { de: "Buchstabieren Sie bitte Ihren Nachnamen.", zh: "请您拼一下您的姓。" },
+      { de: "Wie lange sind Sie in Deutschland?", zh: "您在德国多久了？" },
+      { de: "Ich bin seit einem Monat in Deutschland.", zh: "我来德国一个月了。" },
+      { de: "Ich bin seit fünf Monaten in Deutschland.", zh: "我来德国五个月了。" },
+      { de: "Ich bin seit einem Jahr in Deutschland.", zh: "我来德国一年了。" },
+      { de: "Meine Eltern heißen Li und Wang.", zh: "我的父母叫李和王。" },
+      { de: "Wie ist Ihre Adresse?", zh: "您的地址是什么？" },
+      { de: "Ich wohne in der Wilhelmstraße fünf.", zh: "我住在威廉街 5 号。" },
+      { de: "Ich komme aus der Schweiz.", zh: "我来自瑞士。" },
+      { de: "Ich komme aus Österreich.", zh: "我来自奥地利。" },
+      { de: "Füllen Sie bitte das Formular aus.", zh: "请您填一下这张表格。" }
+    ],
+    grammar: [
+      {
+        title: "a → ä：schlafen, fahren",
+        explanation: "和 e → i 一样，**只有 du 和 er/sie/es 变**：\n" +
+          "schlafen → du schl**ä**fst · er schl**ä**ft\n" +
+          "fahren → du f**ä**hrst · er f**ä**hrt\n" +
+          "ich、wir、ihr、Sie/sie 不变：ich schlafe · ihr **schlaft** · ihr **fahrt**\n" +
+          "同类（第 2 天）：laufen → du l**äu**fst, er l**äu**ft（au → äu）",
+        examples: ["Ich schlafe. Du schläfst. Er schläft.", "Ich fahre. Du fährst. Sie fährt.", "Ihr schlaft. Ihr fahrt."]
+      },
+      {
+        title: "e → i：helfen, treffen",
+        explanation: "helfen → du h**i**lfst · er h**i**lft\n" +
+          "treffen → du tr**i**ffst · er tr**i**fft\n" +
+          "到现在 e → i 一共学了 6 个：sprechen, geben, essen, nehmen, helfen, treffen\n" +
+          "e → ie：sehen, lesen · a → ä：schlafen, fahren · au → äu：laufen\n" +
+          "⚠ ihr 永远不变音：ihr **helft**, ihr **trefft**",
+        examples: ["Ich helfe Anna. Du hilfst Anna. Er hilft Anna.", "Ich treffe Lisa. Du triffst Lisa. Sie trifft Lisa."]
+      },
+      {
+        title: "复数主语 → 动词用 -en 形式",
+        explanation: "主语是**复数名词**（die Eltern, die Kinder, die Mädchen …）时，它相当于 **sie（他们）**，动词用 sie 的形式。\n" +
+          "大多数动词的 sie 形式 = 原形：Meine Eltern **heißen** · **wohnen** · **sprechen** · **schlafen**\n" +
+          "不变音！Die Kinder **schlafen**（不是 schläft）· Meine Eltern **fahren**（不是 fährt）\n" +
+          "⚠ 例外 sein：Meine Eltern **sind** nett.（不是 sein）",
+        examples: ["Meine Eltern heißen Li und Wang.", "Meine Eltern wohnen in China.", "Die Kinder schlafen.", "Meine Eltern sind nett."]
+      },
+      {
+        title: "Wie lange? – seit + 第三格",
+        explanation: "**Wie lange** sind Sie in Deutschland?（您在德国多久了？）\n" +
+          "回答用 **seit**（自从）+ 第三格（Dativ）：\n" +
+          "单数：seit **einem** Monat · seit **einem** Jahr（ein → einem）\n" +
+          "复数：seit zwei Monate**n** · seit drei Jahre**n**（复数第三格名词加 **-n**）\n" +
+          "⚠ seit einem Monat**en** ✗ —— einem 配单数，Monaten 配复数。\n" +
+          "德语用**现在时**：Ich **bin** seit einem Monat hier.（中文「已经……了」）",
+        examples: ["Wie lange sind Sie in Deutschland?", "Ich bin seit einem Monat in Deutschland.", "Ich bin seit fünf Monaten in Deutschland.", "Ich lerne seit einem Jahr Deutsch.", "Ich wohne seit drei Jahren in Aachen."]
+      },
+      {
+        title: "Buchstabieren Sie bitte Ihren Vornamen.",
+        explanation: "**请求句（对 Sie）**：动词放第 1 位 + Sie + bitte：**Buchstabieren Sie** bitte …\n" +
+          "**Vorname** = 名 · **Nachname / Familienname** = 姓（德国人名字顺序：名在前，姓在后）\n" +
+          "**Ihren**：Name 是阳性，做宾语（第四格）时 Ihr → Ihr**en**（和 ein → einen 一样）。\n" +
+          "Name 类的词做宾语时还要再加 **-n**：Ihren Vorname**n** · Ihren Nachname**n**。",
+        examples: ["Buchstabieren Sie bitte Ihren Vornamen.", "Buchstabieren Sie bitte Ihren Nachnamen.", "Mein Vorname ist Hanyu, mein Nachname ist Li."]
+      },
+      {
+        title: "德语国家：D · A · CH · FL",
+        explanation: "说德语的四个国家和它们的代码（车牌、地址里都用）：\n" +
+          "**D** = Deutschland（德国）· **A** = Österreich（奥地利，来自拉丁文 Austria）\n" +
+          "**CH** = die Schweiz（瑞士，来自拉丁文 Confoederatio Helvetica）· **FL** = Liechtenstein（列支敦士登，Fürstentum Liechtenstein）\n" +
+          "**怎么读：**\n" +
+          "Deutschland：**eu** 读「奥伊」，词尾 **d** 读 t →「多伊奇-兰特」\n" +
+          "Österreich：**Ö** 长音（嘴型像发 o，舌头发 e）+ ster + reich（**ei** 读「爱」，**ch** 软音）\n" +
+          "Schweiz：**sch** = sh，**w** = v，**ei** = 爱，**z** = ts →「什外茨」\n" +
+          "Liechtenstein：Liech-ten-**schtein**（音节开头的 **st** 读「施特」）\n" +
+          "⚠ **die Schweiz** 带冠词：in **der** Schweiz · aus **der** Schweiz；其他三个不带：in Österreich · aus Deutschland",
+        examples: ["Ich komme aus Deutschland.", "Ich komme aus Österreich.", "Ich komme aus der Schweiz.", "Ich wohne in der Schweiz.", "Ich komme aus Liechtenstein."]
+      },
+      {
+        title: "德国地址怎么写（和中文顺序相反）",
+        explanation: "中文从大到小（国家→城市→街道→人），德语从**小到大**：\n" +
+          "第 1 行：**Herrn** / **Frau**（寄给男士写 Herr**n**，女士写 Frau）\n" +
+          "第 2 行：**Vorname + Nachname**（名在前，姓在后）\n" +
+          "第 3 行：**Straße + Hausnummer**（门牌号在街名**后面**）\n" +
+          "第 4 行：**Postleitzahl + Stadt**（邮编在城市**前面**）\n" +
+          "例：Herrn / Max Obermeier / Wilhelmstr. 5 / 13595 Berlin\n" +
+          "德国邮编是 5 位数，奥地利和瑞士是 4 位数。",
+        examples: ["Herrn Max Obermeier, Wilhelmstraße 5, 13595 Berlin", "Frau Claudia Toth, Löhrstraße 3, 04105 Leipzig", "Wie ist Ihre Adresse?"]
+      }
+    ],
+    exercises: [
+      // —— schlafen / fahren ——
+      { type: "cloze", q: "Ich ___ sehr gut.（睡）", a: ["schlafe"], hint: "schlafen → ich" },
+      { type: "cloze", q: "Du ___ sehr lange.（睡）", a: ["schläfst"], hint: "schlafen → du", explain: "a → ä，加 -st" },
+      { type: "cloze", q: "Das Kind ___.", a: ["schläft"], hint: "schlafen → es" },
+      { type: "cloze", q: "Ihr ___ zu wenig!", a: ["schlaft"], hint: "schlafen → ihr", explain: "ihr 不变音：schlaft" },
+      { type: "cloze", q: "___ du nach Aachen?", a: ["Fährst"], hint: "fahren → du" },
+      { type: "cloze", q: "Herr Müller ___ nach München.", a: ["fährt"], hint: "fahren → er" },
+      { type: "cloze", q: "Wir ___ nach Italien.", a: ["fahren"], hint: "fahren → wir" },
+      { type: "choice", q: "Ihr ___ nach Spanien.", options: ["fährt", "fahrt", "fahren"], a: "fahrt", explain: "ihr 不变音：fahrt；fährt 是 er/sie/es" },
+      // —— helfen / treffen ——
+      { type: "cloze", q: "Ich ___ Anna.", a: ["helfe"], hint: "helfen → ich" },
+      { type: "cloze", q: "___ du Lisa?", a: ["Hilfst"], hint: "helfen → du", explain: "e → i：hilfst" },
+      { type: "cloze", q: "Paul ___ Anna.", a: ["hilft"], hint: "helfen → er" },
+      { type: "cloze", q: "Ihr ___ Lisa.", a: ["helft"], hint: "helfen → ihr", explain: "ihr 不变音：helft" },
+      { type: "cloze", q: "Heute ___ ich Anna.（见面）", a: ["treffe"], hint: "treffen → ich" },
+      { type: "cloze", q: "Lisa ___ ihre Freundin.", a: ["trifft"], hint: "treffen → sie（她）" },
+      { type: "choice", q: "Ihr ___ Paul im Café.", options: ["trifft", "trefft", "triffst"], a: "trefft", explain: "ihr 不变音：trefft" },
+      { type: "choice", q: "Du ___ Anna.（helfen）", options: ["helfst", "hilfst", "hilft"], a: "hilfst" },
+      // —— haben 复习 ——
+      { type: "cloze", q: "___ du Kinder?", a: ["Hast"], hint: "haben → du" },
+      { type: "cloze", q: "Ihr ___ keine Zeit.", a: ["habt"], hint: "haben → ihr" },
+      // —— 复数主语 ——
+      { type: "cloze", q: "Meine Eltern ___ Li und Wang.（叫）", a: ["heißen"], hint: "heißen → 复数主语" },
+      { type: "cloze", q: "Meine Eltern ___ in China.（住）", a: ["wohnen"], hint: "wohnen → 复数主语" },
+      { type: "choice", q: "Meine Eltern ___ Chinesisch.（说）", options: ["spricht", "sprechen", "sprecht"], a: "sprechen", explain: "复数主语 = sie（他们）→ 不变音：sprechen" },
+      { type: "choice", q: "Die Kinder ___.（睡觉）", options: ["schläft", "schlafen", "schlaft"], a: "schlafen", explain: "复数主语不变音" },
+      { type: "choice", q: "Meine Eltern ___ sehr nett.", options: ["sein", "ist", "sind"], a: "sind", explain: "sein 的 sie 形式是 sind，不是原形 sein" },
+      // —— seit ——
+      { type: "cloze", q: "Ich bin seit ___ Monat in Deutschland.（一个）", a: ["einem"], hint: "seit + 第三格", explain: "Monat 阳性：ein → einem" },
+      { type: "cloze", q: "Ich bin seit zwei ___ in Deutschland.（月）", a: ["Monaten"], hint: "复数第三格加 -n" },
+      { type: "cloze", q: "Ich lerne seit einem ___ Deutsch.（年）", a: ["Jahr"], explain: "单数：seit einem Jahr（J 不是 Y）" },
+      { type: "cloze", q: "Ich wohne seit drei ___ in Aachen.（年）", a: ["Jahren"], hint: "复数第三格加 -n" },
+      { type: "choice", q: "Ich bin seit ___ in Deutschland.（一个月）", options: ["einem Monaten", "einem Monat", "ein Monat"], a: "einem Monat", explain: "einem 配单数 Monat；seit 后面用第三格 einem" },
+      { type: "choice", q: "___ sind Sie in Deutschland? – Seit einem Jahr.", options: ["Wie lange", "Woher", "Wo"], a: "Wie lange" },
+      // —— 名字 ——
+      { type: "choice", q: "Wie ist Ihr ___? – Li.（姓）", options: ["Vorname", "Nachname"], a: "Nachname" },
+      { type: "cloze", q: "Mein ___ ist Hanyu.（名）", a: ["Vorname"] },
+      { type: "choice", q: "___ Eltern", options: ["der", "die", "das"], a: "die", explain: "Eltern 只有复数 → die" },
+      // —— 复习薄弱词（ledig, verlobt, scharf, hässlich, sprichst, meinem, laut/leise, sauber）——
+      { type: "cloze", q: "Herr Müller ist ___. Er hat keine Frau und keine Kinder.（单身）", a: ["ledig"] },
+      { type: "choice", q: "Anna ist seit einem Monat ___.（订婚）", options: ["verlobt", "verrückt", "verheiratet"], a: "verlobt" },
+      { type: "choice", q: "Die Suppe ist sehr ___. Ich trinke Wasser.（辣）", options: ["sauer", "scharf", "süß"], a: "scharf" },
+      { type: "cloze", q: "Das Auto ist nicht schön, es ist ___.", a: ["hässlich"], explain: "注意拼写 ss" },
+      { type: "cloze", q: "Du ___ sehr gut Deutsch! – Danke, ich lerne seit einem Jahr Deutsch.", a: ["sprichst"], hint: "sprechen → du" },
+      { type: "choice", q: "Ich wohne seit zwei Jahren mit ___ Partner zusammen.", options: ["meinem", "meiner", "mein"], a: "meinem", explain: "mit + 第三格，阳性 → meinem（和 seit einem 一样是第三格）" },
+      { type: "choice", q: "Ich schlafe nicht. Es ist zu ___.（吵）", options: ["leise", "laut", "leer"], a: "laut", explain: "laut 吵 ↔ leise 安静" },
+      { type: "cloze", q: "Das Bad ist nicht schmutzig, es ist ___.", a: ["sauber"] },
+      // —— 连词成句 ——
+      { type: "order", q: "您在德国多久了？", a: "Wie lange sind Sie in Deutschland?" },
+      { type: "order", q: "我来德国一个月了。", a: "Ich bin seit einem Monat in Deutschland." },
+      { type: "order", q: "请您拼一下您的名字。", a: "Buchstabieren Sie bitte Ihren Vornamen." },
+      { type: "order", q: "我的父母住在中国。", a: "Meine Eltern wohnen in China." },
+      { type: "order", q: "他（坐车）去慕尼黑。", a: "Er fährt nach München." },
+      // —— 翻译 ——
+      { type: "translate", q: "我来德国五个月了。", a: "Ich bin seit fünf Monaten in Deutschland." },
+      { type: "translate", q: "你睡得太少了！", a: "Du schläfst zu wenig!" },
+      { type: "translate", q: "Anna 帮助 Paul。", a: "Anna hilft Paul." },
+      { type: "translate", q: "我的父母叫李和王。", a: "Meine Eltern heißen Li und Wang." },
+      { type: "translate", q: "我学德语一年了。", a: "Ich lerne seit einem Jahr Deutsch." },
+      // —— 国家 / 地址（课本 E Adresse）——
+      { type: "choice", q: "A = ?", options: ["Österreich", "Schweiz", "Liechtenstein"], a: "Österreich", explain: "A = Austria（拉丁文）" },
+      { type: "choice", q: "CH = ?", options: ["China", "Schweiz", "Österreich"], a: "Schweiz", explain: "CH = Confoederatio Helvetica" },
+      { type: "choice", q: "FL = ?", options: ["Liechtenstein", "Deutschland", "Schweiz"], a: "Liechtenstein" },
+      { type: "choice", q: "Ich komme aus ___ Schweiz.", options: ["der", "die", "（不填）"], a: "der", explain: "die Schweiz 要带冠词；aus + 第三格 → aus der Schweiz" },
+      { type: "choice", q: "Ich komme aus ___ Österreich.", options: ["der", "die", "（不填）"], a: "（不填）", explain: "Österreich 不带冠词" },
+      { type: "cloze", q: "Luzern ist eine Stadt in der ___.（瑞士）", a: ["Schweiz"] },
+      { type: "cloze", q: "Innsbruck ist eine Stadt in ___.（奥地利）", a: ["Österreich"], explain: "注意 Ö 和 ei" },
+      { type: "choice", q: "13595 是：", options: ["Postleitzahl", "Hausnummer", "Telefon"], a: "Postleitzahl" },
+      { type: "choice", q: "Wilhelmstraße 5 里的 5 是：", options: ["Hausnummer", "Postleitzahl", "Straße"], a: "Hausnummer" },
+      { type: "choice", q: "___ Adresse", options: ["der", "die", "das"], a: "die", explain: "-e 结尾 → die" },
+      { type: "choice", q: "___ Formular", options: ["der", "die", "das"], a: "das" },
+      { type: "choice", q: "___ Brief", options: ["der", "die", "das"], a: "der" },
+      { type: "choice", q: "___ Postleitzahl", options: ["der", "die", "das"], a: "die", explain: "复合词看最后一个词：die Zahl" },
+      { type: "choice", q: "信封第 1 行（寄给男士）：", options: ["Herr", "Herrn", "Herren"], a: "Herrn" },
+      { type: "choice", q: "德国地址的正确顺序：", options: ["13595 Berlin, Wilhelmstraße 5", "Wilhelmstraße 5, 13595 Berlin", "5 Wilhelmstraße, Berlin 13595"], a: "Wilhelmstraße 5, 13595 Berlin", explain: "街道 + 门牌号，然后邮编 + 城市" },
+      { type: "cloze", q: "Wie ist Ihre ___?（地址）", a: ["Adresse"] },
+      { type: "order", q: "您的地址是什么？", a: "Wie ist Ihre Adresse?" },
+      { type: "order", q: "我来自瑞士。", a: "Ich komme aus der Schweiz." },
+      { type: "translate", q: "我住在奥地利。", a: "Ich wohne in Österreich." },
+      { type: "translate", q: "请您填一下这张表格。", a: "Füllen Sie bitte das Formular aus." }
+    ]
+  },
+  {
+    id: "2026-11-24",
+    date: "2026-11-24",
+    title: "Wie geht's? · 家庭成员 · mein / dein / Ihr · waschen · tragen · halten · fallen · 表格信息",
+    topics: ["Wie geht's dir / Ihnen?", "家庭成员 + 复数", "Haben Sie Geschwister?", "物主代词 mein / dein / Ihr（第一格）", "a → ä：waschen, tragen, halten, fallen", "表格：Geschlecht, Familienstand, Staatsangehörigkeit"],
+    notes: "笔记核对：\n" +
+      "• ⚠ **ich habe eine Bruder** 是错的 → **ich habe einen Bruder**。Bruder 是阳性（der），在 haben 后面做宾语（第四格），ein → **einen**。eine Schwester 是对的（阴性不变）。\n" +
+      "• ⚠ **halten**：du **hältst**（笔记写成 hälst，少了 t）。词干是 halt-，du 加 -st → hält**st**。er/sie/es 是 **hält**（不是 hältt）。ihr **haltet**（加 e，你画了波浪线，对 ✓）。\n" +
+      "• 复数写法：名词永远**大写**：**Großväter, Großmütter, Schwestern, Töchter, Söhne**（笔记里有几个小写了）。\n" +
+      "• 「1/2 schwestern」→ **eine Schwester / zwei Schwestern**；「ja. ich habe」→ **Ja, ich habe**（逗号 + 大写 J）。\n" +
+      "• Eltern、Geschwister、Großeltern **没有单数**，冠词永远是 die，物主代词用 **meine / deine / Ihre**。\n" +
+      "• 物主代词那页全对 ✓，mine 也改成了 **meine** ✓。nicht 放在 mein 前面也对：Das ist **nicht** mein Buch.\n" +
+      "• tragen 的 ihr 形式是 **tragt**，sie/Sie 是 **tragen**——你改过来了 ✓。waschen：du **wäschst**（sch + st）✓。\n" +
+      "• 「Guburtsname」→ **Geburtsname**（die Geburt = 出生）。「strafe」「polstleitzahl」→ **Straße**、**Postleitzahl**（这两个词 11-23 已经有卡了，这里不重复）。\n" +
+      "• 「es geht」= 还行 ✓（不用写 Es geht gut）。\n" +
+      "• 小提醒：**Ihr**（大写）= 您的；**ihr**（小写）= 她的 / 他们的 / 你们（主语）。书写时注意大小写。",
+    conj: [
+      { de: "waschen", zh: "洗", rule: "a → ä", forms: ["wasche", "wäschst", "wäscht", "waschen", "wascht", "waschen"], notes: "du wäschst：sch + st" },
+      { de: "tragen", zh: "穿（戴）；携带；搬", rule: "a → ä", forms: ["trage", "trägst", "trägt", "tragen", "tragt", "tragen"] },
+      { de: "halten", zh: "拿着；握住；（车）停", rule: "a → ä", forms: ["halte", "hältst", "hält", "halten", "haltet", "halten"], notes: "⚠ du hältst（有 t）· er hält（不加 t）· ihr haltet（加 e）" },
+      { de: "fallen", zh: "落下；摔倒", rule: "a → ä", forms: ["falle", "fällst", "fällt", "fallen", "fallt", "fallen"] }
+    ],
+    vocab: [
+      // —— 家庭成员 ——
+      { de: "Familienmitglied", gender: "n", plural: "-er", zh: "家庭成员", example: "Wie viele Familienmitglieder haben Sie?", exampleZh: "您家有几口人？", notes: "Familie + **das** Mitglied（成员）→ das" },
+      { de: "Mutter", gender: "f", plural: "Mütter", zh: "母亲；妈妈", example: "Meine Mutter heißt Wang.", exampleZh: "我妈妈姓王。" },
+      { de: "Vater", gender: "m", plural: "Väter", zh: "父亲；爸爸", example: "Mein Vater wohnt in China.", exampleZh: "我爸爸住在中国。" },
+      { de: "Schwester", gender: "f", plural: "-n", zh: "姐姐；妹妹", example: "Ich habe eine Schwester.", exampleZh: "我有一个姐姐（妹妹）。" },
+      { de: "Bruder", gender: "m", plural: "Brüder", zh: "哥哥；弟弟", example: "Ich habe einen Bruder.", exampleZh: "我有一个哥哥（弟弟）。", notes: "做宾语：**einen** Bruder（不是 eine）" },
+      { de: "Geschwister", gender: "pl", plural: "（只有复数）", zh: "兄弟姐妹", example: "Haben Sie Geschwister?", exampleZh: "您有兄弟姐妹吗？", notes: "Schwester + Bruder = die Geschwister" },
+      { de: "Tochter", gender: "f", plural: "Töchter", zh: "女儿", example: "Meine Tochter ist fünf Jahre alt.", exampleZh: "我女儿五岁。" },
+      { de: "Sohn", gender: "m", plural: "Söhne", zh: "儿子", example: "Mein Sohn schläft.", exampleZh: "我儿子在睡觉。", notes: "o 读长音" },
+      { de: "Großmutter", gender: "f", plural: "Großmütter", zh: "奶奶；外婆", example: "Meine Großmutter ist sehr nett.", exampleZh: "我奶奶人很好。", notes: "口语 = die Oma" },
+      { de: "Großvater", gender: "m", plural: "Großväter", zh: "爷爷；外公", example: "Mein Großvater liest ein Buch.", exampleZh: "我爷爷在看书。", notes: "口语 = der Opa" },
+      { de: "Oma", gender: "f", plural: "-s", zh: "奶奶；外婆（口语）", example: "Meine Oma wohnt in Berlin.", exampleZh: "我奶奶住在柏林。" },
+      { de: "Opa", gender: "m", plural: "-s", zh: "爷爷；外公（口语）", example: "Mein Opa hat einen Hund.", exampleZh: "我爷爷有一只狗。", notes: "-a 结尾但是阳性（男人）→ der Opa" },
+      { de: "Großeltern", gender: "pl", plural: "（只有复数）", zh: "祖父母；外祖父母", example: "Meine Großeltern wohnen in China.", exampleZh: "我的祖父母住在中国。" },
+      // —— 动词 ——
+      { de: "waschen", pos: "Verb", zh: "洗", example: "Er wäscht sein Auto.", exampleZh: "他在洗车。", notes: "du **wäschst**, er **wäscht**（a → ä）" },
+      { de: "tragen", pos: "Verb", zh: "穿（戴）；携带；搬", example: "Sie trägt eine Jacke.", exampleZh: "她穿着一件夹克。", notes: "du **trägst**, er **trägt**（a → ä）" },
+      { de: "halten", pos: "Verb", zh: "拿着；握住；（车）停", example: "Der Bus hält hier.", exampleZh: "公交车在这儿停。", notes: "du **hältst**, er **hält**, ihr **haltet**" },
+      { de: "fallen", pos: "Verb", zh: "落下；摔倒", example: "Das Buch fällt auf den Boden.", exampleZh: "书掉到了地上。", notes: "du **fällst**, er **fällt**（a → ä）" },
+      // —— 表格信息 ——
+      { de: "Mädchenname", gender: "m", plural: "-n", zh: "娘家姓（女性婚前的姓）", example: "Mein Mädchenname ist Wang.", exampleZh: "我娘家姓王。", notes: "Mädchen（女孩）+ **der** Name → der · 只用于女性" },
+      { de: "Geburtsname", gender: "m", plural: "-n", zh: "出生时的姓", example: "Wie ist Ihr Geburtsname?", exampleZh: "您出生时姓什么？", notes: "die Geburt（出生）+ s + **der** Name → der" },
+      { de: "Geschlecht", gender: "n", plural: "-er", zh: "性别", example: "Geschlecht: männlich.", exampleZh: "性别：男。" },
+      { de: "männlich", pos: "Adj", zh: "男性的（m）", example: "Mein Bruder ist männlich.", exampleZh: "我哥哥是男性。", notes: "der Mann → männlich（a → ä）" },
+      { de: "weiblich", pos: "Adj", zh: "女性的（w）", example: "Meine Schwester ist weiblich.", exampleZh: "我姐姐是女性。", notes: "ei 读「爱」" },
+      { de: "divers", pos: "Adj", zh: "多元性别（d）", example: "Geschlecht: divers.", exampleZh: "性别：多元。", notes: "德国表格第三个选项 · 读 di-VERS，v 读 [v]" },
+      { de: "Wohnort", gender: "m", plural: "-e", zh: "居住地", example: "Mein Wohnort ist Aachen.", exampleZh: "我的居住地是亚琛。", notes: "wohnen + **der** Ort（地方）→ der" },
+      { de: "Herkunft", gender: "f", plural: "（一般不用复数）", zh: "来源；出身；籍贯", example: "Was ist Ihre Herkunft?", exampleZh: "您来自哪里？", notes: "her（从……来）+ kunft · 常问：Woher kommen Sie?" },
+      { de: "Heimat", gender: "f", plural: "（一般不用复数）", zh: "故乡；家乡", example: "Meine Heimat ist China.", exampleZh: "我的家乡是中国。" },
+      { de: "Heimatland", gender: "n", plural: "Heimatländer", zh: "祖国；家乡所在的国家", example: "Mein Heimatland ist China.", exampleZh: "我的祖国是中国。", notes: "Heimat + **das** Land → das" },
+      { de: "Familienstand", gender: "m", plural: "（一般不用复数）", zh: "婚姻状况", example: "Familienstand: ledig.", exampleZh: "婚姻状况：单身。", notes: "表格选项：verheiratet / ledig / geschieden / verwitwet" },
+      { de: "verwitwet", pos: "Adj", zh: "丧偶的", example: "Meine Oma ist verwitwet.", exampleZh: "我奶奶丧偶了。", notes: "die Witwe = 寡妇" },
+      { de: "Staatsangehörigkeit", gender: "f", plural: "-en", zh: "国籍", example: "Meine Staatsangehörigkeit ist chinesisch.", exampleZh: "我的国籍是中国。", notes: "**-keit 结尾 100% 是 die** · der Staat（国家）+ angehörig（属于）+ keit" }
+    ],
+    phrases: [
+      { de: "Wie geht's dir?", zh: "你好吗？（对 du）", notes: "geht's = geht es" },
+      { de: "Wie geht es Ihnen?", zh: "您好吗？（对 Sie）" },
+      { de: "Danke, gut. Und dir?", zh: "谢谢，挺好。你呢？" },
+      { de: "Danke, gut. Und Ihnen?", zh: "谢谢，挺好。您呢？" },
+      { de: "Danke, auch gut.", zh: "谢谢，我也挺好。" },
+      { de: "Super!", zh: "超棒！" },
+      { de: "Sehr gut.", zh: "很好。" },
+      { de: "Nicht schlecht.", zh: "不错。" },
+      { de: "Es geht.", zh: "还行。" },
+      { de: "Nicht so gut.", zh: "不太好。" },
+      { de: "So lala.", zh: "马马虎虎。" },
+      { de: "Sehr schlecht.", zh: "很糟糕。" },
+      { de: "Haben Sie Geschwister?", zh: "您有兄弟姐妹吗？" },
+      { de: "Hast du Geschwister?", zh: "你有兄弟姐妹吗？" },
+      { de: "Ja, ich habe eine Schwester.", zh: "有，我有一个姐姐（妹妹）。" },
+      { de: "Ja, ich habe einen Bruder.", zh: "有，我有一个哥哥（弟弟）。" },
+      { de: "Ich habe zwei Brüder.", zh: "我有两个兄弟。" },
+      { de: "Nein, ich habe keine Geschwister.", zh: "没有，我没有兄弟姐妹。" },
+      { de: "Das ist nicht mein Buch.", zh: "这不是我的书。" },
+      { de: "Sind das Ihre Bücher?", zh: "这些是您的书吗？" }
+    ],
+    grammar: [
+      {
+        title: "Wie geht's? – dir / Ihnen",
+        explanation: "问 du：**Wie geht's dir?**（geht's = geht es）\n" +
+          "问 Sie：**Wie geht es Ihnen?**\n" +
+          "反问：**Und dir?** / **Und Ihnen?**（跟着前面用的 du 或 Sie 走）\n" +
+          "回答从好到坏：Super · Sehr gut · Gut · Nicht schlecht · **Es geht**（还行）· Nicht so gut · So lala · Schlecht · Sehr schlecht\n" +
+          "对方回答后你也好：**Danke, auch gut.**",
+        examples: ["Wie geht's dir? – Danke, gut. Und dir?", "Wie geht es Ihnen? – Es geht. Und Ihnen?", "Danke, auch gut."]
+      },
+      {
+        title: "家庭成员：名词 + 复数（成对记）",
+        explanation: "die Mutter（Mütter）+ der Vater（Väter）= **die Eltern** 父母\n" +
+          "die Schwester（Schwestern）+ der Bruder（Brüder）= **die Geschwister** 兄弟姐妹\n" +
+          "die Tochter（Töchter）+ der Sohn（Söhne）= **die Kinder** 孩子们\n" +
+          "die Großmutter / Oma + der Großvater / Opa = **die Großeltern** 祖父母\n" +
+          "规律：女的 die，男的 der（自然性别）；很多复数变音 a → ä、o → ö、u → ü。\n" +
+          "⚠ Eltern、Geschwister、Großeltern **只有复数**。",
+        examples: ["die Mutter, die Mütter", "der Vater, die Väter", "der Bruder, die Brüder", "die Tochter, die Töchter", "der Sohn, die Söhne"]
+      },
+      {
+        title: "Haben Sie Geschwister? – einen Bruder / eine Schwester",
+        explanation: "haben 后面的名词是**宾语（第四格）**：只有**阳性** ein 要变成 **einen**：\n" +
+          "der Bruder → Ich habe **einen** Bruder.\n" +
+          "die Schwester → Ich habe **eine** Schwester.（不变）\n" +
+          "das Kind → Ich habe **ein** Kind.（不变）\n" +
+          "复数没有 ein：Ich habe zwei Brüder / drei Schwestern.\n" +
+          "没有：Ich habe **keine** Geschwister / **keinen** Bruder / **keine** Schwester.",
+        examples: ["Haben Sie Geschwister?", "Ja, ich habe einen Bruder.", "Ja, ich habe eine Schwester.", "Ich habe zwei Schwestern.", "Nein, ich habe keine Geschwister."]
+      },
+      {
+        title: "物主代词 mein / dein / Ihr（第一格）",
+        explanation: "物主代词和 **ein** 变法完全一样——**先看名词的词性**：\n" +
+          "**der / das** 名词 → 不加 e：**mein / dein / Ihr**（像 ein）\n" +
+          "**die** 名词 和 **复数** → 加 e：**meine / deine / Ihre**（像 eine）\n" +
+          "mein = 我的 · dein = 你的（对 du）· **Ihr** = 您的（对 Sie，永远大写）\n" +
+          "**三步法：**① 这个词是 der / die / das 还是复数？② der/das → mein，die/复数 → meine ③ 单数用 **ist**，复数用 **sind**\n" +
+          "例：der Bruder → **mein** Bruder · das Buch → **mein** Buch · die Tasche → **meine** Tasche · die Eltern → **meine** Eltern\n" +
+          "否定：nicht 放在物主代词**前面**：Das ist **nicht mein** Buch.\n" +
+          "疑问：动词放第一位：**Ist das** dein Buch? · **Sind das** deine Bücher?\n" +
+          "⚠ 只看词性，不看「东西是谁的」：我的妈妈 = **meine** Mutter（die），我的爸爸 = **mein** Vater（der）。",
+        examples: ["Das ist mein Buch.", "Das ist meine Tasche.", "Das sind meine Bücher.", "Ist das dein Buch?", "Ist das Ihre Tasche?", "Sind das Ihre Bücher?", "Das ist nicht mein Buch.", "Mein Vater und meine Mutter sind meine Eltern."]
+      },
+      {
+        title: "a → ä：waschen, tragen, halten, fallen",
+        explanation: "又是 **只有 du 和 er/sie/es 变音**：\n" +
+          "waschen → du w**ä**schst · er w**ä**scht\n" +
+          "tragen → du tr**ä**gst · er tr**ä**gt\n" +
+          "fallen → du f**ä**llst · er f**ä**llt\n" +
+          "halten → du h**ä**ltst · er **hält** · ihr **haltet**\n" +
+          "⚠ **halten 特殊**：词干以 t 结尾 —— er 不再加 t（hält，不是 hältt）；ihr 加 e（haltet）\n" +
+          "到现在 a → ä 一共 6 个：schlafen, fahren, waschen, tragen, halten, fallen（au → äu：laufen）",
+        examples: ["Du wäschst. Er wäscht.", "Du trägst. Sie trägt.", "Du hältst. Er hält. Ihr haltet.", "Du fällst. Es fällt."]
+      },
+      {
+        title: "填表格（Formular）会遇到的词",
+        explanation: "**Vorname / Nachname**（名 / 姓）· **Geburtsname / Mädchenname**（出生时的姓 / 娘家姓）\n" +
+          "**Geschlecht**（性别）：☐ m = männlich ☐ w = weiblich ☐ d = divers\n" +
+          "**Familienstand**（婚姻状况）：verheiratet 已婚 · ledig 单身 · geschieden 离婚 · verwitwet 丧偶\n" +
+          "**Wohnort**（居住地）· **Herkunft / Heimat / Heimatland**（来源 / 故乡 / 祖国）\n" +
+          "**Staatsangehörigkeit**（国籍）\n" +
+          "词性规律：复合词看**最后一个词**（Wohn**ort** → der Ort → der；Heimat**land** → das）· **-keit / -heit / -ung 结尾 → 永远 die**",
+        examples: ["Mein Vorname ist Hanyu.", "Geschlecht: weiblich.", "Familienstand: ledig.", "Mein Wohnort ist Aachen.", "Meine Staatsangehörigkeit ist chinesisch."]
+      }
+    ],
+    exercises: [
+      // ====== 物主代词 mein / dein / Ihr（重点）======
+      // —— 第 1 组：先判断词性（带提示）——
+      { type: "cloze", q: "Das ist ___ Buch.（我的）", a: ["mein"], hint: "das Buch", explain: "das → mein（不加 e）" },
+      { type: "cloze", q: "Das ist ___ Tasche.（我的）", a: ["meine"], hint: "die Tasche", explain: "die → meine" },
+      { type: "cloze", q: "Das ist ___ Kuli.（我的）", a: ["mein"], hint: "der Kuli", explain: "der → mein" },
+      { type: "cloze", q: "Das sind ___ Bücher.（我的）", a: ["meine"], hint: "复数", explain: "复数 → meine；复数用 sind" },
+      { type: "cloze", q: "Das ist ___ Handy.（你的）", a: ["dein"], hint: "das Handy", explain: "das → dein" },
+      { type: "cloze", q: "Das ist ___ Jacke.（你的）", a: ["deine"], hint: "die Jacke", explain: "die → deine" },
+      { type: "cloze", q: "Das ist ___ Bleistift.（你的）", a: ["dein"], hint: "der Bleistift" },
+      { type: "cloze", q: "Das sind ___ Schuhe.（你的）", a: ["deine"], hint: "复数" },
+      // —— 第 2 组：家庭成员（不给词性提示，自己想）——
+      { type: "cloze", q: "Das ist ___ Mutter.（我的）", a: ["meine"], explain: "die Mutter → meine" },
+      { type: "cloze", q: "Das ist ___ Vater.（我的）", a: ["mein"], explain: "der Vater → mein" },
+      { type: "cloze", q: "Das ist ___ Bruder.（我的）", a: ["mein"], explain: "der Bruder → mein" },
+      { type: "cloze", q: "Das ist ___ Schwester.（我的）", a: ["meine"], explain: "die Schwester → meine" },
+      { type: "cloze", q: "Das sind ___ Eltern.（我的）", a: ["meine"], explain: "Eltern 只有复数 → meine + sind" },
+      { type: "cloze", q: "Ist das ___ Sohn?（你的）", a: ["dein"], explain: "der Sohn → dein" },
+      { type: "cloze", q: "Ist das ___ Tochter?（你的）", a: ["deine"], explain: "die Tochter → deine" },
+      { type: "cloze", q: "Sind das ___ Geschwister?（你的）", a: ["deine"], explain: "Geschwister 只有复数 → deine" },
+      { type: "cloze", q: "___ Oma wohnt in China.（我的）", a: ["Meine"], explain: "die Oma → meine（句首大写）" },
+      { type: "cloze", q: "___ Opa hat einen Hund.（我的）", a: ["Mein"], explain: "der Opa → mein（-a 结尾但是男人 → der）" },
+      { type: "cloze", q: "___ Großeltern wohnen in Berlin.（我的）", a: ["Meine"], explain: "复数 → meine；动词 wohnen（复数主语）" },
+      { type: "cloze", q: "___ Kind schläft.（我的）", a: ["Mein"], explain: "das Kind → mein" },
+      // —— 第 3 组：Ihr / Ihre（您的）——
+      { type: "cloze", q: "Ist das ___ Auto?（您的）", a: ["Ihr"], explain: "das Auto → Ihr（大写 = 您的）" },
+      { type: "cloze", q: "Wie ist ___ Adresse?（您的）", a: ["Ihre"], explain: "die Adresse → Ihre" },
+      { type: "cloze", q: "Wie ist ___ Vorname?（您的）", a: ["Ihr"], explain: "der Vorname → Ihr" },
+      { type: "cloze", q: "Was ist ___ Staatsangehörigkeit?（您的）", a: ["Ihre"], explain: "-keit → die → Ihre" },
+      { type: "cloze", q: "Wie ist ___ Familienstand?（您的）", a: ["Ihr"], explain: "der Familienstand → Ihr" },
+      { type: "cloze", q: "Sind das ___ Kinder?（您的）", a: ["Ihre"], explain: "复数 → Ihre" },
+      // —— 第 4 组：选择（ist / sind，mein / meine，nicht 的位置）——
+      { type: "choice", q: "Das ___ meine Bücher.", options: ["ist", "sind"], a: "sind", explain: "Bücher 是复数 → sind" },
+      { type: "choice", q: "Das ___ mein Fahrrad.", options: ["ist", "sind"], a: "ist" },
+      { type: "choice", q: "___ das deine Eltern?", options: ["Ist", "Sind"], a: "Sind", explain: "Eltern 复数 → Sind" },
+      { type: "choice", q: "Das ist ___ Familie.（我的）", options: ["mein", "meine"], a: "meine", explain: "die Familie → meine" },
+      { type: "choice", q: "Das ist ___ Haus.（我的）", options: ["mein", "meine"], a: "mein", explain: "das Haus → mein" },
+      { type: "choice", q: "Ist das ___ Freundin?（你的）", options: ["dein", "deine"], a: "deine", explain: "die Freundin → deine" },
+      { type: "choice", q: "Ist das ___ Freund?（你的）", options: ["dein", "deine"], a: "dein", explain: "der Freund → dein" },
+      { type: "choice", q: "Herr Müller, ist das ___ Heft?", options: ["dein", "Ihr", "ihr"], a: "Ihr", explain: "对 Herr Müller 用 Sie → 您的 = Ihr（大写）" },
+      { type: "choice", q: "Anna, sind das ___ Taschen?", options: ["deine", "Ihre", "dein"], a: "deine", explain: "Anna 用 du；Taschen 复数 → deine" },
+      { type: "choice", q: "「这不是我的书。」", options: ["Das ist mein nicht Buch.", "Das ist nicht mein Buch.", "Das nicht ist mein Buch."], a: "Das ist nicht mein Buch.", explain: "nicht 放在 mein 前面" },
+      { type: "choice", q: "哪个是错的？", options: ["meine Mutter", "mein Bruder", "meine Vater"], a: "meine Vater", explain: "der Vater → mein Vater" },
+      // —— 第 5 组：连词成句 / 翻译 ——
+      { type: "order", q: "这是我的包吗？", a: "Ist das meine Tasche?" },
+      { type: "order", q: "这些是您的书吗？", a: "Sind das Ihre Bücher?" },
+      { type: "order", q: "这不是你的手机。", a: "Das ist nicht dein Handy." },
+      { type: "translate", q: "这是我的哥哥。", a: "Das ist mein Bruder." },
+      { type: "translate", q: "这是我的妈妈。", a: "Das ist meine Mutter." },
+      { type: "translate", q: "这些是我的父母。", a: "Das sind meine Eltern." },
+      { type: "translate", q: "这是你的自行车吗？", a: "Ist das dein Fahrrad?" },
+      { type: "translate", q: "您的地址是什么？", a: "Wie ist Ihre Adresse?" },
+      // ====== Wie geht's ======
+      { type: "choice", q: "Wie geht es ___?（对 Sie）", options: ["dir", "Ihnen", "Sie"], a: "Ihnen" },
+      { type: "cloze", q: "Wie geht's ___?（对 du）", a: ["dir"] },
+      { type: "choice", q: "Danke, gut. Und ___?（对 Frau Schmidt）", options: ["dir", "Ihnen"], a: "Ihnen" },
+      { type: "cloze", q: "Danke, ___ gut.（也）", a: ["auch"] },
+      { type: "choice", q: "「还行」：", options: ["Es geht.", "Sehr gut.", "Super!"], a: "Es geht." },
+      // ====== 家庭成员 / 复数 ======
+      { type: "cloze", q: "die Mutter + der Vater = die ___", a: ["Eltern"] },
+      { type: "cloze", q: "die Schwester + der Bruder = die ___", a: ["Geschwister"] },
+      { type: "cloze", q: "die Tochter + der Sohn = die ___", a: ["Kinder"] },
+      { type: "cloze", q: "die Oma + der Opa = die ___", a: ["Großeltern"] },
+      { type: "cloze", q: "ein Bruder, zwei ___", a: ["Brüder"] },
+      { type: "cloze", q: "eine Tochter, zwei ___", a: ["Töchter"] },
+      { type: "cloze", q: "ein Sohn, drei ___", a: ["Söhne"] },
+      { type: "cloze", q: "eine Schwester, zwei ___", a: ["Schwestern"] },
+      { type: "choice", q: "___ Opa", options: ["der", "die", "das"], a: "der", explain: "男人 → der" },
+      { type: "choice", q: "Ich habe ___ Bruder.", options: ["ein", "eine", "einen"], a: "einen", explain: "der Bruder 做宾语 → einen（你笔记写成了 eine）" },
+      { type: "choice", q: "Ich habe ___ Schwester.", options: ["ein", "eine", "einen"], a: "eine" },
+      { type: "cloze", q: "Nein, ich habe ___ Geschwister.", a: ["keine"] },
+      { type: "translate", q: "您有兄弟姐妹吗？", a: "Haben Sie Geschwister?" },
+      { type: "translate", q: "我有一个哥哥。", a: "Ich habe einen Bruder." },
+      // ====== waschen / tragen / halten / fallen ======
+      { type: "cloze", q: "Er ___ sein Auto.（洗）", a: ["wäscht"], hint: "waschen → er" },
+      { type: "cloze", q: "___ du heute?（洗）", a: ["Wäschst"], hint: "waschen → du" },
+      { type: "cloze", q: "Sie ___ eine Jacke.（穿）", a: ["trägt"], hint: "tragen → sie（她）" },
+      { type: "cloze", q: "Ihr ___ die Tasche.（拿/背）", a: ["tragt"], hint: "tragen → ihr", explain: "ihr 不变音" },
+      { type: "cloze", q: "Du ___ das Buch.（拿着）", a: ["hältst"], hint: "halten → du", explain: "hält + st，别漏 t" },
+      { type: "cloze", q: "Der Bus ___ hier.（停）", a: ["hält"], hint: "halten → er" },
+      { type: "choice", q: "Ihr ___ den Ball.（halten）", options: ["haltet", "haltt", "hältet"], a: "haltet", explain: "词干以 t 结尾 → ihr 加 e：haltet" },
+      { type: "cloze", q: "Das Buch ___ auf den Boden.（掉）", a: ["fällt"], hint: "fallen → es" },
+      { type: "choice", q: "Du ___ nicht.（fallen）", options: ["fallst", "fällst", "fällt"], a: "fällst" },
+      // ====== 表格信息 ======
+      { type: "choice", q: "___ Staatsangehörigkeit", options: ["der", "die", "das"], a: "die", explain: "-keit 结尾 100% 是 die" },
+      { type: "choice", q: "___ Geschlecht", options: ["der", "die", "das"], a: "das" },
+      { type: "choice", q: "___ Wohnort", options: ["der", "die", "das"], a: "der", explain: "der Ort → der Wohnort" },
+      { type: "choice", q: "___ Heimatland", options: ["der", "die", "das"], a: "das", explain: "das Land → das Heimatland" },
+      { type: "choice", q: "Geschlecht ☐ w = ?", options: ["weiblich", "männlich", "divers"], a: "weiblich" },
+      { type: "choice", q: "Familienstand：丧偶", options: ["verwitwet", "geschieden", "ledig"], a: "verwitwet" },
+      // —— 复习薄弱词（ledig, geschieden, verlobt, scharf, hässlich, sprichst, mit meinem）——
+      { type: "choice", q: "Familienstand：单身", options: ["ledig", "verheiratet", "verlobt"], a: "ledig", explain: "ledig 已经错了 4 次，记住：ledig = 单身" },
+      { type: "choice", q: "Familienstand：离婚", options: ["getrennt", "geschieden", "verwitwet"], a: "geschieden", explain: "getrennt = 分居，geschieden = 离婚" },
+      { type: "cloze", q: "Meine Schwester ist ___. Sie heiratet bald.（订婚）", a: ["verlobt"] },
+      { type: "cloze", q: "Das Essen ist zu ___!（辣）", a: ["scharf"] },
+      { type: "cloze", q: "Dein Bruder ___ sehr gut Deutsch!（说）", a: ["spricht"], hint: "sprechen → er" },
+      { type: "choice", q: "Ich wohne mit ___ Bruder zusammen.", options: ["mein", "meinem", "meine"], a: "meinem", explain: "mit + 第三格，阳性 → meinem（以后会系统学，先认识）" }
+    ]
+  },
+  {
+    id: "2026-11-26",
+    date: "2026-11-26",
+    title: "动词位置（第 1 位 / 第 2 位）· 状语前置 · arbeiten · warten · reden · finden · 道谢 · 等一下 · 德语区首都 · 数字 0–20",
+    listen: "zahlen.html",   // 数字 0–20 听说写练习页
+    listenTitle: "数字 0–20 听说写",
+    listenDesc: "数字 0–20 听说写练习（听数字、听电话号码、开口说、拼写）",
+    topics: ["数字 0–20 · 电话号码", "动词第 1 位 = 问句，第 2 位 = 陈述句", "状语前置：Jetzt lebt er …", "词干 -t / -d 结尾的动词加 e", "Sie / sie / ihr", "道谢的说法", "Warte mal! / Warten Sie mal!", "Servus / Grüezi · Berlin / Wien / Bern", "leben vs. wohnen"],
+    notes: "笔记核对：\n" +
+      "• ⚠ **Sie（大写）= 您**，对一个人或几个人都可以用；但「**你们**」是 **ihr**，不是 Sie。笔记里写的「Sie 您/你们」要改成「Sie 您（您们）· ihr 你们」。\n" +
+      "• ⚠ **Servus!** 是**南德（巴伐利亚）和奥地利**的问候语，不是瑞士的。瑞士说 **Grüezi!**（笔记写成 Grüzi，少了 e）。\n" +
+      "• ⚠ 瑞士首都是 **Bern**（伯尔尼）✓；**Zürich** 是瑞士最大的城市，但不是首都。\n" +
+      "• ⚠ 表头 **abeiten / abbeiten** → **arbeiten**（第一个字母后面有 r）。\n" +
+      "• ⚠「♡-lichen Dann」→ **Herzlichen Dank!**（Dank 结尾是 k；herzlich 来自 das Herz = 心）。\n" +
+      "• 红笔「Bitter weiter」→ **Bitte weiter!**（bitter = 苦的，bitte = 请）。\n" +
+      "• **Pause** 是名词，要大写：Hast du jetzt **Pause**? · die Pause。\n" +
+      "• 「Mein DK geht jetzt gleich weiter」里的 **DK** 我理解成 **Deutschkurs**（德语课）。如果老师指的是别的，告诉我再改。\n" +
+      "• **Was ist los?** 加 denn 时 denn 放在 ist 后面：**Was ist denn los?** ✓\n" +
+      "• ihr **redet** 你改对了 ✓；Wie **heißt** er denn? ✓；Wo lebt deine Familie? → die Familie 换成代词 **sie**：**Sie** lebt in China. ✓\n" +
+      "• 你写的语序规则「主语跟在动词后面」完全正确 ✓。",
+    conj: [
+      { de: "arbeiten", zh: "工作", rule: "词干 t 结尾：du / er / ihr 前加 e", forms: ["arbeite", "arbeitest", "arbeitet", "arbeiten", "arbeitet", "arbeiten"], notes: "⚠ 拼写 ar-bei-ten，别漏 r" },
+      { de: "warten", zh: "等待", rule: "词干 t 结尾：du / er / ihr 前加 e", forms: ["warte", "wartest", "wartet", "warten", "wartet", "warten"] },
+      { de: "reden", zh: "说话；谈话", rule: "词干 d 结尾：du / er / ihr 前加 e", forms: ["rede", "redest", "redet", "reden", "redet", "reden"] },
+      { de: "finden", zh: "找到；觉得", rule: "词干 d 结尾：du / er / ihr 前加 e", forms: ["finde", "findest", "findet", "finden", "findet", "finden"] }
+    ],
+    vocab: [
+      // —— 动词 ——
+      { de: "arbeiten", pos: "Verb", zh: "工作", example: "Er arbeitet in Berlin.", exampleZh: "他在柏林工作。", notes: "du arbeit**est**, er arbeit**et**, ihr arbeit**et**（词干 t 结尾加 e）" },
+      { de: "reden", pos: "Verb", zh: "说话；谈话", example: "Wir reden über die Familie.", exampleZh: "我们在聊家庭。", notes: "du red**est**, er red**et** · ≈ sprechen（更口语）" },
+      { de: "finden", pos: "Verb", zh: "找到；觉得", example: "Wie findest du Aachen? – Ich finde Aachen schön.", exampleZh: "你觉得亚琛怎么样？– 我觉得亚琛很美。", notes: "du find**est**, er find**et** · 两个意思：找到 / 觉得" },
+      { de: "zeigen", pos: "Verb", zh: "展示；给……看", example: "Lisa zeigt ihr Buch.", exampleZh: "Lisa 给大家看她的书。", notes: "规则变化：du zeigst, er zeigt · g 不发「格」的重音，轻轻带过" },
+      { de: "meinen", pos: "Verb", zh: "认为；意思是", example: "Was meinen Sie?", exampleZh: "您怎么看？/ 您是什么意思？", notes: "Was meinst du? = 你觉得呢？/ 你什么意思？" },
+      { de: "danken", pos: "Verb", zh: "感谢", example: "Ich danke Ihnen.", exampleZh: "我感谢您。", notes: "danken + 第三格：Ich danke **Ihnen** / **dir**" },
+      { de: "sich bedanken", pos: "Verb", zh: "道谢（bei + 人）", example: "Ich bedanke mich bei Ihnen.", exampleZh: "我向您道谢。", notes: "比 Ich danke Ihnen 更正式" },
+      // —— 名词 ——
+      { de: "Pause", gender: "f", plural: "-n", zh: "休息；课间休息", example: "Ich habe jetzt Pause.", exampleZh: "我现在休息。", notes: "Pause haben = 在休息（不加冠词）· 名词要大写" },
+      { de: "Hauptstadt", gender: "f", plural: "Hauptstädte", zh: "首都", example: "Berlin ist die Hauptstadt von Deutschland.", exampleZh: "柏林是德国的首都。", notes: "Haupt（主要的）+ **die** Stadt → die" },
+      { de: "Moment", gender: "m", plural: "-e", zh: "片刻；一会儿", example: "Moment mal!", exampleZh: "等一下！", notes: "重音在后：Mo-MENT" },
+      { de: "Dank", gender: "m", plural: "（一般不用复数）", zh: "感谢", example: "Vielen Dank!", exampleZh: "非常感谢！" },
+      { de: "Deutschkurs", gender: "m", plural: "-e", zh: "德语课", example: "Mein Deutschkurs geht jetzt gleich weiter.", exampleZh: "我的德语课马上就要继续了。", notes: "Deutsch + **der** Kurs → der" },
+      // —— 城市 / 地区 ——
+      { de: "Berlin", pos: "城市", zh: "柏林（德国首都）", example: "Berlin ist die Hauptstadt von Deutschland.", exampleZh: "柏林是德国的首都。", notes: "重音在后：Ber-LIN" },
+      { de: "Wien", pos: "城市", zh: "维也纳（奥地利首都）", example: "Wien ist die Hauptstadt von Österreich.", exampleZh: "维也纳是奥地利的首都。", notes: "W 读 [v]，ie 读长音「衣」：[viːn]" },
+      { de: "Bern", pos: "城市", zh: "伯尔尼（瑞士首都）", example: "Die Hauptstadt der Schweiz ist Bern.", exampleZh: "瑞士的首都是伯尔尼。", notes: "der Schweiz = 瑞士的（die Schweiz 要带冠词）" },
+      { de: "Zürich", pos: "城市", zh: "苏黎世（瑞士最大城市）", example: "Zürich ist eine Stadt in der Schweiz.", exampleZh: "苏黎世是瑞士的一个城市。", notes: "⚠ 最大城市，但**不是**首都！首都是 Bern" },
+      { de: "Bayern", pos: "地区", zh: "巴伐利亚（德国南部的州）", example: "Ich wohne in Bayern.", exampleZh: "我住在巴伐利亚。", notes: "不带冠词 · 那里打招呼说 Servus!" },
+      // —— 副词 / 小词 ——
+      { de: "gleich", pos: "Adv", zh: "马上；立刻", example: "Ich komme gleich!", exampleZh: "我马上来！", notes: "jetzt gleich = 现在马上" },
+      { de: "weiter", pos: "Adv", zh: "继续；接着", example: "Bitte weiter!", exampleZh: "请继续！", notes: "weitergehen = 继续进行：Der Kurs geht weiter." },
+      { de: "genau", pos: "Adv", zh: "正是；没错；确切地", example: "Ja, genau!", exampleZh: "对，没错！" },
+      { de: "mal", pos: "Partikel", zh: "一下（让语气更缓和）", example: "Warte mal!", exampleZh: "等一下！" },
+      { de: "denn", pos: "Partikel", zh: "（问句语气词）到底；呢", example: "Was ist denn los?", exampleZh: "到底怎么了？", notes: "放在动词 + 主语后面，让问题更自然、更关切；可以不翻译" },
+      { de: "herzlich", pos: "Adj", zh: "衷心的；热情的", example: "Herzlichen Dank!", exampleZh: "衷心感谢！", notes: "das Herz（心）+ -lich" },
+      { de: "zwanzig", pos: "Zahl", zh: "二十（20）", example: "Ich bin zwanzig Jahre alt.", exampleZh: "我二十岁。", notes: "z 读 [ts]；词尾 -ig 读 [ɪç]，像 ich：zwan-zich" },
+      // —— 课本 D：Zahlen und Personalien ——
+      { de: "null", pos: "Zahl", zh: "零（0）", example: "Meine Telefonnummer ist null eins sieben.", exampleZh: "我的电话号码是 017……", notes: "u 读短音「怒」" },
+      { de: "eins", pos: "Zahl", zh: "一（1）", example: "Eins, zwei, drei!", exampleZh: "一、二、三！", notes: "单独数数说 eins；名词前说 ein / eine：ein Kind" },
+      { de: "zwei", pos: "Zahl", zh: "二（2）", example: "Ich habe zwei Kinder.", exampleZh: "我有两个孩子。", notes: "打电话时常说 **zwo**，免得和 drei 听混" },
+      { de: "drei", pos: "Zahl", zh: "三（3）", example: "Ich habe drei Geschwister.", exampleZh: "我有三个兄弟姐妹。" },
+      { de: "vier", pos: "Zahl", zh: "四（4）", example: "Ich bin seit vier Monaten in Deutschland.", exampleZh: "我来德国四个月了。", notes: "v 读 [f]：「fiːɐ」" },
+      { de: "fünf", pos: "Zahl", zh: "五（5）", example: "Meine Tochter ist fünf Jahre alt.", exampleZh: "我女儿五岁。", notes: "ü：嘴唇撮圆发「衣」" },
+      { de: "sechs", pos: "Zahl", zh: "六（6）", example: "Sie geht um sechs Uhr nach Hause.", exampleZh: "她六点回家。", notes: "s 开头读 [z]，chs 读 [ks]：「zeks」" },
+      { de: "sieben", pos: "Zahl", zh: "七（7）", example: "Sie steht um sieben Uhr auf.", exampleZh: "她七点起床。" },
+      { de: "acht", pos: "Zahl", zh: "八（8）", example: "Ich stehe um acht Uhr auf.", exampleZh: "我八点起床。", notes: "a 后面 ch 是喉音 [x]" },
+      { de: "neun", pos: "Zahl", zh: "九（9）", example: "Um neun Uhr habe ich Deutschkurs.", exampleZh: "我九点上德语课。", notes: "eu 读「奥伊」" },
+      { de: "zehn", pos: "Zahl", zh: "十（10）", example: "Um zehn Uhr geht sie ins Bett.", exampleZh: "她十点上床睡觉。", notes: "z 读 [ts]，h 不发音，e 拉长" },
+      { de: "elf", pos: "Zahl", zh: "十一（11）", example: "Ich habe elf Bücher.", exampleZh: "我有十一本书。" },
+      { de: "zwölf", pos: "Zahl", zh: "十二（12）", example: "Um zwölf Uhr habe ich Pause.", exampleZh: "我十二点休息。", notes: "ö：嘴型发 o，舌头发 e" },
+      { de: "dreizehn", pos: "Zahl", zh: "十三（13）", notes: "13–19 = 个位 + zehn" },
+      { de: "vierzehn", pos: "Zahl", zh: "十四（14）", notes: "vier + zehn" },
+      { de: "fünfzehn", pos: "Zahl", zh: "十五（15）", notes: "fünf + zehn" },
+      { de: "sechzehn", pos: "Zahl", zh: "十六（16）", notes: "⚠ sech**s** 的 s 去掉：sechzehn（不是 sechszehn）" },
+      { de: "siebzehn", pos: "Zahl", zh: "十七（17）", notes: "⚠ sieb**en** 的 en 去掉：siebzehn（不是 siebenzehn）" },
+      { de: "achtzehn", pos: "Zahl", zh: "十八（18）", notes: "acht + zehn，t 和 z 都要读出来" },
+      { de: "neunzehn", pos: "Zahl", zh: "十九（19）", notes: "neun + zehn" },
+      { de: "Zahl", gender: "f", plural: "-en", zh: "数字", example: "Hören Sie die Zahlen.", exampleZh: "请您听这些数字。" },
+      { de: "Telefonnummer", gender: "f", plural: "-n", zh: "电话号码", example: "Wie ist Ihre Telefonnummer?", exampleZh: "您的电话号码是多少？", notes: "das Telefon + **die** Nummer → die" },
+      { de: "Gespräch", gender: "n", plural: "-e", zh: "对话；谈话", example: "Hören Sie das Gespräch.", exampleZh: "请您听这段对话。" },
+      { de: "Formular", gender: "n", plural: "-e", zh: "表格", example: "Ergänzen Sie das Formular.", exampleZh: "请您把表格填完整。", notes: "重音在后：For-mu-LAR" },
+      { de: "Personalien", gender: "pl", plural: "（只有复数）", zh: "个人资料（姓名、出生日期、地址等）", example: "Zahlen und Personalien", exampleZh: "数字与个人资料" },
+      { de: "Spanien", pos: "国家", zh: "西班牙", example: "Isabel kommt aus Spanien.", exampleZh: "Isabel 来自西班牙。", notes: "语言：Spanisch · 不带冠词" }
+    ],
+    phrases: [
+      { de: "Was meinen Sie?", zh: "您怎么看？/ 您什么意思？（对 Sie）" },
+      { de: "Was meinst du?", zh: "你觉得呢？/ 你什么意思？（对 du）" },
+      { de: "Ach so!", zh: "原来如此！哦，这样啊！" },
+      { de: "Was ist los?", zh: "怎么了？" },
+      { de: "Was ist denn los?", zh: "到底怎么了？（看到对方表情不好时）" },
+      { de: "Oje!", zh: "哎呀！" },
+      { de: "Mein Deutschkurs geht jetzt gleich weiter.", zh: "我的德语课马上就要继续了。" },
+      { de: "Bitte weiter!", zh: "请继续！" },
+      { de: "Los, los!", zh: "快，快！" },
+      { de: "Komm, komm!", zh: "来，来！快来！（对 du）" },
+      { de: "Servus!", zh: "你好！/ 再见！（南德、奥地利）" },
+      { de: "Grüezi!", zh: "你好！（瑞士）" },
+      { de: "Ja, genau.", zh: "对，没错。" },
+      { de: "Ja, stimmt.", zh: "对，是这样。" },
+      { de: "Ja, richtig.", zh: "对，正确。" },
+      { de: "Hast du jetzt Pause?", zh: "你现在休息吗？" },
+      { de: "Ich habe jetzt Pause.", zh: "我现在休息。" },
+      { de: "Danke schön!", zh: "谢谢！" },
+      { de: "Danke sehr!", zh: "非常感谢！" },
+      { de: "Vielen Dank!", zh: "非常感谢！" },
+      { de: "Tausend Dank!", zh: "千恩万谢！" },
+      { de: "Herzlichen Dank!", zh: "衷心感谢！" },
+      { de: "Ich danke Ihnen.", zh: "我感谢您。" },
+      { de: "Ich bedanke mich bei Ihnen.", zh: "我向您道谢。（正式）" },
+      { de: "Moment mal!", zh: "等一下！" },
+      { de: "Warte kurz!", zh: "稍等！（对熟人 du）" },
+      { de: "Warte mal!", zh: "等一下！（对熟人 du）" },
+      { de: "Warten Sie kurz!", zh: "请您稍等！（对 Sie）" },
+      { de: "Warten Sie mal!", zh: "请您等一下！（对 Sie）" },
+      { de: "Wo lebt deine Familie? – Sie lebt in China.", zh: "你的家人住在哪里？– 他们住在中国。" },
+      { de: "Wie heißt er denn?", zh: "他叫什么名字呀？" },
+      { de: "Wie ist Ihre Telefonnummer?", zh: "您的电话号码是多少？" },
+      { de: "Wie ist deine Telefonnummer?", zh: "你的电话号码是多少？" },
+      { de: "Meine Telefonnummer ist null eins sieben, elf, zwölf, zwanzig.", zh: "我的电话号码是 017 11 12 20。" },
+      { de: "Hören Sie und sprechen Sie nach.", zh: "请听并跟读。（课本指令）" },
+      { de: "Kreuzen Sie an.", zh: "请打叉选出。（课本指令）" },
+      { de: "Ergänzen Sie das Formular.", zh: "请把表格填完整。（课本指令）" },
+      { de: "Hören Sie und lesen Sie das Gespräch.", zh: "请听并阅读对话。（课本指令）" }
+    ],
+    grammar: [
+      {
+        title: "动词的位置：第 1 位 = 问句，第 2 位 = 陈述句",
+        explanation: "**动词在第 1 位** → 是非问句（Frage），回答 Ja / Nein：\n**Hast** du jetzt Pause?\n" +
+          "**动词在第 2 位** → 陈述句（Aussage）：Ich **habe** jetzt Pause.\n" +
+          "W-问句也是第 2 位：Wo **lebt** deine Familie?\n" +
+          "「第 2 位」指第 2 个**成分**，不是第 2 个单词：Meine Familie | **lebt** | in China.",
+        examples: ["Hast du jetzt Pause?", "Ich habe jetzt Pause.", "Wo lebt deine Familie?"]
+      },
+      {
+        title: "正语序 vs. 状语前置（反语序）",
+        explanation: "**正语序**：主语 + 动词 + 其他 → Er **lebt** jetzt in Österreich.\n" +
+          "**状语前置**：把时间词（jetzt, heute, um … Uhr …）放到句首，**动词仍然第 2 位**，主语跑到动词后面：\n" +
+          "**Jetzt lebt er** in Österreich.\n" +
+          "⚠ 不能说 Jetzt er lebt …（动词跑到第 3 位了）。",
+        examples: ["Er lebt jetzt in Österreich.", "Jetzt lebt er in Österreich.", "Heute arbeite ich in Aachen.", "Um zehn Uhr habe ich Pause."]
+      },
+      {
+        title: "词干以 -t / -d 结尾的动词：加 e 好发音",
+        explanation: "arbei**t**-en · war**t**-en · re**d**-en · fin**d**-en\n" +
+          "在 **du（-st）、er/sie/es（-t）、ihr（-t）** 前面多加一个 **e**：\n" +
+          "du arbeit**est** · er arbeit**et** · ihr arbeit**et**\n" +
+          "du red**est** · er red**et** · ihr red**et**\n" +
+          "ich / wir / sie / Sie 照常：ich arbeite, wir arbeiten。\n" +
+          "⚠ 对比 11-24 的 **halten**（强变化）：du **hältst**, er **hält**——变音的动词 er 不加 e。",
+        examples: ["Du arbeitest viel.", "Er wartet.", "Ihr redet zu laut.", "Wie findest du Aachen?"]
+      },
+      {
+        title: "Sie / sie / ihr 别搞混",
+        explanation: "**Sie**（大写）= **您**（一个或几个人都行）→ 动词原形：Sie **leben**\n" +
+          "**sie** + 单数动词 = **她**：sie **lebt**\n" +
+          "**sie** + 复数动词 = **他们 / 她们**：sie **leben**\n" +
+          "**ihr** = **你们**（熟人）→ ihr **lebt**\n" +
+          "⚠ 「你们」不是 Sie，是 **ihr**。",
+        examples: ["Wo leben Sie?", "Sie lebt in Wien.", "Sie leben in Bern.", "Wo lebt ihr?"]
+      },
+      {
+        title: "用代词替换名词：die → sie, der → er, das → es",
+        explanation: "回答时不重复名词，用代词，**跟着名词的词性走**：\n" +
+          "**die** Familie → **sie**：Wo lebt deine Familie? – **Sie** lebt in China.\n" +
+          "**der** Bruder → **er**：Wo wohnt dein Bruder? – **Er** wohnt in Berlin.\n" +
+          "**das** Mädchen → **es**：Wie heißt das Mädchen? – **Es** heißt Lisa.",
+        examples: ["Wo lebt deine Familie? – Sie lebt in China.", "Wo wohnt dein Bruder? – Er wohnt in Berlin."]
+      },
+      {
+        title: "请别人「等一下」：du 和 Sie 的命令式",
+        explanation: "**对 du**：词干（+ e）：**Warte** mal! · **Komm**! · **Warte** kurz!\n" +
+          "**对 Sie**：原形 + Sie：**Warten Sie** mal! · **Kommen Sie**!\n" +
+          "**mal**（一下）和 **kurz**（短暂地）让语气更客气。\n" +
+          "最简单、谁都能用：**Moment mal!**",
+        examples: ["Warte mal!", "Warte kurz!", "Warten Sie mal!", "Warten Sie kurz!", "Moment mal!"]
+      },
+      {
+        title: "道谢：从普通到隆重",
+        explanation: "**Danke!** → **Danke schön! / Danke sehr!** → **Vielen Dank!** → **Tausend Dank! / Herzlichen Dank!**\n" +
+          "完整句子：Ich **danke** Ihnen.（danke 是动词 danken）· Ich **bedanke mich bei** Ihnen.（最正式）\n" +
+          "回答都可以说：**Bitte!** / **Bitte schön!**",
+        examples: ["Vielen Dank!", "Herzlichen Dank!", "Ich danke Ihnen.", "Ich bedanke mich bei Ihnen."]
+      },
+      {
+        title: "leben vs. wohnen",
+        explanation: "**wohnen** = 住在（具体的城市、街道、房子）：Ich **wohne** in Hanau.\n" +
+          "**leben** = 生活（更大的范围：国家、和谁一起、人生状态）：Ich **lebe** in Deutschland. · Ich **lebe** mit meiner Partnerin zusammen.\n" +
+          "说城市时两个都能用，但说「住址」一定用 wohnen。",
+        examples: ["Ich wohne in Hanau.", "Ich lebe in Deutschland."]
+      },
+      {
+        title: "德语区：首都和问候语",
+        explanation: "**Deutschland** → 首都 **Berlin**\n" +
+          "**Österreich** → 首都 **Wien**；打招呼 **Servus!**（南德巴伐利亚也说）\n" +
+          "**die Schweiz** → 首都 **Bern**（最大城市是 Zürich）；打招呼 **Grüezi!**",
+        examples: ["Berlin ist die Hauptstadt von Deutschland.", "Wien ist die Hauptstadt von Österreich.", "Die Hauptstadt der Schweiz ist Bern."]
+      },
+      {
+        title: "语气词 denn",
+        explanation: "问句里加 **denn**，语气更自然、更关心，可以不翻译（≈「呢 / 到底」）。\n" +
+          "位置：动词 + 主语 **后面**：Was ist **denn** los? · Wie heißt er **denn**?",
+        examples: ["Was ist denn los?", "Wie heißt er denn?"]
+      },
+      {
+        title: "数字 0–20",
+        explanation: "**0–12 要单独背**：null, eins, zwei, drei, vier, fünf, sechs, sieben, acht, neun, zehn, **elf**, **zwölf**\n" +
+          "**13–19 = 个位 + zehn**：drei**zehn**, vier**zehn**, fünf**zehn** …\n" +
+          "⚠ 两个特例：**sechzehn**（sechs 去掉 s）· **siebzehn**（sieben 去掉 en）\n" +
+          "**20 = zwanzig**（词尾 -ig 读 [ɪç]，像 ich）\n" +
+          "**eins vs. ein**：单独数数说 eins；名词前说 ein Kind / eine Schwester。\n" +
+          "**电话号码**：一位一位读（null, eins, sieben）或两位一组读（elf, zwölf, zwanzig）；电话里 zwei 常说成 **zwo**。\n" +
+          "**听力易混**：zwei / drei · sechs / sechzehn · sechzehn / siebzehn · drei / dreizehn。\n" +
+          "专门的听说写练习见本课的「听力页」（zahlen.html）。",
+        examples: ["null, eins, zwei, drei, vier, fünf", "sechs, sieben, acht, neun, zehn", "elf, zwölf, dreizehn, vierzehn, fünfzehn", "sechzehn, siebzehn, achtzehn, neunzehn, zwanzig"]
+      }
+    ],
+    exercises: [
+      // ====== 动词位置 ======
+      { type: "order", q: "你现在休息吗？", a: "Hast du jetzt Pause?", explain: "是非问句：动词第 1 位" },
+      { type: "order", q: "我现在休息。", a: "Ich habe jetzt Pause.", explain: "陈述句：动词第 2 位" },
+      { type: "order", q: "现在他住在奥地利。", a: "Jetzt lebt er in Österreich.", explain: "jetzt 放句首 → 动词仍第 2 位，主语在动词后" },
+      { type: "order", q: "今天我在亚琛工作。", a: "Heute arbeite ich in Aachen." },
+      { type: "order", q: "你的家人住在哪里？", a: "Wo lebt deine Familie?" },
+      { type: "choice", q: "Jetzt ___ in Wien.（他现在住在维也纳）", options: ["er lebt", "lebt er", "leben er"], a: "lebt er", explain: "状语前置：动词第 2 位，主语跟在后面" },
+      { type: "choice", q: "Um zehn Uhr ___ Pause.", options: ["ich habe", "habe ich", "hast ich"], a: "habe ich" },
+      { type: "choice", q: "动词放在第 1 位的句子是：", options: ["陈述句", "是非问句", "W-问句"], a: "是非问句" },
+      // ====== -t / -d 动词 ======
+      { type: "cloze", q: "Du ___ viel.（工作）", a: ["arbeitest"], hint: "arbeiten → du", explain: "词干 t 结尾 → du 加 -est" },
+      { type: "cloze", q: "Er ___ in Berlin.（工作）", a: ["arbeitet"], hint: "arbeiten → er" },
+      { type: "cloze", q: "Wir ___ in Aachen.（工作）", a: ["arbeiten"], hint: "arbeiten → wir" },
+      { type: "cloze", q: "Sie ___ hier.（她在这儿等）", a: ["wartet"], hint: "warten → sie（她）" },
+      { type: "cloze", q: "Ihr ___ zu laut!（说话）", a: ["redet"], hint: "reden → ihr" },
+      { type: "cloze", q: "Wie ___ du Aachen?（觉得）", a: ["findest"], hint: "finden → du" },
+      { type: "cloze", q: "Ich ___ Aachen schön.（觉得）", a: ["finde"], hint: "finden → ich" },
+      { type: "choice", q: "Er ___ .（等）", options: ["wartt", "wartet", "warten"], a: "wartet", explain: "wart + e + t" },
+      { type: "choice", q: "Du ___ .（说话）", options: ["redst", "redest", "redet"], a: "redest" },
+      { type: "choice", q: "对比：du ___（halten）", options: ["haltest", "hältst", "hältest"], a: "hältst", explain: "halten 是 a → ä 的强变化动词，du hältst / er hält，不加 e" },
+      // ====== Sie / sie / ihr ======
+      { type: "choice", q: "「你们」在德语里是：", options: ["Sie", "ihr", "sie"], a: "ihr", explain: "Sie = 您；ihr = 你们" },
+      { type: "choice", q: "Wo ___ ihr?（住）", options: ["wohnt", "wohnen", "wohnst"], a: "wohnt" },
+      { type: "choice", q: "Sie ___ in Wien.（她住在维也纳）", options: ["lebt", "leben", "lebst"], a: "lebt", explain: "sie + 单数动词 = 她" },
+      { type: "cloze", q: "Wo lebt deine Familie? – ___ lebt in China.", a: ["Sie"], hint: "die Familie → ?", explain: "die Familie → sie（句首大写）" },
+      { type: "cloze", q: "Wo wohnt dein Bruder? – ___ wohnt in Berlin.", a: ["Er"], hint: "der Bruder → ?" },
+      // ====== 等一下 / 道谢 / 口语 ======
+      { type: "choice", q: "对老师说「请您稍等」：", options: ["Warte kurz!", "Warten Sie kurz!", "Wartet kurz!"], a: "Warten Sie kurz!" },
+      { type: "cloze", q: "___ mal!（对朋友：等一下）", a: ["Warte"], hint: "warten → du 的命令式" },
+      { type: "cloze", q: "___ mal!（不分对象：等一下 = 片刻）", a: ["Moment"] },
+      { type: "cloze", q: "___ Dank!（衷心感谢）", a: ["Herzlichen"], explain: "herzlich + en；Dank 结尾是 k" },
+      { type: "cloze", q: "Vielen ___!", a: ["Dank"] },
+      { type: "cloze", q: "Ich ___ Ihnen.（我感谢您）", a: ["danke"], hint: "danken → ich" },
+      { type: "cloze", q: "Was ist ___ los?（到底怎么了）", a: ["denn"] },
+      { type: "cloze", q: "Was ___ Sie?（您怎么看）", a: ["meinen"], hint: "meinen → Sie" },
+      { type: "cloze", q: "Was ___ du?（你怎么看）", a: ["meinst"], hint: "meinen → du" },
+      { type: "choice", q: "Er arbeitet in Berlin, oder? – Ja, ___.", options: ["genau", "gleich", "weiter"], a: "genau" },
+      { type: "choice", q: "Mein Deutschkurs geht jetzt ___ weiter.（马上）", options: ["gleich", "genau", "mal"], a: "gleich" },
+      // ====== 德语区 ======
+      { type: "choice", q: "Die Hauptstadt der Schweiz ist ___.", options: ["Zürich", "Bern", "Wien"], a: "Bern", explain: "Zürich 是最大城市，但首都是 Bern" },
+      { type: "choice", q: "Wien ist die Hauptstadt von ___.", options: ["Deutschland", "Österreich", "der Schweiz"], a: "Österreich" },
+      { type: "choice", q: "在瑞士打招呼说：", options: ["Servus!", "Grüezi!", "Moin!"], a: "Grüezi!", explain: "Servus = 南德 / 奥地利" },
+      { type: "choice", q: "___ Hauptstadt", options: ["der", "die", "das"], a: "die", explain: "die Stadt → die Hauptstadt" },
+      { type: "translate", q: "柏林是德国的首都。", a: "Berlin ist die Hauptstadt von Deutschland." },
+      // ====== leben / wohnen ======
+      { type: "choice", q: "Ich ___ in der Bahnhofstraße 5.（住址）", options: ["wohne", "lebe"], a: "wohne", explain: "具体住址用 wohnen" },
+      // ====== 复习薄弱词（ledig, scharf, hässlich, verlobt, sprichst, mit meinem, gesund, leise, einfach）======
+      { type: "cloze", q: "Jetzt ist er ___.（单身）", a: ["ledig"], explain: "ledig = 单身（状语前置：Jetzt ist er …）" },
+      { type: "cloze", q: "Heute ist das Essen zu ___!（辣）", a: ["scharf"] },
+      { type: "cloze", q: "Das Haus ist nicht schön, es ist ___.（丑）", a: ["hässlich"], explain: "注意 ss" },
+      { type: "cloze", q: "Jetzt ist meine Schwester ___.（订婚）", a: ["verlobt"] },
+      { type: "cloze", q: "Du ___ sehr gut Deutsch! – Herzlichen Dank!", a: ["sprichst"], hint: "sprechen → du" },
+      { type: "choice", q: "Ich arbeite mit ___ Partner zusammen.", options: ["mein", "meinem", "meine"], a: "meinem", explain: "mit + 阳性 → meinem" },
+      { type: "choice", q: "krank ↔ ?", options: ["gesund", "glücklich", "genau"], a: "gesund" },
+      { type: "choice", q: "Ihr redet zu laut! Bitte ___!", options: ["leise", "leicht", "leer"], a: "leise", explain: "laut ↔ leise" },
+      { type: "choice", q: "Deutsch ist nicht schwierig, Deutsch ist ___!", options: ["einfach", "sauber", "kurz"], a: "einfach" },
+      // ====== 翻译 ======
+      { type: "translate", q: "现在我住在德国。（时间词放句首）", a: "Jetzt lebe ich in Deutschland." },
+      { type: "translate", q: "你们在哪里工作？", a: "Wo arbeitet ihr?" },
+      { type: "translate", q: "请您稍等！我马上来！", a: "Warten Sie kurz! Ich komme gleich!" },
+      { type: "translate", q: "你觉得亚琛怎么样？", a: "Wie findest du Aachen?" },
+      // ====== 数字 0–20 ======
+      { type: "cloze", q: "16 = ___", a: ["sechzehn"], explain: "sechs 的 s 去掉：sechzehn" },
+      { type: "cloze", q: "17 = ___", a: ["siebzehn"], explain: "sieben 的 en 去掉：siebzehn" },
+      { type: "cloze", q: "12 = ___", a: ["zwölf"] },
+      { type: "cloze", q: "11 = ___", a: ["elf"] },
+      { type: "cloze", q: "20 = ___", a: ["zwanzig"] },
+      { type: "cloze", q: "15 = ___", a: ["fünfzehn"] },
+      { type: "cloze", q: "18 = ___", a: ["achtzehn"] },
+      { type: "cloze", q: "0 = ___", a: ["null"] },
+      { type: "choice", q: "siebzehn = ?", options: ["7", "17", "70"], a: "17" },
+      { type: "choice", q: "16 怎么写？", options: ["sechszehn", "sechzehn", "sechzen"], a: "sechzehn" },
+      { type: "choice", q: "17 怎么写？", options: ["siebenzehn", "siebzehn", "siebzehen"], a: "siebzehn" },
+      { type: "choice", q: "Ich habe ___ Kind.", options: ["eins", "ein"], a: "ein", explain: "名词前用 ein；单独数数才说 eins" },
+      { type: "cloze", q: "Wie ist Ihre ___?（电话号码）", a: ["Telefonnummer"] },
+      { type: "translate", q: "我的电话号码是 11 12 20。", a: "Meine Telefonnummer ist elf, zwölf, zwanzig." },
+      { type: "order", q: "您的电话号码是多少？", a: "Wie ist Ihre Telefonnummer?" }
+    ]
+  },
+  {
+    id: "2026-11-28",
+    date: "2026-11-28",
+    title: "Lektion 3 Einkaufen：Haben wir Zucker? · 食品 · kein / nicht · möchten + 原形 · 0 位连词 · Test Lektion 2 复盘",
+    topics: ["食品名词 + 词性", "物质名词不加冠词：Haben wir Zucker?", "kein / keine / keinen vs. nicht", "第四格：einen Kuchen / eine Torte / Eier", "möchten + 原形放句尾", "0 位连词 aber / und / oder / denn", "问句语调 ↗ ↘", "价格：Das macht 2,40 €", "Test Lektion 2 错题复盘"],
+    notes: "**今天的考点（根据课本 + 练习册 + Test Lektion 2）：**\n" +
+      "① **食品词 + 词性**：练习册 1–3 题全在考拼写，A1 在考认词。要连冠词一起背：**der** Zucker / **das** Mehl / **die** Butter / **die** Milch。\n" +
+      "② **是非问句动词第 1 位**：**Haben** wir Zucker? → 回答 Ja. / Nein.；语调**上扬 ↗**。W-问句和陈述句**下降 ↘**。\n" +
+      "③ **物质名词不加冠词**：Haben wir Zucker? / Wir brauchen Reis.（不说 einen Zucker）\n" +
+      "④ **否定名词用 kein**，而且要跟着变：kein Ei · keine Milch · keine Eier · **keinen** Käse / Reis / Zucker（阳性做宾语 → keinen）。\n" +
+      "⑤ **möchten + 原形**：动词 möchte 在第 2 位，**原形放句尾**：Ich **möchte** Pfannkuchen **backen**.\n" +
+      "⑥ **Test Lektion 2**：mein/dein/Ihr、du 和 Sie 分清、sein / haben 变位、W-问句。\n\n" +
+      "**📝 Test Lektion 2 要改的地方：**\n" +
+      "• **6a (2)**：Hallo, **Sarah**. Na, wie geht's? → 对 Sarah 是 du 关系，答句要用 **Und dir?**，你写的 Und Ihnen ✗。\n" +
+      "• **6a (3)**：对 Herr Mbuta 说 **Wie geht es Ihnen?** ✓（Wie geht's Ihnen? 口语也行）。注意是 **Ihnen**，不是 Ihren。\n" +
+      "• **6b (4)**：Herr Mbuta, wo **wohnen** Sie? → 你写的 wohne ✗。Sie 后面动词要用 -en。\n" +
+      "• **6b (5)**：**Wie** ist Ihre Adresse? → 你写的 **Wir** ✗。Wie = 怎样，Wir = 我们，只差一个字母，要小心！\n" +
+      "• **4c**：词框里剩下的是 **Deine**（大写 D 因为在句首）→ **Deine** Tochter lebt in Paris, oder? 你写的 Ihre 在语法上也说得通，但这道题的答案是 Deine。\n" +
+      "• 4a 改成 **Ihre** Kinder ✓（对 Frau Glöckl 用 Sie）；第 5 题全对 ✓；1–3 题都对 ✓。\n" +
+      "• 练习册 3c 你先写了 **Salt**（英语），德语是 **Salz** ✓（z 读 [ts]）。\n\n" +
+      "**📝 笔记更正：**\n" +
+      "• 「möchen 语气比 wollen 委婉」→ 拼写是 **möchten**（别漏 t）。\n" +
+      "• 你写的「er/sie/es + t」是一般规律，但 **möchten 是例外**：er/sie/es **möchte**（和 ich 一样，**没有 t**）。你画的箭头 ich = er 是对的 ✓。\n" +
+      "• 表头 abeiten / abbeiten → **arbeiten**（第二次了，注意 r）。\n" +
+      "• 「Von nicht kommt nichts」→ **Von nichts kommt nichts.**（两个都是 nichts）。\n" +
+      "• 「das macht 2,4 €」→ 价格写 **2,40 €**，读作 **zwei Euro vierzig**。德语用逗号表示小数点 ✓。\n" +
+      "• 名词要大写：**Küche, Kuchen, Pfannkuchen, Packung, Problem**（笔记里写成了小写）。\n" +
+      "• 第一行我理解为 **Dann möchte ich Pfannkuchen backen.**（然后我想做煎饼。）如果原句不是这样，告诉我再改。\n" +
+      "• 0 位连词常记作 **ADUSO**：**a**ber, **d**enn, **u**nd, **s**ondern（而是）, **o**der。它们不占位置，后面还是 主语 + 动词。\n" +
+      "• **Scheiße** 是脏话（相当于「靠 / 该死」），朋友间可以听懂，但在课堂、对老师、正式场合不要说；说 **Mist!** 就行。\n" +
+      "• kein 本身就替代了冠词（ein → kein），所以「前面没冠词」✓；否定形容词 / 动词 / 副词用 nicht ✓。",
+    conj: [
+      { de: "möchten", zh: "想要", rule: "⚠ er/sie/es 没有 -t：er möchte", forms: ["möchte", "möchtest", "möchte", "möchten", "möchtet", "möchten"], notes: "+ 原形放句尾：Ich möchte Tee trinken." },
+      { de: "brauchen", zh: "需要", rule: "规则变化", forms: ["brauche", "brauchst", "braucht", "brauchen", "braucht", "brauchen"] },
+      { de: "antworten", zh: "回答", rule: "词干 t 结尾：du / er / ihr 前加 e", forms: ["antworte", "antwortest", "antwortet", "antworten", "antwortet", "antworten"] }
+    ],
+    vocab: [
+      // —— 食品 ——
+      { de: "Zucker", gender: "m", plural: "（一般不用复数）", zh: "糖", example: "Haben wir Zucker? – Ja.", exampleZh: "我们有糖吗？– 有。" },
+      { de: "Mehl", gender: "n", plural: "（一般不用复数）", zh: "面粉", example: "Zucker und Mehl haben wir auch.", exampleZh: "糖和面粉我们也有。" },
+      { de: "Salz", gender: "n", plural: "（一般不用复数）", zh: "盐", example: "Haben Sie Salz? – Salz? Ja, natürlich.", exampleZh: "您有盐吗？– 盐？当然有。", notes: "⚠ 不是英语的 Salt；z 读 [ts]" },
+      { de: "Reis", gender: "m", plural: "（一般不用复数）", zh: "米；米饭", example: "Haben wir Reis? – Nein. Wir brauchen Reis.", exampleZh: "我们有米吗？– 没有。我们需要米。" },
+      { de: "Fisch", gender: "m", plural: "-e", zh: "鱼", example: "Wir brauchen Fisch.", exampleZh: "我们需要鱼。" },
+      { de: "Fleisch", gender: "n", plural: "（没有复数）", zh: "肉", example: "Haben wir Fleisch? – Nein.", exampleZh: "我们有肉吗？– 没有。" },
+      { de: "Bier", gender: "n", plural: "-e", zh: "啤酒", example: "Haben wir Bier?", exampleZh: "我们有啤酒吗？" },
+      { de: "Wein", gender: "m", plural: "-e", zh: "葡萄酒", example: "Er kauft eine Flasche Wein.", exampleZh: "他买一瓶葡萄酒。", notes: "W 读 [v]，ei 读「爱」：[vaɪn]" },
+      { de: "Mineralwasser", gender: "n", plural: "（一般不用复数）", zh: "矿泉水", example: "Ich trinke Mineralwasser.", exampleZh: "我喝矿泉水。", notes: "Mineral + **das** Wasser → das" },
+      { de: "Butter", gender: "f", plural: "（没有复数）", zh: "黄油", example: "Wir brauchen Butter.", exampleZh: "我们需要黄油。", notes: "⚠ **die** Butter（阴性）" },
+      { de: "Milch", gender: "f", plural: "（一般不用复数）", zh: "牛奶", example: "Wir haben keine Milch.", exampleZh: "我们没有牛奶。" },
+      { de: "Käse", gender: "m", plural: "-", zh: "奶酪", example: "Wir haben keinen Käse.", exampleZh: "我们没有奶酪。", notes: "阳性做宾语 → kein**en** Käse" },
+      { de: "Brot", gender: "n", plural: "-e", zh: "面包", example: "Haben wir Brot? – Nein.", exampleZh: "我们有面包吗？– 没有。" },
+      { de: "Tee", gender: "m", plural: "-s", zh: "茶", example: "Möchtest du Tee oder Kaffee?", exampleZh: "你想要茶还是咖啡？" },
+      { de: "Schokolade", gender: "f", plural: "-n", zh: "巧克力", example: "Kaufst du bitte Schokolade?", exampleZh: "你能买一下巧克力吗？", notes: "-e 结尾 → die" },
+      { de: "Ei", gender: "n", plural: "-er", zh: "鸡蛋", example: "Aber ich brauche Eier.", exampleZh: "但是我需要鸡蛋。", notes: "das Ei → die Eier · ei 读「爱」" },
+      { de: "Kuchen", gender: "m", plural: "-", zh: "蛋糕", example: "Ich backe einen Kuchen.", exampleZh: "我烤一个蛋糕。", notes: "阳性做宾语 → **einen** Kuchen" },
+      { de: "Torte", gender: "f", plural: "-n", zh: "（奶油）大蛋糕；多层蛋糕", example: "Ich möchte eine Torte backen.", exampleZh: "我想做一个奶油蛋糕。" },
+      { de: "Pfannkuchen", gender: "m", plural: "-", zh: "薄煎饼；可丽饼", example: "Dann möchte ich Pfannkuchen backen.", exampleZh: "然后我想做煎饼。", notes: "die Pfanne（平底锅）+ **der** Kuchen → der" },
+      { de: "Packung", gender: "f", plural: "-en", zh: "包；盒（包装）", example: "Ich brauche eine Packung Zucker.", exampleZh: "我需要一包糖。", notes: "-ung 结尾 → 一定是 die" },
+      { de: "Kühlschrank", gender: "m", plural: "Kühlschränke", zh: "冰箱", example: "Was haben wir im Kühlschrank?", exampleZh: "我们冰箱里有什么？", notes: "kühl（凉的）+ **der** Schrank（柜子）→ der" },
+      { de: "Hunger", gender: "m", plural: "（没有复数）", zh: "饥饿", example: "Ich habe Hunger.", exampleZh: "我饿了。", notes: "Hunger haben = 饿（不加冠词）" },
+      { de: "Problem", gender: "n", plural: "-e", zh: "问题；麻烦", example: "Kein Problem!", exampleZh: "没问题！" },
+      { de: "Euro", gender: "m", plural: "-s（数字后不变）", zh: "欧元", example: "Das macht zwei Euro vierzig.", exampleZh: "一共 2.40 欧元。", notes: "zwei Euro（不说 zwei Euros）" },
+      { de: "Entschuldigung", gender: "f", plural: "-en", zh: "对不起；打扰一下", example: "Entschuldigung. Haben Sie Eier?", exampleZh: "打扰一下，您有鸡蛋吗？" },
+      // —— 动词 ——
+      { de: "brauchen", pos: "Verb", zh: "需要", example: "Wir brauchen Reis.", exampleZh: "我们需要米。", notes: "+ 第四格：Ich brauche einen Kuchen." },
+      { de: "möchten", pos: "Verb", zh: "想要", example: "Ich möchte Pfannkuchen backen.", exampleZh: "我想做煎饼。", notes: "比 wollen 委婉 · ⚠ er möchte（没有 t）" },
+      { de: "antworten", pos: "Verb", zh: "回答", example: "Er antwortet nicht.", exampleZh: "他不回答。", notes: "du antwort**est**, er antwort**et**" },
+      { de: "backen", pos: "Verb", zh: "烤；烘焙", example: "Ich backe einen Kuchen.", exampleZh: "我烤一个蛋糕。" },
+      { de: "kaufen", pos: "Verb", zh: "买", example: "Kaufst du bitte Milch?", exampleZh: "你能买一下牛奶吗？", notes: "规则变化：du kaufst, er kauft" },
+      { de: "machen", pos: "Verb", zh: "做；（价格）共计", example: "Das macht zwei Euro vierzig.", exampleZh: "一共 2.40 欧元。", notes: "Mach ich! = 我来做！（mache ich 的口语缩写）" },
+      { de: "schmecken", pos: "Verb", zh: "（吃起来）味道……", example: "Die Pfannkuchen schmecken sehr gut!", exampleZh: "煎饼很好吃！", notes: "Die schmecken! = 它们很好吃！（die = sie）" },
+      // —— 形容词 / 副词 / 连词 ——
+      { de: "hungrig", pos: "Adj", zh: "饿的", example: "Ich bin hungrig.", exampleZh: "我饿了。", notes: "= Ich habe Hunger.（更常用）" },
+      { de: "lecker", pos: "Adj", zh: "好吃的；美味的", example: "Der Kuchen ist lecker!", exampleZh: "蛋糕很好吃！" },
+      { de: "wirklich", pos: "Adv", zh: "真的；确实", example: "Das ist wirklich lecker.", exampleZh: "这真的很好吃。" },
+      { de: "echt", pos: "Adv", zh: "真的（口语）", example: "Echt? – Ja, echt!", exampleZh: "真的吗？– 真的！" },
+      { de: "viel", pos: "Adv", zh: "多；很多", example: "Wir haben aber nicht sehr viel.", exampleZh: "但我们没有很多。" },
+      { de: "natürlich", pos: "Adv", zh: "当然", example: "Salz? Ja, natürlich.", exampleZh: "盐？当然有。" },
+      { de: "vielleicht", pos: "Adv", zh: "也许；可能", example: "Vielleicht haben wir noch Eier.", exampleZh: "也许我们还有鸡蛋。", notes: "放句首 → 动词第 2 位：Vielleicht **haben** wir …" },
+      { de: "aber", pos: "Konj", zh: "但是", example: "Aber ich brauche Eier.", exampleZh: "但是我需要鸡蛋。", notes: "0 位连词：后面还是 主语 + 动词" },
+      { de: "oder", pos: "Konj", zh: "或者；还是", example: "Möchtest du Tee oder Kaffee?", exampleZh: "你想要茶还是咖啡？" },
+      { de: "Mist", pos: "Interj", zh: "糟了！倒霉！", example: "Mist! Wir haben keine Eier.", exampleZh: "糟了！我们没有鸡蛋了。", notes: "比 Scheiße 文明得多，日常可以说" }
+    ],
+    phrases: [
+      { de: "Haben wir Zucker? – Ja.", zh: "我们有糖吗？– 有。" },
+      { de: "Haben wir Brot? – Nein.", zh: "我们有面包吗？– 没有。" },
+      { de: "Entschuldigung. Haben Sie Eier?", zh: "打扰一下，您有鸡蛋吗？" },
+      { de: "Was haben wir?", zh: "我们有什么？" },
+      { de: "Ich habe Hunger.", zh: "我饿了。" },
+      { de: "Ich bin hungrig.", zh: "我饿了。" },
+      { de: "Mal sehen.", zh: "看看吧。（最通用）" },
+      { de: "Mal schauen.", zh: "看看吧。（口语，南德常用）" },
+      { de: "Mal gucken.", zh: "看看吧。（日常口语）" },
+      { de: "Wir haben aber nicht sehr viel.", zh: "但是我们没有很多。" },
+      { de: "Zucker und Mehl haben wir auch.", zh: "糖和面粉我们也有。" },
+      { de: "Aber ich brauche Eier.", zh: "但是我需要鸡蛋。" },
+      { de: "Dann möchte ich Pfannkuchen backen.", zh: "然后我想做煎饼。" },
+      { de: "Mach ich!", zh: "我来做！好的！（口语）" },
+      { de: "Das macht zwei Euro vierzig.", zh: "一共 2.40 欧元。" },
+      { de: "Die schmecken sehr gut!", zh: "它们很好吃！" },
+      { de: "Kein Problem!", zh: "没问题！" },
+      { de: "Von nichts kommt nichts.", zh: "一分耕耘一分收获。（字面：什么都不做就什么都没有）" },
+      { de: "Kaufst du bitte Schokolade?", zh: "你能买一下巧克力吗？" },
+      { de: "Hallo, Sarah. Na, wie geht's? – Danke, gut. Und dir?", zh: "你好 Sarah，怎么样？– 谢谢，很好。你呢？" },
+      { de: "Guten Tag. Wie geht es Ihnen?", zh: "您好。您好吗？" },
+      { de: "Wie ist Ihre Adresse?", zh: "您的地址是什么？" }
+    ],
+    grammar: [
+      {
+        title: "是非问句 vs. W-问句 · 语调 ↗ ↘",
+        explanation: "**是非问句**：动词在**第 1 位**，回答 Ja / Nein，语调**上扬 ↗**：\n**Haben** wir Zucker? ↗ – Ja. ↘\n" +
+          "**反问一个词**也上扬：Salz? ↗\n" +
+          "**W-问句**：动词第 2 位，语调**下降 ↘**：Wo ist das denn? ↘\n" +
+          "**陈述句**下降 ↘：Wir brauchen Reis. ↘",
+        examples: ["Haben wir Zucker?", "Haben Sie Salz? – Salz? Ja, natürlich.", "Wo ist das denn? – Hier.", "Haben wir Reis? – Nein. Wir brauchen Reis."]
+      },
+      {
+        title: "宾语放句首：Zucker und Mehl haben wir auch.",
+        explanation: "强调某样东西时，可以把**宾语放到第 1 位**，**动词仍在第 2 位**，主语跑到动词后面：\n" +
+          "Wir **haben** auch Zucker und Mehl. → **Zucker und Mehl** **haben** wir auch.\n" +
+          "和 11-26 学的「Jetzt lebt er …」是同一条规则：**第 2 位永远是动词**。",
+        examples: ["Zucker und Mehl haben wir auch.", "Wir haben auch Zucker und Mehl."]
+      },
+      {
+        title: "物质名词不加冠词",
+        explanation: "糖、面粉、米、牛奶、水这种**数不清的东西**，泛指时**不加冠词**：\n" +
+          "Haben wir **Zucker**? · Wir brauchen **Reis**. · Ich trinke **Mineralwasser**.\n" +
+          "要数的时候加量词：**eine Packung** Zucker（一包糖）· **eine Flasche** Wein（一瓶酒）。",
+        examples: ["Haben wir Zucker?", "Ich brauche eine Packung Zucker.", "Er kauft eine Flasche Wein."]
+      },
+      {
+        title: "kein / keine / keinen vs. nicht",
+        explanation: "**否定名词 → kein**（它的变法和 ein 一样；没有冠词的名词也用 kein）：\n" +
+          "das Ei → **kein** Ei · die Milch → **keine** Milch · 复数 Eier → **keine** Eier\n" +
+          "**阳性做宾语 → keinen**：Wir haben **keinen** Käse / Reis / Zucker.\n" +
+          "**否定形容词、动词、副词 → nicht**：Das ist **nicht** lecker. · Ich bin **nicht** hungrig.\n" +
+          "⚠ Haben wir Reis? – Nein, wir haben **keinen** Reis.（不是 nicht Reis）",
+        examples: ["Wir haben kein Ei.", "Wir haben keine Milch.", "Wir haben keine Eier.", "Wir haben keinen Käse.", "Ich bin nicht hungrig."]
+      },
+      {
+        title: "第四格：haben / brauchen / möchten / backen + 宾语",
+        explanation: "这些动词后面的东西是宾语（第四格）。**只有阳性变**：\n" +
+          "der Kuchen → Ich backe **einen** Kuchen.\n" +
+          "die Torte → Ich backe **eine** Torte.（不变）\n" +
+          "das Ei → Ich brauche **ein** Ei.（不变）\n" +
+          "复数没有不定冠词：Ich brauche **Eier**.（第四格和第一格一样）",
+        examples: ["Ich backe einen Kuchen.", "Ich möchte eine Torte backen.", "Ich brauche ein Ei.", "Aber ich brauche Eier."]
+      },
+      {
+        title: "möchten + 原形（句框）",
+        explanation: "**主语 + möchte（第 2 位）+ 宾语 + 原形（句尾）**：\n" +
+          "Ich **möchte** Pfannkuchen **backen**.\n" +
+          "Dann **möchte** ich Pfannkuchen **backen**.（dann 放句首 → 主语在 möchte 后面）\n" +
+          "**möchten 的变位**：ich möchte · du möchtest · **er/sie/es möchte**（⚠ 没有 t）· wir möchten · ihr möchtet · sie/Sie möchten\n" +
+          "也可以不带原形：Ich möchte einen Tee.（我想要一杯茶。）",
+        examples: ["Ich möchte Pfannkuchen backen.", "Dann möchte ich Pfannkuchen backen.", "Er möchte einen Kuchen backen.", "Möchtest du Tee oder Kaffee?"]
+      },
+      {
+        title: "0 位连词：aber · denn · und · sondern · oder（ADUSO）",
+        explanation: "这几个连词**不占位置**，后面照常 **主语 + 动词**：\n" +
+          "**Aber** ich **brauche** Eier.（不是 Aber brauche ich）\n" +
+          "Ich backe Pfannkuchen, **denn** ich **habe** Hunger.（denn = 因为）\n" +
+          "Möchtest du Tee **oder** Kaffee?\n" +
+          "对比：**vielleicht / dann / jetzt** 是副词，**要占第 1 位**：**Vielleicht haben** wir noch Eier. · **Dann möchte** ich …",
+        examples: ["Aber ich brauche Eier.", "Ich backe Pfannkuchen, denn ich habe Hunger.", "Vielleicht haben wir noch Eier."]
+      },
+      {
+        title: "价格：Das macht 2,40 €",
+        explanation: "德语用**逗号**表示小数点：2,40 €。\n" +
+          "读作 **zwei Euro vierzig**（先说欧元，再说分），不说 zwei Komma vier。\n" +
+          "**Das macht …** = 一共……（收银台常听到）\n" +
+          "Euro 跟在数字后面**不加 -s**：zwei Euro。",
+        examples: ["Das macht zwei Euro vierzig.", "Das macht drei Euro."]
+      },
+      {
+        title: "Test Lektion 2 复盘：du 还是 Sie？",
+        explanation: "**看称呼判断**：叫名字（Hallo, Sarah / Na, …）→ **du**；Herr / Frau + 姓 → **Sie**。\n" +
+          "du：Wie geht's **dir**? – Danke, gut. Und **dir**? · **dein / deine**\n" +
+          "Sie：Wie geht es **Ihnen**? · **Ihr / Ihre** · wo **wohnen** Sie?\n" +
+          "⚠ **Wie**（怎样）≠ **Wir**（我们）：**Wie** ist Ihre Adresse?",
+        examples: ["Hallo, Sarah. Na, wie geht's? – Danke, gut. Und dir?", "Guten Tag. Wie geht es Ihnen?", "Herr Mbuta, wo wohnen Sie?", "Wie ist Ihre Adresse?"]
+      }
+    ],
+    exercises: [
+      // ====== 食品词性 ======
+      { type: "choice", q: "___ Zucker", options: ["der", "die", "das"], a: "der" },
+      { type: "choice", q: "___ Butter", options: ["der", "die", "das"], a: "die", explain: "⚠ die Butter" },
+      { type: "choice", q: "___ Mehl", options: ["der", "die", "das"], a: "das" },
+      { type: "choice", q: "___ Milch", options: ["der", "die", "das"], a: "die" },
+      { type: "choice", q: "___ Käse", options: ["der", "die", "das"], a: "der" },
+      { type: "choice", q: "___ Bier", options: ["der", "die", "das"], a: "das" },
+      { type: "choice", q: "___ Wein", options: ["der", "die", "das"], a: "der" },
+      { type: "choice", q: "___ Fleisch", options: ["der", "die", "das"], a: "das" },
+      { type: "choice", q: "___ Mineralwasser", options: ["der", "die", "das"], a: "das", explain: "das Wasser → das Mineralwasser" },
+      { type: "choice", q: "___ Packung", options: ["der", "die", "das"], a: "die", explain: "-ung → die" },
+      { type: "cloze", q: "ein Ei, zwei ___", a: ["Eier"], hint: "复数" },
+      { type: "cloze", q: "Haben Sie ___?（盐）", a: ["Salz"], explain: "不是英语的 Salt" },
+      { type: "cloze", q: "Kaufst du bitte ___?（巧克力）", a: ["Schokolade"] },
+      { type: "cloze", q: "Ich trinke ___.（矿泉水）", a: ["Mineralwasser"] },
+      // ====== 问句 · 语序 · 语调 ======
+      { type: "order", q: "我们有糖吗？", a: "Haben wir Zucker?", explain: "是非问句：动词第 1 位" },
+      { type: "order", q: "糖和面粉我们也有。", a: "Zucker und Mehl haben wir auch.", explain: "宾语放句首，动词仍第 2 位" },
+      { type: "choice", q: "Zucker und Mehl ___ auch.", options: ["wir haben", "haben wir"], a: "haben wir", explain: "第 1 位是 Zucker und Mehl → 动词第 2 位" },
+      { type: "choice", q: "„Haben wir Reis?“ 的语调是：", options: ["上扬 ↗", "下降 ↘"], a: "上扬 ↗", explain: "是非问句 ↗" },
+      { type: "choice", q: "„Wo ist das denn?“ 的语调是：", options: ["上扬 ↗", "下降 ↘"], a: "下降 ↘", explain: "W-问句 ↘" },
+      // ====== kein / nicht ======
+      { type: "cloze", q: "Haben wir Reis? – Nein, wir haben ___ Reis.", a: ["keinen"], hint: "der Reis · 宾语", explain: "阳性做宾语 → keinen" },
+      { type: "choice", q: "Wir haben ___ Käse.", options: ["kein", "keine", "keinen"], a: "keinen", explain: "der Käse，宾语 → keinen" },
+      { type: "cloze", q: "Wir haben ___ Milch.", a: ["keine"], hint: "die Milch" },
+      { type: "cloze", q: "Wir haben ___ Ei.", a: ["kein"], hint: "das Ei" },
+      { type: "cloze", q: "Mist! Wir haben ___ Eier.", a: ["keine"], hint: "复数" },
+      { type: "choice", q: "Der Kuchen ist ___ lecker.", options: ["kein", "nicht"], a: "nicht", explain: "否定形容词 → nicht" },
+      { type: "choice", q: "Ich habe ___ Hunger.", options: ["kein", "keinen", "nicht"], a: "keinen", explain: "der Hunger 是名词、宾语 → keinen" },
+      // ====== 第四格 ======
+      { type: "cloze", q: "Ich backe ___ Kuchen.（一个）", a: ["einen"], hint: "der Kuchen · 宾语" },
+      { type: "cloze", q: "Ich möchte ___ Torte backen.（一个）", a: ["eine"], hint: "die Torte" },
+      { type: "choice", q: "Ich brauche ___ Ei.", options: ["ein", "einen", "eine"], a: "ein", explain: "das Ei：中性第四格不变" },
+      { type: "choice", q: "Aber ich brauche ___.（鸡蛋，复数）", options: ["Eier", "einen Eier", "eine Eier"], a: "Eier", explain: "复数没有不定冠词" },
+      { type: "cloze", q: "Ich brauche eine ___ Zucker.（一包）", a: ["Packung"] },
+      // ====== möchten / brauchen / antworten ======
+      { type: "cloze", q: "Er ___ Pfannkuchen backen.", a: ["möchte"], hint: "möchten · er", explain: "⚠ er möchte 没有 t" },
+      { type: "cloze", q: "___ du Tee oder Kaffee?", a: ["Möchtest"], hint: "möchten · du" },
+      { type: "cloze", q: "Ihr ___ einen Kuchen backen.", a: ["möchtet"], hint: "möchten · ihr" },
+      { type: "choice", q: "Wir möchten Pfannkuchen ___.", options: ["backen", "backt", "backe"], a: "backen", explain: "möchten + 原形放句尾" },
+      { type: "order", q: "然后我想做煎饼。", a: "Dann möchte ich Pfannkuchen backen.", explain: "dann 第 1 位 → möchte 第 2 位 → 原形句尾" },
+      { type: "order", q: "我想烤一个蛋糕。", a: "Ich möchte einen Kuchen backen." },
+      { type: "cloze", q: "Wir ___ Reis.（需要）", a: ["brauchen"], hint: "brauchen · wir" },
+      { type: "cloze", q: "Du ___ Butter.（需要）", a: ["brauchst"], hint: "brauchen · du" },
+      { type: "cloze", q: "Er ___ nicht.（回答）", a: ["antwortet"], hint: "antworten · er", explain: "词干 t 结尾 → antwort + e + t" },
+      { type: "cloze", q: "Du ___ schnell.（回答）", a: ["antwortest"], hint: "antworten · du" },
+      // ====== 0 位连词 ======
+      { type: "choice", q: "Wir haben Zucker, ___ wir haben keine Eier.", options: ["aber", "oder", "denn"], a: "aber" },
+      { type: "choice", q: "Ich backe Pfannkuchen, ___ ich habe Hunger.", options: ["aber", "oder", "denn"], a: "denn", explain: "denn = 因为，0 位：后面 主语 + 动词" },
+      { type: "choice", q: "Möchtest du Tee ___ Kaffee?", options: ["aber", "oder", "denn"], a: "oder" },
+      { type: "choice", q: "Aber ___ Eier.", options: ["ich brauche", "brauche ich"], a: "ich brauche", explain: "aber 不占位置" },
+      { type: "choice", q: "Vielleicht ___ noch Eier.", options: ["wir haben", "haben wir"], a: "haben wir", explain: "vielleicht 是副词，占第 1 位" },
+      { type: "order", q: "但是我需要鸡蛋。", a: "Aber ich brauche Eier." },
+      // ====== 口语 · 价格 ======
+      { type: "choice", q: "Ich habe ___.（饿）", options: ["Hunger", "hungrig"], a: "Hunger" },
+      { type: "choice", q: "Ich bin ___.（饿）", options: ["Hunger", "hungrig"], a: "hungrig" },
+      { type: "cloze", q: "Was haben wir? – Mal ___.（看看吧）", a: ["sehen", "schauen", "gucken"] },
+      { type: "choice", q: "Die Pfannkuchen sind sehr ___!（好吃）", options: ["lecker", "leer", "laut"], a: "lecker" },
+      { type: "choice", q: "Das ___ zwei Euro vierzig.（一共）", options: ["macht", "hat", "ist"], a: "macht" },
+      { type: "choice", q: "2,40 € 怎么读？", options: ["zwei Euro vierzig", "zwei Komma vier Euro", "zweihundertvierzig Euro"], a: "zwei Euro vierzig" },
+      { type: "cloze", q: "Von nichts kommt ___.", a: ["nichts"] },
+      { type: "cloze", q: "Kein ___!（没问题）", a: ["Problem"] },
+      { type: "choice", q: "在老师面前说「糟了！」用哪个？", options: ["Mist!", "Scheiße!"], a: "Mist!", explain: "Scheiße 是脏话" },
+      // ====== Test Lektion 2 错题 ======
+      { type: "choice", q: "Hallo, Sarah. Na, wie geht's? – Danke, gut. Und ___?", options: ["dir", "Ihnen"], a: "dir", explain: "叫名字、说 Na → du 关系 → dir" },
+      { type: "choice", q: "Guten Tag, Herr Mbuta. Wie geht es ___?", options: ["dir", "Ihnen", "Ihren"], a: "Ihnen" },
+      { type: "cloze", q: "Herr Mbuta, wo ___ Sie?（住）", a: ["wohnen"], hint: "wohnen · Sie" },
+      { type: "choice", q: "___ ist Ihre Adresse?", options: ["Wie", "Wir", "Wo"], a: "Wie", explain: "Wie = 怎样；Wir = 我们" },
+      { type: "choice", q: "Frau Glöckl, wie alt sind ___ Kinder?", options: ["Ihre", "deine", "Sie"], a: "Ihre", explain: "Frau + 姓 → Sie → Ihre" },
+      { type: "choice", q: "Anna, ___ Tochter lebt in Paris, oder?", options: ["deine", "Ihre"], a: "deine", explain: "叫名字 → du → deine" },
+      { type: "cloze", q: "meine Eltern = mein Vater und meine ___", a: ["Mutter"] },
+      { type: "cloze", q: "meine Kinder = mein Sohn und meine ___", a: ["Tochter"] },
+      { type: "cloze", q: "meine Großeltern = mein ___ und meine Großmutter", a: ["Großvater"] },
+      { type: "cloze", q: "Aha. Und ___ ihr verheiratet?", a: ["seid"], hint: "sein · ihr" },
+      { type: "cloze", q: "Mascha ist verheiratet. Sie ___ eine Tochter.", a: ["hat"], hint: "haben · sie" },
+      // ====== 复习薄弱点 ======
+      { type: "choice", q: "Ich lebe mit ___ Partner zusammen.", options: ["mein", "meinem", "meinen"], a: "meinem", explain: "mit + 第三格，阳性 → meinem" },
+      { type: "cloze", q: "Nein, ich bin ___.（单身）", a: ["ledig"] },
+      { type: "cloze", q: "Er kauft eine ___ Wein.（瓶）", a: ["Flasche"] },
+      { type: "cloze", q: "Der Fisch ist sehr ___!（辣）", a: ["scharf"] },
+      { type: "choice", q: "___ Formular", options: ["der", "die", "das"], a: "das" },
+      { type: "choice", q: "___ Staatsangehörigkeit", options: ["der", "die", "das"], a: "die", explain: "-keit → die" },
+      { type: "choice", q: "___ Heimatland", options: ["der", "die", "das"], a: "das", explain: "das Land → das Heimatland" },
+      { type: "choice", q: "Du ___ die Flasche.（halten）", options: ["haltest", "hältst", "hältest"], a: "hältst" },
+      // ====== 翻译 ======
+      { type: "translate", q: "我们有糖吗？", a: "Haben wir Zucker?" },
+      { type: "translate", q: "我饿了。", a: "Ich habe Hunger." },
+      { type: "translate", q: "我们没有牛奶，但是我们有黄油。", a: "Wir haben keine Milch, aber wir haben Butter." },
+      { type: "translate", q: "我想烤一个蛋糕。", a: "Ich möchte einen Kuchen backen." },
+      { type: "translate", q: "一共 2.40 欧元。", a: "Das macht zwei Euro vierzig." },
+      { type: "translate", q: "您住在哪里？您的地址是什么？", a: "Wo wohnen Sie? Wie ist Ihre Adresse?" }
+    ]
+  }
+];

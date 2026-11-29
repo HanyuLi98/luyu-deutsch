@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>反义词闯关</title>
+<style>
+  :root {
+    --bg:#faf8f3; --card:#fff; --text:#1f2328; --muted:#6b7280; --border:#e6e1d6;
+    --accent:#2f6fdb; --accent-soft:#e8f0ff; --good:#16a34a; --good-soft:#dcfce7; --bad:#dc2626; --bad-soft:#fee2e2;
+    --warn:#d97706; --warn-soft:#fef3c7; --heat0:#ece8df;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#18181b; --card:#232327; --text:#ececec; --muted:#9a9aa2; --border:#36363c;
+      --accent:#7aa7ff; --accent-soft:#273349; --good:#4ade80; --good-soft:#163a24; --bad:#f87171; --bad-soft:#4a1d1d;
+      --warn:#fbbf24; --warn-soft:#3d3214; --heat0:#2c2c31; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+    font-family:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif; line-height:1.5; }
+  .wrap { max-width:720px; margin:0 auto; padding:0 16px 60px; }
+  header { border-bottom:1px solid var(--border); }
+  header .wrap { display:flex; align-items:center; gap:12px; padding-top:10px; padding-bottom:10px; }
+  header h1 { font-size:1.1rem; margin:0 auto 0 0; }
+  a { color:var(--accent); }
+  button { font:inherit; cursor:pointer; border:1px solid var(--border); background:var(--card); color:var(--text);
+    border-radius:10px; padding:8px 14px; }
+  button:hover { border-color:var(--accent); }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600; }
+  button.small { padding:3px 9px; font-size:.85rem; border-radius:7px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px 20px; margin-top:16px; }
+  .warnbox { background:var(--warn-soft); border:1px solid var(--warn); border-radius:12px; padding:12px 16px; margin-top:16px; font-size:.92rem; }
+  h2 { font-size:1.15rem; margin:0 0 10px; }
+  .muted { color:var(--muted); }
+  .center { text-align:center; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  label.lesson { display:flex; gap:8px; align-items:center; padding:8px 0; border-bottom:1px solid var(--border); }
+  .stage-list { padding-left:20px; margin:6px 0 0; }
+  .stage-list li { margin:3px 0; }
+  /* drill */
+  .topbar { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:14px; font-size:.85rem; color:var(--muted); }
+  .progress { height:8px; background:var(--heat0); border-radius:4px; overflow:hidden; margin-top:6px; }
+  .progress div { height:100%; background:var(--good); transition:width .25s; }
+  .rv { min-height:340px; display:flex; flex-direction:column; }
+  .stage { font-size:.78rem; color:var(--muted); display:flex; justify-content:space-between; gap:8px; }
+  .dots { letter-spacing:2px; }
+  .front { font-size:2.2rem; font-weight:600; text-align:center; margin:26px 0 4px; word-break:break-word; }
+  .front.sm { font-size:1.5rem; }
+  .sub { text-align:center; color:var(--muted); }
+  .pair { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:10px; margin:22px 0 6px; text-align:center; }
+  .pair .w { font-size:1.7rem; font-weight:600; word-break:break-word; }
+  .pair .z { color:var(--muted); font-size:.95rem; }
+  .pair .arrow { font-size:1.4rem; color:var(--muted); }
+  .opts { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:22px; }
+  .opts button { font-size:1.15rem; padding:14px 8px; text-align:center; }
+  .opts button .k { font-size:.75rem; color:var(--muted); margin-right:6px; }
+  .opts button.right { border-color:var(--good); background:var(--good-soft); }
+  .opts button.wrong { border-color:var(--bad); background:var(--bad-soft); }
+  .answer-input { width:100%; font:inherit; font-size:1.4rem; text-align:center; margin-top:18px; color:var(--text);
+    background:var(--card); border:2px solid var(--border); border-radius:10px; padding:10px; letter-spacing:1px; }
+  .answer-input:focus { outline:none; border-color:var(--accent); }
+  .slots { text-align:center; font-family:Consolas,monospace; font-size:1.3rem; letter-spacing:6px; margin-top:12px; color:var(--muted); }
+  .umlauts { display:flex; gap:6px; justify-content:center; margin-top:10px; flex-wrap:wrap; }
+  .umlauts button { padding:4px 14px; }
+  .fb { margin-top:16px; padding:12px 14px; border-radius:10px; text-align:center; }
+  .fb.ok { background:var(--good-soft); } .fb.no { background:var(--bad-soft); }
+  .fb b.big { font-size:1.4rem; }
+  .diff span.x { color:var(--bad); text-decoration:underline; }
+  .ex { text-align:center; margin:14px 0 0; }
+  .note { text-align:center; color:var(--muted); font-size:.9rem; margin-top:6px; }
+  .bigbtn { width:100%; padding:12px; margin-top:auto; }
+  .spacer { flex:1; min-height:16px; }
+  .speak { border:none; background:none; padding:2px 6px; font-size:1.05rem; vertical-align:middle; }
+  table { width:100%; border-collapse:collapse; font-size:.95rem; }
+  td, th { text-align:left; padding:7px 6px; border-bottom:1px solid var(--border); vertical-align:top; }
+  th { color:var(--muted); font-weight:500; font-size:.85rem; }
+  .bad { color:var(--bad); font-weight:600; }
+  .toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:var(--text); color:var(--bg);
+    padding:10px 16px; border-radius:10px; font-size:.9rem; z-index:20; max-width:90vw; }
+  @media (max-width:560px) {
+    .front { font-size:1.8rem; } .pair .w { font-size:1.35rem; }
+    .opts button { font-size:1rem; padding:12px 6px; }
+    .hide-sm { display:none; }
+  }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>🔁 反义词闯关</h1>
+  <a href="index.html">← 回到每日复习</a>
+</div></header>
+<main class="wrap" id="app"></main>
+
+<script src="data/lessons.js"></script>
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+const pick = a => a[Math.floor(Math.random()*a.length)];
+function toast(msg){ const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 3000); }
+
+/* ---------- 数据：从课程里取反义词配对 ---------- */
+const LESSONS = (window.LESSONS || []).slice().sort((a,b) => (a.date||"").localeCompare(b.date||""));
+LESSONS.forEach((L,i) => L.n = i + 1);
+const VOC = {};   // de → 词条（后面的课覆盖前面的）
+LESSONS.forEach(L => (L.vocab || []).forEach(v => { VOC[v.de] = { ...v, L }; }));
+const GROUPS = LESSONS.filter(L => (L.pairs || []).length);
+
+/* ---------- 本页自己的记录（只存这台浏览器，不碰复习进度） ---------- */
+const KEY = "deutsch-antonyme-v1";
+let mem = { stats:{}, sel:null, session:null };
+try { mem = { ...mem, ...(JSON.parse(localStorage.getItem(KEY)) || {}) }; } catch(e) {}
+function persist(){ try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch(e) {} }
+const stat = de => mem.stats[de] || (mem.stats[de] = { seen:0, wrong:0 });
+
+/* ---------- 朗读：只用德语声音 ---------- */
+let deVoices = [];
+function loadVoices(){
+  if (!("speechSynthesis" in window)) return;
+  const score = v => (/natural/i.test(v.name) ? 4 : 0) + (/online|google/i.test(v.name) ? 2 : 0) + (/de-DE/i.test(v.lang) ? 1 : 0);
+  deVoices = speechSynthesis.getVoices().filter(v => /^de([-_]|$)/i.test(v.lang || "")).sort((a,b) => score(b) - score(a));
+}
+if ("speechSynthesis" in window) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+function speak(text){
+  const v = deVoices[0]; if (!v) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(String(text).replace(/\s*[（(][^）)]*[）)]\s*$/, "")); u.voice = v; u.lang = v.lang; u.rate = 0.85;
+  speechSynthesis.speak(u);
+}
+const spk = t => deVoices.length ? `<button class="speak" title="德语朗读" data-say="${esc(t)}">🔊</button>` : "";
+document.addEventListener("click", e => { const b = e.target.closest("[data-say]"); if (b) { e.stopPropagation(); speak(b.dataset.say); } }, true);
+
+/* ---------- 关卡 ---------- */
+const STAGES = [
+  { id:"learn",    name:"认识" },
+  { id:"dz",       name:"选意思" },
+  { id:"zd",       name:"选拼写" },
+  { id:"opp",      name:"找反义词" },
+  { id:"spell",    name:"默写" },
+  { id:"oppSpell", name:"默写反义词" }
+];
+const MAX = STAGES.length;     // 达到 MAX 关 = 掌握
+const ACTIVE = 8;              // 同时在练的词数（4 组左右）
+
+function buildWords(lessonIds){
+  const map = new Map();      // de → { de, zh, opp:Set, v }
+  const pairs = [];
+  GROUPS.filter(L => lessonIds.includes(L.id)).forEach(L => L.pairs.forEach(([a,b]) => {
+    pairs.push([a,b]);
+    for (const [x,y] of [[a,b],[b,a]]) {
+      if (!map.has(x)) map.set(x, { de:x, v:VOC[x] || { de:x, zh:"?" }, opp:new Set() });
+      map.get(x).opp.add(y);
+    }
+  }));
+  return { map, pairs };
+}
+const zhOf = de => (W.map.get(de) || {}).v?.zh || (VOC[de] || {}).zh || "";
+
+/* 常见拼写错误：用来做“选拼写”的干扰项 */
+function misspell(w){
+  const rules = [
+    [/ä/,"a"],[/ö/,"o"],[/ü/,"u"],[/ß/,"ss"],[/ei/,"ie"],[/ie/,"ei"],[/ck/,"k"],[/tz/,"z"],
+    [/(.)\1/,"$1"],[/t$/,"d"],[/ig$/,"ich"],[/ich$/,"ig"],[/w/,"v"],[/sch/,"sh"],[/ch/,"h"],[/h(?=[^aeiouäöü]|$)/,""]
+  ];
+  const out = new Set();
+  rules.forEach(([re,rep]) => { if (re.test(w)) { const m = w.replace(re, rep); if (m !== w && !W.map.has(m)) out.add(m); } });
+  return [...out];
+}
+function similar(a, b){ // 越像分越高
+  let s = 0; if (a[0] === b[0]) s += 2; if (a.slice(-2) === b.slice(-2)) s += 1; if (Math.abs(a.length - b.length) <= 2) s += 1; return s + Math.random();
+}
+
+/* ---------- 会话 ---------- */
+let W = null, S = null;
+function newSession(lessonIds, onlyWords){
+  W = buildWords(lessonIds);
+  // 按“组”打乱，同一组的两个词一起出现
+  const order = [];
+  shuffle(W.pairs.slice()).forEach(([a,b]) => [a,b].forEach(x => { if (!order.includes(x)) order.push(x); }));
+  const words = onlyWords ? order.filter(x => onlyWords.includes(x)) : order;
+  S = { lessonIds, pending:words, queue:[], lvl:{}, wrongs:{}, total:words.length, mastered:0, answered:0, correct:0, last:null, cur:null };
+  refill();
+  next();
+}
+function refill(){
+  while (S.queue.length < ACTIVE && S.pending.length) {
+    const w = S.pending.shift(); S.lvl[w] = 0;
+    S.queue.splice(Math.min(1, S.queue.length), 0, w);
+  }
+}
+function saveSession(){ mem.session = S ? { ...S, cur:null } : null; persist(); }
+
+function makeQuestion(de){
+  const lvl = S.lvl[de], st = STAGES[lvl].id, w = W.map.get(de), v = w.v;
+  const others = [...W.map.keys()].filter(x => x !== de);
+  const q = { de, st, lvl };
+  if (st === "dz") {
+    const wrong = [...new Set(shuffle(others.filter(x => !w.opp.has(x))).map(zhOf))].filter(z => z !== v.zh).slice(0,3);
+    q.answer = v.zh; q.options = shuffle([v.zh, ...wrong]);
+  } else if (st === "zd") {
+    const fakes = shuffle(misspell(de)).slice(0, 2);
+    const near = others.sort((a,b) => similar(de,b) - similar(de,a)).slice(0, 3 - Math.min(fakes.length, 2));
+    q.answer = de; q.options = shuffle([de, ...fakes, ...near]).slice(0,4);
+    if (!q.options.includes(de)) q.options[0] = de, shuffle(q.options);
+  } else if (st === "opp") {
+    const ans = pick([...w.opp]);
+    const wrong = shuffle(others.filter(x => !w.opp.has(x))).sort((a,b) => similar(ans,b) - similar(ans,a)).slice(0,3);
+    q.answer = ans; q.options = shuffle([ans, ...wrong]);
+  } else if (st === "spell") {
+    q.answer = de; q.accept = [de]; q.hint = 0;
+  } else if (st === "oppSpell") {
+    q.target = pick([...w.opp]); q.answer = q.target; q.accept = [...w.opp]; q.hint = 0;
+  }
+  return q;
+}
+function next(){
+  refill();
+  if (!S.queue.length) { S.cur = null; mem.session = null; persist(); renderDone(); return; }
+  // 避免同一个词连着出现
+  let i = 0; if (S.queue.length > 1 && S.queue[0] === S.last) i = 1;
+  const de = S.queue.splice(i, 1)[0];
+  S.cur = makeQuestion(de); S.fb = null; S.retype = false;
+  saveSession();
+  render();
+}
+function finish(ok){
+  const de = S.cur.de; S.last = de;
+  if (S.cur.st !== "learn") { S.answered++; const t = stat(de); t.seen++; if (ok) S.correct++; else { t.wrong++; S.wrongs[de] = (S.wrongs[de] || 0) + 1; } }
+  if (ok) S.lvl[de]++; else S.lvl[de] = Math.max(1, S.lvl[de] - 1);
+  if (S.lvl[de] >= MAX) { S.mastered++; }
+  else {
+    // 答对：隔得远一点再出现；答错：很快再来
+    const pos = ok ? Math.min(S.queue.length, 2 + S.lvl[de]) : Math.min(S.queue.length, 2);
+    S.queue.splice(pos, 0, de);
+  }
+  persist();
+  next();
+}
+
+/* ---------- 答题判断 ---------- */
+const fold = s => s.trim().toLowerCase();
+const ascii = s => fold(s).replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss");
+function judge(typed, accept){
+  if (accept.some(a => fold(a) === fold(typed))) return "ok";
+  if (accept.some(a => ascii(a) === ascii(typed))) return "umlaut";
+  return "no";
+}
+function diffHtml(typed, right){ // 把写错的字母标红
+  let out = ""; for (let i = 0; i < Math.max(typed.length, right.length); i++) {
+    const c = typed[i] ?? "·"; out += c === right[i] ? esc(c) : `<span class="x">${esc(c)}</span>`;
+  } return out;
+}
+
+/* ---------- 渲染 ---------- */
+function home(){
+  if (!GROUPS.length) { $("#app").innerHTML = `<div class="card">课程里还没有反义词配对。</div>`; return; }
+  const latest = GROUPS[GROUPS.length - 1].id;
+  const sel = mem.sel && mem.sel.some(id => GROUPS.find(L => L.id === id)) ? mem.sel : [latest];
+  const weak = Object.entries(mem.stats).filter(([de,t]) => t.wrong > 0 && VOC[de]).sort((a,b) => b[1].wrong - a[1].wrong).slice(0, 12);
+  const sv = mem.session;
+  $("#app").innerHTML = `
+    ${!deVoices.length ? `<div class="warnbox">没有检测到德语朗读声音，所以 🔊 按钮被隐藏了。用 <b>Microsoft Edge</b> 打开本页就有德语声音。</div>` : ""}
+    ${sv && sv.queue && sv.queue.length ? `<div class="card"><h2>⏸ 上次的闯关还没完成</h2>
+      <p class="muted" style="margin:0 0 10px">已掌握 ${sv.mastered} / ${sv.total} 个词</p>
+      <button class="primary" id="resume">继续上次 →</button></div>` : ""}
+    <div class="card">
+      <h2>选择要练的课</h2>
+      ${GROUPS.slice().reverse().map(L => `<label class="lesson"><input type="checkbox" value="${esc(L.id)}" ${sel.includes(L.id) ? "checked" : ""}>
+        <span><b>第 ${L.n} 天</b>（${esc(L.date)}）· ${L.pairs.length} 组反义词</span></label>`).join("")}
+      <div class="row" style="margin-top:14px">
+        <button class="primary" id="go">开始闯关 →</button>
+        <button id="list">📋 先看单词表</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>怎么练</h2>
+      <p style="margin:0">每个词要连闯 <b>${MAX - 1}</b> 关才算掌握，会反复出现很多次：</p>
+      <ol class="stage-list">
+        <li><b>认识</b>：看一组反义词、中文和例句，听发音</li>
+        <li><b>选意思</b>：看德语，选中文</li>
+        <li><b>选拼写</b>：看中文，从几个很像的拼写里选出正确的</li>
+        <li><b>找反义词</b>：stark ↔ ?</li>
+        <li><b>默写</b>：看中文，自己打出德语</li>
+        <li><b>默写反义词</b>：stark ↔ ______</li>
+      </ol>
+      <p class="muted" style="margin:10px 0 0;font-size:.9rem">答错会退回上一关，并且两三题后马上再考你；默写错了要照着正确拼写再打一遍。同时只练 ${ACTIVE} 个词，掌握一个再加一个新词，不会一下子太多。</p>
+    </div>
+    ${weak.length ? `<div class="card"><h2>😵 最容易错的词</h2>
+      <table><tr><th>德语</th><th>中文</th><th>错</th></tr>${weak.map(([de,t]) => `<tr><td>${esc(de)} ${spk(de)}</td><td>${esc(VOC[de].zh)}</td><td class="bad">${t.wrong}</td></tr>`).join("")}</table>
+      <button style="margin-top:12px" id="weak">只练这些错词</button></div>` : ""}`;
+  const chosen = () => [...document.querySelectorAll("label.lesson input:checked")].map(x => x.value);
+  $("#go").onclick = () => { const ids = chosen(); if (!ids.length) { toast("至少选一课"); return; } mem.sel = ids; newSession(ids); };
+  $("#list").onclick = () => { const ids = chosen(); if (!ids.length) { toast("至少选一课"); return; } mem.sel = ids; persist(); renderList(ids); };
+  const r = $("#resume"); if (r) r.onclick = () => { S = { ...sv }; W = buildWords(S.lessonIds); next(); };
+  const wk = $("#weak"); if (wk) wk.onclick = () => newSession(GROUPS.map(L => L.id), weak.map(x => x[0]));
+}
+
+function renderList(ids){
+  const { pairs } = buildWords(ids);
+  $("#app").innerHTML = `<div class="card"><h2>📋 单词表（${pairs.length} 组）</h2>
+    <p class="muted" style="margin-top:0">先读一遍，点 🔊 跟读。准备好了就开始闯关。</p>
+    <table><tr><th>德语</th><th>中文</th><th></th><th>反义词</th><th>中文</th></tr>
+    ${pairs.map(([a,b]) => `<tr><td><b>${esc(a)}</b> ${spk(a)}</td><td class="muted">${esc((VOC[a]||{}).zh)}</td><td>↔</td>
+      <td><b>${esc(b)}</b> ${spk(b)}</td><td class="muted">${esc((VOC[b]||{}).zh)}</td></tr>`).join("")}</table>
+    <div class="row" style="margin-top:14px"><button class="primary" id="go">开始闯关 →</button><button id="back">返回</button></div></div>`;
+  $("#go").onclick = () => newSession(ids);
+  $("#back").onclick = home;
+}
+
+function header(){
+  const pct = S.total ? 100 * S.mastered / S.total : 0;
+  return `<div class="topbar"><span>已掌握 <b>${S.mastered}</b> / ${S.total}</span>
+    <span>${S.answered ? `正确率 ${Math.round(100 * S.correct / S.answered)}%` : ""}</span>
+    <button class="small" id="quit">暂停</button></div>
+    <div class="progress"><div style="width:${pct}%"></div></div>`;
+}
+function stageTag(q){
+  const dots = STAGES.slice(1).map((_,i) => i < q.lvl ? "●" : "○").join("");
+  return `<div class="stage"><span>第 ${q.lvl + 1} 关 · ${STAGES[q.lvl].name}</span><span class="dots" title="关卡进度">${q.lvl ? dots : "新词"}</span></div>`;
+}
+function wordBlock(de){ // 反馈里展示：词、中文、反义词、例句
+  const w = W.map.get(de), v = w.v;
+  return `<div class="pair"><div><div class="w">${esc(de)} ${spk(de)}</div><div class="z">${esc(v.zh)}</div></div>
+      <div class="arrow">↔</div>
+      <div>${[...w.opp].map(o => `<div class="w">${esc(o)} ${spk(o)}</div><div class="z">${esc(zhOf(o))}</div>`).join("")}</div></div>
+    ${v.example ? `<p class="ex">${esc(v.example)} ${spk(v.example)}<br><span class="muted">${esc(v.exampleZh || "")}</span></p>` : ""}
+    ${v.notes ? `<p class="note">${fmt(v.notes)}</p>` : ""}`;
+}
+
+function render(){
+  const q = S.cur, w = W.map.get(q.de), v = w.v;
+  let body = "";
+  if (q.st === "learn") {
+    body = `<div class="sub" style="margin-top:14px">新词：读出声，记住它和它的反义词</div>${wordBlock(q.de)}
+      <div class="spacer"></div><button class="primary bigbtn" id="ok">记住了（回车）</button>`;
+  } else if (q.st === "dz" || q.st === "zd" || q.st === "opp") {
+    const prompt = q.st === "dz" ? `<div class="front">${esc(q.de)} ${spk(q.de)}</div><div class="sub">是什么意思？</div>`
+      : q.st === "zd" ? `<div class="front sm">${esc(v.zh)}</div><div class="sub">哪个拼写是对的？</div>`
+      : `<div class="front">${esc(q.de)} ↔ ?</div><div class="sub">${esc(v.zh)} 的反义词是？</div>`;
+    const picked = S.fb && S.fb.picked;
+    body = `${prompt}<div class="opts">${q.options.map((o,i) => `<button data-opt="${esc(o)}" ${picked != null ? "disabled" : ""}
+        class="${picked != null && o === q.answer ? "right" : picked === o ? "wrong" : ""}"><span class="k">${i+1}</span>${esc(o)}</button>`).join("")}</div>
+      ${S.fb ? feedback() : ""}`;
+  } else { // spell / oppSpell
+    const target = q.answer;
+    const prompt = q.st === "spell" ? `<div class="front sm">${esc(v.zh)}</div><div class="sub">用德语写出来</div>`
+      : `<div class="front">${esc(q.de)} ↔ ?</div><div class="sub">写出反义词（${esc(zhOf(q.target))}）</div>`;
+    const slots = target.split("").map((c,i) => i < q.hint ? esc(c) : "_").join("");
+    const inputOpen = !S.fb || S.retype;
+    body = `${prompt}<div class="slots">${slots}</div>
+      ${inputOpen ? `<input class="answer-input" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${S.retype ? "照着正确拼写再打一遍" : "打字，回车提交"}">
+        <div class="umlauts">${["ä","ö","ü","ß"].map(u => `<button class="small" data-u="${u}">${u}</button>`).join("")}
+        ${!S.fb ? `<button class="small" id="hint">💡 提示一个字母</button>` : ""}</div>` : ""}
+      ${S.fb ? feedback() : `<div class="spacer"></div><button class="bigbtn" id="check">检查（回车）</button>`}`;
+  }
+  $("#app").innerHTML = `${header()}<div class="card rv">${stageTag(q)}${body}</div>
+    <p class="muted center hide-sm" style="font-size:.8rem">快捷键：1–4 选择 · 回车 确认/继续</p>`;
+  bind();
+  if ((q.st === "learn" || q.st === "dz") && !S.fb) speak(q.de);
+}
+function feedback(){
+  const q = S.cur, f = S.fb;
+  const head = f.ok
+    ? `<div class="fb ok">✓ 正确${f.umlaut ? `——不过要写成 <b>${esc(f.right)}</b>（用变音字母）` : ""}${f.hinted ? "（用了提示，这关下次再考一次）" : ""}</div>`
+    : `<div class="fb no">✗ ${f.typed != null ? `你写的：<span class="diff">${diffHtml(f.typed, f.right)}</span><br>` : ""}正确：<b class="big">${esc(f.right)}</b> ${spk(f.right)}</div>`;
+  const retypeMsg = S.retype ? `<p class="note">👆 在上面照着打一遍 <b>${esc(f.right)}</b> 才能继续——手打一遍记得更牢。</p>` : "";
+  return `${head}${retypeMsg}${wordBlock(q.de)}<div class="spacer"></div>
+    ${S.retype ? "" : `<button class="primary bigbtn" id="cont">继续（回车）</button>`}`;
+}
+function bind(){
+  const q = S.cur;
+  const ok = $("#ok"); if (ok) ok.onclick = () => finish(true);
+  const quit = $("#quit"); if (quit) quit.onclick = () => { saveSession(); S = null; home(); };
+  document.querySelectorAll("[data-opt]").forEach(b => b.onclick = () => {
+    if (S.fb) return;
+    const right = b.dataset.opt === q.answer;
+    S.fb = { ok:right, picked:b.dataset.opt, right:q.st === "dz" ? q.answer : q.answer };
+    if (q.st !== "dz") speak(q.answer);
+    render();
+  });
+  const cont = $("#cont"); if (cont) cont.onclick = () => finish(S.fb.ok && !S.fb.hinted);
+  const inp = $("#ans");
+  if (inp) {
+    inp.focus();
+    const submit = () => {
+      const typed = inp.value;
+      if (S.retype) { // 抄写一遍
+        if (fold(typed) === fold(S.fb.right)) { S.retype = false; render(); } else { inp.value = ""; inp.placeholder = "还不对，再看一眼上面的拼写"; inp.style.borderColor = "var(--bad)"; }
+        return;
+      }
+      if (!typed.trim()) { toast("先写一下，想不起来可以点 💡 提示"); return; }
+      const r = judge(typed, q.accept);
+      const right = r === "no" ? q.answer : q.accept.find(a => ascii(a) === ascii(typed)) || q.answer;
+      S.fb = { ok:r !== "no", umlaut:r === "umlaut", typed: r === "no" ? typed.trim() : null, right, hinted:q.hint > 0 };
+      if (r === "no") S.retype = true;
+      speak(right);
+      render();
+    };
+    inp.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); submit(); } };
+    const ck = $("#check"); if (ck) ck.onclick = submit;
+    document.querySelectorAll("[data-u]").forEach(b => b.onclick = () => {
+      const p = inp.selectionStart ?? inp.value.length; inp.value = inp.value.slice(0,p) + b.dataset.u + inp.value.slice(inp.selectionEnd ?? p);
+      inp.focus(); inp.setSelectionRange(p+1, p+1); });
+    const h = $("#hint"); if (h) h.onclick = () => { if (q.hint < q.answer.length - 1) q.hint++; const keep = inp.value; render(); const ni = $("#ans"); if (ni) ni.value = keep; };
+  }
+}
+function renderDone(){
+  const ws = Object.entries(S.wrongs).sort((a,b) => b[1] - a[1]);
+  $("#app").innerHTML = `<div class="card center"><h2>🎉 全部闯关完成！</h2>
+    <p>掌握 <b>${S.total}</b> 个词，共答 ${S.answered} 题，正确率 ${S.answered ? Math.round(100 * S.correct / S.answered) : 100}%。</p>
+    ${ws.length ? `<h3>这次错过的词</h3><table style="text-align:left"><tr><th>德语</th><th>中文</th><th>错</th></tr>
+      ${ws.map(([de,n]) => `<tr><td>${esc(de)} ${spk(de)}</td><td>${esc(zhOf(de))}</td><td class="bad">${n}</td></tr>`).join("")}</table>` : "<p>一次都没错，太棒了！</p>"}
+    <div class="row" style="justify-content:center;margin-top:16px">
+      ${ws.length ? `<button class="primary" id="again">只练错过的 ${ws.length} 个</button>` : ""}
+      <button id="all">全部再来一轮</button><button id="home">返回</button>
+    </div>
+    <p class="muted" style="font-size:.85rem">记得每天打开 <a href="index.html">每日复习</a>，这些词会按记忆曲线自动安排复习。</p></div>`;
+  const ids = S.lessonIds, wsw = ws.map(x => x[0]);
+  const a = $("#again"); if (a) a.onclick = () => newSession(ids, wsw);
+  $("#all").onclick = () => newSession(ids);
+  $("#home").onclick = home;
+}
+document.addEventListener("keydown", e => {
+  if (!S || !S.cur || e.target.tagName === "INPUT") return;
+  if (/^[1-4]$/.test(e.key) && !S.fb) { const b = document.querySelectorAll("[data-opt]")[+e.key - 1]; if (b) b.click(); }
+  else if (e.key === "Enter") { const b = $("#ok") || $("#cont"); if (b) { e.preventDefault(); b.click(); } }
+});
+home();
+</script>
+</body>
+</html>

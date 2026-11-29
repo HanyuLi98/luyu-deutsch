@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>德语课文朗读</title>
+<style>
+  :root {
+    --bg: #faf8f3; --card: #ffffff; --text: #222; --muted: #777;
+    --accent: #2f6fdb; --seg: #c2410c; --hl: #ffe58a; --word-hover: #e8f0ff; --border: #e5e1d8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#1b1b1d; --card:#252528; --text:#eee; --muted:#999;
+      --accent:#7aa7ff; --seg:#fb923c; --hl:#6b5a12; --word-hover:#2f3a52; --border:#3a3a3e; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+    font-family: "Segoe UI", "Microsoft YaHei", sans-serif; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 16px; }
+  header { position: sticky; top: 0; background: var(--bg); padding: 10px 0; z-index: 5;
+    border-bottom: 1px solid var(--border); }
+  h1 { font-size: 1.5rem; margin: 6px 0 10px; }
+  h2 { font-size: 1.15rem; margin: 0; display:inline; }
+  .controls { display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; font-size:.9rem; }
+  .controls label { display:flex; align-items:center; gap:6px; }
+  select, button { font: inherit; }
+  button { cursor:pointer; border:1px solid var(--border); background:var(--card); color:var(--text);
+    border-radius:8px; padding:5px 12px; }
+  button:hover { border-color: var(--accent); }
+  .hint { color:var(--muted); font-size:.85rem; margin-top:6px; }
+  .text { background:var(--card); border:1px solid var(--border); border-radius:12px;
+    padding: 20px 22px; margin-top:16px; font-size: 1.3rem; line-height: 2.1; }
+  .text.notes-on { line-height: 1.4; }
+  .para { margin: 0 0 18px; }
+  .para:last-child { margin-bottom: 0; }
+  .sent { border-radius:6px; }
+  .sent.reading { background: color-mix(in srgb, var(--hl) 45%, transparent); }
+  .play { display:inline-flex; align-items:center; justify-content:center; width:1.4em; height:1.4em;
+    font-size:.7em; border-radius:50%; border:none; padding:0; margin-right:4px;
+    background: var(--accent); color:#fff; vertical-align: middle; }
+  .w { cursor:pointer; border-radius:4px; padding:0 2px; display:inline-flex; flex-direction:column;
+    align-items:center; vertical-align: top; }
+  .w:hover { background: var(--word-hover); }
+  .w.active { background: var(--hl); }
+  .seg { color: var(--seg); font-weight: 600; }
+  .note { display:none; font-size: .5em; line-height: 1.35; color: var(--muted); max-width: 8.5em;
+    text-align:center; margin: 1px 0 10px; }
+  .note span { display:inline-block; white-space:nowrap; margin: 0 2px; }
+  .notes-on .note { display:block; }
+  .text:not(.notes-on) .seg { color: inherit; font-weight: inherit; }
+  .title-line { font-weight: 700; }
+  #panel { margin-top:16px; background:var(--card); border:1px solid var(--border); border-radius:12px;
+    padding: 14px 18px; min-height: 70px; }
+  #panel .big { font-size: 1.6rem; font-weight: 500; }
+  ul.rules { margin: 6px 0 0; padding-left: 20px; line-height:1.7; }
+  code { background: var(--word-hover); padding: 0 5px; border-radius:4px; font-weight:600; font-family: inherit; }
+  details { margin-top: 16px; background:var(--card); border:1px solid var(--border); border-radius:12px; padding: 12px 18px; }
+  summary { cursor:pointer; }
+  table { border-collapse: collapse; width:100%; margin-top:10px; font-size:.95rem; }
+  td, th { border-bottom:1px solid var(--border); padding:6px 8px; text-align:left; vertical-align:top; }
+  td.word { white-space: nowrap; font-size: 1.15rem; }
+  td ul.rules { margin: 0; padding-left: 16px; line-height: 1.6; }
+  .ex { color: var(--accent); cursor:pointer; text-decoration: underline dotted; margin-right:10px; display:inline-block; }
+  .none { color: var(--muted); }
+  .tabs { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+  .tabs button { font-size:.9rem; }
+  .tabs button.on { background: var(--accent); border-color: var(--accent); color:#fff; font-weight:600; }
+  .tabs small { opacity:.75; margin-left:4px; }
+  @media (max-width: 600px) { .text { padding: 14px; font-size: 1.15rem; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 id="title">德语课文朗读</h1>
+    <div class="tabs" id="tabs"></div>
+    <div class="controls">
+      <label>声音 <select id="voice"></select></label>
+      <label>语速 <input id="rate" type="range" min="0.4" max="1.2" step="0.05" value="0.85"><span id="rateVal">0.85</span></label>
+      <button id="readAll">▶ 朗读全文</button>
+      <button id="stop">■ 停止</button>
+      <label><input type="checkbox" id="notesToggle" checked> 显示发音注释</label>
+    </div>
+    <div class="hint">点单词 = 读单词 · 点句首 ▶ 或 Shift+点单词 = 读整句 · <span class="seg">橙色字母</span> = 有特殊读法的拼写</div>
+  </header>
+
+  <div id="panel"><span class="none">点击任意单词，这里会显示它的完整发音规律。</span></div>
+  <div class="text notes-on" id="text"></div>
+
+  <details open>
+    <summary><h2>全文单词发音表</h2></summary>
+    <table id="wordTable"></table>
+  </details>
+
+  <details>
+    <summary><h2>发音规律索引（每条规律在课文中出现的单词）</h2></summary>
+    <table id="ruleTable"></table>
+  </details>
+  <p class="hint">注：中文谐音只是近似，帮助入门；以音频为准。</p>
+</div>
+
+<script>
+// 课文列表：新课文追加到末尾。网址后加 #id 可直接打开某一篇（不加则打开最新一篇）。
+const TEXTS = [
+{ id: "normal", date: "", paras: [
+  "Ein ganz normaler Tag",
+  "Heute ist Dienstag, und ich stehe um halb sieben auf. Draußen ist es noch ruhig, aber auf der Straße fahren schon die ersten Autos. Ich öffne das Fenster, atme die frische Luft ein und gehe dann ins Bad.",
+  "Nach dem Duschen mache ich mir einen Kaffee und ein kleines Frühstück. Meistens esse ich Brot mit Käse oder Joghurt mit Obst. Während ich frühstücke, höre ich im Radio die Nachrichten. Das Wetter soll heute unterschiedlich sein: Am Morgen ist es kühl, am Nachmittag wird es wärmer.",
+  "Um acht Uhr verlasse ich die Wohnung und fahre mit der Straßenbahn zur Arbeit. In der Bahn sitzen viele Menschen, einige lesen, andere schauen auf ihr Handy. Ich treffe meine Freundin Laura, die in der Nähe arbeitet. Wir sprechen kurz über den Tag und lachen zusammen.",
+  "Laura erzählt mir, dass sie heute viel zu tun hat. Sie arbeitet in einem Büro und beginnt schon um halb acht. In der Mittagspause gehen wir oft zusammen essen.",
+  "In der Mittagspause gehen Laura und ich in ein kleines Lokal. Laura bestellt eine Suppe, ich nehme einen Salat mit Brot. Wir reden über die Arbeit, über das Wetter und über unsere Pläne für das Wochenende.",
+  "Nach der Arbeit kaufe ich noch im Supermarkt ein und gehe dann nach Hause. Am Abend schreibe ich Laura eine Nachricht, lese ein Buch oder sehe einen Film. Gegen elf Uhr gehe ich schlafen, denn am nächsten Tag muss ich wieder früh aufstehen.",
+  "Am Ende des Tages denke ich kurz darüber nach, was gut war und was nicht. Ich lege meine Kleidung für den nächsten Morgen bereit, stelle den Wecker und mache das Licht aus. Dann ist es ruhig, und ich schlafe langsam ein."
+] },
+{ id: "freunde", date: "2026-11-18", paras: [
+  "Ein schöner Tag mit Freunden",
+  "Heute ist Samstag. Das Wetter ist schön. Die Sonne scheint und der Himmel ist blau. Es ist warm, aber nicht zu heiß. Lisa freut sich auf den Tag.",
+  "Sie steht um sieben Uhr auf. Zuerst geht sie ins Bad und duscht. Danach putzt sie ihre Zähne und kämmt ihre Haare. Sie zieht eine blaue Hose, einen weißen Pullover und schwarze Schuhe an.",
+  "In der Küche macht Lisa Frühstück. Sie isst ein Ei, ein Stück Käse und ein frisches Brötchen. Dazu trinkt sie eine Tasse Tee. Auf dem Tisch stehen auch eine Flasche Wasser und eine kleine Schüssel mit Obst.",
+  "Um zehn Uhr trifft sie ihre Freundin Anna. Die beiden gehen zusammen in die Stadt. Auf dem Weg sehen sie einen kleinen Hund. Der Hund spielt mit einem roten Ball. Er springt und läuft schnell über die Wiese. Die Mädchen bleiben stehen und lachen.",
+  "In der Stadt kaufen sie Äpfel, Milch, Brot und ein paar Blumen. Danach gehen sie in ein kleines Café. Sie bestellen zwei Stück Kuchen und einen Kaffee. Anna nimmt einen Apfelsaft. Sie sitzen am Fenster und sprechen über ihre Familie, ihre Arbeit und den nächsten Urlaub.",
+  "Am Nachmittag besuchen sie einen Freund. Er heißt Paul und wohnt in einem schönen Haus. Im Garten stehen viele Blumen und kleine Bäume. Paul hat auch einen Hund. Der Hund heißt Max und ist sehr freundlich. Die Freunde sitzen zusammen im Garten, sprechen, lachen und hören Musik. Später spielen sie Karten. Anna gewinnt das Spiel, aber Lisa ist nicht traurig. Sie hat viel Spaß.",
+  "Um sechs Uhr gehen die Mädchen nach Hause. Lisa ist müde, aber glücklich. Zu Hause macht sie sich ein warmes Abendessen. Sie isst Kartoffeln mit Gemüse und trinkt ein Glas Wasser.",
+  "Am Abend liest sie noch ein Buch und hört leise Musik. Um zehn Uhr geht sie ins Bett. Sie schließt die Augen und denkt: Das war ein wirklich schöner Tag!"
+] }
+];
+
+/* ---------- 发音规律 ---------- */
+// t: 单词下方的简短注释（{x} = 实际拼写），d: 详细解释
+const R = {
+  ei:  { t:'ei=爱',      d:'ei 读 [aɪ]，像“爱”（不读“诶依”）' },
+  ie:  { t:'ie=长衣',    d:'ie 读长音 [iː]，像拖长的“衣”' },
+  eu:  { t:'{x}=奥伊',   d:'eu / äu 读 [ɔʏ]，像“奥伊”' },
+  au:  { t:'au=奥',      d:'au 读 [aʊ]，像“奥”（嘴从 a 滑到 u）' },
+  ae:  { t:'ä=诶',       d:'ä 读 [ɛ]（短）或 [ɛː]（长），像“诶”，嘴比 e 张得大' },
+  oe:  { t:'ö=圆唇e',    d:'ö 读 [œ]/[øː]：舌头摆 e 的位置，嘴唇撮圆成 o' },
+  ue:  { t:'ü=鱼',       d:'ü 读 [ʏ]/[yː]，像汉语“鱼”的韵母' },
+  tsch:{ t:'tsch=吃',    d:'tsch 读 [tʃ]，像“吃”' },
+  sch: { t:'sch=师',     d:'sch 读 [ʃ]，像“师”的声母，嘴唇撅圆' },
+  chx: { t:'ch=喝(喉)',  d:'a / o / u / au 后面的 ch 读 [x]：舌根摩擦，像用力的“喝”' },
+  chc: { t:'ch=希',      d:'e / i / ä / ö / ü / ei / eu 或辅音后面的 ch 读 [ç]：舌面摩擦，像“希”的声母' },
+  ig:  { t:'-ig=依希',   d:'词尾 -ig 读 [ɪç]，g 读成“希”' },
+  st:  { t:'st=师特',    d:'词首（或复合词某部分开头）的 st 读 [ʃt]，像“师特”' },
+  sp:  { t:'sp=师普',    d:'词首（或复合词某部分开头）的 sp 读 [ʃp]，像“师普”' },
+  ng:  { t:'ng=昂尾',    d:'ng 读 [ŋ]，像“昂”的韵尾，g 不单独发音' },
+  nk:  { t:'nk=ŋk',      d:'nk 里的 n 读 [ŋ]（“昂”尾），再接 k' },
+  sz:  { t:'ß=s',        d:'ß 读清音 [s]，前面的元音一般是长音' },
+  ss:  { t:'ss=s',       d:'ss 读清音 [s]，前面的元音短' },
+  ck:  { t:'ck=k',       d:'ck 读 [k]，前面的元音短' },
+  dbl: { t:'{x}:元音短', d:'双写辅音只读一个音，表示前面的元音短促' },
+  h:   { t:'h不发音',    d:'元音后面的 h 不发音，只表示前面的元音要拉长' },
+  z:   { t:'{x}=次',     d:'z / tz 读 [ts]，像“次”的声母' },
+  w:   { t:'w=v',        d:'w 读 [v]：上齿轻咬下唇，声带振动（不是英语的 w）' },
+  v:   { t:'v=f',        d:'德语本族词里的 v 读 [f]' },
+  j:   { t:'j=耶',       d:'j 读 [j]，像“耶”的声母（不是英语的 dʒ）' },
+  s_z: { t:'s=z(浊)',    d:'元音前的 s 读浊音 [z]，声带振动，像蜜蜂的“嗞”' },
+  bp:  { t:'b→p',        d:'词尾或音节末尾的 b 清化，读成 [p]' },
+  dt:  { t:'d→t',        d:'词尾或音节末尾的 d 清化，读成 [t]' },
+  gk:  { t:'g→k',        d:'词尾或音节末尾的 g 清化，读成 [k]' },
+  rc:  { t:'r=小舌音',   d:'词首、辅音后或两个元音之间的 r 读小舌音 [ʁ]：喉咙后部轻轻摩擦（像轻声漱口），不卷舌' },
+  rv:  { t:'r≈轻啊',     d:'元音后面、且后接辅音或在词尾的 r 元音化成 [ɐ]，像很轻的“啊”' },
+  er:  { t:'-er=啊',     d:'词尾 -er 读 [ɐ]，像轻轻的“啊”，不读“额尔”' },
+  e:   { t:'-e=呃',      d:'词尾 -e 读轻短的 [ə]（像“呃”），要读出来，不能省略' },
+  en:  { t:'-en=恩',     d:'词尾 -en 读 [ən]，e 很弱，口语里几乎只剩 [n]' },
+  pre: { t:'前缀e弱读',  d:'不重读的前缀 be- / ver- 里的 e 弱读成 [ə]，重音落在后面的词根上' },
+  y:   { t:'y=i',        d:'英语外来词（Handy），y 读 [i]' },
+  chs: { t:'chs=ks',     d:'chs 读 [ks]，像“克斯”（sechs, wachsen）' },
+  ie2: { t:'ie=伊-呃',   d:'外来词 Familie 的词尾 -ie 分开读 [iə]：Fa-mi-li-e，不读长音“衣”' },
+  vw:  { t:'v=v',        d:'外来词（Pullover）里的 v 读 [v]，和德语 w 一样，不读 f' },
+  acc: { t:'é=长诶',     d:'法语外来词（Café）：é 读长音 [eː]，重音在最后：Ca-FÉ' },
+};
+const FOREIGN_V = new Set(['pullover']);
+
+// 复合词 / 词干分界（用于判断“词首 st”“词尾清化”等）
+const BOUND = {
+  'frühstück':[4], 'frühstücke':[4], 'aufstehen':[3], 'straßenbahn':[7], 'nachmittag':[4],
+  'nachrichten':[4], 'nachricht':[4], 'wochenende':[6], 'mittagspause':[7], 'supermarkt':[5],
+  'unterschiedlich':[5,11],
+  'samstag':[4], 'abendessen':[5], 'apfelsaft':[5], 'mädchen':[3], 'freundlich':[6]
+};
+const VOW = 'aeiouäöüy';
+const isV = c => !!c && VOW.includes(c);
+
+function analyze(word) {
+  const w = word.toLowerCase(), n = w.length;
+  const b = (BOUND[w] || []).slice();
+  let prefix = -1;
+  if (/^ver/.test(w)) { prefix = 1; b.push(3); }
+  else if (n > 4 && /^be[^aeiouäöüh]/.test(w)) { prefix = 1; b.push(2); }
+  const isStart = i => i === 0 || b.includes(i);
+  const isEnd = i => i === n || b.includes(i);
+  const out = [];
+  const add = (i, len, k) => out.push({ i, len, k, x: word.substr(i, len) });
+  let i = 0;
+  while (i < n) {
+    const s = w.slice(i), c = w[i], p = w[i - 1], nx = w[i + 1];
+    const at = t => s.startsWith(t);
+    const take = (len, k) => { add(i, len, k); i += len; };
+    if (at('tsch')) { take(4, 'tsch'); continue; }
+    if (at('sch'))  { take(3, 'sch'); continue; }
+    if (at('chs') && w[i + 3] !== 't') { take(3, 'chs'); continue; }
+    if (at('ch')) {
+      const after = (p === 'u' && 'eä'.includes(w[i - 2] || '_')) ? 'chc'
+                  : ('aou'.includes(p || '_') ? 'chx' : 'chc');
+      take(2, after); continue;
+    }
+    if (at('ig') && isEnd(i + 2) && i > 0) { take(2, 'ig'); continue; }
+    if ((at('st') || at('sp')) && isStart(i)) { take(2, at('st') ? 'st' : 'sp'); continue; }
+    if (at('ei')) { take(2, 'ei'); continue; }
+    if (at('ie')) { take(2, (w === 'familie' && i === 5) ? 'ie2' : 'ie'); continue; }
+    if (at('eu') || at('äu')) { take(2, 'eu'); continue; }
+    if (at('au')) { take(2, 'au'); continue; }
+    if (at('ck')) { take(2, 'ck'); continue; }
+    if (at('ng')) { take(2, 'ng'); continue; }
+    if (at('nk')) { take(2, 'nk'); continue; }
+    if (at('ss')) { take(2, 'ss'); continue; }
+    if (at('tz')) { take(2, 'z'); continue; }
+    if (c === nx && !isV(c)) { take(2, 'dbl'); continue; }
+    if (at('er') && isEnd(i + 2) && i >= 2 && i !== prefix) { take(2, 'er'); continue; }
+    if (at('en') && isEnd(i + 2) && i >= 2 && !isStart(i)) { take(2, 'en'); continue; }
+    let k = null;
+    switch (c) {
+      case 'ß': k = 'sz'; break;
+      case 'ä': k = 'ae'; break;
+      case 'ö': k = 'oe'; break;
+      case 'ü': k = 'ue'; break;
+      case 'z': k = 'z'; break;
+      case 'w': k = 'w'; break;
+      case 'v': k = FOREIGN_V.has(w) ? 'vw' : 'v'; break;
+      case 'é': k = 'acc'; break;
+      case 'j': k = 'j'; break;
+      case 'y': k = 'y'; break;
+      case 'h': if (i > 0 && isV(p)) k = 'h'; break;
+      case 's': if (isV(nx) && (isStart(i) || isV(p) || 'lnrmg'.includes(p))) k = 's_z'; break;
+      case 'b': case 'd': case 'g':
+        if (isEnd(i + 1) || nx === 's' || nx === 't') k = { b:'bp', d:'dt', g:'gk' }[c];
+        break;
+      case 'r': {
+        const pv = isV(p) || (p === 'h' && isV(w[i - 2]));
+        k = (pv && !isV(nx)) ? 'rv' : 'rc'; break;
+      }
+      case 'e':
+        if (i === prefix) k = 'pre';
+        else if (isEnd(i + 1) && i >= 2 && p !== 'e') k = 'e';
+        break;
+    }
+    if (k) add(i, 1, k);
+    i++;
+  }
+  return out;
+}
+
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const label = h => esc(R[h.k].t.replace('{x}', h.x));
+
+function coloredWord(word, hits) {
+  let html = '', i = 0;
+  for (const h of hits) {
+    html += esc(word.slice(i, h.i)) + `<span class="seg">${esc(h.x)}</span>`;
+    i = h.i + h.len;
+  }
+  return html + esc(word.slice(i));
+}
+function rulesList(hits) {
+  if (!hits.length) return '<span class="none">没有特殊拼读，按字母常规读。</span>';
+  return '<ul class="rules">' + hits.map(h => `<li><code>${esc(h.x)}</code> ${esc(R[h.k].d)}</li>`).join('') + '</ul>';
+}
+
+/* ---------- 语音 ---------- */
+const voiceSel = document.getElementById('voice');
+const rate = document.getElementById('rate');
+const rateVal = document.getElementById('rateVal');
+const panel = document.getElementById('panel');
+let voices = [];
+
+function score(v) { const n = v.name.toLowerCase(); return (n.includes('natural') ? 4 : 0) + (n.includes('online') ? 2 : 0) + (n.includes('google') ? 1 : 0) + (v.lang === 'de-DE' ? 1 : 0); }
+function loadVoices() {
+  voices = speechSynthesis.getVoices().filter(v => v.lang && v.lang.toLowerCase().startsWith('de'));
+  voices.sort((a, b) => score(b) - score(a));
+  voiceSel.innerHTML = '<option value="online">在线德语（Google，需联网）</option>';
+  voices.forEach((v, i) => {
+    const o = document.createElement('option');
+    o.value = i; o.textContent = `本机：${v.name} (${v.lang})`;
+    voiceSel.appendChild(o);
+  });
+  try { const saved = localStorage.getItem('deVoice'); const idx = voices.findIndex(v => v.name === saved); if (idx >= 0) voiceSel.value = idx; } catch (e) {}
+}
+speechSynthesis.onvoiceschanged = loadVoices;
+loadVoices();
+voiceSel.onchange = () => { try { localStorage.setItem('deVoice', voiceSel.value === 'online' ? 'online' : voices[voiceSel.value].name); } catch (e) {} };
+rate.oninput = () => rateVal.textContent = rate.value;
+
+let audio = null;
+function speak(text, { onend, onboundary, rateMul = 1 } = {}) {
+  const r = parseFloat(rate.value) * rateMul;
+  if (voiceSel.value === 'online' || !voices.length) {
+    const url = 'https://translate.google.com/translate_tts?ie=UTF-8&tl=de&client=tw-ob&ttsspeed=' +
+      (r < 0.6 ? '0.3' : '1') + '&q=' + encodeURIComponent(text);
+    audio = new Audio(url);
+    audio.playbackRate = r < 0.6 ? Math.max(0.5, r / 0.6) : r;
+    audio.preservesPitch = true;
+    audio.onended = () => { audio = null; onend && onend(); };
+    audio.onerror = () => { panel.innerHTML = '<b>在线语音加载失败</b>：请检查网络（需能访问 translate.google.com），或在 Windows 设置里安装德语语音后选择“本机”语音。'; onend && onend(); };
+    audio.play().catch(() => {});
+    return;
+  }
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'de-DE';
+  u.voice = voices[voiceSel.value];
+  u.rate = r;
+  if (onend) u.onend = onend;
+  if (onboundary) u.onboundary = onboundary;
+  speechSynthesis.speak(u);
+}
+let queue = [];
+function stopAll() {
+  queue = [];
+  speechSynthesis.cancel();
+  if (audio) { audio.onended = null; audio.pause(); audio = null; }
+  document.querySelectorAll('.reading').forEach(e => e.classList.remove('reading'));
+  document.querySelectorAll('.w.active').forEach(e => e.classList.remove('active'));
+}
+
+/* ---------- 正文 ---------- */
+const textEl = document.getElementById('text');
+let allSentences = [];
+let vocab = new Map(); // lower -> {word, hits}
+const WORD_RE = /[A-Za-zÄÖÜäöüßé]+|[^A-Za-zÄÖÜäöüßé]+/g;
+
+function build(T) {
+stopAll();
+allSentences = []; vocab = new Map(); textEl.innerHTML = '';
+document.getElementById('title').textContent = T.paras[0];
+document.title = T.paras[0] + ' · 德语朗读';
+document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.id === T.id));
+T.paras.forEach((para, pi) => {
+  const p = document.createElement('p');
+  p.className = 'para' + (pi === 0 ? ' title-line' : '');
+  const sentences = pi === 0 ? [para] : para.match(/[^.!?]+[.!?]+/g);
+  sentences.forEach(s => {
+    s = s.trim();
+    const span = document.createElement('span');
+    span.className = 'sent';
+    span.dataset.text = s;
+    const btn = document.createElement('button');
+    btn.className = 'play'; btn.textContent = '▶'; btn.title = '读整句';
+    btn.onclick = () => { stopAll(); readSentence(span); };
+    span.appendChild(btn);
+    const re = new RegExp(WORD_RE.source, 'g');
+    let m;
+    while ((m = re.exec(s))) {
+      const tok = m[0];
+      if (/[A-Za-zÄÖÜäöüßé]/.test(tok[0])) {
+        const hits = analyze(tok);
+        const key = tok.toLowerCase();
+        if (!vocab.has(key)) vocab.set(key, { word: tok, hits });
+        const w = document.createElement('span');
+        w.className = 'w'; w.dataset.start = m.index; w.dataset.word = tok;
+        const tags = [...new Set(hits.map(label))];
+        w.innerHTML = `<span>${coloredWord(tok, hits)}</span>` +
+          `<span class="note">${tags.map(t => `<span>${t}</span>`).join(' ')}</span>`;
+        w.onclick = e => { stopAll(); if (e.shiftKey) readSentence(span); else readWord(w, hits); };
+        span.appendChild(w);
+      } else span.appendChild(document.createTextNode(tok));
+    }
+    p.appendChild(span);
+    p.appendChild(document.createTextNode(' '));
+    allSentences.push(span);
+  });
+  textEl.appendChild(p);
+});
+buildTables();
+panel.innerHTML = '<span class="none">点击任意单词，这里会显示它的完整发音规律。</span>';
+}
+
+document.getElementById('notesToggle').onchange = e => textEl.classList.toggle('notes-on', e.target.checked);
+
+function readWord(w, hits) {
+  w.classList.add('active');
+  const word = w.dataset.word;
+  speak(word, { rateMul: 0.85, onend: () => w.classList.remove('active') });
+  showPanel(word, hits);
+}
+function showPanel(word, hits) {
+  panel.innerHTML = `<div class="big">${coloredWord(word, hits)} <button class="play" id="pw">▶</button> <button id="pslow" style="font-size:.8rem">慢速</button></div>` + rulesList(hits);
+  document.getElementById('pw').onclick = () => { stopAll(); speak(word, { rateMul: 0.85 }); };
+  document.getElementById('pslow').onclick = () => { stopAll(); speak(word, { rateMul: 0.5 }); };
+}
+
+function readSentence(span, onend) {
+  span.classList.add('reading');
+  const words = [...span.querySelectorAll('.w')];
+  speak(span.dataset.text, {
+    onboundary: e => {
+      if (e.name && e.name !== 'word') return;
+      words.forEach(x => x.classList.remove('active'));
+      let cur = null;
+      for (const x of words) if (+x.dataset.start <= e.charIndex) cur = x;
+      if (cur) cur.classList.add('active');
+    },
+    onend: () => { span.classList.remove('reading'); words.forEach(x => x.classList.remove('active')); onend && onend(); }
+  });
+}
+
+document.getElementById('readAll').onclick = () => {
+  stopAll();
+  queue = allSentences.slice();
+  const next = () => {
+    const s = queue.shift();
+    if (s) { s.scrollIntoView({ block: 'center', behavior: 'smooth' }); readSentence(s, next); }
+  };
+  next();
+};
+document.getElementById('stop').onclick = stopAll;
+
+/* ---------- 单词表 & 规律索引 ---------- */
+function buildTables() {
+const wordTable = document.getElementById('wordTable');
+wordTable.innerHTML = '<tr><th>单词</th><th>发音规律</th></tr>' + [...vocab.values()].map(v =>
+  `<tr><td class="word"><span class="ex" data-say="${esc(v.word)}">${coloredWord(v.word, v.hits)}</span></td><td>${rulesList(v.hits)}</td></tr>`
+).join('');
+
+const byRule = {};
+for (const v of vocab.values()) for (const h of v.hits) {
+  (byRule[h.k] = byRule[h.k] || new Set()).add(v.word);
+}
+const ruleTable = document.getElementById('ruleTable');
+ruleTable.innerHTML = '<tr><th>拼写</th><th>读法</th><th>课文中的单词（点击听）</th></tr>' +
+  Object.keys(R).filter(k => byRule[k]).map(k =>
+    `<tr><td><code>${esc(R[k].t.replace('{x}', k === 'eu' ? 'eu' : k === 'z' ? 'z' : '双辅音'))}</code></td><td>${esc(R[k].d)}</td>` +
+    `<td>${[...byRule[k]].map(x => `<span class="ex" data-say="${esc(x)}">${esc(x)}</span>`).join('')}</td></tr>`
+  ).join('');
+}
+
+/* ---------- 课文切换 ---------- */
+const tabsEl = document.getElementById('tabs');
+tabsEl.innerHTML = TEXTS.map(T => `<button data-id="${T.id}">${esc(T.paras[0])}<small>${T.date.slice(5)}</small></button>`).join('');
+tabsEl.onclick = e => { const b = e.target.closest('button'); if (b) location.hash = b.dataset.id; };
+function fromHash() { const id = decodeURIComponent(location.hash.slice(1)); build(TEXTS.find(T => T.id === id) || TEXTS[TEXTS.length - 1]); window.scrollTo(0, 0); }
+window.addEventListener('hashchange', fromHash);
+fromHash();
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-say]');
+  if (t) {
+    stopAll();
+    const word = t.dataset.say;
+    speak(word, { rateMul: 0.85 });
+    showPanel(word, analyze(word));
+  }
+});
+</script>
+</body>
+</html>

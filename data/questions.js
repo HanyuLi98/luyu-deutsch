@@ -1,0 +1,638 @@
+// 我的问题：你问过的问题 + 解答 + 练习。由 Claude 追加到数组末尾，网页会自动排进每天的复习。
+// id 永不修改（是进度记录的键）。inbox: 对应网页“问题”页里记下的问题 id（可选）。
+// examples 里的 de 只能是德语（会被朗读），中文解释写在 zh。
+window.QUESTIONS = [
+  {
+    id: "2026-11-18-genus",
+    date: "2026-11-18",
+    q: "德语的阳性、阴性、中性是什么意思？",
+    answer: "这是**语法性别**（das Genus）。每个德语名词都有一个固定的性别，它决定用哪个冠词：\n" +
+      "**阳性 Maskulinum → der**：der Name, der Partner\n" +
+      "**阴性 Femininum → die**：die Sprache, die Partnerin\n" +
+      "**中性 Neutrum → das**：das Kind（孩子）, das Buch（书）\n" +
+      "**复数**不分性别，一律 **die**：die Sprachen, die Namen\n\n" +
+      "⚠ 语法性别 ≠ 自然性别：**das** Mädchen（女孩）是中性。大多数词没道理可讲，所以**背名词一定连冠词一起背**（网页里阳性蓝、阴性红、中性绿）。\n\n" +
+      "有规律可循的词尾：\n" +
+      "**die**：-in, -ung, -heit, -keit, -ion，以及大多数 -e 结尾的词（例外：der Name）\n" +
+      "**das**：-chen, -lein（表示“小”）\n" +
+      "**der**：男性的人、星期几、月份、季节",
+    examples: [
+      { de: "der Name, die Sprache, das Kind", zh: "阳性 / 阴性 / 中性" },
+      { de: "Der Kaffee ist kalt.", zh: "咖啡凉了。（Kaffee 是阳性）" },
+      { de: "Die Partnerin heißt Lea.", zh: "（女）伴侣叫 Lea。（-in 结尾 → die）" },
+      { de: "Das Mädchen ist klug.", zh: "这个女孩很聪明。（-chen 结尾 → das）" }
+    ],
+    exercises: [
+      { type: "choice", q: "___ Partnerin", options: ["der", "die", "das"], a: "die", explain: "-in 结尾 → 阴性 die" },
+      { type: "choice", q: "die Sprache 是哪个性？", options: ["阳性", "阴性", "中性"], a: "阴性" },
+      { type: "choice", q: "der Name 是哪个性？", options: ["阳性", "阴性", "中性"], a: "阳性", explain: "虽然以 -e 结尾，但 Name 是阳性（例外）" },
+      { type: "choice", q: "das Mädchen（女孩）是哪个性？", options: ["阳性", "阴性", "中性"], a: "中性", explain: "-chen 结尾 → 中性。语法性别 ≠ 自然性别" },
+      { type: "choice", q: "___ Sprachen（复数）", options: ["der", "die", "das"], a: "die", explain: "复数一律用 die" },
+      { type: "cloze", q: "___ Kaffee ist kalt.", a: ["Der"], hint: "Kaffee 是阳性" },
+      { type: "cloze", q: "___ Suppe ist sehr scharf.", a: ["Die"], hint: "Suppe 是阴性" }
+    ]
+  },
+  {
+    id: "2026-11-18-kasus",
+    date: "2026-11-18",
+    q: "第一格、第二格、第三格、第四格分别是什么意思？",
+    answer: "**一句话：“格”就是名词在句子里演的角色，德语用冠词的变化告诉你这个角色。**\n\n" +
+      "中文不变：“**他**打我”“我打**他**”，“他”一个字都没变，全靠语序。\n" +
+      "英语变一点：**he** sees me / I see **him**。\n" +
+      "德语变冠词：**der** Partner（他做事）/ **den** Partner（事落到他身上）。\n\n" +
+      "四个角色：\n" +
+      "**第一格 = 谁在做事**（主语）→ 阳性 **der**\n" +
+      "**第四格 = 事情直接落到谁/什么身上**（喝什么、爱谁）→ 阳性 **den**\n" +
+      "**第三格 = 东西给了谁**（接收的人）；mit 后面也用 → 阳性 **dem**\n" +
+      "**第二格 = 谁的** → 阳性 **des …s**（口语少用）\n\n" +
+      "定冠词表（阳 / 阴 / 中 / 复）：\n" +
+      "第一格：der / die / das / die\n" +
+      "第四格：**den** / die / das / die ← 只有阳性变\n" +
+      "第三格：dem / der / dem / den\n" +
+      "第二格：des / der / des / der\n\n" +
+      "**现在只要记住第一步：做事的阳性名词用 der，被做的阳性名词用 den。**\n" +
+      "因为冠词标明了角色，德语可以换语序意思不变：Den Kaffee trinkt der Partner. 还是“伴侣喝咖啡”。",
+    examples: [
+      { de: "Der Partner trinkt den Kaffee.", zh: "伴侣在喝咖啡。\n**Der**（这个，第一格=做事的）· **Partner**（伴侣）· **trinkt**（喝）· **den**（这个，第四格=被喝的）· **Kaffee**（咖啡）" },
+      { de: "Den Kaffee trinkt der Partner.", zh: "还是“伴侣在喝咖啡”！语序换了，但 den 告诉你咖啡是被喝的，der 告诉你伴侣是喝的人。" },
+      { de: "Die Partnerin liebt den Partner.", zh: "（女）伴侣爱（男）伴侣。\n**Die Partnerin**（女伴侣，第一格）· **liebt**（爱）· **den Partner**（男伴侣，第四格：der → den）" },
+      { de: "Der Partner liebt die Partnerin.", zh: "（男）伴侣爱（女）伴侣。\n**die Partnerin** 是第四格，但阴性第四格还是 die，不变。" },
+      { de: "Ich gebe dem Partner den Kaffee.", zh: "我把咖啡给伴侣。\n**Ich**（我）· **gebe**（给）· **dem Partner**（伴侣，第三格=收东西的人）· **den Kaffee**（咖啡，第四格=被给的东西）" },
+      { de: "Ich lebe mit meinem Partner zusammen.", zh: "我和我的伴侣住在一起。\n**Ich**（我）· **lebe**（生活）· **mit**（和……一起，后面固定用第三格）· **meinem Partner**（我的伴侣，第三格）· **zusammen**（一起）" },
+      { de: "Das ist der Name des Partners.", zh: "这是伴侣的名字。\n**Das**（这）· **ist**（是）· **der Name**（名字）· **des Partners**（伴侣的，第二格，名词加 -s）" }
+    ],
+    exercises: [
+      { type: "choice", q: "„Der Kaffee ist kalt.“ 里的 der Kaffee 是第几格？", options: ["第一格", "第三格", "第四格"], a: "第一格", explain: "做主语 → 第一格" },
+      { type: "choice", q: "„Ich trinke den Kaffee.“ 里的 den Kaffee 是第几格？", options: ["第一格", "第三格", "第四格"], a: "第四格", explain: "直接宾语 → 第四格" },
+      { type: "cloze", q: "Ich trinke ___ Kaffee.", a: ["den"], hint: "第四格 · 阳性定冠词", explain: "Kaffee 是阳性：第一格 der → 第四格 den" },
+      { type: "choice", q: "Ich lebe mit ___ Partner zusammen.", options: ["meinem", "meinen", "meiner"], a: "meinem", explain: "mit + 第三格；阳性 → meinem" },
+      { type: "choice", q: "第四格（Akkusativ）里哪个性的冠词会变？", options: ["阳性 der → den", "阴性 die → der", "中性 das → dem"], a: "阳性 der → den" },
+      { type: "choice", q: "第三格阴性的定冠词是：", options: ["der", "die", "dem"], a: "der", explain: "第三格：dem / der / dem / den" },
+      { type: "choice", q: "问“给谁？”（wem?）的是第几格？", options: ["第一格", "第三格", "第四格"], a: "第三格" },
+      { type: "order", q: "伴侣在喝咖啡。", a: "Der Partner trinkt den Kaffee.", explain: "主语 der Partner（第一格）+ 动词 + 宾语 den Kaffee（第四格）" },
+      { type: "translate", q: "我在喝这杯咖啡。", a: "Ich trinke den Kaffee." },
+      { type: "choice", q: "„Den Kaffee trinkt der Partner.“ 谁在喝？", options: ["伴侣", "咖啡"], a: "伴侣", explain: "der Partner 是第一格 = 做事的人；den Kaffee 是第四格 = 被喝的" },
+      { type: "cloze", q: "Die Partnerin liebt ___ Partner.", a: ["den"], hint: "Partner 被爱 → 第四格 · 阳性", explain: "阳性第四格：der → den" },
+      { type: "choice", q: "Der Partner liebt ___ Partnerin.", options: ["der", "die", "den"], a: "die", explain: "阴性第四格不变，还是 die" }
+    ]
+  },
+  {
+    id: "2026-11-18-ihre",
+    date: "2026-11-18",
+    q: "Was ist Ihre Muttersprache? 里的 Ihr 为什么要加 -e？",
+    answer: "**因为 Muttersprache 是阴性（die）。“我的 / 你的 / 您的”要跟着后面名词的性别变。**\n\n" +
+      "它们的变法和 ein 一模一样：\n" +
+      "阳性 der Name → **ein** Name → **mein / dein / Ihr** Name（不加）\n" +
+      "中性 das Buch → **ein** Buch → **mein / dein / Ihr** Buch（不加）\n" +
+      "阴性 die Sprache → **eine** Sprache → **meine / deine / Ihre** Sprache（加 -e）\n" +
+      "复数 die Sprachen → **meine / deine / Ihre** Sprachen（加 -e）\n\n" +
+      "口诀：**看到 die 就加 -e**（主语位置，第一格）。\n\n" +
+      "⚠ 还要注意大写：**Ihr**（大写）= 您的；**ihr**（小写）= 她的 / 他们的。\n" +
+      "所以 ihr Muttersprache 有两个错：缺 -e，而且小写变成了“她的”。\n" +
+      "（以后学到第四格、第三格还会有 meinen / meinem 等，现在先记住加不加 -e。）",
+    examples: [
+      { de: "Wie ist Ihr Name?", zh: "您叫什么名字？\n**Wie**（怎样）· **ist**（是）· **Ihr**（您的，Name 是阳性 → 不加）· **Name**（名字）" },
+      { de: "Was ist Ihre Muttersprache?", zh: "您的母语是什么？\n**Was**（什么）· **ist**（是）· **Ihre**（您的，Muttersprache 是阴性 → 加 -e）· **Muttersprache**（母语）" },
+      { de: "Mein Name ist Hanyu.", zh: "我的名字是 Hanyu。\n**Mein**（我的，阳性不加）· **Name**（名字）· **ist**（是）" },
+      { de: "Meine Muttersprache ist Chinesisch.", zh: "我的母语是中文。\n**Meine**（我的，阴性加 -e）· **Muttersprache**（母语）· **ist**（是）· **Chinesisch**（中文）" },
+      { de: "Meine Partnerin heißt Lea.", zh: "我的（女）伴侣叫 Lea。\n**Meine**（我的，-in 结尾是阴性 → 加 -e）· **Partnerin**（女伴侣）· **heißt**（叫）" }
+    ],
+    exercises: [
+      { type: "cloze", q: "___ Name ist Lea.（我的）", a: ["Mein"], hint: "Name 是阳性" },
+      { type: "cloze", q: "___ Partnerin heißt Lea.（我的）", a: ["Meine"], hint: "Partnerin 是阴性" },
+      { type: "choice", q: "Wie ist ___ Name?（你的）", options: ["dein", "deine"], a: "dein", explain: "Name 是阳性 → 不加 -e" },
+      { type: "choice", q: "Was ist ___ Muttersprache?（你的）", options: ["dein", "deine"], a: "deine", explain: "Muttersprache 是阴性 → 加 -e" },
+      { type: "choice", q: "Ist das ___ Buch?（您的）", options: ["Ihr", "Ihre"], a: "Ihr", explain: "Buch 是中性 → 不加 -e" },
+      { type: "choice", q: "小写的 ihr / ihre 是什么意思？", options: ["您的", "她的 / 他们的"], a: "她的 / 他们的", explain: "“您的”永远大写：Ihr / Ihre" },
+      { type: "translate", q: "您叫什么名字？您的母语是什么？", a: "Wie ist Ihr Name? Was ist Ihre Muttersprache?" }
+    ]
+  },
+  {
+    id: "2026-11-18-ist",
+    date: "2026-11-18",
+    inbox: "mwmghqpa",
+    q: "ist 是什么意思？",
+    answer: "**ist = “是”，是动词 sein（是）跟 er / sie / es 搭配时的形式。**\n" +
+      "相当于英语的 is。\n\n" +
+      "sein 的变位（不规则，要背）：\n" +
+      "ich **bin**（我是）\n" +
+      "du **bist**（你是）\n" +
+      "er / sie / es **ist**（他/她/它是）\n" +
+      "wir **sind**（我们是）\n" +
+      "ihr **seid**（你们是）\n" +
+      "sie / Sie **sind**（他们是 / 您是）\n\n" +
+      "常见用法：\n" +
+      "**名词 + ist + 名词**：Das ist mein Partner.（这是我的伴侣。）\n" +
+      "**名词 + ist + 形容词**：Der Kaffee ist kalt.（咖啡是凉的 → 咖啡凉了。）注意中文常省掉“是”，德语不能省。\n" +
+      "**问句**：Wie ist Ihr Name? / Was ist Ihre Muttersprache?\n\n" +
+      "⚠ 别和 **isst**（吃，essen 的 er/sie 形式）搞混：两个词读音一样，拼写不同。\n" +
+      "Sie **ist** müde.（她累了。）/ Sie **isst** einen Apfel.（她吃一个苹果。）",
+    examples: [
+      { de: "Das ist mein Partner.", zh: "这是我的伴侣。\n**Das**（这）· **ist**（是）· **mein**（我的）· **Partner**（伴侣）" },
+      { de: "Wie ist Ihr Name?", zh: "您叫什么名字？\n**Wie**（怎样）· **ist**（是）· **Ihr**（您的）· **Name**（名字）" },
+      { de: "Der Kaffee ist kalt.", zh: "咖啡凉了。\n**Der Kaffee**（咖啡）· **ist**（是）· **kalt**（凉的）" },
+      { de: "Ich bin ledig.", zh: "我是单身。\n**Ich**（我）· **bin**（是，ich 用 bin）· **ledig**（单身的）" },
+      { de: "Wir sind in Aachen.", zh: "我们在亚琛。\n**Wir**（我们）· **sind**（是/在，wir 用 sind）· **in**（在）· **Aachen**（亚琛）" }
+    ],
+    exercises: [
+      { type: "cloze", q: "Das ___ mein Partner.", a: ["ist"], hint: "sein · das" },
+      { type: "cloze", q: "Ich ___ ledig.", a: ["bin"], hint: "sein · ich" },
+      { type: "cloze", q: "Nein, ich bin ___ verheiratet.", a: ["nicht"], hint: "不", explain: "复习第 1 天：nicht verheiratet = 没结婚" },
+      { type: "choice", q: "Du ___ sehr nett.", options: ["bin", "bist", "ist"], a: "bist", explain: "du → bist" },
+      { type: "choice", q: "Wir ___ verlobt.", options: ["ist", "seid", "sind"], a: "sind", explain: "wir → sind；verlobt = 订婚了" },
+      { type: "choice", q: "Sie ___ einen Apfel.（她吃一个苹果）", options: ["ist", "isst"], a: "isst", explain: "isst = 吃（essen）；ist = 是（sein）" },
+      { type: "order", q: "我和我的伴侣住在一起。", a: "Ich lebe mit meinem Partner zusammen.", explain: "复习第 1 天：zusammen 放句末" },
+      { type: "translate", q: "你德语说得很好！", a: "Du sprichst sehr gut Deutsch!", explain: "复习第 1 天：sprechen → du sprichst（e 变 i）" }
+    ]
+  },
+  {
+    id: "2026-11-18-vokal",
+    date: "2026-11-18",
+    inbox: "mwmit69l",
+    q: "“元音后面的 h 不发音”——德语里的元音指的是什么？",
+    answer: "**元音（der Vokal）= 嘴巴张开、气流不受阻挡发出的音。德语里就是这几个字母：**\n" +
+      "**a, e, i, o, u**\n" +
+      "加上三个变元音 **ä, ö, ü**\n" +
+      "还有双元音（两个字母读成一个音）：**ei / ai**（读“爱”）、**au**（读“奥”）、**eu / äu**（读“奥伊”），以及 **ie**（长 i）。\n\n" +
+      "**其他字母都是辅音**（der Konsonant）：b, c, d, f, g, h, k, l, m, n, p, r, s, t, w, z ……\n" +
+      "（y 很少见，一般当 ü 读。）\n\n" +
+      "**所以“元音后面的 h”就是：h 紧跟在 a/e/i/o/u/ä/ö/ü 后面。**这时 h 不发音，只表示前面的元音读长：\n" +
+      "w**oh**nen → [voː-nən]，o 拉长，h 不读\n" +
+      "s**eh**r → [zeːɐ]，e 拉长\n" +
+      "**Ih**r → [iːɐ]，i 拉长\n\n" +
+      "**h 在词首或音节开头 → 要发音**（像轻轻哈气）：**H**allo, **H**aus, **h**eißen。\n\n" +
+      "顺便：元音读长还是读短，另一个规律是——**后面跟两个辅音字母就读短**：k**omm**en, B**ett**；**两个一样的元音字母读长**：T**ee**。",
+    examples: [
+      { de: "wohnen", zh: "居住：wo-h-nen，h 跟在元音 o 后面 → 不发音，o 拉长" },
+      { de: "Wo wohnen Sie?", zh: "您住在哪里？\n**Wo**（哪里）· **wohnen**（住，h 不读）· **Sie**（您）" },
+      { de: "Sie spricht sehr gut Deutsch.", zh: "她德语说得很好。\n**sehr**（很，h 跟在 e 后面 → 不读，e 拉长）" },
+      { de: "Hallo, ich heiße Lea.", zh: "你好，我叫 Lea。\n**Hallo** / **heiße** 的 h 在词首 → 要发音" },
+      { de: "Wie ist Ihr Name?", zh: "您叫什么名字？\n**Ihr**（您的，h 跟在 I 后面 → 不读，i 拉长）" }
+    ],
+    exercises: [
+      { type: "choice", q: "下面哪一组全是德语元音？", options: ["a, e, i, o, u", "a, b, c, d, e", "h, k, l, m, n"], a: "a, e, i, o, u" },
+      { type: "choice", q: "ä, ö, ü 是元音还是辅音？", options: ["元音", "辅音"], a: "元音", explain: "它们是变元音（Umlaut），也属于元音" },
+      { type: "choice", q: "wohnen 里的 h 发音吗？", options: ["不发音，o 读长", "发音"], a: "不发音，o 读长", explain: "h 跟在元音 o 后面 → 不发音" },
+      { type: "choice", q: "Hallo 里的 H 发音吗？", options: ["发音", "不发音"], a: "发音", explain: "h 在词首 → 发音" },
+      { type: "choice", q: "sehr 里的 e 读长音还是短音？", options: ["长音", "短音"], a: "长音", explain: "元音后面的 h 表示元音读长" },
+      { type: "choice", q: "kommen 里的 o 读长音还是短音？", options: ["长音", "短音"], a: "短音", explain: "后面跟两个辅音字母 mm → 读短" },
+      { type: "cloze", q: "Wo ___ Sie? – Ich wohne in Aachen.", a: ["wohnen"], hint: "住", explain: "复习第 1 天" }
+    ]
+  },
+  {
+    id: "2026-11-18-gross",
+    date: "2026-11-18",
+    q: "Wie ist Ihr Name? 里的 Ihr 为什么大写？不是只有名词才大写吗？",
+    answer: "**德语里要大写的不只是名词，一共有三种情况：**\n\n" +
+      "**① 句子的第一个词**：不管是什么词都大写。\n" +
+      "**M**ein Name ist Lea.（Mein 不是名词，但在句首）\n" +
+      "**W**ie heißen Sie?\n\n" +
+      "**② 所有名词**：在句子中间也大写。\n" +
+      "Mein **N**ame ist Lea. / Was ist Ihre **M**uttersprache?\n\n" +
+      "**③ 表示“您”的礼貌称呼**：**Sie**（您）、**Ihr / Ihre**（您的）在句子任何位置都大写。\n" +
+      "Wie ist **I**hr Name? ← Ihr 在句子中间，大写是因为它是“您的”\n" +
+      "Woher kommen **S**ie?\n\n" +
+      "对比小写：**ihr** = 她的 / 他们的 / 你们；**sie** = 她 / 他们。\n" +
+      "所以大小写会改变意思：Ihr Name（您的名字）≠ ihr Name（她的名字）。\n\n" +
+      "⚠ **ich（我）不大写**，只有在句首才写 Ich：Ja, **ich** bin verheiratet.\n" +
+      "（和英语的 I 不一样。）\n\n" +
+      "📝 你的笔记里 **Ja. Ich bin verheiratet.** 应写成 **Ja, ich bin verheiratet.**：Ja / Nein 后面用逗号，ich 小写。下面 Nein, ich bin ledig. 写对了。\n" +
+      "📝 **welche** 是“哪个 / 哪些”，跟着名词的性别变：welcher（阳）/ welche（阴、复数）/ welches（中）。",
+    examples: [
+      { de: "Wie ist Ihr Name?", zh: "您叫什么名字？\n**Wie**（句首大写）· **ist** · **Ihr**（“您的”，永远大写）· **Name**（名词大写）" },
+      { de: "Mein Name ist Hanyu.", zh: "我的名字是 Hanyu。\n**Mein**（句首大写）· **Name**（名词大写）" },
+      { de: "Woher kommen Sie?", zh: "您从哪里来？\n**Sie**（“您”，句中也大写）" },
+      { de: "Ja, ich bin verheiratet.", zh: "是的，我结婚了。\n**ich**（我，句中小写）" },
+      { de: "Nein, ich bin ledig.", zh: "不，我是单身。" }
+    ],
+    exercises: [
+      { type: "choice", q: "Wie ist ___ Name?（您的）", options: ["Ihr", "ihr"], a: "Ihr", explain: "“您的”永远大写" },
+      { type: "choice", q: "下面哪句写对了？", options: ["Ja, ich bin verheiratet.", "Ja. Ich bin verheiratet.", "Ja, Ich bin verheiratet."], a: "Ja, ich bin verheiratet.", explain: "Ja 后面用逗号；ich 在句中小写" },
+      { type: "choice", q: "„Mein Name ist Lea.“ 里 Mein 为什么大写？", options: ["在句首", "是名词", "是礼貌称呼"], a: "在句首" },
+      { type: "choice", q: "„Woher kommen Sie?“ 里 Sie 为什么大写？", options: ["礼貌称呼“您”", "在句首", "是名词"], a: "礼貌称呼“您”" },
+      { type: "choice", q: "ihr Name（小写）是什么意思？", options: ["她的名字", "您的名字"], a: "她的名字" },
+      { type: "cloze", q: "Woher kommen ___?（您）", a: ["Sie"], hint: "大写" },
+      { type: "order", q: "您住在哪里？", a: "Wo wohnen Sie?" },
+      { type: "translate", q: "不，我是单身。", a: "Nein, ich bin ledig.", explain: "复习第 1 天：ledig = 单身" }
+    ]
+  },
+  {
+    id: "2026-11-18-naehe",
+    date: "2026-11-18",
+    inbox: "mwmiwcjj",
+    q: "Nähe 怎么读？",
+    answer: "**Nähe 读 [ˈnɛːə]，两个音节：Nä - he，近似“奈——额”。**\n\n" +
+      "逐个字母看：\n" +
+      "**N**：n，和中文一样\n" +
+      "**ä**：张嘴读“诶”（比 e 嘴张得更大），而且**拉长**\n" +
+      "**h**：跟在元音 ä 后面 → **不发音**，只表示 ä 读长（就是你上一个问题的规律）\n" +
+      "**e**：词尾的 e 读得很轻很短，像轻声的“额”[ə]\n\n" +
+      "重音在第一个音节 **NÄ**。\n\n" +
+      "意思：**die Nähe** = 附近、近处（阴性，-e 结尾）。最常用 **in der Nähe**（在附近）。\n" +
+      "同一类读法：**sehr**、**wohnen**、**Ihr** 里的 h 都不读。",
+    examples: [
+      { de: "Nähe", zh: "Nä-he：ä 拉长，h 不读，词尾 e 轻读" },
+      { de: "Ich wohne in der Nähe.", zh: "我住在附近。\n**Ich**（我）· **wohne**（住）· **in der Nähe**（在附近）" },
+      { de: "Ich wohne in der Nähe von Aachen.", zh: "我住在亚琛附近。\n**von**（……的）· **Aachen**（亚琛）" }
+    ],
+    exercises: [
+      { type: "choice", q: "Nähe 里的 h 发音吗？", options: ["不发音，ä 读长", "发音"], a: "不发音，ä 读长", explain: "元音后面的 h 不发音" },
+      { type: "choice", q: "Nähe 有几个音节？", options: ["1 个", "2 个：Nä-he", "3 个"], a: "2 个：Nä-he" },
+      { type: "choice", q: "___ Nähe（附近）", options: ["der", "die", "das"], a: "die", explain: "-e 结尾的大多是阴性" },
+      { type: "cloze", q: "Ich wohne in der ___.（附近）", a: ["Nähe"], hint: "Nä-he" }
+    ]
+  },
+  {
+    id: "2026-11-18-sprichst",
+    date: "2026-11-18",
+    inbox: "mwmlhkiq",
+    q: "Du ___ sehr gut Deutsch! 提示是 sprechen，为什么答案是 sprichst？",
+    answer: "**提示给的是动词“原形”（词典里的样子），你要把它改成跟主语 du 搭配的形式。**\n\n" +
+      "**第 1 步：换词尾。**德语动词要跟着“谁”变词尾：\n" +
+      "去掉原形的 -en 得到词干 sprech-，再加词尾：\n" +
+      "ich → **-e**　du → **-st**　er/sie/es → **-t**　wir → **-en**　ihr → **-t**　sie/Sie → **-en**\n" +
+      "普通动词这样就完了：wohnen → du **wohnst**，kommen → du **kommst**。\n\n" +
+      "**第 2 步：sprechen 是“换元音”的动词**（提示里说的“注意变音”就是这个）：\n" +
+      "在 **du** 和 **er/sie/es** 这两个人称里，词干的 **e 变成 i**：sprech- → sprich-\n" +
+      "所以：du + sprich + st = **sprichst**\n\n" +
+      "sprechen 完整变位：\n" +
+      "ich **spreche**　du **sprichst**　er/sie/es **spricht**\n" +
+      "wir **sprechen**　ihr **sprecht**　sie/Sie **sprechen**\n" +
+      "只有 du 和 er/sie/es 变 i，其他人称不变。\n\n" +
+      "⚠ 小更正：这里的“变音”不是指 ä/ö/ü（那叫变元音 Umlaut），而是**元音 e → i**。\n" +
+      "同类动词（第 2 天课文里有）：essen → du **isst**，treffen → du **triffst**，nehmen → du **nimmst**；e → ie：sehen → du **siehst**，lesen → du **liest**。\n" +
+      "另一类是 a → ä：laufen → du **läufst**。",
+    examples: [
+      { de: "Du sprichst sehr gut Deutsch!", zh: "你德语说得很好！\n**Du**（你）· **sprichst**（说，du 形式：e→i + -st）· **sehr**（很）· **gut**（好）· **Deutsch**（德语）" },
+      { de: "Ich spreche Chinesisch.", zh: "我说中文。\n**spreche**（ich 形式：不变元音，加 -e）" },
+      { de: "Sie spricht Deutsch und Englisch.", zh: "她说德语和英语。\n**spricht**（sie 形式：e→i + -t）" },
+      { de: "Wir sprechen Deutsch.", zh: "我们说德语。\n**sprechen**（wir 形式和原形一样）" },
+      { de: "Wo wohnst du?", zh: "你住在哪里？\n**wohnst**（普通动词：只换词尾，不换元音）" }
+    ],
+    exercises: [
+      { type: "cloze", q: "Du ___ sehr gut Deutsch!", a: ["sprichst"], hint: "sprechen · du（e→i）" },
+      { type: "cloze", q: "Ich ___ Chinesisch.", a: ["spreche"], hint: "sprechen · ich" },
+      { type: "cloze", q: "Lisa ___ Deutsch und Englisch.", a: ["spricht"], hint: "sprechen · sie（e→i）" },
+      { type: "choice", q: "Wir ___ Deutsch.", options: ["sprechen", "sprichen", "sprecht"], a: "sprechen", explain: "wir 不换元音，和原形一样" },
+      { type: "choice", q: "Wo ___ du?（wohnen）", options: ["wohnst", "wohnt", "wohne"], a: "wohnst", explain: "普通动词：du → -st" },
+      { type: "choice", q: "sprechen 在哪些人称里 e 变 i？", options: ["du 和 er/sie/es", "ich 和 wir", "所有人称"], a: "du 和 er/sie/es" },
+      { type: "cloze", q: "Du ___ einen Apfel.（essen）", a: ["isst"], hint: "essen · du（e→i）" },
+      { type: "translate", q: "你说德语吗？", a: "Sprichst du Deutsch?" }
+    ]
+  },
+  {
+    id: "2026-11-23-steckbrief",
+    date: "2026-11-23",
+    q: "自我介绍检测：7 个必会问答（我的复习整理）",
+    answer: "你整理的复习页内容基本都对 ✓，下面是**改好的标准版**：\n" +
+      "**① 名字**：Wie ist Ihr Name? / Wie heißen Sie? → Mein Name ist … / Ich heiße … / Ich bin …\n" +
+      "**② 来自哪里**：Woher kommen Sie? → Ich komme aus China.\n" +
+      "**③ 住在哪里**：Wo wohnen Sie? → Ich wohne in Aachen.\n" +
+      "**④ 婚姻**：Sind Sie verheiratet? → **Ja, ich** bin verheiratet. / Nein, ich bin ledig.\n" +
+      "**⑤ 孩子**：Haben Sie Kinder? → Nein, ich habe keine Kinder.\n" +
+      "**⑥ 母语**：Was ist Ihre Muttersprache**?** → Meine Muttersprache ist Chinesisch.\n" +
+      "**⑦ 语言**：Welche Sprachen sprechen Sie? → Ich spreche Chinesisch, Englisch und ein bisschen Deutsch.\n" +
+      "**⑧ 在德国多久**：Wie lange sind Sie in Deutschland? → Ich bin seit **fünf Monaten** in Deutschland.\n\n" +
+      "📝 **要改的地方**：\n" +
+      "• **Ya** → **Ja**（这是第三次写成 Y 了！德语 J 读 [j]：ja, Jahr, Jacke）\n" +
+      "• Was ist Ihre Muttersprache 后面少了问号 **?**\n" +
+      "• **seit einem Monaten** ✗ → 一个月：seit **einem Monat**；五个月：seit **fünf Monaten**\n" +
+      "• 「你的 n 叫什么」：Ihr 是「**您**的」；「你的」是 dein：Wie ist **dein** Name?\n\n" +
+      "右边总结的大写三种情况（句首、名词、Sie/Ihr）和疑问词表都对 ✓。",
+    examples: [
+      { de: "Wie ist Ihr Name? – Mein Name ist Hanyu.", zh: "您叫什么名字？– 我叫 Hanyu。" },
+      { de: "Woher kommen Sie? – Ich komme aus China.", zh: "您来自哪里？– 我来自中国。" },
+      { de: "Wo wohnen Sie? – Ich wohne in Aachen.", zh: "您住在哪里？– 我住在亚琛。" },
+      { de: "Sind Sie verheiratet? – Nein, ich bin ledig.", zh: "您结婚了吗？– 没有，我单身。" },
+      { de: "Haben Sie Kinder? – Nein, ich habe keine Kinder.", zh: "您有孩子吗？– 没有，我没有孩子。" },
+      { de: "Was ist Ihre Muttersprache? – Meine Muttersprache ist Chinesisch.", zh: "您的母语是什么？– 我的母语是中文。" },
+      { de: "Welche Sprachen sprechen Sie? – Ich spreche Chinesisch, Englisch und ein bisschen Deutsch.", zh: "您会说哪些语言？– 我会说中文、英语和一点德语。" },
+      { de: "Wie lange sind Sie in Deutschland? – Ich bin seit fünf Monaten in Deutschland.", zh: "您在德国多久了？– 我来德国五个月了。" }
+    ],
+    exercises: [
+      { type: "translate", q: "您叫什么名字？", a: "Wie heißen Sie?" },
+      { type: "translate", q: "您来自哪里？– 我来自中国。", a: "Woher kommen Sie? – Ich komme aus China." },
+      { type: "translate", q: "是的，我结婚了。", a: "Ja, ich bin verheiratet.", explain: "Ja（不是 Ya），后面逗号，ich 小写" },
+      { type: "translate", q: "您有孩子吗？– 没有，我没有孩子。", a: "Haben Sie Kinder? – Nein, ich habe keine Kinder." },
+      { type: "order", q: "您的母语是什么？", a: "Was ist Ihre Muttersprache?" },
+      { type: "order", q: "我会说中文、英语和一点德语。", a: "Ich spreche Chinesisch, Englisch und ein bisschen Deutsch." },
+      { type: "choice", q: "Ich bin seit ___ in Deutschland.（五个月）", options: ["einem Monaten", "fünf Monaten", "fünf Monat"], a: "fünf Monaten" },
+      { type: "choice", q: "Wie ist ___ Name?（你的）", options: ["Ihr", "dein", "mein"], a: "dein", explain: "Ihr = 您的；dein = 你的" },
+      { type: "cloze", q: "___, ich bin verheiratet.（是的）", a: ["Ja"], explain: "拼写 J，不是 Y" },
+      { type: "cloze", q: "Nein, ich habe ___ Kinder.", a: ["keine"] }
+    ]
+  },
+  {
+    id: "2026-11-23-kinder",
+    date: "2026-11-23",
+    inbox: ["mwtp3ujg", "mwtpgjog"],
+    q: "Haben Sie Kinder? – Nein, ich habe keine Kinder. 每个单词都是什么意思？",
+    answer: "**问句：Haben Sie Kinder?（您有孩子吗？）**\n" +
+      "**Haben** = 有。haben 跟 Sie（您）搭配，用原形 haben。\n" +
+      "**Sie** = 您（大写，礼貌称呼）\n" +
+      "**Kinder** = 孩子们，是 **das Kind**（孩子）的复数。名词要大写。\n" +
+      "⚠ 为什么 Haben 在最前面？这是**是非问句**（回答 Ja / Nein），动词放**第 1 位**。陈述句是 Sie **haben** Kinder.（您有孩子。）\n\n" +
+      "**回答：Nein, ich habe keine Kinder.（不，我没有孩子。）**\n" +
+      "**Nein** = 不、没有（回答是非问句）。后面用逗号。\n" +
+      "**ich** = 我（在句中小写）\n" +
+      "**habe** = 有。haben 跟 ich 搭配：ich hab**e**。\n" +
+      "**keine** = 一个也没有。用来否定名词，相当于英语的 no。\n" +
+      "**Kinder** = 孩子们（复数）\n\n" +
+      "**keine 为什么有 -e？**kein 和 ein 的变法一样：\n" +
+      "一个孩子 → **ein** Kind　→　没有孩子 → **kein** Kind\n" +
+      "复数 Kinder → **keine** Kinder（复数加 -e）\n" +
+      "所以说「我一个孩子也没有」用 keine Kinder 最自然。\n\n" +
+      "**keine 和 nicht 的区别**：否定**名词**用 kein（keine Kinder, keine Zeit）；否定**形容词 / 动词**用 nicht（ich bin **nicht** verheiratet）。\n\n" +
+      "**haben 的变位**（今天你把 haben 变位表忘了一次）：\n" +
+      "ich **habe** · du **hast** · er/sie/es **hat** · wir **haben** · ihr **habt** · Sie/sie **haben**",
+    examples: [
+      { de: "Haben Sie Kinder?", zh: "您有孩子吗？\n**Haben**（有，动词放句首 = 是非问句）· **Sie**（您）· **Kinder**（孩子们，das Kind 的复数）" },
+      { de: "Nein, ich habe keine Kinder.", zh: "不，我没有孩子。\n**Nein**（不）· **ich**（我）· **habe**（有，ich 形式）· **keine**（一个也没有）· **Kinder**（孩子们）" },
+      { de: "Ja, ich habe ein Kind.", zh: "有，我有一个孩子。\n**ein Kind**（一个孩子，单数）" },
+      { de: "Ja, ich habe zwei Kinder.", zh: "有，我有两个孩子。\n**zwei Kinder**（两个孩子，复数）" },
+      { de: "Hast du Kinder?", zh: "你有孩子吗？\n**Hast**（有，du 形式）· **du**（你）· **Kinder**（孩子们）" },
+      { de: "Ich habe keine Zeit.", zh: "我没时间。\n**keine Zeit**（没有时间：否定名词用 kein）" }
+    ],
+    exercises: [
+      { type: "choice", q: "Haben Sie Kinder? 里 Haben 是什么意思？", options: ["有", "是", "叫"], a: "有" },
+      { type: "choice", q: "Kinder 是什么意思？", options: ["孩子们（复数）", "一个孩子", "母语"], a: "孩子们（复数）", explain: "das Kind → die Kinder" },
+      { type: "choice", q: "keine 是什么意思？", options: ["一个也没有", "不是", "一点儿"], a: "一个也没有", explain: "kein / keine 否定名词" },
+      { type: "cloze", q: "___ Sie Kinder?", a: ["Haben"], hint: "haben · Sie", explain: "是非问句：动词放第 1 位" },
+      { type: "cloze", q: "Nein, ich ___ keine Kinder.", a: ["habe"], hint: "haben · ich" },
+      { type: "cloze", q: "___ du Kinder?", a: ["Hast"], hint: "haben · du" },
+      { type: "cloze", q: "Ja, ich habe ein ___.（一个孩子）", a: ["Kind"], explain: "单数 Kind，复数 Kinder" },
+      { type: "choice", q: "Ich habe ___ Kinder.（没有）", options: ["keine", "kein", "nicht"], a: "keine", explain: "复数 Kinder → keine" },
+      { type: "choice", q: "Ich habe ___ Kind.（没有）", options: ["keine", "kein", "nicht"], a: "kein", explain: "单数 das Kind → kein（和 ein 一样不加 -e）" },
+      { type: "choice", q: "Ich bin ___ verheiratet.", options: ["kein", "keine", "nicht"], a: "nicht", explain: "否定形容词用 nicht" },
+      { type: "choice", q: "Er ___ zwei Kinder.", options: ["habe", "hat", "hast"], a: "hat", explain: "haben · er → hat" },
+      { type: "order", q: "您有孩子吗？", a: "Haben Sie Kinder?" },
+      { type: "order", q: "不，我没有孩子。", a: "Nein, ich habe keine Kinder." },
+      { type: "translate", q: "有，我有两个孩子。", a: "Ja, ich habe zwei Kinder." }
+    ]
+  },
+  {
+    id: "2026-11-23-buchstabieren",
+    date: "2026-11-23",
+    inbox: "mwtpremt",
+    q: "Buchstabieren Sie bitte Ihren Nachnamen. 里的 Sie、bitte、Ihren 是什么意思？",
+    answer: "**整句：请您拼一下您的姓。**\n" +
+      "**Buchstabieren** = 拼读（逐个字母念出来）\n" +
+      "**Sie** = 您\n" +
+      "**bitte** = 请\n" +
+      "**Ihren** = 您的\n" +
+      "**Nachnamen** = 姓\n\n" +
+      "**① 为什么动词在最前面、后面跟 Sie？**\n" +
+      "这是对「您」说的**请求句（命令式）**：**动词原形 + Sie**，放在句首。\n" +
+      "Sie buchstabieren …（您拼……，陈述句）→ **Buchstabieren Sie** …!（请您拼……）\n" +
+      "同样：**Warten Sie!**（请您等一下！）· **Kommen Sie!**（请您来！）\n\n" +
+      "**② bitte** 让语气更礼貌，一般放在 Sie 后面，也可以放句首或句末：\n" +
+      "Buchstabieren Sie **bitte** … / **Bitte** buchstabieren Sie … / … Ihren Nachnamen, **bitte**.\n\n" +
+      "**③ 为什么是 Ihren，不是 Ihr？**\n" +
+      "Nachname 是阳性（der），在这里是**被拼的东西 = 第四格宾语**。阳性第四格要加 -en，和 ein → einen 一样：\n" +
+      "Wie ist **Ihr** Nachname?（Nachname 是主语，第一格 → Ihr）\n" +
+      "Buchstabieren Sie **Ihren** Nachnamen.（Nachname 是宾语，第四格 → Ihren）\n" +
+      "阴性、中性不变：Buchstabieren Sie bitte **Ihre** Adresse.（die Adresse，地址）\n\n" +
+      "**④ Nachname → Nachnamen**：Name 这一类词做宾语时，名词本身也要加 **-n**：Ihren Name**n** · Ihren Vorname**n** · Ihren Nachname**n**。\n\n" +
+      "⚠ 别把句中的 **Sie**（您，大写）和 **sie**（她 / 他们，小写）搞混；**Ihren**（您的）也一定大写。",
+    examples: [
+      { de: "Buchstabieren Sie bitte Ihren Nachnamen.", zh: "请您拼一下您的姓。\n**Buchstabieren**（拼读，放句首 = 请求）· **Sie**（您）· **bitte**（请）· **Ihren**（您的，阳性第四格）· **Nachnamen**（姓，宾语加 -n）" },
+      { de: "Buchstabieren Sie bitte Ihren Vornamen.", zh: "请您拼一下您的名字。" },
+      { de: "Wie ist Ihr Nachname?", zh: "您姓什么？\n**Ihr**（您的，Nachname 是主语 → 不加 -en）" },
+      { de: "Warten Sie bitte!", zh: "请您等一下！\n**Warten Sie**（请求句：动词 + Sie）· **bitte**（请）" },
+      { de: "L, I.", zh: "（拼读）L、I。" }
+    ],
+    exercises: [
+      { type: "choice", q: "Buchstabieren Sie bitte … 里 Sie 是什么意思？", options: ["您", "她", "他们"], a: "您", explain: "大写 Sie = 您" },
+      { type: "choice", q: "bitte 是什么意思？", options: ["请", "谢谢", "再见"], a: "请" },
+      { type: "choice", q: "Ihren 是什么意思？", options: ["您的", "你们", "她的"], a: "您的" },
+      { type: "choice", q: "Buchstabieren Sie bitte ___ Nachnamen.", options: ["Ihr", "Ihren", "Ihre"], a: "Ihren", explain: "Nachname 阳性，做宾语（第四格）→ Ihren" },
+      { type: "choice", q: "Wie ist ___ Nachname?", options: ["Ihr", "Ihren", "Ihre"], a: "Ihr", explain: "Nachname 是主语（第一格）→ Ihr" },
+      { type: "cloze", q: "Buchstabieren Sie bitte Ihren ___.（名字，不含姓）", a: ["Vornamen"], explain: "做宾语加 -n：Vornamen" },
+      { type: "cloze", q: "___ Sie bitte!（请您等一下）", a: ["Warten"], hint: "warten", explain: "请求句：动词原形 + Sie" },
+      { type: "order", q: "请您拼一下您的姓。", a: "Buchstabieren Sie bitte Ihren Nachnamen." },
+      { type: "translate", q: "请您拼一下您的名字。", a: "Buchstabieren Sie bitte Ihren Vornamen." }
+    ]
+  },
+  {
+    id: "2026-11-23-seit",
+    date: "2026-11-23",
+    inbox: "mwtqfd4u",
+    q: "seit 是什么意思？",
+    answer: "**seit = 自从……（一直到现在）。表示一件事从过去某时开始，到现在还在继续。**\n" +
+      "中文常说成「已经……了」，英语是 since / for。\n\n" +
+      "**① 后面可以接一段时间（多久）**\n" +
+      "Ich bin **seit einem Monat** in Deutschland.（我来德国**一个月了**。）\n" +
+      "Ich lerne **seit zwei Jahren** Deutsch.（我学德语**两年了**。）\n\n" +
+      "**② 也可以接一个时间点（从什么时候起）**\n" +
+      "Ich bin **seit Samstag** in Aachen.（我**从星期六起**就在亚琛。）\n\n" +
+      "**③ 动词用现在时！**事情还在继续，所以德语用现在时：\n" +
+      "Ich **bin** seit einem Monat hier. ✓（不要因为中文有「了」就想用过去时）\n\n" +
+      "**④ seit 后面用第三格（Dativ）**\n" +
+      "单数：ein → **einem**：seit **einem** Monat · seit **einem** Jahr\n" +
+      "复数：名词加 **-n**：seit zwei Monate**n** · seit drei Jahre**n**\n" +
+      "⚠ seit einem Monat**en** ✗（einem 配单数，Monaten 配复数）\n\n" +
+      "**⑤ 怎么问：Wie lange?（多久？）**\n" +
+      "**Wie lange** sind Sie in Deutschland? – **Seit** fünf Monaten.\n\n" +
+      "**⑥ 别和这两个词搞混**\n" +
+      "**seit**（自从）和 **seid**（ihr seid = 你们是）读音完全一样，拼写不同。\n" +
+      "**die Seite**（页）：Seite zehn = 第 10 页。",
+    examples: [
+      { de: "Ich bin seit einem Monat in Deutschland.", zh: "我来德国一个月了。\n**seit**（自从）· **einem Monat**（一个月，第三格）" },
+      { de: "Ich bin seit fünf Monaten in Deutschland.", zh: "我来德国五个月了。\n**fünf Monaten**（五个月，复数第三格加 -n）" },
+      { de: "Ich lerne seit einem Jahr Deutsch.", zh: "我学德语一年了。\n**lerne**（学，现在时）· **seit einem Jahr**（一年以来）" },
+      { de: "Ich bin seit Samstag in Aachen.", zh: "我从星期六起就在亚琛。\n**seit Samstag**（从星期六起，时间点）" },
+      { de: "Wie lange sind Sie in Deutschland? – Seit drei Jahren.", zh: "您在德国多久了？– 三年了。" },
+      { de: "Ihr seid seit zwei Monaten hier.", zh: "你们来这里两个月了。\n**seid**（你们是，sein 的变位）和 **seit**（自从）读音一样" }
+    ],
+    exercises: [
+      { type: "choice", q: "seit 是什么意思？", options: ["自从（一直到现在）", "页", "你们是"], a: "自从（一直到现在）" },
+      { type: "cloze", q: "Ich bin ___ einem Monat in Deutschland.", a: ["seit"], hint: "自从" },
+      { type: "cloze", q: "Ich lerne seit ___ Jahr Deutsch.（一）", a: ["einem"], hint: "seit + 第三格", explain: "das Jahr：ein → einem" },
+      { type: "cloze", q: "Ich wohne seit drei ___ in Aachen.（年）", a: ["Jahren"], explain: "复数第三格加 -n" },
+      { type: "choice", q: "Ich bin seit ___ in Deutschland.（两个月）", options: ["zwei Monat", "zwei Monaten", "einem Monaten"], a: "zwei Monaten" },
+      { type: "choice", q: "Ihr ___ sehr nett.（你们很友好）", options: ["seit", "seid", "Seite"], a: "seid", explain: "seid = 你们是（sein）；seit = 自从" },
+      { type: "choice", q: "我学德语一年了：Ich ___ seit einem Jahr Deutsch.", options: ["lerne", "lernen", "lernst"], a: "lerne", explain: "用现在时，ich → lerne" },
+      { type: "choice", q: "___ sind Sie in Deutschland? – Seit einem Jahr.", options: ["Wie lange", "Wo", "Woher"], a: "Wie lange" },
+      { type: "order", q: "我从星期六起就在亚琛。", a: "Ich bin seit Samstag in Aachen." },
+      { type: "translate", q: "我来德国五个月了。", a: "Ich bin seit fünf Monaten in Deutschland." }
+    ]
+  },
+  {
+    id: "2026-11-25-ihren-vornamen",
+    date: "2026-11-25",
+    inbox: "mwvzch4v",
+    q: "Buchstabieren Sie bitte Ihren Vornamen. 里的 Ihren 和 Vornamen 为什么都以 -en 结尾？",
+    answer: "**两个 -en 来自两条不同的规则，只是碰巧都是 -en。**\n\n" +
+      "**① Ihren：「您的」跟着名词变**\n" +
+      "der Vorname 是阳性；在这句里它是**被拼的东西 = 第四格宾语**。\n" +
+      "阳性做宾语时，冠词和「我的 / 您的」都要加 **-en**：\n" +
+      "der → **den** · ein → **einen** · mein → **meinen** · Ihr → **Ihren**\n" +
+      "对比：Wie ist **Ihr** Vorname?（Vorname 是主语 → Ihr，不加）\n" +
+      "阴性、中性做宾语不加：Buchstabieren Sie bitte **Ihre** Adresse.（die Adresse）\n\n" +
+      "**② Vornamen：Name 这一类名词自己也要加 -n**\n" +
+      "大多数名词做宾语时自己不变（Ich habe einen Bruder. Bruder 不变）。\n" +
+      "但 **Name / Vorname / Nachname** 是一小类特殊阳性名词，除了主语以外都要加 **-n**：\n" +
+      "der Vorname → Ihren Vorname**n** · der Nachname → Ihren Nachname**n** · der Name → Ihren Name**n**\n\n" +
+      "**记法：** Ihr**en** 是因为「宾语 + 阳性」；Vorname**n** 是 Name 家族的特殊规定。主语时两个都不加：\n" +
+      "**Ihr Vorname** ist Hanyu. ↔ Buchstabieren Sie **Ihren Vornamen**.",
+    examples: [
+      { de: "Buchstabieren Sie bitte Ihren Vornamen.", zh: "请您拼一下您的名字。\n**Ihren**（您的，阳性宾语加 -en）· **Vornamen**（Name 类名词做宾语加 -n）" },
+      { de: "Wie ist Ihr Vorname?", zh: "您的名字是什么？\n**Ihr Vorname** 是主语 → 都不加" },
+      { de: "Mein Vorname ist Hanyu.", zh: "我的名字是 Hanyu。" },
+      { de: "Buchstabieren Sie bitte Ihren Nachnamen.", zh: "请您拼一下您的姓。" },
+      { de: "Buchstabieren Sie bitte Ihre Adresse.", zh: "请您拼一下您的地址。\n**die Adresse** 阴性 → Ihre，不加 -en" }
+    ],
+    exercises: [
+      { type: "choice", q: "Buchstabieren Sie bitte ___ Vornamen.", options: ["Ihr", "Ihren", "Ihre"], a: "Ihren", explain: "der Vorname 阳性，做宾语 → Ihren" },
+      { type: "choice", q: "Wie ist ___ Vorname?", options: ["Ihr", "Ihren", "Ihre"], a: "Ihr", explain: "Vorname 是主语 → Ihr" },
+      { type: "cloze", q: "Buchstabieren Sie bitte Ihren ___.（姓）", a: ["Nachnamen"], explain: "Name 类名词做宾语加 -n" },
+      { type: "choice", q: "Mein ___ ist Hanyu.（名字）", options: ["Vorname", "Vornamen"], a: "Vorname", explain: "主语 → 不加 -n" },
+      { type: "choice", q: "Buchstabieren Sie bitte ___ Adresse.", options: ["Ihr", "Ihren", "Ihre"], a: "Ihre", explain: "die Adresse 阴性 → Ihre" },
+      { type: "order", q: "请您拼一下您的名字。", a: "Buchstabieren Sie bitte Ihren Vornamen." }
+    ]
+  },
+  {
+    id: "2026-11-25-ihnen-dir",
+    date: "2026-11-25",
+    inbox: ["mww06du9", "mww3maqu"],
+    q: "Danke, gut. Und Ihnen? 里的 Ihnen 为什么加 -en？Wie geht's dir? 里的 dir 是什么意思？",
+    answer: "**Ihnen 和 dir 都不是「加了词尾」，而是 Sie 和 du 在这种句子里的另一个形式（第三格）。**\n\n" +
+      "**① Wie geht es …? 这句话的结构**\n" +
+      "德语字面是「事情对（某人）进行得怎么样？」——人不是主语，而是「对谁」，要用**第三格**。\n" +
+      "**geht's** = geht **es**（缩写）。\n\n" +
+      "**② 三个要记的形式**\n" +
+      "ich → **mir**（对我）\n" +
+      "du → **dir**（对你）\n" +
+      "Sie → **Ihnen**（对您，大写）\n\n" +
+      "**③ 两套问答（正式 / 非正式）**\n" +
+      "对「您」：Wie geht es **Ihnen**? – Danke, gut. Und **Ihnen**?\n" +
+      "对「你」：Wie geht's **dir**? – Danke, gut. Und **dir**?\n" +
+      "**Und Ihnen? / Und dir?** 是「那您呢？/ 那你呢？」的省略说法 = Und wie geht es Ihnen / dir?\n\n" +
+      "**④ 回答**\n" +
+      "**Mir** geht es gut.（我很好。）· Es geht **mir** gut. · 简单说 **Gut, danke.**\n\n" +
+      "⚠ 不能说 Wie geht es Sie? ✗ / Wie geht es du? ✗ / Ich geht es gut. ✗",
+    examples: [
+      { de: "Wie geht es Ihnen?", zh: "您好吗？\n**Ihnen**（对您，Sie 的第三格，正式）" },
+      { de: "Danke, gut. Und Ihnen?", zh: "谢谢，很好。那您呢？" },
+      { de: "Wie geht's dir?", zh: "你好吗？\n**geht's** = geht es · **dir**（对你，du 的第三格）" },
+      { de: "Danke, gut. Und dir?", zh: "谢谢，很好。那你呢？" },
+      { de: "Mir geht es gut.", zh: "我很好。\n**Mir**（对我，ich 的第三格）" }
+    ],
+    exercises: [
+      { type: "choice", q: "Wie geht es ___?（对老师）", options: ["Sie", "Ihnen", "dir"], a: "Ihnen", explain: "正式 → Ihnen" },
+      { type: "choice", q: "Wie geht's ___?（对同学）", options: ["du", "dir", "Ihnen"], a: "dir", explain: "非正式 → dir" },
+      { type: "cloze", q: "___ geht es gut.（我）", a: ["Mir"], explain: "ich → mir" },
+      { type: "choice", q: "Danke, gut. Und ___?（对 Frau Schmidt）", options: ["dir", "Ihnen", "du"], a: "Ihnen" },
+      { type: "cloze", q: "Danke, gut. Und ___?（对你的朋友）", a: ["dir"] },
+      { type: "order", q: "您好吗？", a: "Wie geht es Ihnen?" },
+      { type: "translate", q: "我很好。那你呢？", a: "Mir geht es gut. Und dir?" }
+    ]
+  },
+  {
+    id: "2026-11-26-chinesisch",
+    date: "2026-11-26",
+    inbox: "mwxvrvsn",
+    q: "Meine Staatsangehörigkeit ist chinesisch. 为什么是 chinesisch 而不是 China？",
+    answer: "**China 是国家的名字（名词）；chinesisch 是形容词「中国的」。国籍说的是「我是哪国的」，所以用形容词。**\n\n" +
+      "**die Staatsangehörigkeit** = 国籍（阴性，所以是 **Meine**）。\n" +
+      "Meine Staatsangehörigkeit ist **chinesisch**. = 我的国籍是「中国的」。\n" +
+      "就像 Der Kaffee ist **kalt**.——ist 后面接形容词，形容词**小写**。\n\n" +
+      "**同一个国家有四种说法，别混：**\n" +
+      "**国家**（名词，大写）：**China** → Ich komme aus **China**.\n" +
+      "**形容词「…的」**（小写）：**chinesisch** → Meine Staatsangehörigkeit ist **chinesisch**.\n" +
+      "**语言**（名词，大写）：**Chinesisch** → Ich spreche **Chinesisch**. / Meine Muttersprache ist **Chinesisch**.\n" +
+      "**人**：**der Chinese**（男）/ **die Chinesin**（女）→ Ich bin **Chinese / Chinesin**.（不加 ein）\n\n" +
+      "德国也一样：Deutschland（国家）· deutsch（形容词）· Deutsch（德语）· Deutscher / Deutsche（德国人）。\n\n" +
+      "⚠ 注意大小写：国籍 **chinesisch** 小写；语言 **Chinesisch** 大写。\n" +
+      "表格里常直接写：**Staatsangehörigkeit: chinesisch**。也可以说 Ich habe die **chinesische** Staatsangehörigkeit.（形容词放名词前要加词尾，以后会学）",
+    examples: [
+      { de: "Ich komme aus China.", zh: "我来自中国。\n**China**（国家名，大写）" },
+      { de: "Meine Staatsangehörigkeit ist chinesisch.", zh: "我的国籍是中国。\n**Meine**（die Staatsangehörigkeit 阴性 → 加 -e）· **Staatsangehörigkeit**（国籍）· **chinesisch**（中国的，形容词小写）" },
+      { de: "Meine Muttersprache ist Chinesisch.", zh: "我的母语是中文。\n**Chinesisch**（中文，语言名，大写）" },
+      { de: "Ich bin Chinesin.", zh: "我是中国人（女）。\n男性说 **Ich bin Chinese.**，不加 ein" },
+      { de: "Er kommt aus Deutschland. Seine Staatsangehörigkeit ist deutsch.", zh: "他来自德国。他的国籍是德国。\n**Deutschland**（国家）· **deutsch**（德国的）" }
+    ],
+    exercises: [
+      { type: "choice", q: "Ich komme aus ___.", options: ["China", "chinesisch", "Chinesisch"], a: "China", explain: "aus + 国家名" },
+      { type: "choice", q: "Meine Staatsangehörigkeit ist ___.", options: ["China", "chinesisch", "Chinese"], a: "chinesisch", explain: "国籍用形容词，小写" },
+      { type: "choice", q: "Meine Muttersprache ist ___.", options: ["Chinesisch", "chinesisch", "China"], a: "Chinesisch", explain: "语言名是名词，大写" },
+      { type: "cloze", q: "Ich spreche ___ und ein bisschen Deutsch.（中文）", a: ["Chinesisch"], hint: "语言，大写" },
+      { type: "cloze", q: "Ich komme aus Deutschland. Meine Staatsangehörigkeit ist ___.", a: ["deutsch"], hint: "形容词，小写" },
+      { type: "choice", q: "Lea kommt aus China. Sie ist ___.", options: ["Chinesin", "Chinese", "China"], a: "Chinesin", explain: "女性 → Chinesin；男性 → Chinese" },
+      { type: "order", q: "我的国籍是中国。", a: "Meine Staatsangehörigkeit ist chinesisch." },
+      { type: "translate", q: "我来自中国。我的母语是中文。", a: "Ich komme aus China. Meine Muttersprache ist Chinesisch." }
+    ]
+  },
+  {
+    id: "2026-11-26-ihr-Ihr",
+    date: "2026-11-26",
+    inbox: "mwxvykjf",
+    q: "ihr 和 Ihr 有没有区别？",
+    answer: "**有区别！小写 ihr 有两个意思，大写 Ihr 是「您的」。**\n\n" +
+      "**① ihr（小写）= 你们**（人称代词，做主语）\n" +
+      "动词加 **-t**：ihr wohn**t** · ihr komm**t** · ihr hab**t** · ihr **seid**\n" +
+      "Wo wohnt **ihr**?（你们住在哪里？）\n\n" +
+      "**② ihr（小写）= 她的 / 他们的**（物主代词，后面跟名词）\n" +
+      "Das ist Lea. Wie ist **ihr** Nachname?（这是 Lea。她姓什么？）\n\n" +
+      "**③ Ihr（大写）= 您的**（礼貌，后面跟名词，任何位置都大写）\n" +
+      "Wie ist **Ihr** Name?（您叫什么名字？）\n\n" +
+      "**怎么分辨？**\n" +
+      "• 后面紧跟**动词**（-t 结尾）→ 「你们」：ihr **wohnt**\n" +
+      "• 后面跟**名词** → 「她的 / 他们的」（小写）或「您的」（大写）\n" +
+      "• 「您的 / 她的」都跟名词性别变：阴性、复数加 -e → **Ihre** Muttersprache / **ihre** Kinder\n\n" +
+      "⚠ **句首**时都得大写，只能看上下文：**Ihr** seid nett.（你们很好，后面是动词）↔ **Ihr** Name ist Lea.（她的 / 您的名字是 Lea）\n\n" +
+      "同样的规律：**sie**（她 / 他们）↔ **Sie**（您）。",
+    examples: [
+      { de: "Wo wohnt ihr?", zh: "你们住在哪里？\n**ihr**（你们，后面没有名词）· **wohnt**（ihr 形式 -t）" },
+      { de: "Ihr seid sehr nett.", zh: "你们很友好。\n**Ihr**（你们，因为在句首才大写）· **seid**（sein 的 ihr 形式）" },
+      { de: "Das ist Lea. Wie ist ihr Nachname?", zh: "这是 Lea。她姓什么？\n**ihr**（她的，小写）· **Nachname**（姓）" },
+      { de: "Wie ist Ihr Name?", zh: "您叫什么名字？\n**Ihr**（您的，永远大写）" },
+      { de: "Was ist Ihre Muttersprache?", zh: "您的母语是什么？\n**Ihre**（您的，阴性加 -e）" }
+    ],
+    exercises: [
+      { type: "choice", q: "Wo wohnt ___?（你们）", options: ["ihr", "Ihr", "Sie"], a: "ihr", explain: "你们 = ihr，动词 wohnt" },
+      { type: "choice", q: "Wie ist ___ Name?（您的）", options: ["ihr", "Ihr"], a: "Ihr", explain: "您的 = Ihr，永远大写" },
+      { type: "choice", q: "Das ist Lea. Wie ist ___ Nachname?（她的）", options: ["ihr", "Ihr"], a: "ihr", explain: "她的 = 小写 ihr" },
+      { type: "choice", q: "„Ihr wohnt in Aachen.“ 里的 Ihr 是什么意思？", options: ["你们", "您的", "她的"], a: "你们", explain: "后面跟动词 wohnt → 你们（句首所以大写）" },
+      { type: "cloze", q: "___ ihr Kinder?", a: ["Habt"], hint: "haben · ihr", explain: "ihr → habt" },
+      { type: "cloze", q: "Was ist ___ Muttersprache?（您的）", a: ["Ihre"], hint: "Muttersprache 是阴性" },
+      { type: "translate", q: "你们住在哪里？", a: "Wo wohnt ihr?" }
+    ]
+  },
+  {
+    id: "2026-11-26-warte-mal",
+    date: "2026-11-26",
+    inbox: "mwxx484y",
+    q: "Warte mal! 这两个词分别是什么意思？",
+    answer: "**Warte mal! = 等一下！（对一个用 du 的人说，口语）**\n\n" +
+      "**warte** = 等！——动词 **warten**（等）对 du 的**命令式**。\n" +
+      "**mal** = 一下（来自 einmal），让语气更随意、不那么生硬，本身不用翻译。\n\n" +
+      "**du 命令式怎么变：**du 的形式去掉 **-st**，去掉 du：\n" +
+      "du komm**st** → **Komm!**（来！）\n" +
+      "du sprich**st** → **Sprich!**（说！e→i 保留）\n" +
+      "du wart**est** → **Warte!**（词干以 -t 结尾，要保留 -e，好发音）\n\n" +
+      "**按对象换说法：**\n" +
+      "对 du：**Warte mal!**\n" +
+      "对 ihr（你们）：**Wartet mal!**\n" +
+      "对 Sie（您）：**Warten Sie bitte!** / Warten Sie bitte einen Moment.（和 Buchstabieren Sie bitte … 同一个句型）\n\n" +
+      "**mal 的其他常见用法：**\n" +
+      "**Moment mal!**（等等！）· **Komm mal!**（过来一下！）· **Sag mal, …**（我问你哦，……）",
+    examples: [
+      { de: "Warte mal!", zh: "等一下！\n**Warte**（等，对 du 的命令式）· **mal**（一下，语气词）" },
+      { de: "Wartet mal!", zh: "（你们）等一下！\n**Wartet**（对 ihr 的命令式）" },
+      { de: "Warten Sie bitte einen Moment.", zh: "请您稍等。\n**Warten Sie**（对 Sie 的请求句）· **bitte**（请）· **einen Moment**（一会儿）" },
+      { de: "Komm mal!", zh: "过来一下！\n**Komm**（来，du kommst → Komm）" },
+      { de: "Sag mal, wo wohnst du?", zh: "我问你哦，你住在哪里？\n**Sag mal**（说一下 → 引出问题）" }
+    ],
+    exercises: [
+      { type: "choice", q: "Warte mal! 里的 warte 是什么意思？", options: ["等", "来", "说"], a: "等", explain: "warten = 等" },
+      { type: "choice", q: "Warte mal! 里的 mal 起什么作用？", options: ["让语气随意（一下）", "表示过去", "表示否定"], a: "让语气随意（一下）" },
+      { type: "cloze", q: "___ mal!（对朋友说：等一下）", a: ["Warte"], hint: "warten · du" },
+      { type: "cloze", q: "___ mal!（对两个朋友说：等一下）", a: ["Wartet"], hint: "warten · ihr" },
+      { type: "choice", q: "___ Sie bitte!（对老师：请您等一下）", options: ["Warte", "Wartet", "Warten"], a: "Warten", explain: "对 Sie：动词原形 + Sie" },
+      { type: "choice", q: "___ mal!（对朋友：过来一下）", options: ["Komm", "Kommst", "Kommen"], a: "Komm", explain: "du kommst → 去掉 -st → Komm" },
+      { type: "order", q: "请您稍等。", a: "Warten Sie bitte einen Moment." },
+      { type: "translate", q: "等一下！（对朋友）", a: "Warte mal!" }
+    ]
+  }
+];

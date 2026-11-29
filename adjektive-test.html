@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gegenteile – Tests</title>
+<style>
+  @page { size: A4; margin: 14mm 18mm; }
+  * { box-sizing: border-box; }
+  body { font-family: Arial, "Helvetica Neue", "Microsoft YaHei", sans-serif; color: #111; background: #e9e9e9; margin: 0; }
+  .toolbar { position: sticky; top: 0; background: #fff; border-bottom: 1px solid #ccc; padding: 10px 16px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; z-index: 5; }
+  .toolbar button { font-size: 15px; padding: 6px 14px; cursor: pointer; }
+  .toolbar span { color: #555; font-size: 14px; }
+  .sheet { background: #fff; width: 210mm; min-height: 297mm; margin: 16px auto; padding: 14mm 18mm; box-shadow: 0 1px 6px rgba(0,0,0,.15); }
+  .head { display: flex; justify-content: space-between; gap: 20px; font-size: 15px; margin-bottom: 8mm; }
+  .head div { flex: 1; }
+  .line { display: inline-block; border-bottom: 1px solid #000; width: 60%; }
+  h2 { font-size: 16px; font-weight: normal; margin: 0 0 8mm; }
+  .row { display: flex; align-items: flex-end; height: 11.5mm; font-size: 16px; }
+  .row .n { width: 9mm; text-align: right; margin-right: 3mm; }
+  .row .w { width: 40mm; }
+  .row .blank { width: 95mm; border-bottom: 1px solid #000; }
+  .key table { border-collapse: collapse; width: 100%; font-size: 13px; margin-bottom: 6mm; }
+  .key th, .key td { border: 1px solid #999; padding: 3px 6px; text-align: left; }
+  .key th { background: #f0f0f0; }
+  .key .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; }
+  .tip { font-size: 13px; color: #333; line-height: 1.6; }
+  body.hide-key .key { display: none; }
+  @media print {
+    body { background: #fff; }
+    .toolbar { display: none; }
+    .sheet { box-shadow: none; margin: 0; width: auto; min-height: 0; padding: 0; page-break-after: always; }
+    .sheet:last-child { page-break-after: auto; }
+  }
+  @media (max-width: 800px) {
+    .sheet { width: auto; min-height: 0; margin: 8px; padding: 16px; }
+    .row .w { width: 34%; } .row .blank { flex: 1; width: auto; }
+    .key .cols { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body class="hide-key">
+<div class="toolbar">
+  <button onclick="window.print()">🖨 打印</button>
+  <button id="kbtn" onclick="toggleKey()">显示答案页</button>
+  <span>3 套 × 20 题 · 两天学过的 45 组反义词全覆盖 · 第 3 套专练上次写错的词（反方向出题）</span>
+</div>
+<div id="out"></div>
+
+<script>
+// [题目, 答案]（答案里 " / " 表示几个都对）
+const TESTS = [
+  { title: "Test 1: Gegenteile von Adjektiven", items: [
+    ["schwer","leicht"], ["klein","groß"], ["trocken","nass"], ["langweilig","interessant"], ["jung","alt"],
+    ["schlecht","gut"], ["geschlossen","offen"], ["billig","teuer"], ["hart","weich"], ["wenig","viel"],
+    ["hässlich","schön"], ["niedrig","hoch"], ["schmutzig","sauber"], ["möglich","unmöglich"], ["traurig","glücklich / lustig"],
+    ["fit","müde"], ["kurz","lang"], ["laut","leise"], ["verrückt","normal"], ["krank","gesund"] ] },
+  { title: "Test 2: Gegenteile von Adjektiven", items: [
+    ["faul","fleißig"], ["einfach","schwierig / schwer"], ["dunkel","hell"], ["neu","alt"], ["süß","sauer"],
+    ["spät","früh"], ["dumm","klug"], ["breit","eng / schmal"], ["leer","voll"], ["schwach","stark"],
+    ["gefährlich","sicher"], ["langsam","schnell"], ["weit","nah"], ["heiß","kalt"], ["höflich","unhöflich"],
+    ["richtig","falsch"], ["dick","dünn"], ["ernst","lustig / witzig"], ["arm","reich"], ["nett","böse"] ] },
+  { title: "Test 3: Gegenteile von Adjektiven", items: [
+    ["gesund","krank"], ["leicht","schwer"], ["nass","trocken"], ["viel","wenig"], ["leise","laut"],
+    ["fleißig","faul"], ["unsicher","sicher"], ["freundlich","böse / unfreundlich"], ["kalt","heiß"], ["groß","klein"],
+    ["weich","hart"], ["schmal","breit"], ["lustig","traurig / ernst"], ["unwichtig","wichtig"], ["sauer","süß"],
+    ["früh","spät"], ["schön","hässlich"], ["eng","breit / weit"], ["alt","neu / jung"], ["gut","schlecht"] ] }
+];
+
+let html = "";
+TESTS.forEach(t => {
+  html += `<section class="sheet"><div class="head"><div>Name: <span class="line"></span></div><div>Datum: <span class="line"></span></div></div><h2>${t.title}</h2>`;
+  t.items.forEach(([q], i) => {
+    html += `<div class="row"><span class="n">${i + 1}.</span><span class="w">${q}</span><span class="blank"></span></div>`;
+  });
+  html += `</section>`;
+});
+html += `<section class="sheet key"><h2><b>Lösungen（答案）</b></h2><div class="cols">`;
+TESTS.forEach((t, k) => {
+  html += `<table><tr><th colspan="2">Test ${k + 1}</th></tr>`;
+  t.items.forEach(([q, a], i) => { html += `<tr><td>${i + 1}. ${q}</td><td><b>${a}</b></td></tr>`; });
+  html += `</table>`;
+});
+html += `</div><p class="tip">⚠ 易错拼写：<b>schlecht</b>（schl-）· <b>niedrig</b>（ie）· <b>krank</b>（nk，不是 ng）· <b>gefährlich</b>（ä + h）· <b>hässlich</b>（ss）· <b>fleißig</b>（ß）· <b>schwierig</b> 是「难」，不是 gut 的反义词。<br>
+有两个答案的题：写对其中一个就算对。</p></section>`;
+document.getElementById("out").innerHTML = html;
+
+function toggleKey() {
+  const hidden = document.body.classList.toggle("hide-key");
+  document.getElementById("kbtn").textContent = hidden ? "显示答案页" : "隐藏答案页";
+}
+</script>
+</body>
+</html>

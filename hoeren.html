@@ -111,6 +111,7 @@
 </div></header>
 <main class="wrap" id="app"></main>
 
+<script src="data/lessons.js"></script>
 <script>
 "use strict";
 const $ = s => document.querySelector(s);
@@ -173,6 +174,17 @@ const ABC_ITEMS = [
   ["type", "Riedel"],
   ["type", "Lehrer"]
 ];
+// ⑥ 反义词：从课程里的 pairs 取（和“反义词闯关”同一份数据），一个词可以有多个反义词（alt ↔ neu / jung）
+const ANT = (() => {
+  const zh = {}, m = new Map();
+  (window.LESSONS || []).forEach(L => (L.vocab || []).forEach(v => { zh[v.de] = v.zh; }));
+  (window.LESSONS || []).forEach(L => (L.pairs || []).forEach(([a,b]) => [[a,b],[b,a]].forEach(([x,y]) => {
+    if (!m.has(x)) m.set(x, { de:x, zh:zh[x] || "", opp:new Set() });
+    m.get(x).opp.add(y);
+  })));
+  return m;
+})();
+const antZh = w => (ANT.get(w) || {}).zh || "";
 // 把 E/I 标蓝、L/R 标橙，方便对照
 const hl = s => [...String(s)].map(c => /[EeIi]/.test(c) ? `<b class="ei">${esc(c)}</b>` : /[LlRr]/.test(c) ? `<b class="lr">${esc(c)}</b>` : esc(c)).join("");
 
@@ -319,6 +331,7 @@ function home(){
         <button class="mode" data-mode="dict"><b>③ 听写</b><span>听一句，把德语完整打出来。大小写、变音都会检查。</span></button>
         <button class="mode" data-mode="people"><b>④ 听人物介绍 → 填档案</b><span>听一段采访或自我介绍，填出姓、国家、城市、婚姻、孩子、语言……（${nDone}/${PEOPLE.length} 已完成）</span></button>
         <button class="mode" data-mode="abc"><b>⑤ 字母听辨：L/R · E/I</b><span>20 道题，由易到难：先听单个字母，再听拼写选名字，最后听拼写打出名字。</span></button>
+        ${ANT.size ? `<button class="mode" data-mode="opp"><b>⑥ 听单词 → 选反义词</b><span>只听一个形容词（不显示），从 4 个德语词里选出它的反义词。共 ${ANT.size} 个词，错得多的会多出现。</span></button>` : ""}
       </div>
       <div class="tips">
         <p><b>E / I / L / R 的德语读法</b>（点按钮对比听）：
@@ -351,9 +364,18 @@ function startQuiz(mode){
   if (mode === "abc") items = ABC_ITEMS.map(([kind, a, opts]) => ({ mode, kind, answer:a,
     de: kind === "one" ? a + "." : spell(a), zh: kind === "one" ? "字母" : "名字：" + a, options: opts ? shuffle(opts.slice()) : null }));
   else if (mode === "dict") items = shuffle(weightPick(DICT, x => x.de, ROUND)).map(d => ({ mode, de:d.de, zh:d.zh }));
+  else if (mode === "opp") items = shuffle(weightPick([...ANT.keys()], w => w, ROUND)).map(makeOpp);
   else items = shuffle(weightPick(QA, q => q.de, ROUND)).map(q => makeQ(mode, q));
   S = { mode, items, i:0, right:0, wrongs:[], fb:null };
   renderQ();
+}
+function makeOpp(w){
+  const e = ANT.get(w), opps = [...e.opp];
+  const answer = opps[Math.floor(Math.random() * opps.length)];
+  // 干扰项：别的反义词表里的词，但不能是这个词本身，也不能是它的另一个反义词（否则会有两个正确答案）
+  const others = shuffle([...ANT.keys()].filter(x => x !== w && !e.opp.has(x))).slice(0, 3);
+  const options = shuffle([answer, ...others]);
+  return { mode:"opp", de:w, zh:e.zh, answer, opps, options, optZh:Object.fromEntries(options.map(o => [o, antZh(o)])) };
 }
 function makeQ(mode, q){
   if (mode === "mean") {
@@ -375,7 +397,7 @@ function makeQ(mode, q){
 }
 function qHeader(){
   const pct = 100 * S.i / S.items.length;
-  const name = { mean:"① 听问题 → 选意思", reply:"② 听问题 → 选回答", dict:"③ 听写", abc:"⑤ 字母听辨" }[S.mode];
+  const name = { mean:"① 听问题 → 选意思", reply:"② 听问题 → 选回答", dict:"③ 听写", abc:"⑤ 字母听辨", opp:"⑥ 听单词 → 选反义词" }[S.mode];
   return `<div class="topbar"><span>${name} · 第 <b>${Math.min(S.i + 1, S.items.length)}</b> / ${S.items.length} 题</span>
     <span>${speedBtn()} <button class="small" id="quit">退出</button></span></div>
     <div class="progress"><div style="width:${pct}%"></div></div>`;
@@ -384,7 +406,7 @@ function renderQ(){
   if (S.i >= S.items.length) return renderDone();
   const q = S.items[S.i], f = S.fb;
   const listen = `<div class="listen"><button class="play primary" id="play" title="再听一遍（空格）">🔊</button></div>
-    <div class="sub">${f ? "" : q.mode === "abc" ? { one:"听到的是哪个字母？", name:"听拼写：是哪个名字？", type:"听拼写，把名字打出来" }[q.kind] : q.mode === "dict" ? "听，然后把整句德语打出来" : q.mode === "mean" ? "这句问题是什么意思？" : "别人这样问你，你怎么回答？"}</div>`;
+    <div class="sub">${f ? "" : q.mode === "abc" ? { one:"听到的是哪个字母？", name:"听拼写：是哪个名字？", type:"听拼写，把名字打出来" }[q.kind] : q.mode === "dict" ? "听，然后把整句德语打出来" : q.mode === "opp" ? "听到的这个词，反义词是哪个？" : q.mode === "mean" ? "这句问题是什么意思？" : "别人这样问你，你怎么回答？"}</div>`;
   let body = "";
   if (q.mode === "abc") {
     body = `<div class="row" style="justify-content:center;margin-top:8px"><span class="muted" style="font-size:.85rem">对比听：</span>
@@ -392,8 +414,8 @@ function renderQ(){
     if (q.kind === "type") body += f ? "" : `<input class="answer-input" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="把听到的名字打出来，回车提交（空着回车 = 再听）">`;
     else body += `<div class="opts two">${q.options.map((o,i) => `<button data-opt="${esc(o)}" ${f ? "disabled" : ""}
       class="${f && o === q.answer ? "right" : f && f.picked === o ? "wrong" : ""}"><span class="k">${i+1}</span>${f ? hl(o) : esc(o)}</button>`).join("")}</div>`;
-  } else if (q.mode === "mean" || q.mode === "reply") {
-    body = `<div class="opts ${q.mode === "mean" ? "two" : ""}">${q.options.map((o,i) => `<button data-opt="${esc(o)}" ${f ? "disabled" : ""}
+  } else if (q.mode === "mean" || q.mode === "reply" || q.mode === "opp") {
+    body = `<div class="opts ${q.mode !== "reply" ? "two" : ""}">${q.options.map((o,i) => `<button data-opt="${esc(o)}" ${f ? "disabled" : ""}
       class="${f && o === q.answer ? "right" : f && f.picked === o ? "wrong" : ""}"><span class="k">${i+1}</span>${esc(o)}${f && q.optZh ? `<br><span class="muted" style="font-size:.85rem;margin-left:22px">${esc(q.optZh[o])}</span>` : ""}</button>`).join("")}</div>`;
     if (q.mode === "reply" && !f) body += `<p class="muted center" style="font-size:.82rem">回答选项可以点下面的 🔊 听：${q.options.map((o,i) => `<button class="small" data-say="${esc(o)}">${i+1} 🔊</button>`).join(" ")}</p>`;
   } else {
@@ -408,7 +430,8 @@ function renderQ(){
     : (q.mode === "abc" && q.kind === "type") ? `<div class="spacer"></div><button class="bigbtn" id="check">检查（回车）</button>`
     : f ? `<div class="fb ${f.cls}">${f.head}
       <div style="margin-top:8px"><span class="de">${esc(q.de)}</span> ${spk(q.de)}<br><span class="muted">${esc(q.zh)}</span></div>
-      ${q.mode === "reply" ? `<div style="margin-top:6px">回答：<b>${esc(q.answer)}</b> ${spk(q.answer)}</div>` : ""}</div>
+      ${q.mode === "reply" ? `<div style="margin-top:6px">回答：<b>${esc(q.answer)}</b> ${spk(q.answer)}</div>` : ""}
+      ${q.mode === "opp" ? `<div style="margin-top:6px">反义词：${q.opps.map(o => `<b>${esc(o)}</b> ${spk(o)} <span class="muted">${esc(antZh(o))}</span>`).join("　/　")}</div>` : ""}</div>
       <div class="spacer"></div><button class="primary bigbtn" id="next">继续（回车）</button>`
     : (q.mode === "dict" ? `<div class="spacer"></div><button class="bigbtn" id="check">检查（回车）</button>` : "");
   $("#app").innerHTML = `${qHeader()}<div class="card rv">${listen}${body}${fbHtml}</div>
@@ -420,8 +443,8 @@ function renderQ(){
     if (S.fb) return;
     const ok = b.dataset.opt === q.answer;
     record(q.de, ok);
-    S.fb = { ok, picked:b.dataset.opt, cls: ok ? "ok" : "no", head: ok ? "✓ 听对了！" : "✗ 没听对，再听一遍原句：" };
-    renderQ(); if (!ok) say(q.de, "A"); else if (q.mode === "reply") say(q.answer, "B");
+    S.fb = { ok, picked:b.dataset.opt, cls: ok ? "ok" : "no", head: ok ? "✓ 听对了！" : q.mode === "opp" ? "✗ 选错了，再听一遍这个词：" : "✗ 没听对，再听一遍原句：" };
+    renderQ(); if (!ok) say(q.de, "A"); else if (q.mode === "reply" || q.mode === "opp") say(q.answer, "B");
   });
   const nx = $("#next"); if (nx) nx.onclick = () => { S.i++; S.fb = null; renderQ(); };
   const inp = $("#ans");

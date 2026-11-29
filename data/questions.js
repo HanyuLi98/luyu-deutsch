@@ -723,5 +723,46 @@ window.QUESTIONS = [
       { type: "choice", q: "Buchstabieren Sie bitte ___ Nachnamen.", options: ["Ihr", "Ihren", "Ihre"], a: "Ihren", explain: "Nachname 阳性，做宾语 → Ihren" },
       { type: "translate", q: "我要一杯咖啡。", a: "Ich möchte einen Kaffee." }
     ]
+  },
+  {
+    id: "2026-11-29-modalverb-satzklammer",
+    date: "2026-11-29",
+    q: "Dara und ich möchten Pfannkuchen backen. ——“主语 + 情态动词 + 宾语 + 实义动词原形”是什么意思？",
+    answer: "**意思：句子里有两个动词时，一个放第 2 位，一个放句尾，像括号一样把宾语夹在中间（叫“框形结构”）。**\n\n" +
+      "Dara und ich | **möchten** | Pfannkuchen | **backen**.\n" +
+      "主语（第 1 位）| 情态动词（第 2 位，要变位）| 宾语 | 实义动词原形（句尾，**不变**）\n" +
+      "= Dara 和我想做煎饼。\n\n" +
+      "**两个动词分工：**\n" +
+      "• **情态动词** möchten（想要）：表达“想”，**跟着主语变位**，放第 2 位\n" +
+      "• **实义动词** backen（烤、做）：真正做的动作，**用原形**，放最后（笔记里的 Ende = 结尾）\n\n" +
+      "**为什么是 möchten，不是 möchte？**\n" +
+      "Dara und ich = 两个人 = **wir**，所以用 wir 的形式 möchten。\n" +
+      "Ich **möchte** … · Er **möchte** … · Dara und ich（= wir）**möchten** …\n\n" +
+      "**换主语只变第 2 位，句尾的 backen 永远不变：**\n" +
+      "Ich möchte Pfannkuchen backen.\n" +
+      "Du möchtest Pfannkuchen backen.\n" +
+      "Dara möchte Pfannkuchen backen.\n\n" +
+      "**其他词放句首时，第 2 位还是情态动词，主语挪到它后面：**\n" +
+      "**Dann** möchten Dara und ich Pfannkuchen backen.（然后 Dara 和我想做煎饼。）\n\n" +
+      "**笔记更正：**\n" +
+      "• 名字和名词要大写：**Dara**、**Pfannkuchen**（笔记写成了 dara、pfannkchen）\n" +
+      "• 拼写：Pfann**ku**chen（中间漏了 u）= die Pfanne（平底锅）+ der Kuchen（蛋糕）",
+    examples: [
+      { de: "Dara und ich möchten Pfannkuchen backen.", zh: "Dara 和我想做煎饼。\n**möchten**（第 2 位，wir 的形式）· **backen**（原形，句尾）" },
+      { de: "Ich möchte einen Kuchen backen.", zh: "我想烤一个蛋糕。\nich → **möchte**；einen Kuchen 是宾语" },
+      { de: "Er möchte Tee trinken.", zh: "他想喝茶。\ner → **möchte**（没有 t）· **trinken** 句尾" },
+      { de: "Dann möchten Dara und ich Pfannkuchen backen.", zh: "然后 Dara 和我想做煎饼。\nDann 第 1 位 → möchten 仍在第 2 位" },
+      { de: "Möchtest du Pfannkuchen essen?", zh: "你想吃煎饼吗？\n是非问句：情态动词第 1 位，原形仍在句尾" }
+    ],
+    exercises: [
+      { type: "choice", q: "Dara und ich ___ Pfannkuchen backen.", options: ["möchte", "möchten", "möchtest"], a: "möchten", explain: "Dara und ich = wir → möchten" },
+      { type: "choice", q: "Ich möchte Pfannkuchen ___.", options: ["backen", "backe", "backt"], a: "backen", explain: "句尾的实义动词用原形" },
+      { type: "cloze", q: "Er ___ einen Kaffee trinken.", a: ["möchte"], hint: "möchten · er", explain: "er möchte，没有 t" },
+      { type: "cloze", q: "Wir möchten einen Kuchen ___.（烤）", a: ["backen"], hint: "原形放句尾" },
+      { type: "order", q: "Dara 和我想做煎饼。", a: "Dara und ich möchten Pfannkuchen backen." },
+      { type: "order", q: "然后我想喝茶。", a: "Dann möchte ich Tee trinken.", explain: "Dann 第 1 位 → möchte 第 2 位 → ich → … → trinken 句尾" },
+      { type: "choice", q: "哪句语序对？", options: ["Ich möchte Pfannkuchen backen.", "Ich möchte backen Pfannkuchen.", "Ich backen möchte Pfannkuchen."], a: "Ich möchte Pfannkuchen backen.", explain: "情态动词第 2 位，原形句尾" },
+      { type: "translate", q: "你想吃一个苹果吗？", a: "Möchtest du einen Apfel essen?" }
+    ]
   }
 ];

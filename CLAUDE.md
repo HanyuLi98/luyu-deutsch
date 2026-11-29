@@ -61,6 +61,7 @@
 
 **用户的学习进度绝对不能丢。** 网页把进度存在 localStorage，并（绑定后）每答一题自动写入绑定的 `deutsch-progress.json`。
 **实际绑定的是桌面上的 `C:\Users\Administrator\Desktop\deutsch-progress.json`（本文件夹外）**；本文件夹里那份只到 2026-11-21，已过时，仅作旧备份。读进度时先读桌面那份，两份都在时以 `savedAt` 较新的为准。
+**云同步**：网页「设置 → 云同步」可把进度存到用户的 GitHub **私有**仓库（默认 `HanyuLi98/luyu-progress` 里的 `deutsch-progress.json`），所有设备共用。开了云同步后，读进度时也用 git 拉取这个私有仓库（clone 到 scratchpad，只读，绝不 push 改它），和桌面文件比 `savedAt` 取较新的。
 每次整理新课或给复习计划前，先读这个文件（如果存在），找出不熟/错得多的词，在新课练习里针对性地复习它们。
 - 绝不修改、覆盖或删除 `deutsch-progress.json`。
 - 卡片 id 由 `课id + 德语原文` 组成：**不要改旧课的 `id`；不要随意改 `de`**。如果必须更正拼写，给该词加 `was: "旧拼写"`，网页会把进度迁移过去。

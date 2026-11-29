@@ -157,7 +157,7 @@ function load(){
   return JSON.parse(JSON.stringify(DEFAULTS));
 }
 let store = load();
-function save(){ store.savedAt = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e) {} scheduleFileWrite(); }
+function save(){ store.savedAt = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e) {} scheduleFileWrite(); cloudDirty = true; scheduleCloudWrite(); }
 try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch(e) {}
 
 /* 合并两份进度：每张卡取最近一次复习的记录，统计取较大值——合并永远不会丢数据 */
@@ -186,11 +186,17 @@ const idbGet = k => idbReq("readonly", s => s.get(k));
 const idbSet = (k,v) => idbReq("readwrite", s => s.put(v, k));
 function updateSaveState(){
   const el = document.getElementById("saveState"); if (!el) return;
-  const t = lastFileSave ? new Date(lastFileSave).toTimeString().slice(0,5) : "";
-  el.innerHTML = fileState === "ok" ? `<span title="进度已自动保存到 ${esc(fileHandle && fileHandle.name)}">💾 已保存 ${t}</span>`
+  const hm = ts => ts ? new Date(ts).toTimeString().slice(0,5) : "";
+  const fileHtml = fileState === "ok" ? `<span title="进度已自动保存到 ${esc(fileHandle && fileHandle.name)}">💾 已保存 ${hm(lastFileSave)}</span>`
     : fileState === "need-permission" ? `<button class="small" id="regrant">💾 点此继续自动保存</button>`
     : fileState === "error" ? `<span style="color:var(--bad)">⚠ 保存出错</span>`
+    : cloud ? ""
     : `<a href="#" id="gosave" style="color:var(--warn)">⚠ 进度未备份</a>`;
+  const cloudHtml = !cloud ? ""
+    : cloudState === "ok" ? `<span title="进度已同步到 GitHub：${esc(cloud.owner)}/${esc(cloud.repo)}">☁️ 已同步 ${hm(lastCloudSync)}</span>`
+    : cloudState === "error" ? `<a href="#" id="gosave" style="color:var(--bad)" title="${esc(cloudErr)}">☁️ 同步失败</a>`
+    : `<span>☁️ 同步中…</span>`;
+  el.innerHTML = [cloudHtml, fileHtml].filter(Boolean).join(" ");
   const rg = document.getElementById("regrant"); if (rg) rg.onclick = regrant;
   const gs = document.getElementById("gosave"); if (gs) gs.onclick = e => { e.preventDefault(); go("settings"); };
 }
@@ -225,6 +231,100 @@ async function initFile(){
   fileHandle = h;
   if ((await h.queryPermission({ mode:"readwrite" })) === "granted") await loadFromFile();
   else { fileState = "need-permission"; updateSaveState(); }
+}
+
+/* ---------- 云同步：进度存到你自己的 GitHub 私有仓库（任何设备、任何浏览器打开都是同一份） ----------
+   每次同步 = 先下载云端那份 → 和本机合并（mergeStores，不会丢记录）→ 有新内容才上传。
+   令牌只存在本浏览器的 localStorage 里，只发给 api.github.com。 */
+const CLOUD_KEY = "deutsch-cloud";
+let cloud = null, cloudState = "off", cloudErr = "", lastCloudSync = 0, cloudTimer = null, cloudBusy = false, cloudAgain = false, cloudDirty = false;
+try { cloud = JSON.parse(localStorage.getItem(CLOUD_KEY)); } catch(e) {}
+const b64enc = s => { const b = new TextEncoder().encode(s); let bin = ""; for (let i = 0; i < b.length; i += 0x8000) bin += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(bin); };
+const b64dec = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, "")), c => c.charCodeAt(0)));
+async function ghApi(path, method = "GET", body){
+  return fetch(`https://api.github.com/repos/${encodeURIComponent(cloud.owner)}/${encodeURIComponent(cloud.repo)}${path}`, {
+    method, cache:"no-store", body: body && JSON.stringify(body),
+    headers:{ Authorization:`Bearer ${cloud.token}`, Accept:"application/vnd.github+json", "X-GitHub-Api-Version":"2022-11-28" } });
+}
+async function ghErr(r){
+  let m = ""; try { m = (await r.json()).message || ""; } catch(e) {}
+  return r.status === 401 ? "令牌无效或已过期，请重新生成"
+    : r.status === 403 ? "令牌没有这个仓库的读写权限（Contents 要选 Read and write）"
+    : r.status === 404 ? "找不到仓库：检查用户名和仓库名，令牌也要选中这个仓库"
+    : `GitHub 返回 ${r.status} ${m}`;
+}
+const cloudFilePath = () => "/contents/" + cloud.path.split("/").map(encodeURIComponent).join("/");
+async function cloudFetch(){
+  const r = await ghApi(cloudFilePath());
+  if (r.status === 404) {   // 区分“文件还没有”（正常，第一次）和“仓库不存在/没权限”
+    const rr = await ghApi(""); if (!rr.ok) throw new Error(await ghErr(rr));
+    return { sha:null, data:null };
+  }
+  if (!r.ok) throw new Error(await ghErr(r));
+  const j = await r.json();
+  let data = null; try { data = JSON.parse(b64dec(j.content || "")); } catch(e) {}
+  if (!data || !data.cards) throw new Error("云端进度文件读不出来（不是有效的进度 JSON），为了安全没有覆盖它");
+  return { sha:j.sha, data };
+}
+async function cloudSync(){
+  if (!cloud) return;
+  if (cloudBusy) { cloudAgain = true; return; }
+  clearTimeout(cloudTimer); cloudTimer = null;
+  cloudBusy = true; if (cloudState !== "ok") { cloudState = "syncing"; updateSaveState(); }
+  let changed = false;
+  try {
+    for (let tries = 0; ; tries++) {
+      const { sha, data } = await cloudFetch();
+      const localNewer = (store.savedAt || 0) > ((data && data.savedAt) || 0);
+      if (data) {
+        const before = JSON.stringify([store.cards, store.stats, store.days, store.inbox]);
+        store = mergeStores(store, data); migrate();
+        changed = JSON.stringify([store.cards, store.stats, store.days, store.inbox]) !== before;
+      }
+      const needPush = !data || cloudDirty || localNewer;
+      if (!needPush) {
+        store.savedAt = data.savedAt;
+        try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e) {}
+        if (changed) scheduleFileWrite();
+        break;
+      }
+      cloudDirty = false;
+      store.savedAt = Date.now();
+      try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e) {}
+      if (changed) scheduleFileWrite();
+      const r = await ghApi(cloudFilePath(), "PUT", { message:`progress ${dayKey()}`, content: b64enc(JSON.stringify(store, null, 1)), ...(sha ? { sha } : {}) });
+      if (r.ok) break;
+      cloudDirty = true;
+      if ((r.status === 409 || r.status === 422) && tries < 3) continue;   // 别的设备刚好也在同步：重新下载合并再传
+      throw new Error(await ghErr(r));
+    }
+    cloudState = "ok"; cloudErr = ""; lastCloudSync = Date.now();
+  } catch(e) { cloudState = "error"; cloudErr = e.message || String(e); console.error(e); }
+  cloudBusy = false; updateSaveState();
+  if (changed && route !== "review") render();
+  if (cloudAgain) { cloudAgain = false; scheduleCloudWrite(); }
+  return cloudState === "ok";
+}
+function scheduleCloudWrite(){ if (!cloud) return; clearTimeout(cloudTimer); cloudTimer = setTimeout(cloudSync, 4000); }
+document.addEventListener("visibilitychange", () => {
+  if (!cloud) return;
+  if (document.hidden) { if (cloudTimer) cloudSync(); }              // 切走/关页面前把没传的传上去
+  else if (Date.now() - lastCloudSync > 30e3) cloudSync();            // 回到页面：拉一下别的设备的新记录
+});
+async function cloudConnect(owner, repo, token){
+  cloud = { owner:owner.trim(), repo:repo.trim(), token:token.trim(), path:"deutsch-progress.json" };
+  try {
+    const r = await ghApi("");
+    if (!r.ok) throw new Error(await ghErr(r));
+    const info = await r.json();
+    if (!info.private) throw new Error(`${info.full_name} 是公开仓库，进度会被所有人看到。请把它设为 Private 再连接`);
+    if (info.permissions && !info.permissions.push) throw new Error("令牌只有读取权限，Contents 要选 Read and write");
+  } catch(e) { cloud = null; alert("连接失败：" + (e.message || e)); return; }
+  try { localStorage.setItem(CLOUD_KEY, JSON.stringify(cloud)); } catch(e) {}
+  cloudDirty = true;
+  const ok = await cloudSync();
+  toast(ok ? "☁️ 已连接，进度已合并并同步到 GitHub" : "已保存设置，但同步失败：" + cloudErr);
+  render();
 }
 
 /* ---------- TTS：只用德语声音 ---------- */
@@ -439,9 +539,10 @@ function home(){
   const nPend = pendingQs().length;
   $("#app").innerHTML = `
     ${nPend ? `<div class="warnbox">❓ 你有 <b>${nPend}</b> 个问题还没解答。跟 Claude 说<b>“回答我的问题”</b>，答案和练习会自动加进复习。<a href="#" id="hQ">查看</a></div>` : ""}
-    ${fileState !== "ok" ? `<div class="warnbox">${fileState === "need-permission"
+    ${cloud && cloudState === "error" ? `<div class="warnbox"><b>☁️ 云同步失败</b>：${esc(cloudErr)}。进度先存在本机，恢复后会自动补传。<a href="#" id="hCloud">去设置</a></div>` : ""}
+    ${fileState === "need-permission" || (fileState !== "ok" && !cloud) ? `<div class="warnbox">${fileState === "need-permission"
       ? `<b>💾 自动保存暂停了</b>（浏览器重启后需要你点一下授权）。<button class="small" id="hRegrant">继续自动保存</button>`
-      : FS_OK ? `<b>💾 进度目前只存在浏览器里</b>，清缓存或换浏览器就会丢。建议绑定一个进度文件，之后每答一题自动保存。<button class="small" id="hNew">绑定进度文件</button>`
+      : FS_OK ? `<b>💾 进度目前只存在浏览器里</b>，清缓存或换浏览器就会丢。建议开启<b>云同步</b>（手机电脑共用一份）或绑定进度文件。<button class="small" id="hNew">去设置</button>`
       : `<b>💾 这个浏览器不支持自动保存到文件</b>，请用 Edge 或 Chrome 打开；或者定期在“设置”里导出进度。`}</div>` : ""}
     ${voicesChecked && !deVoices.length ? `<div class="warnbox">${voiceHelp}</div>` : ""}
     <div class="stats" style="margin-top:16px">
@@ -477,7 +578,8 @@ function home(){
   $("#mixed").onclick = startMixed;
   const cb = $("#conjBtn"); if (cb) cb.onclick = startConj;
   const wb = $("#wrongBtn"); if (wb) wb.onclick = startWrong;
-  const hn = $("#hNew"); if (hn) hn.onclick = newFile;
+  const hn = $("#hNew"); if (hn) hn.onclick = () => go("settings");
+  const hc = $("#hCloud"); if (hc) hc.onclick = e => { e.preventDefault(); go("settings"); };
   const hr = $("#hRegrant"); if (hr) hr.onclick = regrant;
   const hq = $("#hQ"); if (hq) hq.onclick = e => { e.preventDefault(); go("questions"); };
 }
@@ -705,7 +807,7 @@ function questions(){
       <p class="muted" style="font-size:.85rem;margin-top:0">上课没听懂、想问的，随时写在这里（中文就行）。之后跟 Claude 说<b>“回答我的问题”</b>，它会读进度文件，把答案和练习题加进来，并自动排进每天的复习。</p>
       <textarea id="qin" rows="3" style="width:100%" placeholder="例如：什么时候用 den，什么时候用 dem？"></textarea>
       <div class="row" style="margin-top:8px"><button class="primary" id="qadd">保存问题</button>
-        ${fileState !== "ok" ? `<span style="color:var(--warn);font-size:.85rem">⚠ 还没绑定进度文件，Claude 读不到这里的问题（去“设置”绑定）</span>` : ""}</div>
+        ${fileState !== "ok" && !cloud ? `<span style="color:var(--warn);font-size:.85rem">⚠ 还没绑定进度文件或云同步，Claude 读不到这里的问题（去“设置”绑定）</span>` : ""}</div>
     </div>
     ${pend.length ? `<div class="card"><h2>⏳ 待解答（${pend.length}）</h2><table>
       ${pend.slice().reverse().map(x => `<tr><td>${esc(x.text)}</td><td class="muted" style="white-space:nowrap;font-size:.85rem">${esc(x.date)}</td>
@@ -876,6 +978,25 @@ function settings(){
     <p>卡片类型：<br>${Object.keys(TYPE_NAME).map(k => `<label style="margin-right:14px"><input type="checkbox" data-t="${k}" ${t[k] ? "checked" : ""}> ${TYPE_NAME[k]}</label>`).join("")}</p>
     <p class="muted" style="font-size:.85rem">"中→德"和"词性"卡会在你第一次学过"德→中"卡的第二天才出现，避免同一天重复。</p>
   </div>
+  <div class="card"><h2>☁️ 云同步（GitHub 私有仓库）</h2>
+    ${cloud ? `
+    <p>${cloudState === "ok" ? `<span class="ok" style="font-weight:400">✅ 已连接 <b>${esc(cloud.owner)}/${esc(cloud.repo)}</b>，每答一题约 4 秒后自动上传（上次同步 ${new Date(lastCloudSync).toLocaleTimeString()}）</span>`
+      : cloudState === "error" ? `<span style="color:var(--bad)">⚠ 同步失败：${esc(cloudErr)}</span>`
+      : `☁️ 正在同步 <b>${esc(cloud.owner)}/${esc(cloud.repo)}</b>…`}</p>
+    <div class="row"><button id="cSync">🔄 立即同步</button><button id="cOff">断开云同步</button></div>
+    <p class="muted" style="font-size:.85rem">手机、别的电脑、别的浏览器：打开网站 → 设置 → 填同样的用户名、仓库名和令牌，就会用同一份进度。</p>`
+    : `
+    <p class="muted" style="font-size:.9rem">把进度存到你自己的 <b>私有</b> GitHub 仓库里。之后不管用哪个浏览器、手机还是电脑打开网站，都是同一份进度，自动合并，不会丢。</p>
+    <p><label>GitHub 用户名 <input id="cOwner" value="${esc(location.hostname.endsWith(".github.io") ? location.hostname.split(".")[0] : "")}" style="width:180px"></label></p>
+    <p><label>进度仓库名 <input id="cRepo" value="luyu-progress" style="width:180px"></label></p>
+    <p><label>令牌（Token） <input id="cTok" type="password" autocomplete="off" placeholder="github_pat_…" style="width:260px"></label></p>
+    <div class="row"><button class="primary" id="cOn">连接并同步</button></div>
+    <ul class="muted" style="font-size:.85rem;padding-left:20px">
+      <li>先在 GitHub 新建一个 <b>Private</b> 仓库（例如 luyu-progress），勾选 Add a README。</li>
+      <li>再到 GitHub → Settings → Developer settings → Fine-grained tokens 生成令牌：只选这个仓库，权限 <b>Contents: Read and write</b>。</li>
+      <li>令牌只保存在这个浏览器里，只发给 api.github.com。公开仓库会被拒绝连接（防止进度公开）。</li>
+    </ul>`}
+  </div>
   <div class="card"><h2>💾 进度保存</h2>
     ${!FS_OK ? `<div class="warnbox" style="margin-top:0">这个浏览器不支持自动保存到文件。请用 <b>Edge 或 Chrome</b> 打开；否则请经常用下面的“导出进度”手动备份。</div>`
     : fileState === "ok" ? `<p class="ok" style="font-weight:400">✅ 每答一题自动保存到 <b>${esc(fileHandle.name)}</b>（上次 ${new Date(lastFileSave).toLocaleTimeString()}）</p>`
@@ -892,6 +1013,16 @@ function settings(){
     <div class="row"><button id="exp">⬇ 导出进度</button><button id="impb">⬆ 导入并合并</button><input type="file" id="imp" accept=".json" hidden>
       <button id="reset" style="color:var(--bad)">清空全部进度</button></div>
   </div>`;
+  const con = $("#cOn"); if (con) con.onclick = async () => {
+    const o = $("#cOwner").value, r = $("#cRepo").value, tk = $("#cTok").value;
+    if (!o.trim() || !r.trim() || !tk.trim()) { toast("用户名、仓库名、令牌都要填"); return; }
+    con.disabled = true; con.textContent = "连接中…"; await cloudConnect(o, r, tk); if (route === "settings") settings();
+  };
+  const csy = $("#cSync"); if (csy) csy.onclick = async () => { csy.disabled = true; cloudDirty = true; const ok = await cloudSync(); toast(ok ? "☁️ 已同步" : "同步失败：" + cloudErr); settings(); };
+  const cof = $("#cOff"); if (cof) cof.onclick = () => {
+    if (!confirm("断开后，这个浏览器不再同步（云端和本机的进度都保留，不会删除）。确定？")) return;
+    clearTimeout(cloudTimer); cloud = null; cloudState = "off"; try { localStorage.removeItem(CLOUD_KEY); } catch(e) {} updateSaveState(); settings();
+  };
   const nf = $("#newF"); if (nf) nf.onclick = newFile;
   const of = $("#openF"); if (of) of.onclick = openFile;
   const sr = $("#sRegrant"); if (sr) sr.onclick = regrant;
@@ -914,7 +1045,7 @@ function settings(){
 }
 
 go("home");
-initFile();
+initFile().then(() => { if (cloud) cloudSync(); });
 </script>
 </body>
 </html>

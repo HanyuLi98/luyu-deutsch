@@ -684,5 +684,44 @@ window.QUESTIONS = [
       { type: "choice", q: "下面哪个动词属于“开车去洗澡……”这组（a → ä）？", options: ["tragen", "treffen", "lesen"], a: "tragen", explain: "tragen → du trägst；treffen 是 e → i，lesen 是 e → ie" },
       { type: "choice", q: "wir 的形式有什么规律？", options: ["永远等于原形", "和 du 一样变音", "加 -t"], a: "永远等于原形", explain: "wir sprechen, wir fahren……唯一例外是 sein → wir sind" }
     ]
+  },
+  {
+    id: "2026-11-29-ein-einen",
+    date: "2026-11-29",
+    inbox: "mx29z58a",
+    q: "“ein → einen” 是什么意思？",
+    answer: "**意思是：ein（一个）在某些句子里要变成 einen。einen 也是“一个”，意思不变，只是形式变了。**\n\n" +
+      "**什么时候变？同时满足两个条件：**\n" +
+      "① 名词是**阳性**（der）\n" +
+      "② 这个名词是**宾语（第四格）**：被吃、被喝、被看、被要的那个东西\n\n" +
+      "Das ist **ein** Hund.（Hund 是主语 → ein）\n" +
+      "Ich sehe **einen** Hund.（Hund 被看见 → 宾语 → einen）\n\n" +
+      "**阴性、中性不变，只有阳性加 -en：**\n" +
+      "阳性 der Kaffee：Ich trinke **einen** Kaffee.\n" +
+      "阴性 die Hose：Sie zieht **eine** Hose an.（不变）\n" +
+      "中性 das Ei：Sie isst **ein** Ei.（不变）\n\n" +
+      "**口诀：阳性当宾语，ein 变 einen；阴中都不动。**\n\n" +
+      "**同一个规律还管这些词：**\n" +
+      "kein → **keinen**：Ich habe **keinen** Hund.\n" +
+      "mein → **meinen** · dein → **deinen** · Ihr → **Ihren**：Buchstabieren Sie bitte **Ihren** Nachnamen.\n" +
+      "der → **den**：Ich trinke **den** Kaffee.\n\n" +
+      "（“·”只是笔记里的分隔符号，没有意思。）",
+    examples: [
+      { de: "Das ist ein Hund.", zh: "这是一只狗。\nHund 是主语（第一格）→ **ein**" },
+      { de: "Ich sehe einen Hund.", zh: "我看见一只狗。\nHund 被看见（第四格）→ **einen**" },
+      { de: "Ich trinke einen Kaffee.", zh: "我喝一杯咖啡。\nder Kaffee 阳性 · 宾语 → **einen**" },
+      { de: "Sie isst ein Ei.", zh: "她吃一个鸡蛋。\ndas Ei 中性 → 不变 **ein**" },
+      { de: "Ich habe keinen Hund.", zh: "我没有狗。\nkein → **keinen**（同一个规律）" }
+    ],
+    exercises: [
+      { type: "choice", q: "Das ist ___ Hund.", options: ["ein", "einen", "eine"], a: "ein", explain: "Hund 是主语 → 第一格 → ein" },
+      { type: "choice", q: "Ich sehe ___ Hund.", options: ["ein", "einen", "eine"], a: "einen", explain: "Hund 阳性，被看见 → einen" },
+      { type: "cloze", q: "Ich möchte ___ Kaffee.", a: ["einen"], hint: "der Kaffee · 宾语", explain: "阳性当宾语 → einen" },
+      { type: "choice", q: "Sie isst ___ Ei.", options: ["ein", "einen", "eine"], a: "ein", explain: "das Ei 中性 → 不变" },
+      { type: "choice", q: "Sie zieht ___ Hose an.", options: ["ein", "einen", "eine"], a: "eine", explain: "die Hose 阴性 → 不变" },
+      { type: "cloze", q: "Ich habe ___ Hund.（没有）", a: ["keinen"], hint: "kein · 阳性宾语", explain: "kein → keinen，和 ein → einen 一样" },
+      { type: "choice", q: "Buchstabieren Sie bitte ___ Nachnamen.", options: ["Ihr", "Ihren", "Ihre"], a: "Ihren", explain: "Nachname 阳性，做宾语 → Ihren" },
+      { type: "translate", q: "我要一杯咖啡。", a: "Ich möchte einen Kaffee." }
+    ]
   }
 ];

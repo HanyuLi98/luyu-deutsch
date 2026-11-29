@@ -634,5 +634,55 @@ window.QUESTIONS = [
       { type: "order", q: "请您稍等。", a: "Warten Sie bitte einen Moment." },
       { type: "translate", q: "等一下！（对朋友）", a: "Warte mal!" }
     ]
+  },
+  {
+    id: "2026-11-29-konjugation-merken",
+    date: "2026-11-29",
+    inbox: "mx1xdr2e",
+    q: "动词变位越学越多，有点乱了——有没有顺口溜帮我记？",
+    answer: "**先记住一句话：所有变化只有三件事——① 词尾 ② 变音 ③ 几个怪词。**\n\n" +
+      "**① 词尾（所有动词都一样）：饿·死·特，恩·特·恩**\n" +
+      "ich -**e** · du -**st** · er/sie/es -**t** · wir -**en** · ihr -**t** · sie/Sie -**en**\n" +
+      "“饿死特”是单数三格（我、你、他），“恩特恩”是复数三格（我们、你们、他们/您）。\n" +
+      "wir 和 sie/Sie **等于原形**，不用记（只有 sein 例外：wir sind）。\n\n" +
+      "**② 变音只变“你、他”两格：变音只找你和他，我们你们都不怕**\n" +
+      "按中文意思编成三句话：\n\n" +
+      "🅰 **e → i：说着话，给你吃，拿来帮你见朋友**\n" +
+      "说 sprechen → spr**i**chst · 给 geben → g**i**bst · 吃 essen → **i**sst · 拿 nehmen → n**imm**st · 帮 helfen → h**i**lfst · 见 treffen → tr**i**ffst\n\n" +
+      "🅱 **e → ie：看看书，读得长**（ie 是长音，“看、读”拉长）\n" +
+      "看 sehen → s**ie**hst · 读 lesen → l**ie**st\n\n" +
+      "🅲 **a → ä：开车去洗澡，穿好衣服拿稳了，别摔倒，回家睡觉**（a 头上戴两点）\n" +
+      "开车 fahren → f**ä**hrst · 洗 waschen → w**ä**schst · 穿 tragen → tr**ä**gst · 拿稳 halten → h**ä**ltst · 摔 fallen → f**ä**llst · 睡 schlafen → schl**ä**fst\n\n" +
+      "🅳 **t / d 结尾加个 e：工作等回答，说话找感觉**（不变音，只是 du/er/ihr 前面多个 e，好发音）\n" +
+      "工作 arbeiten → arbeit**e**st · 等 warten → wart**e**st · 回答 antworten → antwort**e**st · 说话 reden → red**e**st · 找/觉得 finden → find**e**st\n\n" +
+      "**③ 三个怪词单独背：**\n" +
+      "**sein**（是）：bin, bist, ist, sind, seid, sind ——“宾、比斯特、伊斯特，辛特、赛特、辛特”\n" +
+      "**haben**（有）：du **hast**、er **hat**（b 丢了），其余规则\n" +
+      "**möchten**（想要）：er **möchte**，和 ich 一样，**不加 -t**\n\n" +
+      "**偷懒秘诀：每个动词只背 du 那一格！**\n" +
+      "er 形式 ≈ du 形式去掉 s：sprich**s**t → spricht · fähr**s**t → fährt · gib**s**t → gibt\n" +
+      "例外：**essen / lesen** 的 du 和 er 一样（isst / liest）；**halten**：du hältst，er **hält**（不再加 t）\n\n" +
+      "**从你的进度看，最容易错的是：** halten（错 3 次）、haben、geben，还有新学的 möchten、brauchen、reden、finden——下面的练习专门练它们。",
+    examples: [
+      { de: "Du sprichst sehr gut Deutsch.", zh: "你德语说得很好。\n🅰 e → i：sprechen → du **sprichst**" },
+      { de: "Er gibt mir das Buch.", zh: "他把书给我。\n🅰 e → i：geben → er **gibt**" },
+      { de: "Sie liest ein Buch.", zh: "她在读一本书。\n🅱 e → ie：lesen → sie **liest**" },
+      { de: "Du fährst nach Aachen.", zh: "你（坐车）去亚琛。\n🅲 a → ä：fahren → du **fährst**" },
+      { de: "Er hält die Tasse.", zh: "他拿着杯子。\n🅲 a → ä：halten → er **hält**（不再加 t）" },
+      { de: "Wartest du auf mich?", zh: "你在等我吗？\n🅳 t 结尾：warten → du **wartest**" },
+      { de: "Sie möchte einen Kaffee.", zh: "她想要一杯咖啡。\n③ möchten → sie **möchte**（不加 -t）" }
+    ],
+    exercises: [
+      { type: "cloze", q: "Er ___ die Tasse.", a: ["hält"], hint: "halten · er", explain: "a → ä，词干已以 t 结尾，不再加 t：er hält" },
+      { type: "cloze", q: "Du ___ den Kaffee.", a: ["hältst"], hint: "halten · du", explain: "du hältst（a → ä，+st）" },
+      { type: "choice", q: "Ihr ___ das Buch.", options: ["gebt", "gibt", "gebe"], a: "gebt", explain: "变音只变“你、他”：ihr 不变音 → gebt" },
+      { type: "cloze", q: "___ du Zeit?", a: ["Hast"], hint: "haben · du", explain: "haben：du hast（b 丢了）" },
+      { type: "choice", q: "Sie ___ einen Tee.（她想要）", options: ["möchte", "möchtet", "möchtest"], a: "möchte", explain: "möchten：er/sie/es 和 ich 一样，不加 -t" },
+      { type: "cloze", q: "Er ___ das Buch gut.（finden，觉得）", a: ["findet"], hint: "finden · er", explain: "🅳 d 结尾加 e：er findet" },
+      { type: "choice", q: "Du ___ zu schnell.（reden，说话）", options: ["redest", "redst", "redet"], a: "redest", explain: "🅳 d 结尾：du redest" },
+      { type: "cloze", q: "Er ___ Hilfe.（brauchen，需要）", a: ["braucht"], hint: "brauchen · er", explain: "规则变化：饿死特 → er braucht" },
+      { type: "choice", q: "下面哪个动词属于“开车去洗澡……”这组（a → ä）？", options: ["tragen", "treffen", "lesen"], a: "tragen", explain: "tragen → du trägst；treffen 是 e → i，lesen 是 e → ie" },
+      { type: "choice", q: "wir 的形式有什么规律？", options: ["永远等于原形", "和 du 一样变音", "加 -t"], a: "永远等于原形", explain: "wir sprechen, wir fahren……唯一例外是 sein → wir sind" }
+    ]
   }
 ];

@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>看图记名词</title>
+<style>
+  :root {
+    --bg:#faf8f3; --card:#fff; --text:#1f2328; --muted:#6b7280; --border:#e6e1d6;
+    --accent:#2f6fdb; --accent-soft:#e8f0ff; --good:#16a34a; --good-soft:#dcfce7; --bad:#dc2626; --bad-soft:#fee2e2; --heat0:#ece8df;
+    --m:#2563eb; --m-soft:#e0ebff; --f:#db2777; --f-soft:#fde4f0; --n:#15803d; --n-soft:#dcf5e3; --pl:#7c3aed; --pl-soft:#ede5ff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#18181b; --card:#232327; --text:#ececec; --muted:#9a9aa2; --border:#36363c;
+      --accent:#7aa7ff; --accent-soft:#273349; --good:#4ade80; --good-soft:#163a24; --bad:#f87171; --bad-soft:#4a1d1d; --heat0:#2c2c31;
+      --m:#7aa7ff; --m-soft:#1f2c47; --f:#f472b6; --f-soft:#45192f; --n:#4ade80; --n-soft:#163a24; --pl:#b794ff; --pl-soft:#2e2147; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif; line-height:1.5; }
+  .wrap { max-width:760px; margin:0 auto; padding:0 16px 60px; }
+  header { border-bottom:1px solid var(--border); }
+  header .wrap { display:flex; align-items:center; gap:12px; padding-top:10px; padding-bottom:10px; }
+  header h1 { font-size:1.1rem; margin:0 auto 0 0; }
+  a { color:var(--accent); }
+  button { font:inherit; cursor:pointer; border:1px solid var(--border); background:var(--card); color:var(--text); border-radius:10px; padding:8px 14px; }
+  button:hover { border-color:var(--accent); }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600; }
+  button.on { background:var(--accent-soft); border-color:var(--accent); }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px 20px; margin-top:16px; }
+  h2 { font-size:1.1rem; margin:0 0 10px; }
+  .muted { color:var(--muted); } .center { text-align:center; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .modes { display:grid; gap:10px; }
+  .mode { text-align:left; padding:14px 16px; } .mode b { display:block; font-size:1.05rem; } .mode span { color:var(--muted); font-size:.9rem; }
+  .m { color:var(--m); } .f { color:var(--f); } .n { color:var(--n); } .plc { color:var(--pl); }
+  .bm { border-color:var(--m) !important; background:var(--m-soft) !important; }
+  .bf { border-color:var(--f) !important; background:var(--f-soft) !important; }
+  .bn { border-color:var(--n) !important; background:var(--n-soft) !important; }
+  .bplc { border-color:var(--pl) !important; background:var(--pl-soft) !important; }
+  /* 浏览 */
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(110px, 1fr)); gap:10px; }
+  .tile { border:2px solid var(--border); border-radius:14px; padding:10px 6px 8px; text-align:center; cursor:pointer; background:var(--card); }
+  .tile .pic { font-size:2.6rem; line-height:1.2; }
+  .tile .w { font-weight:600; font-size:.95rem; word-break:break-word; }
+  .tile .z { color:var(--muted); font-size:.78rem; }
+  .tile .p { color:var(--muted); font-size:.75rem; }
+  .cat { margin:18px 0 8px; font-weight:600; }
+  /* 题目 */
+  .topbar { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:14px; font-size:.85rem; color:var(--muted); }
+  .progress { height:8px; background:var(--heat0); border-radius:4px; overflow:hidden; margin-top:6px; }
+  .progress div { height:100%; background:var(--good); transition:width .25s; }
+  .bigpic { font-size:6rem; line-height:1.15; text-align:center; margin:14px auto 6px; width:170px; height:170px; display:flex; align-items:center; justify-content:center;
+    border:4px solid var(--border); border-radius:24px; background:var(--card); }
+  .play { font-size:2.4rem; border-radius:50%; width:96px; height:96px; display:block; margin:18px auto 6px; padding:0; }
+  .sub { text-align:center; color:var(--muted); }
+  .opts { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:18px; }
+  .opts button { font-size:3.4rem; padding:10px 4px; line-height:1.2; }
+  .opts button .k { display:block; font-size:.75rem; color:var(--muted); line-height:1; }
+  .arts { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:18px; }
+  .arts button { font-size:1.5rem; font-weight:700; padding:14px 4px; border-width:2px; }
+  .right { border-color:var(--good) !important; background:var(--good-soft) !important; }
+  .wrong { border-color:var(--bad) !important; background:var(--bad-soft) !important; }
+  .fb { margin-top:16px; padding:12px 14px; border-radius:12px; border:1px solid var(--border); }
+  .fb.ok { background:var(--good-soft); border-color:var(--good); } .fb.no { background:var(--bad-soft); border-color:var(--bad); }
+  .answer { font-size:1.9rem; font-weight:700; text-align:center; margin:6px 0 2px; }
+  .spk { border:0; background:none; padding:0 4px; font-size:1rem; cursor:pointer; }
+  .mic { font-size:1.2rem; padding:12px 22px; }
+  .mic.rec { background:var(--bad); border-color:var(--bad); color:#fff; }
+  .kbd { font-size:.8rem; color:var(--muted); text-align:center; margin-top:14px; }
+  .tip { font-size:.88rem; }
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>🖼 看图记名词</h1><a href="nomen.html">📚 名词表</a><a href="index.html">← 回到每日复习</a></div></header>
+<div class="wrap" id="app"></div>
+<script src="data/lessons.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const ART = { m:"der", f:"die", n:"das", pl:"die" };
+const GC = { m:"m", f:"f", n:"n", pl:"plc" };
+const ROUND = 20;
+
+/* 图片（emoji）+ 分类；词性、中文、复数从课程数据里读 */
+const PICS = [
+  ["水果 Obst", [["Apfel","🍎"],["Banane","🍌"],["Birne","🍐"],["Orange","🍊"],["Kiwi","🥝"],["Obst","🍇"]]],
+  ["蔬菜 Gemüse", [["Tomate","🍅"],["Gurke","🥒"],["Zwiebel","🧅"],["Karotte","🥕"],["Kartoffel","🥔"],["Knoblauch","🧄"],["Gemüse","🥦"]]],
+  ["烘焙 · 甜食", [["Brot","🍞"],["Brötchen","🥯"],["Kuchen","🍰"],["Torte","🎂"],["Pizza","🍕"],["Keks","🍪"],["Pfannkuchen","🥞"],["Schokolade","🍫"],["Süßigkeiten","🍭"],["Zucker","🍬"]]],
+  ["乳制品 · 蛋", [["Käse","🧀"],["Milch","🥛"],["Butter","🧈"],["Schlagsahne","🍦"],["Ei","🥚"]]],
+  ["肉 · 鱼", [["Fleisch","🥩"],["Rindfleisch","🐄🥩"],["Schweinefleisch","🐖🥩"],["Hähnchen","🍗"],["Würstchen","🌭"],["Fisch","🐟"],["Lachs","🍣"]]],
+  ["饮料 Getränke", [["Kaffee","☕"],["Tee","🍵"],["Bier","🍺"],["Wein","🍷"],["Saft","🧃"],["Mineralwasser","💧"],["Getränk","🥤"]]],
+  ["调料 · 谷物", [["Salz","🧂"],["Kräuter","🌿"],["Minze","🍃"],["Reis","🍚"],["Nudel","🍝"],["Getreide","🌾"],["Haferbrei","🥣"]]],
+  ["三餐 · 其他", [["Frühstück","🍳"],["Abendessen","🍽️"],["Hunger","🤤"],["Lebensmittel","🛒"]]]
+];
+const INFO = {};
+(window.LESSONS || []).forEach(L => (L.vocab || []).forEach(v => { if (v.gender) INFO[v.de] = v; }));  // 后面的课覆盖前面的
+function pluralOf(v){
+  const p = (v.plural || "").trim(), m = p.match(/^([^（(]*)/), core = (m ? m[1] : p).trim();
+  if (!core) return ""; if (core === "-") return v.de; if (core.startsWith("-")) return v.de + core.slice(1); return core;
+}
+const WORDS = [];
+PICS.forEach(([cat, list]) => list.forEach(([de, pic]) => { const v = INFO[de]; if (v) WORDS.push({ de, pic, cat, g:v.gender, zh:v.zh, pl:v.gender === "pl" ? "" : pluralOf(v) }); }));
+const full = w => ART[w.g] + " " + w.de;
+
+/* 记录（只存本页，不影响每日复习进度） */
+const MKEY = "deutsch-bilder";
+let mem = { stats:{} };
+try { mem = Object.assign(mem, JSON.parse(localStorage.getItem(MKEY)) || {}); } catch(e) {}
+const saveMem = () => { try { localStorage.setItem(MKEY, JSON.stringify(mem)); } catch(e) {} };
+function record(key, ok){ const t = mem.stats[key] || (mem.stats[key] = { seen:0, wrong:0 }); t.seen++; if (!ok) t.wrong++; t.last = Date.now(); saveMem(); }
+function weightPick(items, keyOf, n){
+  return items.map(it => { const t = mem.stats[keyOf(it)]; return { it, w:(t ? 1 + 3 * t.wrong - 0.3 * Math.min(t.seen, 3) : 2) + Math.random() * 1.5 }; })
+    .sort((a,b) => b.w - a.w).slice(0, n).map(x => x.it);
+}
+
+/* 朗读 */
+const synth = window.speechSynthesis;
+let rate = 0.9;
+function speak(t, r){
+  if (!synth) return; synth.cancel();
+  const u = new SpeechSynthesisUtterance(t); u.lang = "de-DE"; u.rate = r || rate;
+  const v = synth.getVoices().find(v => /^de/i.test(v.lang)); if (v) u.voice = v;
+  synth.speak(u);
+}
+if (synth) synth.onvoiceschanged = () => {};
+const hasDeVoice = () => synth && synth.getVoices().some(v => /^de/i.test(v.lang));
+
+/* 语音识别（Edge / Chrome） */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const norm = s => s.toLowerCase().replace(/ß/g, "ss").replace(/[^a-zäöü ]/g, " ").replace(/\s+/g, " ").trim();
+
+let S = null;
+
+/* ================= 首页 ================= */
+function home(){
+  S = null;
+  const weak = WORDS.filter(w => ["hear","art","say"].some(m => (mem.stats[m + ":" + w.de] || {}).wrong)).length;
+  $("#app").innerHTML = `
+    <div class="card">
+      <h2>先看、再听、再说</h2>
+      <p class="tip" style="margin:0 0 10px">按 <b>颜色记词性</b>：<b class="m">蓝 = der</b>　<b class="f">红 = die</b>　<b class="n">绿 = das</b>　<b class="plc">紫 = 只有复数</b>。<br>
+      小窍门：把阳性的东西想象成<b class="m">冻成蓝色的冰</b>，阴性的想象成<b class="f">涂成红色</b>，中性的想象成<b class="n">长满绿草</b>，比如“一个蓝色冰冻的苹果 🍎 = <b class="m">der</b> Apfel”，画面越怪越好记。</p>
+      <div class="modes">
+        <button class="mode" data-m="look"><b>① 👀 看图学</b><span>${WORDS.length} 个食品名词，按颜色分词性。点一张图就读“冠词 + 单数 + 复数”，先跟着读一遍。</span></button>
+        <button class="mode" data-m="hear"><b>② 👂 听 → 选图</b><span>听“der Apfel”，从 4 张图里选对的。练耳朵：听到就能想到东西。</span></button>
+        <button class="mode" data-m="art"><b>③ 👂 听 → 选 der / die / das</b><span>只听单词（不带冠词）+ 看图，选冠词。专门练最难的词性。</span></button>
+        <button class="mode" data-m="say"><b>④ 🗣 看图 → 说出来</b><span>看图，用德语大声说“冠词 + 名词”。${SR ? "按 🎤 后网页会听你说得对不对（需要联网和麦克风）。" : "这个浏览器不支持语音识别，说完自己对答案。"}</span></button>
+      </div>
+      <p class="muted" style="font-size:.82rem;margin:12px 0 0">每轮 ${ROUND} 题，错过的词会多出现${weak ? `（目前有 ${weak} 个词错过）` : ""}。记录只存在本页，不影响每日复习进度。
+      ${synth ? "" : "<br>⚠ 这个浏览器不能朗读，请用 Edge 打开。"}</p>
+    </div>`;
+  setTimeout(() => { if (synth && !hasDeVoice()) $("#app").insertAdjacentHTML("afterbegin", `<div class="card" style="border-color:var(--bad)">⚠ 没找到德语声音。请用 <b>Edge</b> 打开本页（自带德语在线语音）。</div>`); }, 800);
+  document.querySelectorAll("[data-m]").forEach(b => b.onclick = () => b.dataset.m === "look" ? look() : start(b.dataset.m));
+}
+
+/* ================= ① 看图学 ================= */
+function look(){
+  $("#app").innerHTML = `<div class="topbar"><span>👀 看图学 · 点图片听读音</span><button id="back">返回</button></div>` +
+    PICS.map(([cat, list]) => {
+      const ws = WORDS.filter(w => w.cat === cat); if (!ws.length) return "";
+      return `<div class="cat">${esc(cat)}</div><div class="grid">${ws.map(w => `
+        <div class="tile b${GC[w.g]}" data-de="${esc(w.de)}"><div class="pic">${w.pic}</div>
+          <div class="w ${GC[w.g]}">${ART[w.g]} ${esc(w.de)}</div><div class="z">${esc(w.zh)}</div>
+          ${w.pl ? `<div class="p">die ${esc(w.pl)}</div>` : ""}</div>`).join("")}</div>`;
+    }).join("") + `<div class="center" style="margin-top:20px"><button class="primary" id="go">去听 → 选图</button></div>`;
+  $("#back").onclick = home; $("#go").onclick = () => start("hear");
+  document.querySelectorAll(".tile").forEach(t => t.onclick = () => {
+    const w = WORDS.find(x => x.de === t.dataset.de); speak(full(w) + (w.pl ? ". die " + w.pl : ""));
+  });
+}
+
+/* ================= ②③④ 题目 ================= */
+function makeItem(mode, w){
+  if (mode === "hear") {
+    const same = shuffle(WORDS.filter(x => x !== w && x.cat === w.cat && x.pic !== w.pic)).slice(0, 2);
+    const others = shuffle(WORDS.filter(x => x !== w && !same.includes(x) && x.pic !== w.pic)).slice(0, 3 - same.length);
+    return { mode, w, options:shuffle([w, ...same, ...others]) };
+  }
+  return { mode, w };
+}
+function start(mode){
+  const pool = mode === "art" ? WORDS : WORDS;
+  const items = shuffle(weightPick(pool, w => mode + ":" + w.de, ROUND)).map(w => makeItem(mode, w));
+  S = { mode, items, i:0, right:0, wrongs:[], fb:null, heard:null };
+  render();
+}
+const NAME = { hear:"② 听 → 选图", art:"③ 听 → 选冠词", say:"④ 看图 → 说出来" };
+function sayQ(it){ if (it.mode === "hear") speak(full(it.w)); else if (it.mode === "art") speak(it.w.de); }
+function render(){
+  if (S.i >= S.items.length) return finish();
+  const it = S.items[S.i], w = it.w, fb = S.fb;
+  const frame = fb ? "b" + GC[w.g] : "";
+  let body = "";
+  if (it.mode === "hear") {
+    body = `<button class="play" id="play">🔊</button><p class="sub">听到的是哪一个？</p>
+      <div class="opts">${it.options.map((o, k) => {
+        const cls = !fb ? "" : o === w ? "right" : (fb.pick === o ? "wrong" : "");
+        return `<button data-k="${k}" class="${cls}" ${fb ? "disabled" : ""}><span class="k">${k + 1}</span>${o.pic}</button>`; }).join("")}</div>`;
+  } else if (it.mode === "art") {
+    const opts = ["der","die","das"];
+    body = `<div class="bigpic ${frame}">${w.pic}</div><p class="center" style="margin:4px 0"><button id="play">🔊 ${esc(w.de)}</button></p>
+      <p class="sub">这个词的冠词是？</p>
+      <div class="arts">${opts.map((a, k) => {
+        const cls = !fb ? "" : a === ART[w.g] ? "right" : (fb.pick === a ? "wrong" : "");
+        const col = a === "der" ? "m" : a === "die" ? "f" : "n";
+        return `<button data-a="${a}" class="${col} ${cls}" ${fb ? "disabled" : ""}><span class="k" style="font-size:.7rem;color:var(--muted);display:block">${k + 1}</span>${a}</button>`; }).join("")}</div>`;
+  } else {
+    body = `<div class="bigpic ${frame}">${w.pic}</div>
+      <p class="sub">${fb ? "" : "用德语大声说：<b>冠词 + 名词</b>（比如 der Apfel）"}</p>
+      ${fb ? "" : `<div class="row" style="justify-content:center;margin-top:14px">
+        ${SR ? `<button class="mic primary" id="mic">🎤 按下说话</button>` : ""}
+        <button id="show">👀 看答案${SR ? "" : "（先自己说一遍）"}</button></div>
+        <p class="muted center" id="micmsg" style="font-size:.85rem;min-height:1.3em;margin:10px 0 0"></p>`}`;
+  }
+  let fbHtml = "";
+  if (fb) {
+    const said = it.mode === "say" && S.heard != null ? `<p class="center muted" style="margin:4px 0">网页听到：“${esc(S.heard || "（没听清）")}”</p>` : "";
+    const head = it.mode === "say" && fb.self ? "说完了，对一下答案：" : fb.ok ? "✓ 对了！" : "✗ 不对，正确答案：";
+    fbHtml = `<div class="fb ${fb.self ? "" : fb.ok ? "ok" : "no"}">
+      <div class="center" style="font-weight:600">${head}</div>
+      <div class="answer ${GC[w.g]}">${w.pic} ${ART[w.g]} ${esc(w.de)} <button class="spk" id="again">🔊</button></div>
+      <div class="center muted">${esc(w.zh)}${w.pl ? ` · 复数 die ${esc(w.pl)}` : ""}</div>${said}
+      ${fb.hint ? `<p class="center" style="margin:6px 0 0">${fb.hint}</p>` : ""}
+      <div class="row" style="justify-content:center;margin-top:12px">
+        ${fb.self ? `<button class="primary" id="selfOk">✓ 我说对了</button><button id="selfNo">✗ 没说对</button>`
+          : `${it.mode === "say" && !fb.ok ? `<button id="override">其实我说对了</button>` : ""}<button class="primary" id="next">下一题 →</button>`}
+      </div></div>`;
+  }
+  $("#app").innerHTML = `
+    <div class="topbar"><span>${NAME[it.mode]} · 第 ${S.i + 1} / ${S.items.length} 题</span>
+      <span><button id="slow" class="${rate < 0.8 ? "on" : ""}">🐢 慢速</button> <button id="quit">退出</button></span></div>
+    <div class="progress"><div style="width:${100 * S.i / S.items.length}%"></div></div>
+    <div class="card">${body}${fbHtml}</div>
+    <p class="kbd">快捷键：${it.mode === "say" ? "空格 看答案 · 回车 下一题" : `空格 再听 · ${it.mode === "art" ? "1–3" : "1–4"} 选择 · 回车 下一题`}</p>`;
+  $("#quit").onclick = home;
+  $("#slow").onclick = () => { rate = rate < 0.8 ? 0.9 : 0.6; render(); };
+  const p = $("#play"); if (p) p.onclick = () => sayQ(it);
+  const ag = $("#again"); if (ag) ag.onclick = () => speak(full(w));
+  document.querySelectorAll("[data-k]").forEach(b => b.onclick = () => answer(it.options[+b.dataset.k]));
+  document.querySelectorAll("[data-a]").forEach(b => b.onclick = () => answer(b.dataset.a));
+  const nx = $("#next"); if (nx) nx.onclick = next;
+  const sh = $("#show"); if (sh) sh.onclick = () => { S.fb = { self:true }; S.heard = null; render(); speak(full(w)); };
+  const so = $("#selfOk"); if (so) so.onclick = () => { S.fb.self = false; grade(true); next(); };
+  const sn = $("#selfNo"); if (sn) sn.onclick = () => { S.fb.self = false; grade(false); next(); };
+  const ov = $("#override"); if (ov) ov.onclick = () => { // 改判：把这题记成对
+    const t = mem.stats["say:" + w.de]; if (t && t.wrong) t.wrong--; saveMem();
+    S.wrongs = S.wrongs.filter(x => x !== w); S.right++; next(); };
+  const mic = $("#mic"); if (mic) mic.onclick = () => listen(it);
+  if (!fb && it.mode !== "say") setTimeout(() => sayQ(it), 250);
+}
+function grade(ok){
+  const it = S.items[S.i];
+  record(it.mode + ":" + it.w.de, ok);
+  if (ok) S.right++; else S.wrongs.push(it.w);
+}
+function answer(pick){
+  const it = S.items[S.i]; if (S.fb) return;
+  const ok = it.mode === "hear" ? pick === it.w : pick === ART[it.w.g];
+  grade(ok);
+  S.fb = { ok, pick };
+  render();
+  speak(full(it.w));
+}
+function next(){ S.i++; S.fb = null; S.heard = null; render(); }
+
+/* 语音识别：听用户说“冠词 + 名词” */
+let rec = null;
+function listen(it){
+  const msg = $("#micmsg"), btn = $("#mic");
+  if (rec) { try { rec.stop(); } catch(e) {} return; }
+  rec = new SR(); rec.lang = "de-DE"; rec.interimResults = false; rec.maxAlternatives = 5;
+  btn.classList.add("rec"); btn.textContent = "🎤 正在听…（再按一下结束）"; msg.textContent = "请说：冠词 + 名词";
+  let got = false;
+  rec.onresult = e => {
+    got = true;
+    const alts = [...e.results[0]].map(a => a.transcript);
+    const w = it.w, word = norm(w.de), art = ART[w.g];
+    const hitWord = alts.some(a => norm(a).split(" ").includes(word) || norm(a).replace(/ /g, "").includes(word.replace(/ /g, "")));
+    const hitArt = alts.some(a => { const t = norm(a).split(" "); const i = t.indexOf(word); return i > 0 && t[i - 1] === art; });
+    const wrongArt = !hitArt && alts.some(a => { const t = norm(a).split(" "); const i = t.indexOf(word); return i > 0 && ["der","die","das"].includes(t[i - 1]) && t[i - 1] !== art; });
+    S.heard = alts[0];
+    const ok = hitWord && hitArt;
+    grade(ok);
+    S.fb = { ok, hint: ok ? "" : !hitWord ? "单词没听出来，听一遍正确读音再跟读一次。" : wrongArt ? `⚠ 冠词说错了，应该是 <b class="${GC[w.g]}">${art}</b>。` : `⚠ 单词对了，但没听到冠词，要说 <b class="${GC[w.g]}">${art}</b> ${esc(w.de)}。` };
+    render(); speak(full(w));
+  };
+  rec.onerror = e => {
+    msg.textContent = e.error === "not-allowed" ? "麦克风被拒绝了：请在地址栏左边允许麦克风，或点“看答案”自己对。"
+      : e.error === "network" ? "语音识别需要联网。可以点“看答案”自己对。"
+      : e.error === "no-speech" ? "没听到声音，再按一次 🎤 试试。" : "识别出错（" + e.error + "），可以点“看答案”自己对。";
+  };
+  rec.onend = () => { rec = null; const b = $("#mic"); if (b) { b.classList.remove("rec"); b.textContent = "🎤 按下说话"; } if (!got && msg && !msg.textContent.startsWith("麦") && !msg.textContent.includes("出错") && !msg.textContent.includes("联网")) msg.textContent = msg.textContent === "请说：冠词 + 名词" ? "没听清，再按一次 🎤 试试。" : msg.textContent; };
+  try { rec.start(); } catch(e) { rec = null; msg.textContent = "无法启动语音识别，可以点“看答案”自己对。"; }
+}
+
+function finish(){
+  const n = S.items.length, wr = [...new Set(S.wrongs)];
+  $("#app").innerHTML = `<div class="card center"><h2>🎉 这一轮完成！</h2>
+    <p style="font-size:1.3rem">${S.right} / ${n}</p>
+    ${wr.length ? `<p class="muted">这些要再记一下（点击听）：</p><div class="grid" style="text-align:left">${wr.map(w => `
+      <div class="tile b${GC[w.g]}" data-de="${esc(w.de)}"><div class="pic">${w.pic}</div><div class="w ${GC[w.g]}">${ART[w.g]} ${esc(w.de)}</div><div class="z">${esc(w.zh)}</div></div>`).join("")}</div>` : "<p>全对！太棒了 👏</p>"}
+    <div class="row" style="justify-content:center;margin-top:16px"><button class="primary" id="again">再来一轮</button><button id="home">返回</button></div></div>`;
+  $("#again").onclick = () => start(S.mode); $("#home").onclick = home;
+  document.querySelectorAll(".tile").forEach(t => t.onclick = () => speak(full(WORDS.find(x => x.de === t.dataset.de))));
+}
+
+document.addEventListener("keydown", e => {
+  if (!S || S.i >= S.items.length || e.target.tagName === "INPUT") return;
+  const it = S.items[S.i];
+  if (e.key === "Enter") { const b = $("#next") || $("#selfOk"); if (b) { e.preventDefault(); b.click(); } return; }
+  if (e.key === " ") { e.preventDefault(); if (it.mode === "say") { const b = $("#show"); if (b) b.click(); else speak(full(it.w)); } else sayQ(it); return; }
+  if (!S.fb && /^[1-4]$/.test(e.key)) {
+    const k = +e.key - 1;
+    if (it.mode === "hear" && it.options[k]) answer(it.options[k]);
+    if (it.mode === "art" && k < 3) answer(["der","die","das"][k]);
+  }
+});
+home();
+</script>
+</body>
+</html>

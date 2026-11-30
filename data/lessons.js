@@ -2054,5 +2054,195 @@ window.LESSONS = [
       { type: "translate", q: "一共 2.40 欧元。", a: "Das macht zwei Euro vierzig." },
       { type: "translate", q: "您住在哪里？您的地址是什么？", a: "Wo wohnen Sie? Wie ist Ihre Adresse?" }
     ]
+  },
+  {
+    id: "2026-11-30",
+    date: "2026-11-30",
+    title: "Lektion 3 Lebensmittel：食品分类 · zum Frühstück · 动词第 2 位 · ein → der · kein / keine",
+    topics: ["食品分类：Obst · Gemüse · Backwaren · Süßigkeiten · Milchprodukte · Fleisch/Fisch · Getränke · Gewürze · Getreide", "Was isst du zum Frühstück?", "陈述句：变位动词在第 2 位", "第一次说 ein，再说 der/die/das", "kein / keine", "eine Scheibe · ein Stück · mit / ohne", "plus · minus · ist gleich"],
+    notes: "**今天的重点：**\n" +
+      "① **食品词连冠词一起背**。你的进度里错得最多的正是食品的词性：**der** Hunger · **das** Salz · **die** Butter · **der** Fisch · **das** Mineralwasser · **das** Mehl。\n" +
+      "② **陈述句里变位动词永远在第 2 位**，第 1 位放什么都可以；主语不在第 1 位时，就挪到动词后面。\n" +
+      "③ **第一次提到用 ein/eine，再说一次就用 der/die/das**：Das ist **ein** Apfel. **Der** Apfel ist grün.\n" +
+      "④ **否定名词用 kein**：der/das → kein · die/复数 → keine。\n\n" +
+      "**📝 笔记要改的地方：**\n" +
+      "• 名词一律**大写**：das **O**bst · der **K**äse · der **K**affee · der **K**eks · das **S**alz · der **P**feffer · der **K**noblauch……\n" +
+      "• bonane → **Banane** · gurke → **Gurke** · Karotte ✓ · Weurst → **Wurst** · Jjoghurt → **Joghurt** · kranter → **Kräuter**（ä）· Cous-Cous → **Couscous** · Brüchen → **Brötchen**\n" +
+      "• die sauere Sahne → **die saure Sahne**（sauer 加词尾时去掉 e：saure）\n" +
+      "• dier Wein → **der Wein**\n" +
+      "• das Würstchen：你把 die 改成 das ✓。-chen 结尾一律中性（das Brötchen, das Hähnchen, das Mädchen）。\n" +
+      "• Praline 的单数是 **die Praline**，复数 **die Pralinen**（笔记两行都写了 Pralinen）。\n" +
+      "• Kiwi 是**水果**，不是蔬菜（笔记里写在 Gemüse 那一行）。\n" +
+      "• Ich frühstück nicht → **Ich frühstücke nicht.**（ich 要加 -e）\n" +
+      "• Schmand 的脂肪：笔记写 40%，超市里的 Schmand 一般是 20–29%；以老师说的为准，不影响考试。\n" +
+      "• zum ≠ “对于”：**zum = zu + dem**，zum Frühstück = 早餐时（吃什么）。阴性用 **zur = zu + der**。",
+    vocab: [
+      // ===== 分类 =====
+      { de: "Lebensmittel", gender: "n", plural: "-", zh: "食品（常用复数 die Lebensmittel）", example: "Die Lebensmittel sind frisch.", exampleZh: "食品很新鲜。" },
+      // ===== Obst =====
+      { de: "Banane", gender: "f", plural: "-n", zh: "香蕉", example: "Die Banane ist lecker.", exampleZh: "香蕉很好吃。", notes: "笔记写成 bonane，应为 Banane" },
+      { de: "Birne", gender: "f", plural: "-n", zh: "梨", example: "Ich esse eine Birne.", exampleZh: "我吃一个梨。" },
+      { de: "Orange", gender: "f", plural: "-n", zh: "橙子", example: "Ich möchte zwei Orangen.", exampleZh: "我想要两个橙子。" },
+      { de: "Kiwi", gender: "f", plural: "-s", zh: "猕猴桃", example: "Die Kiwis sind sauer.", exampleZh: "这些猕猴桃很酸。", notes: "是水果（Obst），不是蔬菜" },
+      // ===== Gemüse =====
+      { de: "Tomate", gender: "f", plural: "-n", zh: "西红柿", example: "Wir brauchen Tomaten.", exampleZh: "我们需要西红柿。" },
+      { de: "Gurke", gender: "f", plural: "-n", zh: "黄瓜", example: "Die Gurke ist grün.", exampleZh: "黄瓜是绿色的。" },
+      { de: "Zwiebel", gender: "f", plural: "-n", zh: "洋葱", example: "Ich habe keine Zwiebeln.", exampleZh: "我没有洋葱。" },
+      { de: "Karotte", gender: "f", plural: "-n", zh: "胡萝卜", example: "Die Karotten sind frisch.", exampleZh: "胡萝卜很新鲜。", notes: "= die Möhre（同义词）" },
+      { de: "Möhre", gender: "f", plural: "-n", zh: "胡萝卜（= Karotte）", example: "Ich kaufe Möhren.", exampleZh: "我买胡萝卜。" },
+      // ===== Backwaren =====
+      { de: "Backwaren", gender: "pl", plural: "（只用复数）", zh: "烘焙食品（面包、蛋糕等）", example: "Die Backwaren sind frisch.", exampleZh: "烘焙食品很新鲜。" },
+      { de: "Pizza", gender: "f", plural: "Pizzen", zh: "披萨", example: "Zum Abendessen esse ich eine Pizza.", exampleZh: "晚饭我吃一个披萨。", notes: "复数 Pizzen，口语也说 Pizzas" },
+      { de: "Keks", gender: "m", plural: "-e", zh: "饼干", example: "Die Kekse sind süß.", exampleZh: "饼干很甜。" },
+      // ===== Süßigkeiten =====
+      { de: "Süßigkeiten", gender: "pl", plural: "（常用复数）", zh: "甜食；糖果", example: "Kinder essen gern Süßigkeiten.", exampleZh: "孩子们喜欢吃甜食。", notes: "单数 die Süßigkeit 很少用" },
+      { de: "Tafel", gender: "f", plural: "-n", zh: "（一）板；块（巧克力）", example: "Ich kaufe eine Tafel Schokolade.", exampleZh: "我买一板巧克力。", notes: "eine Tafel Schokolade 中间不加 von" },
+      { de: "Praline", gender: "f", plural: "-n", zh: "夹心巧克力糖", example: "Die Pralinen sind sehr lecker.", exampleZh: "这些夹心巧克力很好吃。" },
+      // ===== Milchprodukte =====
+      { de: "Milchprodukt", gender: "n", plural: "-e", zh: "乳制品", example: "Käse und Joghurt sind Milchprodukte.", exampleZh: "奶酪和酸奶是乳制品。", notes: "die Milch + das Produkt → das" },
+      { de: "Sahne", gender: "f", plural: "（一般不用复数）", zh: "奶油", example: "Ich trinke Kaffee mit Sahne.", exampleZh: "我喝加奶油的咖啡。", notes: "die saure Sahne = 酸奶油（约 10% 脂肪）· ⚠ 是 saure，不是 sauere" },
+      { de: "Schlagsahne", gender: "f", plural: "（一般不用复数）", zh: "淡奶油；（打发用的）鲜奶油", example: "Die Torte ist mit Schlagsahne.", exampleZh: "这个蛋糕带鲜奶油。", notes: "约 30% 脂肪；schlagen = 打" },
+      { de: "Schmand", gender: "m", plural: "（一般不用复数）", zh: "浓稠的酸奶油", example: "Wir brauchen Schmand.", exampleZh: "我们需要浓酸奶油。", notes: "比 saure Sahne 更稠、更油" },
+      { de: "Joghurt", gender: "m", plural: "-s", zh: "酸奶", example: "Zum Frühstück esse ich einen Joghurt.", exampleZh: "早餐我吃一个酸奶。", notes: "也可以说 das Joghurt" },
+      // ===== Fleisch / Fisch =====
+      { de: "Hackfleisch", gender: "n", plural: "（没有复数）", zh: "肉末；绞肉", example: "Ich kaufe Hackfleisch.", exampleZh: "我买肉末。", notes: "所有 -fleisch 都是 das（das Fleisch）" },
+      { de: "Wurst", gender: "f", plural: "Würste", zh: "香肠", example: "Ich möchte eine Scheibe Wurst.", exampleZh: "我想要一片香肠。", notes: "笔记写成 Weurst，应为 Wurst" },
+      { de: "Würstchen", gender: "n", plural: "-", zh: "小香肠", example: "Das Kind isst ein Würstchen.", exampleZh: "孩子吃一根小香肠。", notes: "-chen 结尾 → 一律 das（die Wurst → das Würstchen）" },
+      { de: "Hähnchen", gender: "n", plural: "-", zh: "鸡肉；（烤）鸡", example: "Zum Mittagessen esse ich Hähnchen mit Reis.", exampleZh: "午饭我吃鸡肉配米饭。", notes: "-chen → das" },
+      { de: "Rindfleisch", gender: "n", plural: "（没有复数）", zh: "牛肉", example: "Ich esse kein Rindfleisch.", exampleZh: "我不吃牛肉。", notes: "das Rind（牛）+ das Fleisch" },
+      { de: "Schweinefleisch", gender: "n", plural: "（没有复数）", zh: "猪肉", example: "Ich esse kein Schweinefleisch.", exampleZh: "我不吃猪肉。", notes: "das Schwein（猪）+ e + das Fleisch" },
+      { de: "Lachs", gender: "m", plural: "-e", zh: "三文鱼", example: "Der Lachs ist frisch.", exampleZh: "三文鱼很新鲜。", notes: "和 der Fisch 一样是阳性" },
+      // ===== Getränke =====
+      { de: "Getränk", gender: "n", plural: "-e", zh: "饮料", example: "Kaffee und Tee sind Getränke.", exampleZh: "咖啡和茶是饮料。" },
+      { de: "Kakao", gender: "m", plural: "（一般不用复数）", zh: "可可（热巧克力）", example: "Das Kind trinkt einen Kakao.", exampleZh: "孩子喝一杯可可。" },
+      { de: "Alkohol", gender: "m", plural: "（一般不用复数）", zh: "酒精；酒", example: "Ich trinke keinen Alkohol.", exampleZh: "我不喝酒。", notes: "阳性做宾语 → keinen" },
+      { de: "Saft", gender: "m", plural: "Säfte", zh: "果汁", example: "Ich trinke einen Saft.", exampleZh: "我喝一杯果汁。", notes: "der Apfelsaft 也是阳性" },
+      // ===== Gewürze / Kräuter =====
+      { de: "Gewürz", gender: "n", plural: "-e", zh: "香料；调料", example: "Salz und Pfeffer sind Gewürze.", exampleZh: "盐和胡椒是调料。" },
+      { de: "Pfeffer", gender: "m", plural: "（一般不用复数）", zh: "胡椒", example: "Ohne Pfeffer, bitte.", exampleZh: "请不要放胡椒。" },
+      { de: "Knoblauch", gender: "m", plural: "（一般不用复数）", zh: "大蒜", example: "Ich esse gern Knoblauch.", exampleZh: "我喜欢吃大蒜。" },
+      { de: "Kräuter", gender: "pl", plural: "（常用复数）", zh: "香草（迷迭香、罗勒等）", example: "Die Kräuter sind frisch.", exampleZh: "香草很新鲜。", notes: "单数 das Kraut · ⚠ 拼写 Kräuter（ä）" },
+      { de: "Rosmarin", gender: "m", plural: "（一般不用复数）", zh: "迷迭香", example: "Ich koche mit Rosmarin.", exampleZh: "我用迷迭香做饭。" },
+      { de: "Oregano", gender: "m", plural: "（一般不用复数）", zh: "牛至（披萨香草）", example: "Die Pizza ist mit Oregano.", exampleZh: "这个披萨加了牛至。" },
+      { de: "Basilikum", gender: "n", plural: "（一般不用复数）", zh: "罗勒", example: "Tomaten mit Basilikum sind lecker.", exampleZh: "西红柿配罗勒很好吃。" },
+      { de: "Minze", gender: "f", plural: "（一般不用复数）", zh: "薄荷", example: "Ich trinke Tee mit Minze.", exampleZh: "我喝薄荷茶。" },
+      // ===== Getreide =====
+      { de: "Getreide", gender: "n", plural: "（一般不用复数）", zh: "谷物", example: "Reis ist Getreide.", exampleZh: "大米是谷物。" },
+      { de: "Nudel", gender: "f", plural: "-n", zh: "面条（常用复数 Nudeln）", example: "Zum Abendessen esse ich Nudeln.", exampleZh: "晚饭我吃面条。" },
+      { de: "Buchweizen", gender: "m", plural: "（一般不用复数）", zh: "荞麦", example: "Buchweizen ist gesund.", exampleZh: "荞麦很健康。" },
+      { de: "Couscous", gender: "m", plural: "（一般不用复数）", zh: "古斯米（北非小米）", example: "Ich esse Couscous mit Gemüse.", exampleZh: "我吃古斯米配蔬菜。", notes: "笔记写成 Cous-Cous；读 [ˈkʊskʊs]；也可以说 das Couscous" },
+      { de: "Bulgur", gender: "m", plural: "（一般不用复数）", zh: "碎小麦", example: "Bulgur ist Getreide.", exampleZh: "碎小麦是谷物。" },
+      { de: "Haferbrei", gender: "m", plural: "（一般不用复数）", zh: "燕麦粥", example: "Zum Frühstück esse ich Haferbrei.", exampleZh: "早餐我吃燕麦粥。", notes: "der Hafer（燕麦）+ der Brei（粥）" },
+      // ===== 量词 / 三餐 =====
+      { de: "Scheibe", gender: "f", plural: "-n", zh: "（一）片", example: "Ich möchte eine Scheibe Käse.", exampleZh: "我想要一片奶酪。", notes: "eine Scheibe Brot / Wurst / Käse，中间不加 von" },
+      { de: "Mittagessen", gender: "n", plural: "-", zh: "午饭", example: "Was isst du zum Mittagessen?", exampleZh: "你午饭吃什么？", notes: "das Frühstück · das Mittagessen · das Abendessen 全是中性 → zum" },
+      // ===== 其他 =====
+      { de: "frühstücken", pos: "Verb", zh: "吃早饭", example: "Ich frühstücke nicht.", exampleZh: "我不吃早饭。", notes: "规则变化：ich frühstücke · du frühstückst · er frühstückt · ⚠ 笔记写成 Ich frühstück" },
+      { de: "normalerweise", pos: "Adv", zh: "通常；一般", example: "Normalerweise esse ich ein Brötchen.", exampleZh: "我通常吃一个小面包。", notes: "放句首 → 动词仍在第 2 位，主语挪到动词后" },
+      { de: "mit", pos: "Präp", zh: "带有；和……一起", example: "Ich trinke Kaffee mit Milch.", exampleZh: "我喝加牛奶的咖啡。" },
+      { de: "ohne", pos: "Präp", zh: "没有；不带", example: "Ich trinke Tee ohne Zucker.", exampleZh: "我喝不加糖的茶。" },
+      { de: "zum", pos: "Präp", zh: "在……时（= zu + dem）", example: "Was essen Sie zum Frühstück?", exampleZh: "您早饭吃什么？", notes: "阳性/中性 → zum；阴性 → zur（= zu + der）" }
+    ],
+    phrases: [
+      { de: "Was isst du zum Frühstück?", zh: "你早饭吃什么？" },
+      { de: "Was essen Sie zum Abendessen?", zh: "您晚饭吃什么？" },
+      { de: "Zum Frühstück esse ich normalerweise ein Brötchen.", zh: "早饭我一般吃一个小面包。" },
+      { de: "Ich frühstücke nicht.", zh: "我不吃早饭。" },
+      { de: "Ich trinke Kaffee mit Milch und ohne Zucker.", zh: "我喝加奶、不加糖的咖啡。" },
+      { de: "Eine Scheibe Brot, bitte.", zh: "请给我一片面包。" },
+      { de: "Ein Stück Kuchen, bitte.", zh: "请给我一块蛋糕。" },
+      { de: "Zwei plus drei ist gleich fünf.", zh: "二加三等于五。" },
+      { de: "Zehn minus vier ist gleich sechs.", zh: "十减四等于六。" },
+      { de: "Ist das ein Bus? – Nein, das ist kein Bus, das ist ein Fahrrad.", zh: "这是公交车吗？——不，这不是公交车，这是自行车。" }
+    ],
+    grammar: [
+      {
+        title: "陈述句：变位动词在第 2 位",
+        explanation: "**第 1 位随便放，变位动词永远第 2 位。** 主语不在第 1 位时，就挪到动词**后面**。\n" +
+          "① **Zum Frühstück** | **esse** | ich normalerweise ein Brötchen.\n" +
+          "② **Ich** | **esse** | zum Frühstück normalerweise ein Brötchen.\n" +
+          "③ **Normalerweise** | **esse** | ich zum Frühstück ein Brötchen.\n" +
+          "④ **Ein Brötchen** | **esse** | ich normalerweise zum Frühstück.\n" +
+          "⚠ 不能说 ~~Zum Frühstück ich esse …~~（动词跑到第 3 位了）。\n" +
+          "“第 1 位”可以是好几个词（zum Frühstück、ein Brötchen），只算一个位置。",
+        examples: ["Zum Frühstück esse ich normalerweise ein Brötchen.", "Ich esse zum Frühstück normalerweise ein Brötchen.", "Normalerweise esse ich zum Frühstück ein Brötchen.", "Ein Brötchen esse ich normalerweise zum Frühstück."]
+      },
+      {
+        title: "Was isst du zum Frühstück? —— zum / zur",
+        explanation: "**zum = zu + dem**（阳性、中性），**zur = zu + der**（阴性）。\n" +
+          "三餐都是中性，所以都用 zum：**zum** Frühstück · **zum** Mittagessen · **zum** Abendessen。\n" +
+          "问对方：Was **isst du** …?（du，essen 的 e → i）/ Was **essen Sie** …?（Sie）",
+        examples: ["Was isst du zum Frühstück?", "Was essen Sie zum Mittagessen?", "Zum Abendessen esse ich Nudeln."]
+      },
+      {
+        title: "第一次说 ein，再说 der / die / das",
+        explanation: "**第一次提到**（对方还不知道是哪个）→ 不定冠词 **ein / eine**\n" +
+          "**再说一次**（已经知道是哪个）→ 定冠词 **der / die / das**\n" +
+          "Das ist **ein** Apfel. **Der** Apfel ist grün.\n" +
+          "Das ist **ein** Regal. **Das** Regal ist hoch.\n" +
+          "Das ist **eine** Banane. **Die** Banane ist lecker.\n" +
+          "复数没有 ein：Das **sind** Brötchen. **Die** Brötchen **sind** frisch.（复数用 sind）\n\n" +
+          "**总表（定冠词 · 不定冠词 · 否定）：**\n" +
+          "**m 阳性**（Maskulinum）：der · ein · kein\n" +
+          "**n 中性**（Neutrum）：das · ein · kein\n" +
+          "**f 阴性**（Femininum）：die · eine · keine\n" +
+          "**pl 复数**（Plural）：die · — · keine",
+        examples: ["Das ist ein Apfel. Der Apfel ist grün.", "Das ist ein Regal. Das Regal ist hoch.", "Das ist eine Banane. Die Banane ist lecker.", "Das sind Brötchen. Die Brötchen sind frisch."]
+      },
+      {
+        title: "kein / keine：否定名词",
+        explanation: "**der / das → kein**，**die / 复数 → keine**（就是 ein / eine 前面加 k）。\n" +
+          "Ist das ein Bus? – Nein, das ist **kein** Bus. Das ist ein Fahrrad.\n" +
+          "Ist das ein Auto? – Nein, das ist **kein** Auto. Das ist ein Kinderwagen.\n" +
+          "Ist das eine Banane? – Nein, das ist **keine** Banane. Das ist ein Apfel.\n" +
+          "⚠ 阳性做**宾语**时还要加 -en（昨天的问题）：Ich habe **keinen** Apfel. / Ich trinke **keinen** Alkohol.",
+        examples: ["Nein, das ist kein Bus. Das ist ein Fahrrad.", "Nein, das ist kein Auto. Das ist ein Kinderwagen.", "Nein, das ist keine Banane. Das ist ein Apfel.", "Ich trinke keinen Alkohol."]
+      },
+      {
+        title: "数量：eine Scheibe · ein Stück · eine Tafel；mit / ohne",
+        explanation: "量词后面**直接跟名词**，不加冠词，也不加 von：\n" +
+          "**eine Scheibe** Brot / Wurst / Käse（一片）\n" +
+          "**ein Stück** Kuchen（一块）\n" +
+          "**eine Tafel** Schokolade（一板）\n" +
+          "**mit** = 带着、加 · **ohne** = 不带、不加：Kaffee **mit** Milch · Tee **ohne** Zucker",
+        examples: ["Eine Scheibe Käse, bitte.", "Ich möchte ein Stück Kuchen.", "Ich kaufe eine Tafel Schokolade.", "Ich trinke Tee ohne Zucker."]
+      }
+    ],
+    exercises: [
+      // ===== 词性（复习你错得多的食品词） =====
+      { type: "choice", q: "___ Salz", options: ["der", "die", "das"], a: "das", explain: "das Salz（你的进度里错了 6 次）" },
+      { type: "choice", q: "___ Hunger", options: ["der", "die", "das"], a: "der", explain: "der Hunger（错了 7 次，重点记！）" },
+      { type: "choice", q: "___ Butter", options: ["der", "die", "das"], a: "die" },
+      { type: "choice", q: "___ Würstchen", options: ["der", "die", "das"], a: "das", explain: "-chen 结尾一律 das" },
+      { type: "choice", q: "___ Gurke", options: ["der", "die", "das"], a: "die" },
+      { type: "choice", q: "___ Lachs", options: ["der", "die", "das"], a: "der", explain: "和 der Fisch 一样" },
+      { type: "choice", q: "___ Rindfleisch", options: ["der", "die", "das"], a: "das", explain: "das Fleisch → das Rindfleisch" },
+      { type: "choice", q: "eine Orange → zwei ___", options: ["Orange", "Orangen", "Oranges"], a: "Orangen" },
+      // ===== 动词第 2 位 =====
+      { type: "choice", q: "哪句语序对？", options: ["Zum Frühstück esse ich ein Brötchen.", "Zum Frühstück ich esse ein Brötchen.", "Zum Frühstück esse ein Brötchen ich."], a: "Zum Frühstück esse ich ein Brötchen.", explain: "动词第 2 位，主语紧跟在后面" },
+      { type: "cloze", q: "Normalerweise ___ ich zum Frühstück Kaffee.", a: ["trinke"], hint: "trinken · ich" },
+      { type: "order", q: "早饭我一般吃一个小面包。", a: "Zum Frühstück esse ich normalerweise ein Brötchen." },
+      { type: "order", q: "我通常早饭吃燕麦粥。", a: "Normalerweise esse ich zum Frühstück Haferbrei." },
+      { type: "cloze", q: "Was ___ du zum Mittagessen?", a: ["isst"], hint: "essen · du（e → i）" },
+      { type: "cloze", q: "Ich ___ nicht.（我不吃早饭）", a: ["frühstücke"], hint: "frühstücken · ich" },
+      // ===== ein → der / kein =====
+      { type: "choice", q: "Das ist ein Apfel. ___ Apfel ist grün.", options: ["Ein", "Der", "Das"], a: "Der", explain: "第二次提到 → 定冠词" },
+      { type: "cloze", q: "Das sind Brötchen. Die Brötchen ___ frisch.", a: ["sind"], hint: "sein · 复数" },
+      { type: "choice", q: "Ist das ein Bus? – Nein, das ist ___ Bus.", options: ["kein", "keine", "nicht"], a: "kein" },
+      { type: "choice", q: "Ist das eine Banane? – Nein, das ist ___ Banane.", options: ["kein", "keine", "keinen"], a: "keine" },
+      { type: "cloze", q: "Wir haben ___ Eier.（没有）", a: ["keine"], hint: "复数" },
+      { type: "choice", q: "Ich trinke ___ Alkohol.", options: ["kein", "keine", "keinen"], a: "keinen", explain: "der Alkohol 做宾语 → keinen" },
+      { type: "choice", q: "Ich möchte ___ Apfel.", options: ["ein", "eine", "einen"], a: "einen", explain: "复习昨天的问题：阳性当宾语 ein → einen" },
+      // ===== 数量 / mit ohne / 复习 =====
+      { type: "cloze", q: "Ich möchte eine ___ Käse.（一片）", a: ["Scheibe"] },
+      { type: "cloze", q: "Ich trinke Tee ___ Zucker.（不加）", a: ["ohne"] },
+      { type: "cloze", q: "Ich trinke eine ___ Mineralwasser.（一瓶）", a: ["Flasche"], explain: "复习：die Flasche（你错过 4 次）" },
+      { type: "choice", q: "Ich lebe mit ___ Partner zusammen.", options: ["meinem", "meinen", "meiner"], a: "meinem", explain: "复习：mit + 第三格，阳性 → meinem（这题你错过 5 次）" },
+      // ===== 翻译 =====
+      { type: "translate", q: "你早饭吃什么？", a: "Was isst du zum Frühstück?" },
+      { type: "translate", q: "我喝加牛奶的咖啡。", a: "Ich trinke Kaffee mit Milch." },
+      { type: "translate", q: "二加三等于五。", a: "Zwei plus drei ist gleich fünf." },
+      { type: "translate", q: "不，这不是汽车，这是婴儿车。", a: "Nein, das ist kein Auto, das ist ein Kinderwagen." }
+    ]
   }
 ];

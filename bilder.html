@@ -89,22 +89,23 @@ const ROUND = 20;
    词性、中文、复数从课程数据里读；补充信息 {g, zh, note} 用于课程里没有的词或要加注释的词 */
 const PICS = [
   ["水果", "das Obst", [["Apfel","🍎"],["Banane","🍌"],["Birne","🍐"],["Orange","🍊",["Apfelsine"]],["Zitrone","🍋"],["Kiwi","🥝"],["Obst","🍇"]]],
-  ["蔬菜", "das Gemüse", [["Tomate","🍅"],["Gurke","🥒"],["Zwiebel","🧅"],["Karotte","🥕"],["Kartoffel","🥔",["Erdapfel"]],["festkochende Kartoffel","🥔🥗",null,{ zh:"脆土豆", note:"煮不烂 · 做沙拉、炒" }],["mehlige Kartoffel","🥔☁️",null,{ zh:"粉土豆", note:"沙沙的 · 做土豆泥" }],["Knoblauch","🧄"],["Salat","🥬"],["Gemüse","🥦"]]],
+  ["蔬菜", "das Gemüse", [["Tomate","🍅"],["Gurke","🥒"],["Zwiebel","🧅"],["Karotte","🥕",["Möhre"]],["Kartoffel","🥔",["Erdapfel"]],["festkochende Kartoffel","🥔🥗",null,{ zh:"脆土豆", note:"煮不烂 · 做沙拉、炒" }],["mehlige Kartoffel","🥔☁️",null,{ zh:"粉土豆", note:"沙沙的 · 做土豆泥" }],["Salat","🥬"],["Gemüse","🥦"]]],
   ["菜 · 小吃", "die Gerichte", [["Suppe","🍲"],["Pommes","🍟"],["Pizza","🍕"]]],
-  ["烘焙 · 甜食", "die Backwaren · die Süßigkeiten", [["Brot","🍞"],["Brötchen","🥯"],["belegte Brötchen","🥪",null,{ zh:"夹心小面包", note:"ein belegtes Brötchen" }],["Kuchen","🍰"],["Torte","🎂"],["Keks","🍪"],["Pfannkuchen","🥞"],["Marmelade","🍓🫙"],["Schokolade","🍫"],["Eis","🍨"],["Süßigkeiten","🍭"],["Zucker","🍬"]]],
-  ["乳制品 · 蛋", "die Milchprodukte · die Eier", [["Käse","🧀"],["Milch","🥛"],["Butter","🧈"],["Joghurt","🍓🥛"],["Ei","🥚"]]],
+  ["烘焙 · 甜食", "die Backwaren · die Süßigkeiten", [["Brot","🍞"],["Brötchen","🥯"],["belegte Brötchen","🥪",null,{ zh:"夹心小面包", note:"ein belegtes Brötchen" }],["Kuchen","🍰"],["Torte","🎂"],["Keks","🍪"],["Pfannkuchen","🥞"],["Marmelade","🍓🫙"],["Schokolade","🍫"],["Eis","🍨"],["Praline","🍫🎁"],["Süßigkeiten","🍭"],["Zucker","🍬"],["Backwaren","🥐🍞"]]],
+  ["乳制品 · 蛋", "die Milchprodukte · die Eier", [["Käse","🧀"],["Milch","🥛"],["Butter","🧈"],["Joghurt","🍓🥛"],["Ei","🥚"],["Milchprodukt","🧀🥛"]]],
   ["奶油（按脂肪从少到多）", "die Sahne", [
     ["Sahne","🍶",null,{ zh:"稀奶油（总称）", note:"所有奶油的统称" }],
     ["saure Sahne","🍶🍋",null,{ g:"f", zh:"酸奶油", note:"约 10% 脂肪 · 酸" }],
     ["Schmand","🍶🥄",null,{ zh:"浓稠酸奶油", note:"约 20–29% 脂肪 · 较浓稠" }],
     ["Schlagsahne","🍦",null,{ zh:"淡奶油（打发用）", note:"约 30% 脂肪 · 可打发" }]]],
-  ["肉 · 鱼", "das Fleisch · der Fisch", [["Fleisch","🥩"],["Rindfleisch","🐄🥩"],["Schweinefleisch","🐖🥩"],["Hähnchen","🍗"],["Würstchen","🌭"],["Fisch","🐟"],["Lachs","🍣"]]],
-  ["饮料", "die Getränke", [["Kaffee","☕"],["Tee","🍵"],["Bier","🍺"],["Wein","🍷"],["Saft","🧃"],["Mineralwasser","💧"],["Getränk","🥤"]]],
-  ["调料 · 谷物", "die Gewürze · das Getreide", [["Salz","🧂"],["Kräuter","🌿"],["Minze","🍃"],["Reis","🍚"],["Nudel","🍝"],["Getreide","🌾"],["Haferbrei","🥣"]]],
+  ["肉 · 鱼", "das Fleisch · der Fisch", [["Fleisch","🥩"],["Rindfleisch","🐄🥩"],["Schweinefleisch","🐖🥩"],["Hackfleisch","🥩🔪",null,{ note:"所有 -fleisch 都是 das" }],["Hähnchen","🍗"],["Wurst","🌭"],["Würstchen","🌭🤏",null,{ note:"-chen → 一律 das" }],["Fisch","🐟"],["Lachs","🍣"]]],
+  ["饮料", "die Getränke", [["Kaffee","☕"],["Tee","🍵"],["Bier","🍺"],["Wein","🍷"],["Saft","🧃"],["Mineralwasser","💧"],["Kakao","🍫🥛"],["Alkohol","🍸"],["Getränk","🥤"]]],
+  ["调料 · 香草", "die Gewürze · die Kräuter", [["Salz","🧂"],["Pfeffer","🧂⚫"],["Knoblauch","🧄"],["Gewürz","🌶️"],["Kräuter","🌿"],["Rosmarin","🌲🌿"],["Oregano","🍕🌿"],["Basilikum","🍅🌿"],["Minze","🍃"]]],
+  ["谷物", "das Getreide", [["Reis","🍚"],["Nudel","🍝"],["Mehl","🌾🛍️"],["Buchweizen","🌰🌾"],["Couscous","🟡🍚"],["Bulgur","🌾🥙"],["Haferbrei","🥣"],["Getreide","🌾"]]],
   ["量词 · 单位", "die Mengenangaben", [["Packung","📦"],["Gramm","⚖️",null,{ note:"g · 数字后不变" }],["Kilo","🏋️",null,{ note:"kg · 数字后不变" }],["Liter","🫗",null,{ note:"l · 数字后不变" }],
     ["Flasche","🍾"],["Becher","🧋",null,{ zh:"（塑料/纸）杯" }],["Tasse","☕🫖",null,{ zh:"（带把的）杯子" }],["Glas","🫙",null,{ zh:"玻璃杯；玻璃罐" }],["Dose","🥫"],["Eimer","🪣"],
     ["Scheibe","🍞🔪"],["Stück","🍰🔪",null,{ note:"量词时不变：zwei Stück" }],["Tafel","🍫🍫"]]],
-  ["三餐 · 其他", "die Mahlzeiten · Sonstiges", [["Frühstück","🍳"],["Abendessen","🍽️"],["Hunger","🤤"],["Lebensmittel","🛒"]]]
+  ["三餐 · 其他", "die Mahlzeiten · Sonstiges", [["Frühstück","🍳"],["Mittagessen","☀️🍽️"],["Abendessen","🌙🍽️"],["Hunger","🤤"],["Lebensmittel","🛒"]]]
 ];
 const INFO = {};
 (window.LESSONS || []).forEach(L => (L.vocab || []).forEach(v => { if (v.gender) INFO[v.de] = v; }));  // 后面的课覆盖前面的

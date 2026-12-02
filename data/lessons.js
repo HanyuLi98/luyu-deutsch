@@ -2259,7 +2259,9 @@ window.LESSONS = [
       "• 你图里写的 **die Erdapfel ✗ → der Erdapfel ✓**（复数 die Erdäpfel）。复合词跟**最后一个词**的性：die Erde + **der Apfel** → **der** Erdapfel。\n" +
       "• Orange 是**橙子**，不是橘子；橘子是 **die Mandarine**。\n" +
       "• Nudeln、Pommes 前面的 die 是**复数**的 die，不是阴性。单数 die Nudel 很少用；Pommes 是 Pommes frites 的简称（读 [ˈpɔməs]）。\n" +
-      "• Erdapfel 主要是**奥地利**说法，德国（亚琛）超市里写 Kartoffel；Apfelsine 多用在德国北部，Orange 到处都通用。",
+      "• Erdapfel 主要是**奥地利**说法，德国（亚琛）超市里写 Kartoffel；Apfelsine 多用在德国北部，Orange 到处都通用。\n" +
+      "• 笔记 testkochend → **festkochend**（fest = 结实）。\n" +
+      "• 量词：Becher 是**塑料/纸杯**（酸奶杯），带把的杯子是 die Tasse，玻璃杯/玻璃罐是 das Glas。量词后面直接跟名词，全部搭配见语法“量词 + 名词”。",
     vocab: [
       { de: "Suppe", gender: "f", plural: "-n", zh: "汤", example: "Zum Mittagessen esse ich eine Suppe.", exampleZh: "午饭我喝一碗汤。", notes: "德语说“吃”汤：Suppe essen" },
       { de: "Salat", gender: "m", plural: "-e", zh: "沙拉；生菜", example: "Ich möchte einen Salat.", exampleZh: "我想要一份沙拉。", notes: "阳性做宾语 → einen Salat" },
@@ -2271,12 +2273,26 @@ window.LESSONS = [
       { de: "Erdapfel", gender: "m", plural: "Erdäpfel", zh: "土豆（= Kartoffel，奥地利说法）", example: "In Österreich sagt man Erdäpfel.", exampleZh: "在奥地利人们说 Erdäpfel。", notes: "⚠ 是 **der** Erdapfel（跟 der Apfel），不是 die" },
       { de: "Kartoffel", gender: "f", plural: "-n", zh: "土豆", example: "Wir essen Fisch mit Kartoffeln.", exampleZh: "我们吃鱼配土豆。", notes: "die Kartoffel，但 der Erdapfel" },
       { de: "Fisch", gender: "m", plural: "-e", zh: "鱼", example: "Der Fisch ist frisch.", exampleZh: "鱼很新鲜。", notes: "11-29 复习时忘过冠词：**der** Fisch" },
-      { de: "Fleisch", gender: "n", plural: "（没有复数）", zh: "肉", example: "Ich esse kein Fleisch.", exampleZh: "我不吃肉。", notes: "11-29 复习时忘过冠词：**das** Fleisch" }
+      { de: "Fleisch", gender: "n", plural: "（没有复数）", zh: "肉", example: "Ich esse kein Fleisch.", exampleZh: "我不吃肉。", notes: "11-29 复习时忘过冠词：**das** Fleisch" },
+      // ===== 土豆的种类 · 小面包 =====
+      { de: "festkochende Kartoffel", gender: "f", plural: "festkochenden Kartoffeln", zh: "脆土豆（煮不烂，适合做土豆沙拉、炒）", example: "Für Kartoffelsalat nehme ich festkochende Kartoffeln.", exampleZh: "做土豆沙拉我用脆土豆。", notes: "⚠ 笔记写成 testkochend，应为 **f**estkochend（fest = 结实 + kochen = 煮）\n超市包装上常写 festkochend；die festkochend**en** Kartoffeln（定冠词复数后形容词加 -en）" },
+      { de: "mehlige Kartoffel", gender: "f", plural: "mehligen Kartoffeln", zh: "粉土豆（一煮就沙沙的，适合做土豆泥）", example: "Für Kartoffelbrei nehme ich mehlige Kartoffeln.", exampleZh: "做土豆泥我用粉土豆。", notes: "das Mehl（面粉）→ mehlig（粉粉的）" },
+      { de: "belegte Brötchen", gender: "n", plural: "belegten Brötchen", zh: "夹心小面包（三明治式）", example: "Ich möchte ein belegtes Brötchen mit Käse.", exampleZh: "我想要一个夹奶酪的小面包。", notes: "⚠ 词尾跟冠词变：**das** belegt**e** Brötchen · **ein** belegt**es** Brötchen · **die** belegt**en** Brötchen\nbelegen = 往面包上放（奶酪、香肠）" },
+      // ===== 量词 · 单位 =====
+      { de: "Gramm", gender: "n", plural: "-", zh: "克", example: "Ich möchte 200 Gramm Käse.", exampleZh: "我要 200 克奶酪。", notes: "缩写 g；数字后不变：500 Gramm（不是 Gramme）" },
+      { de: "Kilo", gender: "n", plural: "-", zh: "公斤（= das Kilogramm）", example: "Ein Kilo Kartoffeln, bitte.", exampleZh: "请给我一公斤土豆。", notes: "缩写 kg；数字后不变：zwei Kilo Äpfel" },
+      { de: "Liter", gender: "m", plural: "-", zh: "升", example: "Ich kaufe einen Liter Milch.", exampleZh: "我买一升牛奶。", notes: "缩写 l；也可以说 das Liter；数字后不变：zwei Liter" },
+      { de: "Becher", gender: "m", plural: "-", zh: "（塑料/纸）杯；杯装", example: "Ich esse einen Becher Joghurt.", exampleZh: "我吃一杯酸奶。", notes: "酸奶、奶油、外带咖啡的杯子；复数不变：zwei Becher" },
+      { de: "Dose", gender: "f", plural: "-n", zh: "罐头；易拉罐", example: "Ich brauche eine Dose Tomaten.", exampleZh: "我需要一罐番茄罐头。" },
+      { de: "Eimer", gender: "m", plural: "-", zh: "桶", example: "Ich hole einen Eimer Wasser.", exampleZh: "我去打一桶水。", notes: "复数不变：zwei Eimer" }
     ],
     phrases: [
       { de: "Ich möchte eine Suppe und einen Salat.", zh: "我想要一碗汤和一份沙拉。" },
       { de: "Brot mit Marmelade, bitte.", zh: "请给我面包配果酱。" },
-      { de: "Einmal Pommes, bitte.", zh: "请来一份薯条。" }
+      { de: "Einmal Pommes, bitte.", zh: "请来一份薯条。" },
+      { de: "Ein Kilo Kartoffeln, bitte.", zh: "请给我一公斤土豆。" },
+      { de: "Ich hätte gern 200 Gramm Käse.", zh: "我想要 200 克奶酪。" },
+      { de: "Ein belegtes Brötchen, bitte.", zh: "请给我一个夹心小面包。" }
     ],
     grammar: [
       {
@@ -2286,6 +2302,29 @@ window.LESSONS = [
           "**② 复合词跟最后一个词的性：** die Erde + **der Apfel** → **der** Erdapfel；das Rind + **das Fleisch** → **das** Rindfleisch\n" +
           "**③ 只有复数的词前面用 die：** die Pommes · die Nudeln（动词用复数：Die Pommes **sind** heiß.）",
         examples: ["Die Suppe ist heiß.", "Der Käse ist lecker.", "Der Erdapfel ist eine Kartoffel.", "Die Pommes sind heiß."]
+      },
+      {
+        title: "量词 + 名词：全部搭配",
+        explanation: "**量词后面直接跟名词**：不加冠词，也不加 von。\n" +
+          "**eine Packung**（一包/一盒）：Nudeln · Reis · Butter · Kekse · Zucker\n" +
+          "**… Gramm**（克）：100 Gramm Käse · 250 Gramm Butter · 500 Gramm Hackfleisch\n" +
+          "**ein Kilo**（公斤）：Kartoffeln · Äpfel · Tomaten · Mehl\n" +
+          "**ein Liter**（升）：Milch · Wasser · Saft\n" +
+          "**eine Flasche**（一瓶）：Wasser · Wein · Bier · Saft\n" +
+          "**ein Becher**（一杯，塑料/纸杯）：Joghurt · Sahne · Schmand · Kaffee（外带）\n" +
+          "**eine Dose**（一罐）：Tomaten · Bier · Cola\n" +
+          "**ein Glas**（一玻璃杯/一玻璃罐）：Wasser · Wein · Marmelade\n" +
+          "**ein Eimer**（一桶）：Wasser\n" +
+          "**eine Tasse**（一杯，带把的）：Kaffee · Tee\n" +
+          "**eine Scheibe**（一片）：Brot · Käse · Wurst\n" +
+          "**ein Stück**（一块）：Kuchen · Torte · Butter\n" +
+          "**eine Tafel**（一板）：Schokolade\n\n" +
+          "**两个以上怎么说？**\n" +
+          "**Gramm · Kilo · Liter · Stück 数字后不变**：500 Gramm · zwei Kilo · zwei Liter · zwei Stück Kuchen\n" +
+          "**其他用复数**：zwei Packung**en** · zwei Flasche**n** · zwei Dose**n** · zwei Tasse**n** · zwei Scheibe**n** · zwei Gl**ä**s**er**（口语也说 zwei Glas）\n" +
+          "**Becher · Eimer 复数和单数一样**：zwei Becher · zwei Eimer\n" +
+          "⚠ 阳性做宾语要 einen：Ich kaufe **einen** Liter Milch / **einen** Becher Joghurt.",
+        examples: ["Eine Packung Nudeln, bitte.", "Ich möchte 200 Gramm Käse.", "Ein Kilo Kartoffeln, bitte.", "Ich kaufe einen Liter Milch.", "Eine Flasche Wasser, bitte.", "Ich esse einen Becher Joghurt.", "Ich brauche eine Dose Tomaten.", "Ein Glas Marmelade, bitte.", "Ich hole einen Eimer Wasser.", "Ich trinke zwei Tassen Kaffee."]
       }
     ],
     exercises: [
@@ -2302,7 +2341,19 @@ window.LESSONS = [
       { type: "cloze", q: "eine Zitrone → zwei ___", a: ["Zitronen"] },
       { type: "order", q: "早饭我吃面包抹果酱。", a: "Zum Frühstück esse ich Brot mit Marmelade." },
       { type: "translate", q: "我想要一碗汤和一份沙拉。", a: "Ich möchte eine Suppe und einen Salat." },
-      { type: "translate", q: "我不吃肉。", a: "Ich esse kein Fleisch." }
+      { type: "translate", q: "我不吃肉。", a: "Ich esse kein Fleisch." },
+      // ===== 量词 · 土豆 · 小面包 =====
+      { type: "choice", q: "eine ___ Schokolade", options: ["Tafel", "Scheibe", "Dose"], a: "Tafel" },
+      { type: "choice", q: "ein ___ Joghurt", options: ["Becher", "Eimer", "Kilo"], a: "Becher" },
+      { type: "choice", q: "eine ___ Tomaten（罐头）", options: ["Dose", "Flasche", "Scheibe"], a: "Dose" },
+      { type: "choice", q: "ein ___ Marmelade", options: ["Glas", "Liter", "Stück"], a: "Glas" },
+      { type: "cloze", q: "Ich kaufe zwei ___ Kartoffeln.（公斤）", a: ["Kilo", "Kilogramm"], explain: "Kilo 数字后不变" },
+      { type: "cloze", q: "Ich kaufe zwei ___ Wasser.（瓶）", a: ["Flaschen"], explain: "Flasche 要变复数；复习：你错过 4 次" },
+      { type: "cloze", q: "Ich kaufe ___ Liter Milch.（一）", a: ["einen"], hint: "der Liter · 宾语" },
+      { type: "choice", q: "Ich möchte ein ___ Brötchen.", options: ["belegte", "belegtes", "belegten"], a: "belegtes", explain: "ein + 中性 → belegtes；das belegte · die belegten" },
+      { type: "choice", q: "Für Kartoffelbrei（土豆泥）nehme ich ___ Kartoffeln.", options: ["mehlige", "festkochende"], a: "mehlige", explain: "粉土豆煮得烂，适合做土豆泥" },
+      { type: "order", q: "我想要 200 克奶酪。", a: "Ich möchte 200 Gramm Käse." },
+      { type: "translate", q: "请给我一公斤土豆。", a: "Ein Kilo Kartoffeln, bitte." }
     ]
   }
 ];

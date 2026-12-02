@@ -45,6 +45,8 @@
   .tile .z { color:var(--muted); font-size:.78rem; }
   .tile .p { color:var(--muted); font-size:.75rem; }
   .cat { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px; width:100%; text-align:left; margin:20px 0 10px; padding:10px 14px; border-width:2px; border-radius:12px; }
+  .combo { padding:8px 0; border-top:1px dashed var(--border); } .combo .cu { margin-bottom:6px; }
+  .combo .say { padding:5px 10px; font-size:.92rem; } .combo .say.pl { color:var(--muted); border-style:dashed; }
   .cat .cz { font-weight:700; } .cat .cd { color:var(--accent); font-weight:600; }
   /* 题目 */
   .topbar { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:14px; font-size:.85rem; color:var(--muted); }
@@ -87,9 +89,9 @@ const ROUND = 20;
    词性、中文、复数从课程数据里读；补充信息 {g, zh, note} 用于课程里没有的词或要加注释的词 */
 const PICS = [
   ["水果", "das Obst", [["Apfel","🍎"],["Banane","🍌"],["Birne","🍐"],["Orange","🍊",["Apfelsine"]],["Zitrone","🍋"],["Kiwi","🥝"],["Obst","🍇"]]],
-  ["蔬菜", "das Gemüse", [["Tomate","🍅"],["Gurke","🥒"],["Zwiebel","🧅"],["Karotte","🥕"],["Kartoffel","🥔",["Erdapfel"]],["Knoblauch","🧄"],["Salat","🥬"],["Gemüse","🥦"]]],
+  ["蔬菜", "das Gemüse", [["Tomate","🍅"],["Gurke","🥒"],["Zwiebel","🧅"],["Karotte","🥕"],["Kartoffel","🥔",["Erdapfel"]],["festkochende Kartoffel","🥔🥗",null,{ zh:"脆土豆", note:"煮不烂 · 做沙拉、炒" }],["mehlige Kartoffel","🥔☁️",null,{ zh:"粉土豆", note:"沙沙的 · 做土豆泥" }],["Knoblauch","🧄"],["Salat","🥬"],["Gemüse","🥦"]]],
   ["菜 · 小吃", "die Gerichte", [["Suppe","🍲"],["Pommes","🍟"],["Pizza","🍕"]]],
-  ["烘焙 · 甜食", "die Backwaren · die Süßigkeiten", [["Brot","🍞"],["Brötchen","🥯"],["Kuchen","🍰"],["Torte","🎂"],["Keks","🍪"],["Pfannkuchen","🥞"],["Marmelade","🍓🫙"],["Schokolade","🍫"],["Eis","🍨"],["Süßigkeiten","🍭"],["Zucker","🍬"]]],
+  ["烘焙 · 甜食", "die Backwaren · die Süßigkeiten", [["Brot","🍞"],["Brötchen","🥯"],["belegte Brötchen","🥪",null,{ zh:"夹心小面包", note:"ein belegtes Brötchen" }],["Kuchen","🍰"],["Torte","🎂"],["Keks","🍪"],["Pfannkuchen","🥞"],["Marmelade","🍓🫙"],["Schokolade","🍫"],["Eis","🍨"],["Süßigkeiten","🍭"],["Zucker","🍬"]]],
   ["乳制品 · 蛋", "die Milchprodukte · die Eier", [["Käse","🧀"],["Milch","🥛"],["Butter","🧈"],["Joghurt","🍓🥛"],["Ei","🥚"]]],
   ["奶油（按脂肪从少到多）", "die Sahne", [
     ["Sahne","🍶",null,{ zh:"稀奶油（总称）", note:"所有奶油的统称" }],
@@ -99,6 +101,9 @@ const PICS = [
   ["肉 · 鱼", "das Fleisch · der Fisch", [["Fleisch","🥩"],["Rindfleisch","🐄🥩"],["Schweinefleisch","🐖🥩"],["Hähnchen","🍗"],["Würstchen","🌭"],["Fisch","🐟"],["Lachs","🍣"]]],
   ["饮料", "die Getränke", [["Kaffee","☕"],["Tee","🍵"],["Bier","🍺"],["Wein","🍷"],["Saft","🧃"],["Mineralwasser","💧"],["Getränk","🥤"]]],
   ["调料 · 谷物", "die Gewürze · das Getreide", [["Salz","🧂"],["Kräuter","🌿"],["Minze","🍃"],["Reis","🍚"],["Nudel","🍝"],["Getreide","🌾"],["Haferbrei","🥣"]]],
+  ["量词 · 单位", "die Mengenangaben", [["Packung","📦"],["Gramm","⚖️",null,{ note:"g · 数字后不变" }],["Kilo","🏋️",null,{ note:"kg · 数字后不变" }],["Liter","🫗",null,{ note:"l · 数字后不变" }],
+    ["Flasche","🍾"],["Becher","🧋",null,{ zh:"（塑料/纸）杯" }],["Tasse","☕🫖",null,{ zh:"（带把的）杯子" }],["Glas","🫙",null,{ zh:"玻璃杯；玻璃罐" }],["Dose","🥫"],["Eimer","🪣"],
+    ["Scheibe","🍞🔪"],["Stück","🍰🔪",null,{ note:"量词时不变：zwei Stück" }],["Tafel","🍫🍫"]]],
   ["三餐 · 其他", "die Mahlzeiten · Sonstiges", [["Frühstück","🍳"],["Abendessen","🍽️"],["Hunger","🤤"],["Lebensmittel","🛒"]]]
 ];
 const INFO = {};
@@ -114,6 +119,30 @@ PICS.forEach(([cat, , list]) => list.forEach(([de, pic, syn, x]) => {
     syn:(syn || []).map(s => INFO[s]).filter(Boolean).map(s => ({ de:s.de, g:s.gender })) });  // syn：同义词（同一张图），说出来也算对
 }));
 const catSay = de => de.replace(/ · /g, ", ");
+/* 量词 + 名词 搭配（看图学里点读）：[量词, 中文, [搭配...], 两个以上怎么说] */
+const COMBOS = [
+  ["eine Packung", "一包 / 一盒", ["eine Packung Nudeln", "eine Packung Reis", "eine Packung Butter", "eine Packung Kekse", "eine Packung Zucker"], "zwei Packungen"],
+  ["Gramm", "克", ["100 Gramm Käse", "250 Gramm Butter", "500 Gramm Hackfleisch"], "500 Gramm（不变）"],
+  ["ein Kilo", "一公斤", ["ein Kilo Kartoffeln", "ein Kilo Äpfel", "ein Kilo Tomaten", "ein Kilo Mehl"], "zwei Kilo（不变）"],
+  ["ein Liter", "一升", ["ein Liter Milch", "ein Liter Wasser", "ein Liter Saft"], "zwei Liter（不变）"],
+  ["eine Flasche", "一瓶", ["eine Flasche Wasser", "eine Flasche Wein", "eine Flasche Bier", "eine Flasche Saft"], "zwei Flaschen"],
+  ["ein Becher", "一杯（塑料/纸杯）", ["ein Becher Joghurt", "ein Becher Sahne", "ein Becher Schmand", "ein Becher Kaffee"], "zwei Becher（不变）"],
+  ["eine Tasse", "一杯（带把的）", ["eine Tasse Kaffee", "eine Tasse Tee"], "zwei Tassen"],
+  ["ein Glas", "一玻璃杯 / 一玻璃罐", ["ein Glas Wasser", "ein Glas Wein", "ein Glas Marmelade"], "zwei Gläser"],
+  ["eine Dose", "一罐", ["eine Dose Tomaten", "eine Dose Bier", "eine Dose Cola"], "zwei Dosen"],
+  ["ein Eimer", "一桶", ["ein Eimer Wasser"], "zwei Eimer（不变）"],
+  ["eine Scheibe", "一片", ["eine Scheibe Brot", "eine Scheibe Käse", "eine Scheibe Wurst"], "zwei Scheiben"],
+  ["ein Stück", "一块", ["ein Stück Kuchen", "ein Stück Torte", "ein Stück Butter"], "zwei Stück（不变）"],
+  ["eine Tafel", "一板", ["eine Tafel Schokolade"], "zwei Tafeln"]
+];
+const sayTxt = s => s.replace(/（.*?）/g, "").trim();
+function combosHtml(){
+  return `<div class="card" style="margin-top:12px"><h2>🔊 量词 + 名词 搭配（点一下就读）</h2>
+    <p class="tip muted" style="margin:0 0 10px">量词后面<b>直接跟名词</b>，不加冠词、不加 von。<b>Gramm · Kilo · Liter · Stück · Becher · Eimer</b> 两个以上也不变；其他加复数。<br>阳性做宾语要 einen：Ich kaufe <b>einen</b> Liter Milch.</p>
+    ${COMBOS.map(([u, zh, list, pl]) => `<div class="combo"><div class="cu"><b>${esc(u)}</b> <span class="muted">${esc(zh)}</span></div>
+      <div class="row">${list.map(c => `<button class="say" data-say="${esc(c)}">${esc(c)}</button>`).join("")}
+      <button class="say pl" data-say="${esc(sayTxt(pl))}">× 2 → ${esc(pl)}</button></div></div>`).join("")}</div>`;
+}
 const full = w => ART[w.g] + " " + w.de;
 const synTxt = w => w.syn.map(s => `<b class="${GC[s.g]}">${ART[s.g]} ${esc(s.de)}</b>`).join(" / ");
 
@@ -176,10 +205,11 @@ function look(){
       return `<button class="cat" data-say="${esc(catSay(catDe))}"><span class="cz">${esc(cat)}</span><span class="cd">🔊 ${esc(catDe)}</span></button><div class="grid">${ws.map(w => `
         <div class="tile b${GC[w.g]}" data-de="${esc(w.de)}"><div class="pic">${w.pic}</div>
           <div class="w ${GC[w.g]}">${ART[w.g]} ${esc(w.de)}</div><div class="z">${esc(w.zh)}</div>
-          ${w.pl ? `<div class="p">die ${esc(w.pl)}</div>` : ""}${w.syn.length ? `<div class="p">= ${synTxt(w)}</div>` : ""}${w.note ? `<div class="p">${esc(w.note)}</div>` : ""}</div>`).join("")}</div>`;
+          ${w.pl ? `<div class="p">die ${esc(w.pl)}</div>` : ""}${w.syn.length ? `<div class="p">= ${synTxt(w)}</div>` : ""}${w.note ? `<div class="p">${esc(w.note)}</div>` : ""}</div>`).join("")}</div>` +
+        (cat === "量词 · 单位" ? combosHtml() : "");
     }).join("") + `<div class="center" style="margin-top:20px"><button class="primary" id="go">去听 → 选图</button></div>`;
   $("#back").onclick = home; $("#go").onclick = () => start("hear");
-  document.querySelectorAll(".cat").forEach(b => b.onclick = () => speak(b.dataset.say));
+  document.querySelectorAll(".cat, .say").forEach(b => b.onclick = () => speak(b.dataset.say));
   document.querySelectorAll(".tile").forEach(t => t.onclick = () => {
     const w = WORDS.find(x => x.de === t.dataset.de); speak(full(w) + (w.pl ? ". die " + w.pl : "") + w.syn.map(s => ". " + ART[s.g] + " " + s.de).join(""));
   });

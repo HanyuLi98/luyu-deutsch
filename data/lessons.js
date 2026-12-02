@@ -2244,5 +2244,65 @@ window.LESSONS = [
       { type: "translate", q: "二加三等于五。", a: "Zwei plus drei ist gleich fünf." },
       { type: "translate", q: "不，这不是汽车，这是婴儿车。", a: "Nein, das ist kein Auto, das ist ein Kinderwagen." }
     ]
+  },
+  {
+    id: "2026-12-02",
+    date: "2026-12-02",
+    title: "Lektion 3 Lebensmittel：16 个食物名词 · 按 der / die / das 分类记",
+    topics: ["食物名词 + 冠词", "同义词：Orange = Apfelsine · Kartoffel = Erdapfel", "-e 结尾多为 die", "复合词跟最后一个词的性"],
+    notes: "**今天的重点：按冠词分组背，不要单独背单词。**\n" +
+      "**der**：Salat · Apfel · Kuchen · Käse · Fisch · Erdapfel\n" +
+      "**die**：Suppe · Kartoffel · Zitrone · Marmelade · Schokolade · Orange · Apfelsine\n" +
+      "**das**：Eis · Brot · Fleisch\n" +
+      "**die（只有复数）**：Pommes · Nudeln\n\n" +
+      "**📝 要改的地方：**\n" +
+      "• 你图里写的 **die Erdapfel ✗ → der Erdapfel ✓**（复数 die Erdäpfel）。复合词跟**最后一个词**的性：die Erde + **der Apfel** → **der** Erdapfel。\n" +
+      "• Orange 是**橙子**，不是橘子；橘子是 **die Mandarine**。\n" +
+      "• Nudeln、Pommes 前面的 die 是**复数**的 die，不是阴性。单数 die Nudel 很少用；Pommes 是 Pommes frites 的简称（读 [ˈpɔməs]）。\n" +
+      "• Erdapfel 主要是**奥地利**说法，德国（亚琛）超市里写 Kartoffel；Apfelsine 多用在德国北部，Orange 到处都通用。",
+    vocab: [
+      { de: "Suppe", gender: "f", plural: "-n", zh: "汤", example: "Zum Mittagessen esse ich eine Suppe.", exampleZh: "午饭我喝一碗汤。", notes: "德语说“吃”汤：Suppe essen" },
+      { de: "Salat", gender: "m", plural: "-e", zh: "沙拉；生菜", example: "Ich möchte einen Salat.", exampleZh: "我想要一份沙拉。", notes: "阳性做宾语 → einen Salat" },
+      { de: "Zitrone", gender: "f", plural: "-n", zh: "柠檬", example: "Ich trinke Tee mit Zitrone.", exampleZh: "我喝加柠檬的茶。" },
+      { de: "Eis", gender: "n", plural: "（一般不用复数）", zh: "冰淇淋；冰", example: "Das Kind isst ein Eis.", exampleZh: "孩子吃一个冰淇淋。", notes: "点单时可以说 zwei Eis（两个冰淇淋）" },
+      { de: "Marmelade", gender: "f", plural: "-n", zh: "果酱", example: "Zum Frühstück esse ich Brot mit Marmelade.", exampleZh: "早饭我吃面包抹果酱。" },
+      { de: "Pommes", gender: "pl", plural: "（只用复数）", zh: "薯条", example: "Ich möchte Pommes mit Ketchup.", exampleZh: "我想要薯条配番茄酱。", notes: "= Pommes frites；读 [ˈpɔməs]" },
+      { de: "Apfelsine", gender: "f", plural: "-n", zh: "橙子（= Orange）", example: "Die Apfelsine ist süß.", exampleZh: "这个橙子很甜。", notes: "和 die Orange 意思一样" },
+      { de: "Erdapfel", gender: "m", plural: "Erdäpfel", zh: "土豆（= Kartoffel，奥地利说法）", example: "In Österreich sagt man Erdäpfel.", exampleZh: "在奥地利人们说 Erdäpfel。", notes: "⚠ 是 **der** Erdapfel（跟 der Apfel），不是 die" },
+      { de: "Kartoffel", gender: "f", plural: "-n", zh: "土豆", example: "Wir essen Fisch mit Kartoffeln.", exampleZh: "我们吃鱼配土豆。", notes: "die Kartoffel，但 der Erdapfel" },
+      { de: "Fisch", gender: "m", plural: "-e", zh: "鱼", example: "Der Fisch ist frisch.", exampleZh: "鱼很新鲜。", notes: "11-29 复习时忘过冠词：**der** Fisch" },
+      { de: "Fleisch", gender: "n", plural: "（没有复数）", zh: "肉", example: "Ich esse kein Fleisch.", exampleZh: "我不吃肉。", notes: "11-29 复习时忘过冠词：**das** Fleisch" }
+    ],
+    phrases: [
+      { de: "Ich möchte eine Suppe und einen Salat.", zh: "我想要一碗汤和一份沙拉。" },
+      { de: "Brot mit Marmelade, bitte.", zh: "请给我面包配果酱。" },
+      { de: "Einmal Pommes, bitte.", zh: "请来一份薯条。" }
+    ],
+    grammar: [
+      {
+        title: "按 der / die / das 分组记 + 两个小规律",
+        explanation: "**① 很多 -e 结尾的名词是 die：** die Suppe · die Zitrone · die Marmelade · die Schokolade · die Orange · die Apfelsine\n" +
+          "⚠ 例外：**der** Käse！\n" +
+          "**② 复合词跟最后一个词的性：** die Erde + **der Apfel** → **der** Erdapfel；das Rind + **das Fleisch** → **das** Rindfleisch\n" +
+          "**③ 只有复数的词前面用 die：** die Pommes · die Nudeln（动词用复数：Die Pommes **sind** heiß.）",
+        examples: ["Die Suppe ist heiß.", "Der Käse ist lecker.", "Der Erdapfel ist eine Kartoffel.", "Die Pommes sind heiß."]
+      }
+    ],
+    exercises: [
+      { type: "choice", q: "___ Suppe", options: ["der", "die", "das"], a: "die", explain: "-e 结尾 → die" },
+      { type: "choice", q: "___ Salat", options: ["der", "die", "das"], a: "der" },
+      { type: "choice", q: "___ Eis", options: ["der", "die", "das"], a: "das" },
+      { type: "choice", q: "___ Erdapfel", options: ["der", "die", "das"], a: "der", explain: "跟 der Apfel：复合词看最后一个词" },
+      { type: "choice", q: "___ Käse", options: ["der", "die", "das"], a: "der", explain: "-e 结尾却是 der，例外！" },
+      { type: "choice", q: "Die Pommes ___ heiß.", options: ["ist", "sind"], a: "sind", explain: "Pommes 是复数" },
+      { type: "choice", q: "___ Hunger", options: ["der", "die", "das"], a: "der", explain: "复习：你错了 7 次" },
+      { type: "choice", q: "___ Salz", options: ["der", "die", "das"], a: "das", explain: "复习：你错了 6 次" },
+      { type: "cloze", q: "Ich möchte ___ Salat.（一份）", a: ["einen"], hint: "der Salat · 宾语" },
+      { type: "cloze", q: "Ich trinke Tee mit ___.（柠檬）", a: ["Zitrone"] },
+      { type: "cloze", q: "eine Zitrone → zwei ___", a: ["Zitronen"] },
+      { type: "order", q: "早饭我吃面包抹果酱。", a: "Zum Frühstück esse ich Brot mit Marmelade." },
+      { type: "translate", q: "我想要一碗汤和一份沙拉。", a: "Ich möchte eine Suppe und einen Salat." },
+      { type: "translate", q: "我不吃肉。", a: "Ich esse kein Fleisch." }
+    ]
   }
 ];

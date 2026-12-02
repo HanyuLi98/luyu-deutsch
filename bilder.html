@@ -84,9 +84,10 @@ const ROUND = 20;
 
 /* 图片（emoji）+ 分类；词性、中文、复数从课程数据里读 */
 const PICS = [
-  ["水果 Obst", [["Apfel","🍎"],["Banane","🍌"],["Birne","🍐"],["Orange","🍊"],["Kiwi","🥝"],["Obst","🍇"]]],
-  ["蔬菜 Gemüse", [["Tomate","🍅"],["Gurke","🥒"],["Zwiebel","🧅"],["Karotte","🥕"],["Kartoffel","🥔"],["Knoblauch","🧄"],["Gemüse","🥦"]]],
-  ["烘焙 · 甜食", [["Brot","🍞"],["Brötchen","🥯"],["Kuchen","🍰"],["Torte","🎂"],["Pizza","🍕"],["Keks","🍪"],["Pfannkuchen","🥞"],["Schokolade","🍫"],["Süßigkeiten","🍭"],["Zucker","🍬"]]],
+  ["水果 Obst", [["Apfel","🍎"],["Banane","🍌"],["Birne","🍐"],["Orange","🍊",["Apfelsine"]],["Zitrone","🍋"],["Kiwi","🥝"],["Obst","🍇"]]],
+  ["蔬菜 Gemüse", [["Tomate","🍅"],["Gurke","🥒"],["Zwiebel","🧅"],["Karotte","🥕"],["Kartoffel","🥔",["Erdapfel"]],["Knoblauch","🧄"],["Salat","🥬"],["Gemüse","🥦"]]],
+  ["菜 · 小吃 Gerichte", [["Suppe","🍲"],["Pommes","🍟"],["Pizza","🍕"]]],
+  ["烘焙 · 甜食", [["Brot","🍞"],["Brötchen","🥯"],["Kuchen","🍰"],["Torte","🎂"],["Keks","🍪"],["Pfannkuchen","🥞"],["Marmelade","🍓🫙"],["Schokolade","🍫"],["Eis","🍨"],["Süßigkeiten","🍭"],["Zucker","🍬"]]],
   ["乳制品 · 蛋", [["Käse","🧀"],["Milch","🥛"],["Butter","🧈"],["Schlagsahne","🍦"],["Ei","🥚"]]],
   ["肉 · 鱼", [["Fleisch","🥩"],["Rindfleisch","🐄🥩"],["Schweinefleisch","🐖🥩"],["Hähnchen","🍗"],["Würstchen","🌭"],["Fisch","🐟"],["Lachs","🍣"]]],
   ["饮料 Getränke", [["Kaffee","☕"],["Tee","🍵"],["Bier","🍺"],["Wein","🍷"],["Saft","🧃"],["Mineralwasser","💧"],["Getränk","🥤"]]],
@@ -100,8 +101,10 @@ function pluralOf(v){
   if (!core) return ""; if (core === "-") return v.de; if (core.startsWith("-")) return v.de + core.slice(1); return core;
 }
 const WORDS = [];
-PICS.forEach(([cat, list]) => list.forEach(([de, pic]) => { const v = INFO[de]; if (v) WORDS.push({ de, pic, cat, g:v.gender, zh:v.zh, pl:v.gender === "pl" ? "" : pluralOf(v) }); }));
+PICS.forEach(([cat, list]) => list.forEach(([de, pic, syn]) => { const v = INFO[de]; if (v) WORDS.push({ de, pic, cat, g:v.gender, zh:v.zh, pl:v.gender === "pl" ? "" : pluralOf(v),
+  syn:(syn || []).map(s => INFO[s]).filter(Boolean).map(s => ({ de:s.de, g:s.gender })) }); }));  // syn：同义词（同一张图），说出来也算对
 const full = w => ART[w.g] + " " + w.de;
+const synTxt = w => w.syn.map(s => `<b class="${GC[s.g]}">${ART[s.g]} ${esc(s.de)}</b>`).join(" / ");
 
 /* 记录（只存本页，不影响每日复习进度） */
 const MKEY = "deutsch-bilder";
@@ -162,11 +165,11 @@ function look(){
       return `<div class="cat">${esc(cat)}</div><div class="grid">${ws.map(w => `
         <div class="tile b${GC[w.g]}" data-de="${esc(w.de)}"><div class="pic">${w.pic}</div>
           <div class="w ${GC[w.g]}">${ART[w.g]} ${esc(w.de)}</div><div class="z">${esc(w.zh)}</div>
-          ${w.pl ? `<div class="p">die ${esc(w.pl)}</div>` : ""}</div>`).join("")}</div>`;
+          ${w.pl ? `<div class="p">die ${esc(w.pl)}</div>` : ""}${w.syn.length ? `<div class="p">= ${synTxt(w)}</div>` : ""}</div>`).join("")}</div>`;
     }).join("") + `<div class="center" style="margin-top:20px"><button class="primary" id="go">去听 → 选图</button></div>`;
   $("#back").onclick = home; $("#go").onclick = () => start("hear");
   document.querySelectorAll(".tile").forEach(t => t.onclick = () => {
-    const w = WORDS.find(x => x.de === t.dataset.de); speak(full(w) + (w.pl ? ". die " + w.pl : ""));
+    const w = WORDS.find(x => x.de === t.dataset.de); speak(full(w) + (w.pl ? ". die " + w.pl : "") + w.syn.map(s => ". " + ART[s.g] + " " + s.de).join(""));
   });
 }
 
@@ -220,7 +223,7 @@ function render(){
     fbHtml = `<div class="fb ${fb.self ? "" : fb.ok ? "ok" : "no"}">
       <div class="center" style="font-weight:600">${head}</div>
       <div class="answer ${GC[w.g]}">${w.pic} ${ART[w.g]} ${esc(w.de)} <button class="spk" id="again">🔊</button></div>
-      <div class="center muted">${esc(w.zh)}${w.pl ? ` · 复数 die ${esc(w.pl)}` : ""}</div>${said}
+      <div class="center muted">${esc(w.zh)}${w.pl ? ` · 复数 die ${esc(w.pl)}` : ""}${w.syn.length ? ` · 也可以说 ${synTxt(w)}` : ""}</div>${said}
       ${fb.hint ? `<p class="center" style="margin:6px 0 0">${fb.hint}</p>` : ""}
       <div class="row" style="justify-content:center;margin-top:12px">
         ${fb.self ? `<button class="primary" id="selfOk">✓ 我说对了</button><button id="selfNo">✗ 没说对</button>`
@@ -275,14 +278,18 @@ function listen(it){
   rec.onresult = e => {
     got = true;
     const alts = [...e.results[0]].map(a => a.transcript);
-    const w = it.w, word = norm(w.de), art = ART[w.g];
+    const w = it.w;
+    // 同义词：说 die Apfelsine 也算对（用同义词自己的冠词判）
+    const cand = [{ de:w.de, g:w.g }, ...w.syn];
+    const said = cand.find(c => alts.some(a => norm(a).split(" ").includes(norm(c.de)))) || cand[0];
+    const word = norm(said.de), art = ART[said.g];
     const hitWord = alts.some(a => norm(a).split(" ").includes(word) || norm(a).replace(/ /g, "").includes(word.replace(/ /g, "")));
     const hitArt = alts.some(a => { const t = norm(a).split(" "); const i = t.indexOf(word); return i > 0 && t[i - 1] === art; });
     const wrongArt = !hitArt && alts.some(a => { const t = norm(a).split(" "); const i = t.indexOf(word); return i > 0 && ["der","die","das"].includes(t[i - 1]) && t[i - 1] !== art; });
     S.heard = alts[0];
     const ok = hitWord && hitArt;
     grade(ok);
-    S.fb = { ok, hint: ok ? "" : !hitWord ? "单词没听出来，听一遍正确读音再跟读一次。" : wrongArt ? `⚠ 冠词说错了，应该是 <b class="${GC[w.g]}">${art}</b>。` : `⚠ 单词对了，但没听到冠词，要说 <b class="${GC[w.g]}">${art}</b> ${esc(w.de)}。` };
+    S.fb = { ok, hint: ok ? "" : !hitWord ? "单词没听出来，听一遍正确读音再跟读一次。" : wrongArt ? `⚠ 冠词说错了，${esc(said.de)} 应该是 <b class="${GC[said.g]}">${art}</b>。` : `⚠ 单词对了，但没听到冠词，要说 <b class="${GC[said.g]}">${art}</b> ${esc(said.de)}。` };
     render(); speak(full(w));
   };
   rec.onerror = e => {

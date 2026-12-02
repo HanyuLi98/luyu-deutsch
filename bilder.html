@@ -44,7 +44,8 @@
   .tile .w { font-weight:600; font-size:.95rem; word-break:break-word; }
   .tile .z { color:var(--muted); font-size:.78rem; }
   .tile .p { color:var(--muted); font-size:.75rem; }
-  .cat { margin:18px 0 8px; font-weight:600; }
+  .cat { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px; width:100%; text-align:left; margin:20px 0 10px; padding:10px 14px; border-width:2px; border-radius:12px; }
+  .cat .cz { font-weight:700; } .cat .cd { color:var(--accent); font-weight:600; }
   /* 题目 */
   .topbar { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:14px; font-size:.85rem; color:var(--muted); }
   .progress { height:8px; background:var(--heat0); border-radius:4px; overflow:hidden; margin-top:6px; }
@@ -82,17 +83,23 @@ const ART = { m:"der", f:"die", n:"das", pl:"die" };
 const GC = { m:"m", f:"f", n:"n", pl:"plc" };
 const ROUND = 20;
 
-/* 图片（emoji）+ 分类；词性、中文、复数从课程数据里读 */
+/* 分类：[中文, 德语（带冠词，点击朗读）, [[德语词, 图, 同义词?, 补充信息?], ...]]
+   词性、中文、复数从课程数据里读；补充信息 {g, zh, note} 用于课程里没有的词或要加注释的词 */
 const PICS = [
-  ["水果 Obst", [["Apfel","🍎"],["Banane","🍌"],["Birne","🍐"],["Orange","🍊",["Apfelsine"]],["Zitrone","🍋"],["Kiwi","🥝"],["Obst","🍇"]]],
-  ["蔬菜 Gemüse", [["Tomate","🍅"],["Gurke","🥒"],["Zwiebel","🧅"],["Karotte","🥕"],["Kartoffel","🥔",["Erdapfel"]],["Knoblauch","🧄"],["Salat","🥬"],["Gemüse","🥦"]]],
-  ["菜 · 小吃 Gerichte", [["Suppe","🍲"],["Pommes","🍟"],["Pizza","🍕"]]],
-  ["烘焙 · 甜食 Backwaren · Süßigkeiten", [["Brot","🍞"],["Brötchen","🥯"],["Kuchen","🍰"],["Torte","🎂"],["Keks","🍪"],["Pfannkuchen","🥞"],["Marmelade","🍓🫙"],["Schokolade","🍫"],["Eis","🍨"],["Süßigkeiten","🍭"],["Zucker","🍬"]]],
-  ["乳制品 · 蛋 Milchprodukte · Eier", [["Käse","🧀"],["Milch","🥛"],["Butter","🧈"],["Schlagsahne","🍦"],["Ei","🥚"]]],
-  ["肉 · 鱼 Fleisch · Fisch", [["Fleisch","🥩"],["Rindfleisch","🐄🥩"],["Schweinefleisch","🐖🥩"],["Hähnchen","🍗"],["Würstchen","🌭"],["Fisch","🐟"],["Lachs","🍣"]]],
-  ["饮料 Getränke", [["Kaffee","☕"],["Tee","🍵"],["Bier","🍺"],["Wein","🍷"],["Saft","🧃"],["Mineralwasser","💧"],["Getränk","🥤"]]],
-  ["调料 · 谷物 Gewürze · Getreide", [["Salz","🧂"],["Kräuter","🌿"],["Minze","🍃"],["Reis","🍚"],["Nudel","🍝"],["Getreide","🌾"],["Haferbrei","🥣"]]],
-  ["三餐 · 其他 Mahlzeiten · Sonstiges", [["Frühstück","🍳"],["Abendessen","🍽️"],["Hunger","🤤"],["Lebensmittel","🛒"]]]
+  ["水果", "das Obst", [["Apfel","🍎"],["Banane","🍌"],["Birne","🍐"],["Orange","🍊",["Apfelsine"]],["Zitrone","🍋"],["Kiwi","🥝"],["Obst","🍇"]]],
+  ["蔬菜", "das Gemüse", [["Tomate","🍅"],["Gurke","🥒"],["Zwiebel","🧅"],["Karotte","🥕"],["Kartoffel","🥔",["Erdapfel"]],["Knoblauch","🧄"],["Salat","🥬"],["Gemüse","🥦"]]],
+  ["菜 · 小吃", "die Gerichte", [["Suppe","🍲"],["Pommes","🍟"],["Pizza","🍕"]]],
+  ["烘焙 · 甜食", "die Backwaren · die Süßigkeiten", [["Brot","🍞"],["Brötchen","🥯"],["Kuchen","🍰"],["Torte","🎂"],["Keks","🍪"],["Pfannkuchen","🥞"],["Marmelade","🍓🫙"],["Schokolade","🍫"],["Eis","🍨"],["Süßigkeiten","🍭"],["Zucker","🍬"]]],
+  ["乳制品 · 蛋", "die Milchprodukte · die Eier", [["Käse","🧀"],["Milch","🥛"],["Butter","🧈"],["Joghurt","🍓🥛"],["Ei","🥚"]]],
+  ["奶油（按脂肪从少到多）", "die Sahne", [
+    ["Sahne","🍶",null,{ zh:"稀奶油（总称）", note:"所有奶油的统称" }],
+    ["saure Sahne","🍶🍋",null,{ g:"f", zh:"酸奶油", note:"约 10% 脂肪 · 酸" }],
+    ["Schmand","🍶🥄",null,{ zh:"浓稠酸奶油", note:"约 20–29% 脂肪 · 较浓稠" }],
+    ["Schlagsahne","🍦",null,{ zh:"淡奶油（打发用）", note:"约 30% 脂肪 · 可打发" }]]],
+  ["肉 · 鱼", "das Fleisch · der Fisch", [["Fleisch","🥩"],["Rindfleisch","🐄🥩"],["Schweinefleisch","🐖🥩"],["Hähnchen","🍗"],["Würstchen","🌭"],["Fisch","🐟"],["Lachs","🍣"]]],
+  ["饮料", "die Getränke", [["Kaffee","☕"],["Tee","🍵"],["Bier","🍺"],["Wein","🍷"],["Saft","🧃"],["Mineralwasser","💧"],["Getränk","🥤"]]],
+  ["调料 · 谷物", "die Gewürze · das Getreide", [["Salz","🧂"],["Kräuter","🌿"],["Minze","🍃"],["Reis","🍚"],["Nudel","🍝"],["Getreide","🌾"],["Haferbrei","🥣"]]],
+  ["三餐 · 其他", "die Mahlzeiten · Sonstiges", [["Frühstück","🍳"],["Abendessen","🍽️"],["Hunger","🤤"],["Lebensmittel","🛒"]]]
 ];
 const INFO = {};
 (window.LESSONS || []).forEach(L => (L.vocab || []).forEach(v => { if (v.gender) INFO[v.de] = v; }));  // 后面的课覆盖前面的
@@ -101,8 +108,12 @@ function pluralOf(v){
   if (!core) return ""; if (core === "-") return v.de; if (core.startsWith("-")) return v.de + core.slice(1); return core;
 }
 const WORDS = [];
-PICS.forEach(([cat, list]) => list.forEach(([de, pic, syn]) => { const v = INFO[de]; if (v) WORDS.push({ de, pic, cat, g:v.gender, zh:v.zh, pl:v.gender === "pl" ? "" : pluralOf(v),
-  syn:(syn || []).map(s => INFO[s]).filter(Boolean).map(s => ({ de:s.de, g:s.gender })) }); }));  // syn：同义词（同一张图），说出来也算对
+PICS.forEach(([cat, , list]) => list.forEach(([de, pic, syn, x]) => {
+  const v = INFO[de] || {}; x = x || {}; const g = x.g || v.gender; if (!g) return;
+  WORDS.push({ de, pic, cat, g, zh:x.zh || v.zh, note:x.note || "", pl:g === "pl" || !INFO[de] ? "" : pluralOf(v),
+    syn:(syn || []).map(s => INFO[s]).filter(Boolean).map(s => ({ de:s.de, g:s.gender })) });  // syn：同义词（同一张图），说出来也算对
+}));
+const catSay = de => de.replace(/ · /g, ", ");
 const full = w => ART[w.g] + " " + w.de;
 const synTxt = w => w.syn.map(s => `<b class="${GC[s.g]}">${ART[s.g]} ${esc(s.de)}</b>`).join(" / ");
 
@@ -160,14 +171,15 @@ function home(){
 /* ================= ① 看图学 ================= */
 function look(){
   $("#app").innerHTML = `<div class="topbar"><span>👀 看图学 · 点图片听读音</span><button id="back">返回</button></div>` +
-    PICS.map(([cat, list]) => {
+    PICS.map(([cat, catDe]) => {
       const ws = WORDS.filter(w => w.cat === cat); if (!ws.length) return "";
-      return `<div class="cat">${esc(cat)}</div><div class="grid">${ws.map(w => `
+      return `<button class="cat" data-say="${esc(catSay(catDe))}"><span class="cz">${esc(cat)}</span><span class="cd">🔊 ${esc(catDe)}</span></button><div class="grid">${ws.map(w => `
         <div class="tile b${GC[w.g]}" data-de="${esc(w.de)}"><div class="pic">${w.pic}</div>
           <div class="w ${GC[w.g]}">${ART[w.g]} ${esc(w.de)}</div><div class="z">${esc(w.zh)}</div>
-          ${w.pl ? `<div class="p">die ${esc(w.pl)}</div>` : ""}${w.syn.length ? `<div class="p">= ${synTxt(w)}</div>` : ""}</div>`).join("")}</div>`;
+          ${w.pl ? `<div class="p">die ${esc(w.pl)}</div>` : ""}${w.syn.length ? `<div class="p">= ${synTxt(w)}</div>` : ""}${w.note ? `<div class="p">${esc(w.note)}</div>` : ""}</div>`).join("")}</div>`;
     }).join("") + `<div class="center" style="margin-top:20px"><button class="primary" id="go">去听 → 选图</button></div>`;
   $("#back").onclick = home; $("#go").onclick = () => start("hear");
+  document.querySelectorAll(".cat").forEach(b => b.onclick = () => speak(b.dataset.say));
   document.querySelectorAll(".tile").forEach(t => t.onclick = () => {
     const w = WORDS.find(x => x.de === t.dataset.de); speak(full(w) + (w.pl ? ". die " + w.pl : "") + w.syn.map(s => ". " + ART[s.g] + " " + s.de).join(""));
   });
@@ -223,7 +235,7 @@ function render(){
     fbHtml = `<div class="fb ${fb.self ? "" : fb.ok ? "ok" : "no"}">
       <div class="center" style="font-weight:600">${head}</div>
       <div class="answer ${GC[w.g]}">${w.pic} ${ART[w.g]} ${esc(w.de)} <button class="spk" id="again">🔊</button></div>
-      <div class="center muted">${esc(w.zh)}${w.pl ? ` · 复数 die ${esc(w.pl)}` : ""}${w.syn.length ? ` · 也可以说 ${synTxt(w)}` : ""}</div>${said}
+      <div class="center muted">${esc(w.zh)}${w.pl ? ` · 复数 die ${esc(w.pl)}` : ""}${w.syn.length ? ` · 也可以说 ${synTxt(w)}` : ""}${w.note ? ` · ${esc(w.note)}` : ""}</div>${said}
       ${fb.hint ? `<p class="center" style="margin:6px 0 0">${fb.hint}</p>` : ""}
       <div class="row" style="justify-content:center;margin-top:12px">
         ${fb.self ? `<button class="primary" id="selfOk">✓ 我说对了</button><button id="selfNo">✗ 没说对</button>`
@@ -281,11 +293,12 @@ function listen(it){
     const w = it.w;
     // 同义词：说 die Apfelsine 也算对（用同义词自己的冠词判）
     const cand = [{ de:w.de, g:w.g }, ...w.syn];
-    const said = cand.find(c => alts.some(a => norm(a).split(" ").includes(norm(c.de)))) || cand[0];
+    const pad = a => " " + norm(a) + " ";   // 前后加空格，按整词匹配（也支持 saure Sahne 这种两个词的）
+    const said = cand.find(c => alts.some(a => pad(a).includes(" " + norm(c.de) + " "))) || cand[0];
     const word = norm(said.de), art = ART[said.g];
-    const hitWord = alts.some(a => norm(a).split(" ").includes(word) || norm(a).replace(/ /g, "").includes(word.replace(/ /g, "")));
-    const hitArt = alts.some(a => { const t = norm(a).split(" "); const i = t.indexOf(word); return i > 0 && t[i - 1] === art; });
-    const wrongArt = !hitArt && alts.some(a => { const t = norm(a).split(" "); const i = t.indexOf(word); return i > 0 && ["der","die","das"].includes(t[i - 1]) && t[i - 1] !== art; });
+    const hitWord = alts.some(a => pad(a).includes(" " + word + " ") || norm(a).replace(/ /g, "").includes(word.replace(/ /g, "")));
+    const hitArt = alts.some(a => pad(a).includes(" " + art + " " + word + " "));
+    const wrongArt = !hitArt && ["der","die","das"].some(x => x !== art && alts.some(a => pad(a).includes(" " + x + " " + word + " ")));
     S.heard = alts[0];
     const ok = hitWord && hitArt;
     grade(ok);

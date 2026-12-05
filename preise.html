@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>价格与购物对话</title>
+<style>
+  :root {
+    --bg:#faf8f3; --card:#fff; --text:#1f2328; --muted:#6b7280; --border:#e6e1d6;
+    --accent:#2f6fdb; --accent-soft:#e8f0ff; --hl:#fff3b0; --warn:#d97706; --warn-soft:#fef3c7; --good:#16a34a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#18181b; --card:#232327; --text:#ececec; --muted:#9a9aa2; --border:#36363c;
+      --accent:#7aa7ff; --accent-soft:#273349; --hl:#5a4b12; --warn:#fbbf24; --warn-soft:#3d3214; --good:#4ade80; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif; line-height:1.55; }
+  .wrap { max-width:820px; margin:0 auto; padding:0 16px 60px; }
+  header { border-bottom:1px solid var(--border); position:sticky; top:0; background:var(--bg); z-index:5; }
+  header .wrap { display:flex; align-items:center; gap:12px; padding-top:10px; padding-bottom:10px; flex-wrap:wrap; }
+  header h1 { font-size:1.1rem; margin:0 auto 0 0; }
+  a { color:var(--accent); }
+  button { font:inherit; cursor:pointer; border:1px solid var(--border); background:var(--card); color:var(--text); border-radius:9px; padding:5px 12px; }
+  button:hover { border-color:var(--accent); }
+  button.on { background:var(--accent-soft); border-color:var(--accent); }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px 18px; margin-top:16px; }
+  h2 { font-size:1.15rem; margin:0 0 8px; }
+  .muted { color:var(--muted); }
+  .warnbox { background:var(--warn-soft); border:1px solid var(--warn); border-radius:12px; padding:10px 14px; margin-top:16px; font-size:.92rem; }
+  .tips { font-size:.92rem; padding:10px 14px; border-radius:10px; background:var(--accent-soft); margin-top:10px; }
+  .tips p { margin:3px 0; }
+  table { width:100%; border-collapse:collapse; font-size:.97rem; }
+  td, th { text-align:left; padding:6px; border-bottom:1px solid var(--border); vertical-align:top; }
+  th { color:var(--muted); font-weight:500; font-size:.85rem; }
+  td.num { white-space:nowrap; font-weight:700; font-variant-numeric:tabular-nums; }
+  .spk { border:none; background:none; padding:0 4px; font-size:1rem; vertical-align:middle; }
+  .dlg-head { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+  .line { padding:10px 0; border-bottom:1px dashed var(--border); }
+  .line:last-child { border-bottom:none; }
+  .line.reading { background:var(--hl); border-radius:8px; }
+  .who { display:inline-block; width:1.4em; color:var(--accent); font-weight:700; }
+  .de { font-size:1.15rem; font-weight:600; }
+  .zh { color:var(--muted); margin:2px 0 0 1.6em; }
+  .words { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 0 1.6em; }
+  .chip { display:flex; flex-direction:column; align-items:center; border:1px solid var(--border); border-radius:8px; padding:3px 7px; cursor:pointer; background:var(--card); }
+  .chip:hover { border-color:var(--accent); }
+  .chip b { font-size:.98rem; }
+  .chip span { font-size:.75rem; color:var(--muted); max-width:11em; text-align:center; }
+  .hide-words .words { display:none; }
+  .hide-zh .zh { display:none; }
+  .fix { color:var(--warn); font-size:.88rem; margin:4px 0 0 1.6em; }
+  .signs { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  .sign { background:#fbe3d3; color:#1f2328; border:2px solid #2d3748; border-radius:6px; padding:8px 10px; font-family:"Comic Sans MS","Segoe Print",cursive; cursor:pointer; }
+  .sign small { display:block; font-family:"Segoe UI","Microsoft YaHei",sans-serif; color:#555; font-size:.78rem; margin-top:4px; }
+  @media (max-width:560px) { .signs { grid-template-columns:repeat(2,1fr); } .words, .zh, .fix { margin-left:0; } }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>💶 价格与购物对话</h1>
+  <label class="muted" style="font-size:.9rem">语速 <input id="rate" type="range" min="0.5" max="1.1" step="0.05" value="0.85"></label>
+  <button id="tWords" class="on">逐词释义</button>
+  <button id="tZh" class="on">中文翻译</button>
+  <a href="zahlen.html">🔢 数字/价格听力</a>
+  <a href="index.html">← 每日复习</a>
+</div></header>
+<main class="wrap" id="app"></main>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ===== 朗读（只用德语声音） ===== */
+let deVoices = [];
+function loadVoices(){
+  if (!("speechSynthesis" in window)) return;
+  const sc = v => (/natural/i.test(v.name) ? 4 : 0) + (/online|google/i.test(v.name) ? 2 : 0) + (/de-DE/i.test(v.lang) ? 1 : 0);
+  deVoices = speechSynthesis.getVoices().filter(v => /^de([-_]|$)/i.test(v.lang || "")).sort((a,b) => sc(b) - sc(a));
+}
+if ("speechSynthesis" in window) { loadVoices(); speechSynthesis.onvoiceschanged = () => { const had = deVoices.length; loadVoices(); if (!had && deVoices.length) render(); }; }
+let tok = 0;
+function play(texts, onItem){
+  if (!deVoices.length) { alert("没有德语声音：请用 Edge 打开本页，或安装 Windows 德语语音包。"); return; }
+  const my = ++tok; speechSynthesis.cancel(); let i = 0;
+  const step = () => {
+    if (my !== tok) return;
+    if (i >= texts.length) { onItem && onItem(-1); return; }
+    const k = i++; onItem && onItem(k);
+    const u = new SpeechSynthesisUtterance(texts[k]);
+    u.voice = deVoices[0]; u.lang = deVoices[0].lang; u.rate = +$("#rate").value;
+    u.onend = () => setTimeout(step, 500); u.onerror = () => setTimeout(step, 0);
+    speechSynthesis.speak(u);
+  };
+  setTimeout(step, 60);
+}
+const say = t => play([t]);
+const spk = t => `<button class="spk" title="德语朗读" data-say="${esc(t)}">🔊</button>`;
+document.addEventListener("click", e => { const b = e.target.closest("[data-say]"); if (b) { e.stopPropagation(); say(b.dataset.say); } });
+
+/* ===== 价格读法 ===== */
+const PRICES = [
+  ["0,20 €", "zwanzig Cent", "不到 1 欧元：只说 Cent"],
+  ["0,75 €", "fünfundsiebzig Cent", "一升牛奶（宣传单）"],
+  ["0,39 €", "neununddreißig Cent", "一杯奶油"],
+  ["1,00 €", "ein Euro", "= hundert Cent；不说 eins Euro"],
+  ["1,09 €", "ein Euro neun", "一升果汁 · 分的部分直接读 neun，不读 null neun"],
+  ["1,89 €", "ein Euro neunundachtzig", "十个鸡蛋 / 蛋糕"],
+  ["2,45 €", "zwei Euro fünfundvierzig", "100 克奶酪"],
+  ["2,49 €", "zwei Euro neunundvierzig", "500 克面包"],
+  ["4,99 €", "vier Euro neunundneunzig", "500 克咖啡"],
+  ["6,99 €", "sechs Euro neunundneunzig", "一公斤肉末"],
+  ["12,00 €", "zwölf Euro", "整欧元：后面不说 null"],
+  ["1,99 €/kg", "ein Euro neunundneunzig pro Kilo", "每公斤 1.99 欧（也说 das Kilo）"]
+];
+const UNITS = [
+  ["1 kg", "ein Kilo", "一公斤（= ein Kilogramm）"], ["100 g", "hundert Gramm", "100 克"],
+  ["500 g", "ein Pfund", "一磅 = 500 克（德国超市、菜市场常说）"], ["1 l", "ein Liter", "一升"],
+  ["", "eine Flasche Saft", "一瓶果汁"], ["", "eine Packung Tee", "一包茶"],
+  ["", "eine Dose Tomaten", "一罐番茄"], ["", "ein Becher Sahne", "一杯（盒）奶油"]
+];
+const ASK = [
+  ["Was kostet ein Kilo Orangen?", "一公斤橙子多少钱？", "主语单数 → kostet"],
+  ["Wie viel kostet ein Kilo Orangen?", "一公斤橙子多少钱？", "Was = Wie viel，意思一样"],
+  ["Ein Kilo Orangen kostet zwei Euro fünfzig.", "一公斤橙子 2.50 欧。", "回答：主语 + kostet + 价格"],
+  ["Was kosten hundert Gramm Käse?", "100 克奶酪多少钱？", "100 Gramm 是复数 → kosten"],
+  ["Wie viel kosten sechs Eier?", "六个鸡蛋多少钱？", "sechs Eier 复数 → kosten"],
+  ["Sechs Eier kosten ein Euro neunundachtzig.", "六个鸡蛋 1.89 欧。", ""],
+  ["Das macht zwei Euro vierzig.", "一共 2.40 欧。", "收银台：一共……"]
+];
+
+/* ===== 对话：每句 de（显示）、say（朗读，可选）、zh、w = 逐词 [德语, 中文] ===== */
+const DIALOGS = [
+  { title: "① 课本 D3：看宣传单问价格", src: "Kursbuch S. 39 · Sehen Sie den Prospekt an. Fragen Sie und antworten Sie.", lines: [
+    { who:"◆", de:"Was kosten 100 Gramm Käse?", say:"Was kosten hundert Gramm Käse?", zh:"100 克奶酪多少钱？",
+      w:[["Was","什么"],["kosten","花费；价格是（复数主语）"],["100","hundert 一百"],["Gramm","克"],["Käse","der 奶酪"]] },
+    { who:"○", de:"100 Gramm Käse kosten 2,45 €.", say:"Hundert Gramm Käse kosten zwei Euro fünfundvierzig.", zh:"100 克奶酪 2.45 欧元。",
+      w:[["100 Gramm","100 克"],["Käse","奶酪"],["kosten","价格是"],["2,45 €","zwei Euro fünfundvierzig"]] },
+    { who:"◆", de:"Wie viel kostet ein Kilo Hackfleisch?", zh:"一公斤肉末多少钱？",
+      w:[["Wie viel","多少"],["kostet","价格是（单数主语）"],["ein","一"],["Kilo","das 公斤"],["Hackfleisch","das 肉末"]] },
+    { who:"○", de:"Ein Kilo Hackfleisch kostet 6,99 €.", say:"Ein Kilo Hackfleisch kostet sechs Euro neunundneunzig.", zh:"一公斤肉末 6.99 欧元。",
+      w:[["Ein Kilo","一公斤"],["Hackfleisch","肉末"],["kostet","价格是"],["6,99 €","sechs Euro neunundneunzig"]] },
+    { who:"◆", de:"Was kostet ein Kilo Orangen?", zh:"一公斤橙子多少钱？",
+      w:[["Was","什么"],["kostet","价格是"],["ein Kilo","一公斤"],["Orangen","橙子（复数）"]], fix:"主语是 ein Kilo（单数），所以用 kostet，虽然 Orangen 是复数" },
+    { who:"○", de:"Ein Kilo Orangen kostet 2,50 €.", say:"Ein Kilo Orangen kostet zwei Euro fünfzig.", zh:"一公斤橙子 2.50 欧元。",
+      w:[["Ein Kilo Orangen","一公斤橙子"],["kostet","价格是"],["2,50 €","zwei Euro fünfzig"]] },
+    { who:"◆", de:"Und was kosten sechs Eier?", zh:"那六个鸡蛋多少钱？",
+      w:[["Und","那；和"],["was","什么"],["kosten","价格是（复数）"],["sechs","六"],["Eier","鸡蛋（das Ei 的复数）"]] },
+    { who:"○", de:"Sechs Eier kosten 1,89 €.", say:"Sechs Eier kosten ein Euro neunundachtzig.", zh:"六个鸡蛋 1.89 欧元。",
+      w:[["Sechs Eier","六个鸡蛋"],["kosten","价格是"],["1,89 €","ein Euro neunundachtzig"]] }
+  ]},
+  { title: "② 练习册 26：Na, was brauchst du denn?", src: "Arbeitsbuch S. 37 · Ordnen Sie zu.（你的答案全对 ✓）", lines: [
+    { who:"◆", de:"Na, was brauchst du denn?", zh:"那么，你需要什么呀？",
+      w:[["Na","那么；嗯（口语开头）"],["was","什么"],["brauchst","需要（du 的变位）"],["du","你"],["denn","呀；到底（语气词，让问句更自然）"]] },
+    { who:"○", de:"Eine Dose Tomaten, 200 Gramm Wurst, eine Flasche Saft, zwei Liter Milch, zwei Kilo Orangen und eine Packung Kaffee, bitte.",
+      say:"Eine Dose Tomaten, zweihundert Gramm Wurst, eine Flasche Saft, zwei Liter Milch, zwei Kilo Orangen und eine Packung Kaffee, bitte.",
+      zh:"一罐番茄、200 克香肠、一瓶果汁、两升牛奶、两公斤橙子，还有一包咖啡，谢谢。",
+      w:[["eine Dose","一罐"],["Tomaten","番茄（复数）"],["200 Gramm","200 克"],["Wurst","die 香肠"],["eine Flasche","一瓶"],["Saft","der 果汁"],["zwei Liter","两升"],["Milch","die 牛奶"],["zwei Kilo","两公斤"],["Orangen","橙子"],["und","和"],["eine Packung","一包"],["Kaffee","der 咖啡"],["bitte","请；谢谢"]],
+      fix:"Liter、Kilo、Gramm 数字后不变：zwei Liter · zwei Kilo · 200 Gramm" },
+    { who:"○", de:"Und was kostet ein Joghurt?", zh:"那一个酸奶多少钱？",
+      w:[["Und","那；和"],["was","什么"],["kostet","价格是（单数）"],["ein","一个"],["Joghurt","der 酸奶"]] },
+    { who:"◆", de:"Ein Becher kostet 49 Cent, fünf kosten zwei Euro.", say:"Ein Becher kostet neunundvierzig Cent, fünf kosten zwei Euro.", zh:"一杯 49 分，五杯两欧元。",
+      w:[["Ein Becher","一杯（塑料杯）"],["kostet","价格是（单数）"],["49","neunundvierzig"],["Cent","分"],["fünf","五（杯）"],["kosten","价格是（复数）"],["zwei Euro","两欧元"]],
+      fix:"同一句里：ein Becher → kostet，fünf（Becher）→ kosten" }
+  ]},
+  { title: "③ 练习册 27：Ergänzen Sie: kostet – kosten", src: "Arbeitsbuch S. 37 · 嫌贵的顾客（右边是店员的回答）", lines: [
+    { who:"◆", de:"Was kostet eine Flasche Tomatensaft?", zh:"一瓶番茄汁多少钱？",
+      w:[["Was","什么"],["kostet","价格是"],["eine Flasche","一瓶"],["Tomatensaft","der 番茄汁（die Tomate + der Saft）"]] },
+    { who:"○", de:"4,79 Euro.", say:"Vier Euro neunundsiebzig.", zh:"4.79 欧元。", w:[["4,79 Euro","vier Euro neunundsiebzig"]] },
+    { who:"◆", de:"Was? … Und wie viel kostet ein Pfund Brot?", zh:"什么？……那一磅面包多少钱？",
+      w:[["Was?","什么？（吃惊）"],["Und","那"],["wie viel","多少"],["kostet","价格是"],["ein Pfund","一磅（500 克）"],["Brot","das 面包"]] },
+    { who:"○", de:"3,50 Euro.", say:"Drei Euro fünfzig.", zh:"3.50 欧元。", w:[["3,50 Euro","drei Euro fünfzig"]] },
+    { who:"◆", de:"Nein, kein Brot. Was kosten zehn Brötchen?", zh:"不，不要面包了。十个小面包多少钱？",
+      w:[["Nein","不"],["kein","没有；不要（否定名词）"],["Brot","面包"],["Was","什么"],["kosten","价格是（复数）"],["zehn","十"],["Brötchen","das 小面包（复数同形）"]] },
+    { who:"○", de:"4,20 Euro.", say:"Vier Euro zwanzig.", zh:"4.20 欧元。", w:[["4,20 Euro","vier Euro zwanzig"]] },
+    { who:"◆", de:"4,20 Euro?! Nein, danke. Was kosten 200 Gramm Käse?", say:"Vier Euro zwanzig?! Nein, danke. Was kosten zweihundert Gramm Käse?", zh:"4.20 欧？！不了，谢谢。200 克奶酪多少钱？",
+      w:[["Nein, danke","不了，谢谢"],["Was","什么"],["kosten","价格是（复数）"],["200 Gramm","200 克"],["Käse","奶酪"]],
+      fix:"d 题答案是 kosten（200 Gramm 是复数）——你本子上写的像 kostet，请核对" },
+    { who:"○", de:"4,99 Euro.", say:"Vier Euro neunundneunzig.", zh:"4.99 欧元。", w:[["4,99 Euro","vier Euro neunundneunzig"]] },
+    { who:"◆", de:"4,99 Euro, pfff! Und wie viel kostet eine Flasche Wein?", say:"Vier Euro neunundneunzig, pfff! Und wie viel kostet eine Flasche Wein?", zh:"4.99 欧，切！那一瓶葡萄酒多少钱？",
+      w:[["pfff","切（不满的声音）"],["Und","那"],["wie viel","多少"],["kostet","价格是"],["eine Flasche","一瓶"],["Wein","der 葡萄酒"]],
+      fix:"e 题你写成 Kotet，少了 s → kostet" },
+    { who:"○", de:"12 Euro.", say:"Zwölf Euro.", zh:"12 欧元。", w:[["12 Euro","zwölf Euro"]] }
+  ]}
+];
+const SIGNS = [
+  ["Birnen aus Deutschland", "德国产的梨 · die Birne → Birnen"],
+  ["Sonderangebot! 4 Kiwis für 0,80 €!", "特价！4 个猕猴桃只要 0.80 欧！· die Kiwi → Kiwis", "Sonderangebot! Vier Kiwis für achtzig Cent!"],
+  ["Kartoffeln (festkochend)", "土豆（脆的，煮不烂）· die Kartoffel → Kartoffeln"],
+  ["Tomaten 1,99 €/kg", "番茄每公斤 1.99 欧 · die Tomate → Tomaten", "Tomaten, ein Euro neunundneunzig pro Kilo."],
+  ["Äpfel aus Südtirol", "南蒂罗尔（意大利北部）产的苹果 · der Apfel → Äpfel"],
+  ["6 Eier nur 2 Euro", "6 个鸡蛋只要 2 欧 · das Ei → Eier", "Sechs Eier nur zwei Euro."]
+];
+const SIGNWORDS = [["Sonderangebot","das 特价商品；特价"],["aus","来自……（产地）"],["für","以……（价格）；为了"],["nur","只；仅仅"],["festkochend","（土豆）脆的、煮不烂的"],["pro Kilo","每公斤"],["Südtirol","南蒂罗尔（意大利北部说德语的地区）"]];
+
+function lineHtml(L, di, li){
+  return `<div class="line" data-line="${di}-${li}">
+    <div><span class="who">${esc(L.who)}</span><span class="de">${esc(L.de)}</span> ${spk(L.say || L.de)}</div>
+    <div class="zh">${esc(L.zh)}</div>
+    <div class="words">${L.w.map(([d, z]) => `<div class="chip" data-say="${esc(/\d/.test(d) && !/[一-鿿]/.test(z) ? z : d)}"><b>${esc(d)}</b><span>${esc(z)}</span></div>`).join("")}</div>
+    ${L.fix ? `<div class="fix">💡 ${esc(L.fix)}</div>` : ""}
+  </div>`;
+}
+function render(){
+  $("#app").innerHTML = `
+    ${!deVoices.length ? `<div class="warnbox">⚠ 没有检测到德语声音：请用 <b>Microsoft Edge</b> 打开本页（自带德语 Natural 声音），或在 Windows 设置里安装德语语音包。</div>` : ""}
+    <div class="card">
+      <h2>1. 价格怎么读</h2>
+      <table><tr><th>写法</th><th>读法</th><th></th><th>说明</th></tr>
+        ${PRICES.map(([n, d, z]) => `<tr><td class="num">${esc(n)}</td><td>${esc(d)}</td><td>${spk(d)}</td><td class="muted">${esc(z)}</td></tr>`).join("")}</table>
+      <div class="tips">
+        <p>① 德语用<b>逗号</b>当小数点：2,49 €（不是 2.49）</p>
+        <p>② 读法：<b>数字 + Euro + 数字</b>，分的部分不用再说 Cent：zwei Euro neunundvierzig</p>
+        <p>③ 不到 1 欧元只说 Cent：0,75 € = fünfundsiebzig Cent</p>
+        <p>④ Euro、Cent 在数字后<b>不加复数</b>：zwei Euro（不说 Euros）</p>
+        <p>⑤ 两位数<b>先说个位，再说十位</b>：49 = neun-und-vierzig。听价格时先写个位！</p>
+      </div>
+    </div>
+    <div class="card">
+      <h2>2. 重量和包装（课本 D3 下方的框）</h2>
+      <table>${UNITS.map(([a, d, z]) => `<tr><td class="num">${esc(a)}</td><td>${esc(d)}</td><td>${spk(d)}</td><td class="muted">${esc(z)}</td></tr>`).join("")}</table>
+    </div>
+    <div class="card">
+      <h2>3. 问价格：kostet 还是 kosten？</h2>
+      <table>${ASK.map(([d, z, n]) => `<tr><td><b>${esc(d)}</b> ${spk(d)}<div class="muted">${esc(z)}</div></td><td class="muted" style="font-size:.88rem">${esc(n)}</td></tr>`).join("")}</table>
+      <div class="tips">
+        <p><b>单数</b>（一个东西：der / die / das、ein Kilo、eine Flasche …）→ <b>kostet</b></p>
+        <p><b>复数</b>（sechs Eier、zehn Brötchen、100 Gramm …）→ <b>kosten</b></p>
+        <p><b>Was kostet …?</b> = <b>Wie viel kostet …?</b> 都是“……多少钱？”。⚠ 不能只说 Wie kostet（要有 viel）</p>
+      </div>
+    </div>
+    ${DIALOGS.map((D, di) => `<div class="card">
+      <div class="dlg-head"><h2>${4 + di}. ${esc(D.title)}</h2><button data-playall="${di}">▶ 朗读整段</button></div>
+      <div class="muted" style="font-size:.85rem">${esc(D.src)} · 点任意词卡单独听</div>
+      ${D.lines.map((L, li) => lineHtml(L, di, li)).join("")}
+    </div>`).join("")}
+    <div class="card">
+      <h2>7. 菜市场的价签（练习册：复数）</h2>
+      <div class="signs">${SIGNS.map(([d, z, s]) => `<div class="sign" data-say="${esc(s || d)}">${esc(d)} 🔊<small>${esc(z)}</small></div>`).join("")}</div>
+      <div class="words" style="margin-left:0;margin-top:12px">${SIGNWORDS.map(([d, z]) => `<div class="chip" data-say="${esc(d)}"><b>${esc(d)}</b><span>${esc(z)}</span></div>`).join("")}</div>
+    </div>`;
+  document.querySelectorAll("[data-playall]").forEach(b => b.onclick = () => {
+    const di = +b.dataset.playall, D = DIALOGS[di];
+    play(D.lines.map(L => L.say || L.de), k => document.querySelectorAll(".line").forEach(el => el.classList.toggle("reading", el.dataset.line === `${di}-${k}`)));
+  });
+}
+const tog = (id, cls) => { const b = $(id); b.onclick = () => { b.classList.toggle("on"); document.body.classList.toggle(cls, !b.classList.contains("on")); }; };
+tog("#tWords", "hide-words"); tog("#tZh", "hide-zh");
+render();
+</script>
+</body>
+</html>

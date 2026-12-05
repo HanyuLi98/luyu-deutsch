@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>数字 0–20 听说写</title>
+<title>数字与价格听力</title>
 <style>
   :root {
     --bg:#faf8f3; --card:#fff; --text:#1f2328; --muted:#6b7280; --border:#e6e1d6;
@@ -96,7 +96,7 @@
 </head>
 <body>
 <header><div class="wrap">
-  <h1>🔢 数字 0–20 听说写</h1>
+  <h1>🔢 数字 0–100 · 价格 听说写</h1>
   <a href="index.html">← 回到每日复习</a>
 </div></header>
 <main class="wrap" id="app"></main>
@@ -134,6 +134,114 @@ const CONF = {
   8:[18,3,0], 9:[19,5,1], 10:[0,20,11], 11:[1,12,17], 12:[2,20,11], 13:[3,12,15], 14:[4,15,13],
   15:[5,14,16], 16:[6,17,7], 17:[7,16,11], 18:[8,13,19], 19:[9,18,15], 20:[12,2,10]
 };
+
+/* ---------- 21–100 ---------- */
+const TENS = { 2:"zwanzig", 3:"dreißig", 4:"vierzig", 5:"fünfzig", 6:"sechzig", 7:"siebzig", 8:"achtzig", 9:"neunzig" };
+// 任意 0–100 的德语读法：个位 + und + 十位（eins → ein）
+function NW(n){
+  if (n <= 20) return W[n];
+  if (n === 100) return "hundert";
+  const u = n % 10, t = Math.floor(n / 10);
+  return u === 0 ? TENS[t] : (u === 1 ? "ein" : W[u]) + "und" + TENS[t];
+}
+const TIP2 = {
+  30:"⚠ dreißig 用 ß，不是 dreizig", 60:"⚠ sechzig：没有 s", 70:"⚠ siebzig：没有 en", 100:"hundert 或 einhundert",
+  13:"dreizehn 13 ≠ dreißig 30", 14:"vierzehn 14 ≠ vierzig 40", 15:"fünfzehn 15 ≠ fünfzig 50", 16:"sechzehn 16 ≠ sechzig 60",
+  17:"siebzehn 17 ≠ siebzig 70", 18:"achtzehn 18 ≠ achtzig 80", 19:"neunzehn 19 ≠ neunzig 90"
+};
+function tipOf(n){
+  if (TIP2[n]) return TIP2[n];
+  if (n <= 20) return TIP[n] || "";
+  const u = n % 10, t = Math.floor(n / 10);
+  if (!u) return "-zig = 几十";
+  return `先说个位 ${u}（${u === 1 ? "ein" : W[u]}），再说十位 ${t * 10}（${TENS[t]}）${u === 1 ? " · eins 去掉 s" : ""}${t === 3 ? " · dreißig 用 ß" : ""}${t === 6 ? " · sechzig 没有 s" : ""}${t === 7 ? " · siebzig 没有 en" : ""}`;
+}
+// 两位数最容易混的：个位十位颠倒（45/54）、-zehn/-zig（16/60）、相邻十位（45/35/55）、个位近音（2/3, 6/7）
+function confOf(n){
+  const c = [];
+  const add = x => { if (x >= 0 && x <= 100 && x !== n && !c.includes(x)) c.push(x); };
+  const u = n % 10, t = Math.floor(n / 10);
+  if (n >= 13 && n <= 19) add(u * 10);
+  if (n <= 20) (CONF[n] || []).forEach(add);
+  if (u === 0 && t >= 3 && t <= 9) add(10 + t);
+  if (n > 20 && n < 100 && u && u !== t) add(u * 10 + t);
+  if (n > 20 && n < 100) { add(n + 10 <= 99 ? n + 10 : n - 20); add(n - 10 >= 21 ? n - 10 : n + 20); }
+  if (n > 20 && n < 100 && u) add(t * 10 + (CONF[u].find(x => x > 0 && x < 10) ?? ((u + 1) % 10)));
+  if (n === 100) [10, 90, 99].forEach(add);
+  for (let k = 1; c.length < 3; k++) { add(n + k); add(n - k); }
+  return c.slice(0, 3);
+}
+const R = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+const NUMS2 = R(13, 100);      // 两位数练习：13–100（故意混入 13–19，练 -zehn / -zig）
+const NUMS2W = R(21, 100);     // 两位数写单词
+// 练习册 24「Hören Sie und verbinden Sie die Zahlen」页面上的那些数字
+const BOOK = [25,21,30,20,39,24,43,38,45,42,26,84,33,37,28,63,48,93,81,54,82,75,36,72,86,67,83,70];
+
+/* ---------- 价格 ---------- */
+// 读法：2,49 € = zwei Euro neunundvierzig · 0,75 € = fünfundsiebzig Cent · 1,00 € = ein Euro
+function priceRead(p){
+  const e = Math.floor(p / 100), c = p % 100;
+  if (!e) return `${NW(c)} Cent`;
+  const ew = e === 1 ? "ein" : NW(e);
+  return c ? `${ew} Euro ${NW(c)}` : `${ew} Euro`;
+}
+const priceShow = p => `${Math.floor(p / 100)},${String(p % 100).padStart(2, "0")} €`;
+function randPrice(){
+  const r = Math.random();
+  const e = r < 0.18 ? 0 : r < 0.85 ? 1 + Math.floor(Math.random() * 6) : 7 + Math.floor(Math.random() * 13);
+  const k = Math.random();
+  let c = k < 0.35 ? 10 * Math.floor(Math.random() * 10) + 9 : k < 0.55 ? 5 * Math.floor(Math.random() * 20) : Math.floor(Math.random() * 100);
+  if (!e && c < 10) c = 10 * (1 + Math.floor(Math.random() * 9));
+  return e * 100 + c;
+}
+// 价格的干扰项：分的部分换成易混数字 / 欧元换成易混数字
+function priceConf(p){
+  const e = Math.floor(p / 100), c = p % 100, out = [];
+  const add = x => { if (x > 0 && x !== p && !out.includes(x)) out.push(x); };
+  const cc = c ? confOf(c).filter(x => x < 100) : [];
+  if (cc[0] !== undefined) add(e * 100 + cc[0]);
+  const ec = e ? confOf(e).filter(x => x < 20) : [1, 2];
+  add(ec[0] * 100 + c);
+  if (cc[1] !== undefined) add(e * 100 + cc[1]); else add((e + 1) * 100 + c);
+  while (out.length < 3) add(randPrice());
+  return out.slice(0, 3);
+}
+// 解析用户输入的价格：2,49 / 2.49 / 2,49 € / 249 都行
+function parsePrice(v, right){
+  const s = v.replace(/[€\s]|euro|cent/gi, "");
+  if (/^\d+[,.]\d{1,2}$/.test(s)) { const [a, b] = s.split(/[,.]/); return +a * 100 + +(b.length === 1 ? b + "0" : b); }
+  if (/^[,.]\d{1,2}$/.test(s)) return +s.slice(1).padEnd(2, "0");
+  if (/^\d+$/.test(s)) {
+    const n = +s, e = Math.floor(right / 100), c = right % 100;
+    if (!e && n === c) return n;               // 只打分：75
+    if (!c && n === e) return n * 100;         // 整欧元：12
+    if (s.length >= 3) return n;               // 249 → 2,49
+    return n * 100;
+  }
+  return NaN;
+}
+// 课本 D3 宣传单（Prospekt）上的商品；kostet = 单数，kosten = 复数
+const GOODS = [
+  ["ein Pfund Brot", "kostet", "一磅（500 克）面包"], ["ein Liter Milch", "kostet", "一升牛奶"],
+  ["100 Gramm Käse", "kosten", "100 克奶酪"], ["100 Gramm Wurst", "kosten", "100 克香肠"],
+  ["ein Kilo Orangen", "kostet", "一公斤橙子"], ["ein Kuchen", "kostet", "一个蛋糕"],
+  ["ein Pfund Kaffee", "kostet", "一磅咖啡"], ["eine Packung Tee", "kostet", "一包茶"],
+  ["eine Tafel Schokolade", "kostet", "一板巧克力"], ["ein Stück Butter", "kostet", "一块黄油"],
+  ["eine Dose Tomaten", "kostet", "一罐番茄"], ["sechs Eier", "kosten", "六个鸡蛋"], ["zehn Eier", "kosten", "十个鸡蛋"],
+  ["eine Flasche Saft", "kostet", "一瓶果汁"], ["ein Becher Sahne", "kostet", "一杯奶油"],
+  ["ein Kilo Hackfleisch", "kostet", "一公斤肉末"], ["eine Packung Reis", "kostet", "一包米"],
+  ["eine Flasche Wasser", "kostet", "一瓶水"], ["zehn Brötchen", "kosten", "十个小面包"],
+  ["ein Becher Joghurt", "kostet", "一杯酸奶"], ["eine Flasche Wein", "kostet", "一瓶葡萄酒"],
+  ["vier Kiwis", "kosten", "四个猕猴桃"], ["zwei Kilo Kartoffeln", "kosten", "两公斤土豆"], ["ein Brötchen", "kostet", "一个小面包"]
+];
+const cap = s => s[0].toUpperCase() + s.slice(1);
+function makePrice(mode){
+  const p = randPrice(), [g, v, zh] = GOODS[Math.floor(Math.random() * GOODS.length)];
+  const qs = `${Math.random() < 0.5 ? "Was" : "Wie viel"} ${v} ${g}?`;
+  const as = `${cap(g)} ${v} ${priceRead(p)}.`;
+  const lines = mode === "price" ? [qs, as] : [as];
+  return { mode, p, g, zh, lines, read: lines.join(" "), options: mode === "pricepick" ? shuffle([p, ...priceConf(p)]) : null };
+}
 
 /* ================= 本页记录（只存这台浏览器，不碰复习进度） ================= */
 const KEY = "deutsch-zahlen-v1";
@@ -214,9 +322,22 @@ const MODES = [
   ["write", "写", "⑤ 看数字 → 写德语单词", "看到 17 写 siebzehn——拼写逐个字母检查"],
   ["dict",  "听+写", "⑥ 听写", "只听声音，把德语单词拼出来"]
 ];
+const MODES2 = [
+  ["pick2", "听", "⑦ 听两位数 → 选", "干扰项专挑易混的：45 / 54 · 16 / 60 · 35 / 45 · 72 / 73"],
+  ["type2", "听", "⑧ 听两位数 → 打数字", "13–100 随机。技巧：先写个位，再在前面补十位"],
+  ["dots",  "听", "⑨ 听数字连线（练习册 24）", "像练习册那样：听一串数字，按顺序点出来"],
+  ["write2","写", "⑩ 看两位数 → 写德语单词", "看到 85 写 fünfundachtzig——练 ß、und、sechzig / siebzig"]
+];
+const MODES3 = [
+  ["pricepick", "听", "⑪ 听价格 → 选（课本 D2）", "听「Sechs Eier kosten zwei Euro zwanzig.」从 4 个价格里选"],
+  ["price",     "听", "⑫ 听问答 → 写价格（课本 D3）", "听一问一答，把价格写成 2,49（逗号、点都行）"]
+];
+const ALLMODES = [...MODES, ...MODES2, ...MODES3];
+const modeBtns = list => `<div class="modes">${list.map(([id, tag, t, d]) => `<button class="mode" data-mode="${id}"><b><span class="tag">${tag}</span>${t}</b><span>${d}</span></button>`).join("")}</div>`;
+const PRICE_EX = [249, 75, 245, 229, 250, 189, 499, 299, 89, 145, 49, 109, 39, 699, 235, 29, 100, 1200, 420, 350, 479];
 function home(){
   stopAudio(); stopRec(); S = null;
-  const weak = NUMS.filter(n => mem.stats[n] && mem.stats[n].wrong > 0).sort((a,b) => mem.stats[b].wrong - mem.stats[a].wrong).slice(0, 8);
+  const weak = R(0, 100).filter(n => mem.stats[n] && mem.stats[n].wrong > 0).sort((a,b) => mem.stats[b].wrong - mem.stats[a].wrong).slice(0, 10);
   $("#app").innerHTML = `
     ${!deVoices.length ? `<div class="warnbox">⚠ 没有检测到德语朗读声音。听的部分需要德语声音：请用 <b>Microsoft Edge</b> 打开本页（自带德语 Natural 声音），或者在 Windows 设置里安装德语语音包。</div>` : ""}
     <div class="card">
@@ -236,12 +357,46 @@ function home(){
       </div>
     </div>
     <div class="card">
-      <h2>练习（每轮 10 题）</h2>
-      <div class="modes">${MODES.map(([id, tag, t, d]) => `<button class="mode" data-mode="${id}"><b><span class="tag">${tag}</span>${t}</b><span>${d}</span></button>`).join("")}</div>
+      <h2>练习 0–20（每轮 10 题）</h2>
+      ${modeBtns(MODES)}
       ${!SR ? `<p class="muted" style="font-size:.85rem;margin-bottom:0">这个浏览器不支持语音识别，④ 会改成「说完听标准音、自己判断」。用 Edge / Chrome 可以自动识别。</p>` : ""}
     </div>
+    <div class="card">
+      <h2>21–100：倒着说的两位数</h2>
+      <div class="row" style="margin:6px 0 10px">
+        <button class="primary" id="shTens">▶ 跟读 20 30 … 100</button>
+        <button id="shZehn">▶ 跟读 -zehn / -zig（13 / 30 …）</button>
+        <button id="shSwap">▶ 跟读颠倒对（45 / 54 …）</button>
+      </div>
+      <div class="grid" id="tens">${[20,30,40,50,60,70,80,90,100].map(n => `<button data-n2="${n}" title="${esc(tipOf(n))}"><span class="n">${n}</span><span class="w">${esc(NW(n))}</span></button>`).join("")}</div>
+      <div class="row" style="margin-top:12px">
+        <input class="answer-input" id="conv" style="margin:0;flex:1;min-width:140px;font-size:1.1rem" inputmode="numeric" placeholder="输入任意 0–100 的数字，看/听德语怎么说">
+      </div>
+      <div id="convOut" class="center" style="margin-top:8px;min-height:1.6em"></div>
+      <div class="tips">
+        <p><b>个位 + und + 十位</b>，写成<b>一个词</b>：85 = fünf<b>und</b>achtzig（先 5，后 80）</p>
+        <p>🎧 <b>听的时候先写个位，再在前面补十位</b>：听到 fünfund… 先写 5，听到 …achtzig 再在前面写 8</p>
+        <p>⚠ 21 = <b>ein</b>undzwanzig（eins 去 s）· 30 = drei<b>ß</b>ig（ß，不是 -zig）· 60 = <b>sech</b>zig · 70 = <b>sieb</b>zig · 100 = (ein)hundert</p>
+        <p>⚠ <b>-zehn = 十几</b>（dreizehn 13），<b>-zig = 几十</b>（dreißig 30）</p>
+      </div>
+      <h3>练习（每轮 10 题）</h3>
+      ${modeBtns(MODES2)}
+    </div>
+    <div class="card">
+      <h2>💶 价格（课本 D1–D3）</h2>
+      <div class="tips" style="margin-top:0">
+        <p>德语用<b>逗号</b>当小数点：2,49 €。读作 <b>zwei Euro neunundvierzig</b>（先欧元，再分；不说 Komma）</p>
+        <p>不到 1 欧元只说分：0,75 € = <b>fünfundsiebzig Cent</b> · 1,00 € = <b>ein Euro</b> · 1,09 € = <b>ein Euro neun</b></p>
+        <p>Euro、Cent 在数字后<b>不加复数</b>：zwei Euro, fünfzig Cent</p>
+      </div>
+      <p class="muted" style="margin:10px 0 6px;font-size:.9rem">课本宣传单上的价格，点一下听：</p>
+      <div class="row">${PRICE_EX.map(p => `<button class="small" data-say="${esc(priceRead(p))}" title="${esc(priceRead(p))}">${esc(priceShow(p))}</button>`).join("")}</div>
+      <h3>练习（每轮 10 题）</h3>
+      ${modeBtns(MODES3)}
+      <p class="muted" style="font-size:.85rem;margin-bottom:0">价格的问答句、单词意思见 <a href="preise.html">💶 价格与购物对话</a>。</p>
+    </div>
     ${weak.length ? `<div class="card"><h2>😵 最容易错的数字</h2>
-      <table><tr><th>数字</th><th>德语</th><th>提示</th><th>错</th></tr>${weak.map(n => `<tr><td><b>${n}</b></td><td>${esc(W[n])} ${spk(W[n])}</td><td class="muted">${esc(TIP[n] || "")}</td><td class="bad">${mem.stats[n].wrong}</td></tr>`).join("")}</table></div>` : ""}`;
+      <table><tr><th>数字</th><th>德语</th><th>提示</th><th>错</th></tr>${weak.map(n => `<tr><td><b>${n}</b></td><td>${esc(NW(n))} ${spk(NW(n))}</td><td class="muted">${esc(tipOf(n))}</td><td class="bad">${mem.stats[n].wrong}</td></tr>`).join("")}</table></div>` : ""}`;
   bindSpeed();
   const mark = i => document.querySelectorAll("[data-num]").forEach((b, j) => b.classList.toggle("now", j === i));
   $("#shadow").onclick = () => play(W, mem.slow ? 2200 : 1600, mark);
@@ -249,6 +404,20 @@ function home(){
   $("#shadowHard").onclick = () => play(hard.map(n => W[n]), mem.slow ? 2200 : 1600, i => mark(i < 0 ? -1 : hard[i]));
   $("#stopBtn").onclick = () => { stopAudio(); mark(-1); };
   document.querySelectorAll("[data-num]").forEach(b => b.onclick = () => { const n = +b.dataset.num; mark(n); say(W[n]); });
+  const tensBtns = [...document.querySelectorAll("[data-n2]")];
+  const mark2 = n => tensBtns.forEach(b => b.classList.toggle("now", +b.dataset.n2 === n));
+  tensBtns.forEach(b => b.onclick = () => { mark2(+b.dataset.n2); say(NW(+b.dataset.n2)); });
+  const gap = mem.slow ? 2200 : 1600;
+  $("#shTens").onclick = () => { const L = [20,30,40,50,60,70,80,90,100]; play(L.map(NW), gap, i => mark2(L[i])); };
+  $("#shZehn").onclick = () => play([13,30,14,40,15,50,16,60,17,70,18,80,19,90].map(NW), gap);
+  $("#shSwap").onclick = () => play([45,54,27,72,36,63,18,81,29,92,34,43].map(NW), gap);
+  const conv = $("#conv"), out = $("#convOut");
+  conv.oninput = () => {
+    const n = parseInt(conv.value, 10);
+    if (isNaN(n) || n < 0 || n > 100) { out.innerHTML = conv.value ? `<span class="muted">请输入 0–100</span>` : ""; return; }
+    out.innerHTML = `<b style="font-size:1.25rem">${n} = ${esc(NW(n))}</b> ${spk(NW(n))}<div class="muted" style="font-size:.85rem">${esc(tipOf(n))}</div>`;
+  };
+  conv.onkeydown = e => { if (e.key === "Enter") { const n = parseInt(conv.value, 10); if (n >= 0 && n <= 100) say(NW(n)); } };
   document.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => start(b.dataset.mode));
 }
 
@@ -262,33 +431,55 @@ function weightPick(items, n){
 function start(mode){
   let items;
   if (mode === "phone") items = Array.from({ length:ROUND }, makePhone).map(p => ({ mode, ...p }));
-  else items = shuffle(weightPick(NUMS, ROUND)).map(n => ({ mode, n, options: mode === "pick" ? shuffle([n, ...CONF[n]]) : null }));
-  S = { mode, items, i:0, right:0, wrongs:[], fb:null };
+  else if (mode === "price" || mode === "pricepick") items = Array.from({ length:ROUND }, () => makePrice(mode));
+  else if (mode === "dots") items = Array.from({ length:6 }, (_, k) => ({ mode, seq: shuffle(weightPick(BOOK, 12)).slice(0, 5 + Math.min(k, 3)), clicked:[], bad:[], err:0 }));
+  else {
+    const pool = mode === "pick2" || mode === "type2" ? NUMS2 : mode === "write2" ? NUMS2W : NUMS;
+    items = shuffle(weightPick(pool, ROUND)).map(n => ({ mode, n, options: mode === "pick" ? shuffle([n, ...CONF[n]]) : mode === "pick2" ? shuffle([n, ...confOf(n)]) : null }));
+  }
+  S = { mode, items, i:0, right:0, wrongs:[], fb:null, layout: mode === "dots" ? shuffle(BOOK.slice()) : null };
   renderQ();
 }
 function qHeader(){
   const pct = 100 * S.i / S.items.length;
-  const name = MODES.find(m => m[0] === S.mode)[2];
+  const name = ALLMODES.find(m => m[0] === S.mode)[2];
   return `<div class="topbar"><span>${name} · 第 <b>${Math.min(S.i + 1, S.items.length)}</b> / ${S.items.length} 题</span>
     <span>${speedBtn()} <button class="small" id="quit">退出</button></span></div>
     <div class="progress"><div style="width:${pct}%"></div></div>`;
 }
-const audioOf = q => q.mode === "phone" ? q.read : W[q.n];
-const listensFirst = m => ["pick","type","phone","dict"].includes(m);
+const audioOf = q => q.mode === "phone" ? q.read : NW(q.n);
+const listensFirst = m => ["pick","type","phone","dict","pick2","type2","dots","price","pricepick"].includes(m);
+// 播放这一题的声音
+function playQ(q){
+  if (q.mode === "dots") play(q.seq.slice(q.clicked.length).map(NW), mem.slow ? 1900 : 1300);
+  else if (q.mode === "price" || q.mode === "pricepick") play(q.lines, 700);
+  else say(audioOf(q));
+}
+const isPick = m => m === "pick" || m === "pick2";
+const isDigits = m => m === "type" || m === "type2" || m === "phone" || m === "price";
 
 function renderQ(){
   if (S.i >= S.items.length) return renderDone();
   const q = S.items[S.i], f = S.fb, m = q.mode;
   let top = "", body = "", fbHtml = "";
   if (listensFirst(m)) {
-    top = `<div class="listen"><button class="play primary" id="play" title="再听一遍（空格）">🔊</button></div>
-      <div class="sub">${f ? "" : { pick:"听到的是哪个数字？", type:"听到的数字，用阿拉伯数字打出来", phone:"听电话号码，把数字打出来（空格可有可无）", dict:"听，把德语单词拼出来" }[m]}</div>`;
+    top = `<div class="listen"><button class="play primary" id="play" title="再听一遍（空格）">🔊</button>${m === "dots" && !f ? `<button id="playNext" title="只听下一个">🔂 只听下一个</button>` : ""}</div>
+      <div class="sub">${f ? "" : { pick:"听到的是哪个数字？", type:"听到的数字，用阿拉伯数字打出来", phone:"听电话号码，把数字打出来（空格可有可无）", dict:"听，把德语单词拼出来",
+        pick2:"听到的是哪个数字？", type2:"听到的数字，用阿拉伯数字打出来（先写个位！）", dots: m === "dots" ? `按听到的顺序点数字（还剩 ${q.seq.length - q.clicked.length} 个）` : "",
+        pricepick:"听到的价格是多少？", price:"听问答，把价格写出来（例：2,49）" }[m]}</div>`;
   } else {
     top = `<div class="big">${q.n}</div><div class="sub">${f ? "" : m === "speak" ? "用德语大声说出这个数字" : "用德语写出这个数字"}</div>`;
   }
-  if (m === "pick") {
+  if (isPick(m)) {
     body = `<div class="opts">${q.options.map((o,i) => `<button data-opt="${o}" ${f ? "disabled" : ""}
-      class="${f && o === q.n ? "right" : f && f.picked === o ? "wrong" : ""}"><span class="k">${i+1}</span>${o}${f ? `<br><span class="muted" style="font-size:.85rem;font-weight:400">${esc(W[o])}</span>` : ""}</button>`).join("")}</div>`;
+      class="${f && o === q.n ? "right" : f && f.picked === o ? "wrong" : ""}"><span class="k">${i+1}</span>${o}${f ? `<br><span class="muted" style="font-size:.85rem;font-weight:400">${esc(NW(o))}</span>` : ""}</button>`).join("")}</div>`;
+  } else if (m === "pricepick") {
+    body = `<div class="opts">${q.options.map((o,i) => `<button data-popt="${o}" ${f ? "disabled" : ""}
+      class="${f && o === q.p ? "right" : f && f.picked === o ? "wrong" : ""}" style="font-size:1.35rem"><span class="k">${i+1}</span>${esc(priceShow(o))}${f ? `<br><span class="muted" style="font-size:.8rem;font-weight:400">${esc(priceRead(o))}</span>` : ""}</button>`).join("")}</div>`;
+  } else if (m === "dots") {
+    body = `<div class="grid" style="margin-top:16px">${S.layout.map(n => {
+      const k = q.clicked.indexOf(n), wrongHere = q.bad.includes(n);
+      return `<button data-dot="${n}" ${f ? "disabled" : ""} class="${k >= 0 ? "now" : wrongHere ? "weak" : ""}"><span class="n">${n}</span><span class="w">${k >= 0 ? "第 " + (k + 1) + " 个" : f ? esc(NW(n)) : "&nbsp;"}</span></button>`; }).join("")}</div>`;
   } else if (m === "speak") {
     if (!f) body = SR
       ? `<button class="mic" id="mic" title="点一下开始说（回车）">🎤</button><div class="heard muted" id="heard">点麦克风，然后说：<b>${q.n}</b></div>
@@ -296,35 +487,68 @@ function renderQ(){
       : `<p class="center muted">先大声说一遍，再点下面听标准发音，自己判断说得对不对。</p>
          <div class="row" style="justify-content:center"><button class="primary" id="hearRef">🔊 听标准发音</button></div>`;
   } else if (!f) {
-    const digits = m === "type" || m === "phone";
-    body = `<input class="answer-input" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" ${digits ? 'inputmode="numeric"' : ""}
-      placeholder="${digits ? "打数字，回车提交" : "打德语单词，回车提交"}${listensFirst(m) ? "（空着回车 = 再听）" : ""}">
+    const digits = isDigits(m);
+    body = `<input class="answer-input" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" ${digits ? `inputmode="${m === "price" ? "decimal" : "numeric"}"` : ""}
+      placeholder="${m === "price" ? "例：2,49 — 回车提交" : digits ? "打数字，回车提交" : "打德语单词，回车提交"}${listensFirst(m) ? "（空着回车 = 再听）" : ""}">
       ${digits ? "" : `<div class="umlauts">${["ä","ö","ü","ß"].map(u => `<button class="small" data-u="${u}">${u}</button>`).join("")}</div>`}`;
   }
   if (f) {
     const right = m === "phone"
       ? `<span class="de">${esc(q.show)}</span> ${spk(q.read)}<div class="muted" style="margin-top:4px">${esc(q.read)}</div>`
-      : `<span class="de">${q.n} = ${esc(W[q.n])}</span> ${spk(W[q.n])}${TIP[q.n] ? `<div class="muted" style="margin-top:4px">💡 ${esc(TIP[q.n])}</div>` : ""}`;
+      : m === "price" || m === "pricepick"
+      ? `<span class="de">${esc(priceShow(q.p))} = ${esc(priceRead(q.p))}</span> ${spk(priceRead(q.p))}
+         ${q.lines.map(l => `<div style="margin-top:6px">${esc(l)} ${spk(l)}</div>`).join("")}
+         <div class="muted" style="margin-top:4px">${esc(q.zh)}${m === "price" ? "多少钱？—— " : " "}${esc(priceShow(q.p))}${/kosten/.test(q.lines[0]) ? " · 复数 → kosten" : " · 单数 → kostet"}</div>`
+      : m === "dots"
+      ? `<span class="de">${q.seq.join(" → ")}</span> ${spk(q.seq.map(NW).join(", "))}<div class="muted" style="margin-top:4px">${esc(q.seq.map(NW).join(" · "))}</div>`
+      : `<span class="de">${q.n} = ${esc(NW(q.n))}</span> ${spk(NW(q.n))}${tipOf(q.n) ? `<div class="muted" style="margin-top:4px">💡 ${esc(tipOf(q.n))}</div>` : ""}`;
     fbHtml = `<div class="fb ${f.cls}">${f.head}<div style="margin-top:8px">${right}</div></div>
       <div class="spacer"></div><button class="primary bigbtn" id="next">继续（回车）</button>`;
   } else if (m === "speak" && S.selfCheck) {
     fbHtml = `<div class="spacer"></div><div class="row" style="justify-content:center">
       <button id="selfOk">✓ 我说对了</button><button id="selfNo">✗ 没说对</button></div>`;
-  } else if (m !== "pick" && m !== "speak") {
+  } else if (!isPick(m) && m !== "speak" && m !== "pricepick" && m !== "dots") {
     fbHtml = `<div class="spacer"></div><button class="bigbtn" id="check">检查（回车）</button>`;
   }
   $("#app").innerHTML = `${qHeader()}<div class="card rv">${top}${body}${fbHtml}</div>
     <p class="muted center hide-sm" style="font-size:.8rem">快捷键：空格 再听 · 1–4 选择 · 回车 确认/继续</p>`;
   bindSpeed();
   $("#quit").onclick = home;
-  const pl = $("#play"); if (pl) pl.onclick = () => say(audioOf(q));
+  const pl = $("#play"); if (pl) pl.onclick = () => playQ(q);
+  const pn = $("#playNext"); if (pn) pn.onclick = () => say(NW(q.seq[q.clicked.length]));
   document.querySelectorAll("[data-opt]").forEach(b => b.onclick = () => {
     if (S.fb) return;
     const picked = +b.dataset.opt, ok = picked === q.n;
     record(q.n, ok); if (!ok) record(picked, false, true);
-    S.fb = { picked, cls: ok ? "ok" : "no", head: ok ? "✓ 听对了！" : `✗ 你选了 ${picked}（${esc(W[picked])}），再听一遍对比：` };
+    S.fb = { picked, cls: ok ? "ok" : "no", head: ok ? "✓ 听对了！" : `✗ 你选了 ${picked}（${esc(NW(picked))}），再听一遍对比：` };
     renderQ();
-    if (!ok) play([W[q.n], W[picked]], 700);
+    if (!ok) play([NW(q.n), NW(picked)], 700);
+  });
+  document.querySelectorAll("[data-popt]").forEach(b => b.onclick = () => {
+    if (S.fb) return;
+    const picked = +b.dataset.popt, ok = picked === q.p;
+    recordPrice(q, ok);
+    S.fb = { picked, cls: ok ? "ok" : "no", head: ok ? "✓ 听对了！" : `✗ 你选了 ${esc(priceShow(picked))}（${esc(priceRead(picked))}），再听对比：` };
+    renderQ();
+    if (!ok) play([priceRead(q.p), priceRead(picked)], 800);
+  });
+  document.querySelectorAll("[data-dot]").forEach(b => b.onclick = () => {
+    if (S.fb) return;
+    const n = +b.dataset.dot, want = q.seq[q.clicked.length];
+    if (n === want) {
+      q.clicked.push(n); q.bad = [];
+      stat(n).seen++; persist();
+      if (q.clicked.length === q.seq.length) {
+        const ok = q.err === 0;
+        if (ok) S.right++; else S.wrongs.push(q);
+        S.fb = { cls: ok ? "ok" : q.err <= 2 ? "mid" : "no", head: ok ? "✓ 全部按顺序点对了！" : `完成，但点错了 ${q.err} 次。完整顺序：` };
+      }
+      renderQ();
+    } else {
+      q.err++; q.bad.push(n); stat(want).wrong++; stat(n).wrong++; persist();
+      renderQ(); play([NW(n), NW(want)], 600);
+      toast(`✗ 你点的是 ${n}（${NW(n)}）；再听：下一个是……`);
+    }
   });
   const nx = $("#next"); if (nx) nx.onclick = next;
   const inp = $("#ans");
@@ -337,7 +561,14 @@ function renderQ(){
       inp.focus(); inp.setSelectionRange(p+1, p+1); });
   }
   if (m === "speak" && !f) bindSpeak(q);
-  if (!f && listensFirst(m)) say(audioOf(q));
+  if (!f && listensFirst(m) && !(m === "dots" && q.clicked.length)) playQ(q);
+}
+// 价格：把欧元和分两部分各记一次（数字统计共用）
+function recordPrice(q, ok){
+  const e = Math.floor(q.p / 100), c = q.p % 100;
+  [e, c].forEach(x => { const t = stat(x); t.seen++; if (!ok) t.wrong++; });
+  if (ok) S.right++; else S.wrongs.push(q);
+  persist();
 }
 function next(){ stopRec(); S.i++; S.fb = null; S.selfCheck = false; renderQ(); }
 function record(n, ok, quiet){
@@ -350,11 +581,19 @@ function record(n, ok, quiet){
 function submit(q, inp){
   const v = inp.value.trim();
   if (!v) { if (listensFirst(q.mode)) say(audioOf(q)); return; }
-  if (q.mode === "type") {
-    const got = parseInt(v.replace(/\D/g, ""), 10), ok = got === q.n;
+  if (q.mode === "type" || q.mode === "type2") {
+    const got = parseInt(v.replace(/\D/g, ""), 10), ok = got === q.n, has = !isNaN(got) && got >= 0 && got <= 100;
     record(q.n, ok);
-    S.fb = { cls: ok ? "ok" : "no", head: ok ? "✓ 听对了！" : `✗ 你写的是 ${isNaN(got) ? esc(v) : got}${!isNaN(got) && W[got] ? `（${esc(W[got])}）` : ""}` };
-    renderQ(); if (!ok) play(!isNaN(got) && W[got] ? [W[q.n], W[got]] : [W[q.n]], 700);
+    const swap = has && got > 20 && q.n > 20 && got % 10 === Math.floor(q.n / 10) && Math.floor(got / 10) === q.n % 10;
+    S.fb = { cls: ok ? "ok" : "no", head: ok ? "✓ 听对了！" : `✗ 你写的是 ${isNaN(got) ? esc(v) : got}${has ? `（${esc(NW(got))}）` : ""}${swap ? "<br>⚠ 个位和十位写反了！德语先说个位：先听到的那个数字写在<b>后面</b>" : ""}` };
+    renderQ(); if (!ok) play(has ? [NW(q.n), NW(got)] : [NW(q.n)], 700);
+    return;
+  }
+  if (q.mode === "price") {
+    const got = parsePrice(v, q.p), ok = got === q.p;
+    recordPrice(q, ok);
+    S.fb = { cls: ok ? "ok" : "no", head: ok ? "✓ 价格写对了！" : `✗ 你写的是 ${isNaN(got) ? esc(v) : esc(priceShow(got)) + "（" + esc(priceRead(got)) + "）"}` };
+    renderQ(); if (!ok) play(isNaN(got) ? [priceRead(q.p)] : [priceRead(q.p), priceRead(got)], 800);
     return;
   }
   if (q.mode === "phone") {
@@ -368,13 +607,13 @@ function submit(q, inp){
     return;
   }
   // write / dict：拼写
-  const typed = v.toLowerCase().replace(/\s+/g, ""), right = W[q.n];
-  const ok = typed === right || (q.n === 2 && typed === "zwo");
-  const near = !ok && typed.replace(/ae/g,"ä").replace(/oe/g,"ö").replace(/ue/g,"ü") === right;
+  const typed = v.toLowerCase().replace(/\s+/g, ""), right = NW(q.n);
+  const ok = typed === right || (q.n === 2 && typed === "zwo") || (q.n === 100 && typed === "einhundert");
+  const near = !ok && typed.replace(/ae/g,"ä").replace(/oe/g,"ö").replace(/ue/g,"ü").replace(/ss/g,"ß") === right;
   record(q.n, ok);
   S.fb = { cls: ok ? "ok" : near ? "mid" : "no",
     head: ok ? (typed === "zwo" ? "✓ 对（zwo 是电话里的说法，书面写 zwei）" : "✓ 拼写正确！")
-      : near ? `✗ 字母对了，但变音要直接写 ä / ö / ü，不要写成 ae / oe / ue（可以点输入框下面的按钮）`
+      : near ? `✗ 字母对了，但要直接写 ä / ö / ü / ß，不要写成 ae / oe / ue / ss（可以点输入框下面的按钮）`
       : `✗ 你写的：${diff(typed, right)}<div class="muted" style="font-size:.8rem;margin-top:4px">删除线 = 多写/写错 · <u>下划线</u> = 漏掉的字母</div>` };
   renderQ(); say(right);
 }
@@ -439,7 +678,11 @@ function renderDone(){
     <p>${S.items.length} 题，答对 <b>${S.right}</b> 题。</p>
     ${ws.length ? `<h3>这一轮错的</h3><table style="text-align:left">${ws.map(q => q.mode === "phone"
         ? `<tr><td><b>${esc(q.show)}</b></td><td>${esc(q.read)} ${spk(q.read)}</td></tr>`
-        : `<tr><td><b>${q.n}</b></td><td>${esc(W[q.n])} ${spk(W[q.n])}</td><td class="muted">${esc(TIP[q.n] || "")}</td></tr>`).join("")}</table>`
+        : q.mode === "price" || q.mode === "pricepick"
+        ? `<tr><td><b>${esc(priceShow(q.p))}</b></td><td>${esc(priceRead(q.p))} ${spk(priceRead(q.p))}</td><td class="muted">${esc(q.zh)}</td></tr>`
+        : q.mode === "dots"
+        ? `<tr><td><b>${q.seq.join(" → ")}</b></td><td>${esc(q.seq.map(NW).join(", "))} ${spk(q.seq.map(NW).join(", "))}</td></tr>`
+        : `<tr><td><b>${q.n}</b></td><td>${esc(NW(q.n))} ${spk(NW(q.n))}</td><td class="muted">${esc(tipOf(q.n))}</td></tr>`).join("")}</table>`
       : "<p>全部正确！试试关掉慢速，或者换一个模式。</p>"}
     <div class="row" style="justify-content:center;margin-top:16px">
       <button class="primary" id="again">再来一轮</button><button id="home">返回</button></div></div>`;
@@ -456,7 +699,7 @@ document.addEventListener("keydown", e => {
   } else if (e.key === " " && !inInput) {
     const b = $("#play"); if (b) { e.preventDefault(); b.click(); }
   } else if (/^[1-4]$/.test(e.key) && !inInput) {
-    const b = document.querySelectorAll("[data-opt]")[+e.key - 1]; if (b && !b.disabled) b.click();
+    const b = document.querySelectorAll("[data-opt], [data-popt]")[+e.key - 1]; if (b && !b.disabled) b.click();
   }
 });
 

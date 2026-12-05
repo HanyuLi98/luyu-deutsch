@@ -1488,7 +1488,7 @@ window.LESSONS = [
     date: "2026-11-26",
     title: "动词位置（第 1 位 / 第 2 位）· 状语前置 · arbeiten · warten · reden · finden · 道谢 · 等一下 · 德语区首都 · 数字 0–20",
     listen: "zahlen.html",   // 数字 0–20 听说写练习页
-    listenTitle: "数字 0–20 听说写",
+    listenTitle: "数字 0–100 · 价格 听说写",
     listenDesc: "数字 0–20 听说写练习（听数字、听电话号码、开口说、拼写）",
     topics: ["数字 0–20 · 电话号码", "动词第 1 位 = 问句，第 2 位 = 陈述句", "状语前置：Jetzt lebt er …", "词干 -t / -d 结尾的动词加 e", "Sie / sie / ihr", "道谢的说法", "Warte mal! / Warten Sie mal!", "Servus / Grüezi · Berlin / Wien / Bern", "leben vs. wohnen"],
     notes: "笔记核对：\n" +
@@ -2354,6 +2354,129 @@ window.LESSONS = [
       { type: "choice", q: "Für Kartoffelbrei（土豆泥）nehme ich ___ Kartoffeln.", options: ["mehlige", "festkochende"], a: "mehlige", explain: "粉土豆煮得烂，适合做土豆泥" },
       { type: "order", q: "我想要 200 克奶酪。", a: "Ich möchte 200 Gramm Käse." },
       { type: "translate", q: "请给我一公斤土豆。", a: "Ein Kilo Kartoffeln, bitte." }
+    ]
+  },
+  {
+    id: "2026-12-04",
+    date: "2026-12-04",
+    title: "Lektion 3 D：Preise und Mengenangaben · 数字 21–100 · Was kostet / Was kosten? · 名词复数",
+    reading: "preise.html",
+    listen: "zahlen.html",
+    listenTitle: "数字 0–100 · 价格 听说写",
+    listenDesc: "数字 0–100 · 价格听力（两位数、听数字连线、听价格选择/填写）",
+    topics: ["数字 21–100：个位 + und + 十位", "价格：2,49 € = zwei Euro neunundvierzig", "kostet（单数）/ kosten（复数）", "Was kostet …? = Wie viel kostet …?", "1 kg · 100 g · ein Pfund · ein Liter", "viel + 不可数 / viele + 复数", "名词复数：Birnen · Kiwis · Äpfel · Eier · Söhne"],
+    notes: "**今天的重点：**\n" +
+      "① **两位数倒着说**：先个位，再十位，中间 und，写成一个词：85 = fünf**und**achtzig。**听的时候先写个位，再在前面补十位。**\n" +
+      "② **价格**：2,49 € = **zwei Euro neunundvierzig**（逗号当小数点，不说 Komma；分的部分不再说 Cent）；不到 1 欧只说 Cent：0,75 € = fünfundsiebzig Cent。\n" +
+      "③ **kostet / kosten 看主语**：一个东西（ein Kilo, eine Flasche, der Käse）→ **kostet**；复数（sechs Eier, zehn Brötchen, 100 Gramm）→ **kosten**。\n" +
+      "④ 听力练习：「🎧 数字 0–100 · 价格」页新加了两位数、练习册 24 那样的连数字、听价格。问答句和逐词释义在「📖 课文朗读页」（preise.html）。\n\n" +
+      "**📝 要改的地方：**\n" +
+      "• 练习册 27 **d**：Was **kosten** 200 Gramm Käse?（200 Gramm 是复数）——你写的看起来像 kostet，请核对。\n" +
+      "• 练习册 27 **e**：你写成 **Kotet**，少了 s → **kostet**。\n" +
+      "• 笔记「Was / Wie kosten 10 Eier?」→ 必须是 **Wie viel** kosten 10 Eier?（只说 Wie 不对）。wie viel 写成**两个词**。\n" +
+      "• 笔记「复数 Sie → kosten」→ 应该是小写 **sie**（它们）。大写 **Sie** = 您。\n" +
+      "• 笔记 vielle → **viele**。\n" +
+      "• 笔记 1st / 2st：Stück 的缩写是 **St.**（1 St. = 一个）。\n" +
+      "• 练习册 26 你写的 KIlo → **Kilo**（只有 K 大写）。26 题其余全对 ✓，Becher 改成 Liter 也对 ✓（zwei **Liter** Milch）。\n" +
+      "• 课本 D2 c（Fisch）你好像 2,99 € 和 2,00 € 都打了记号，我没有录音没法核对，请按课堂答案改。\n" +
+      "• 练习册 25 谜底 **Kuchen** ✓；复数题 Birnen · Kiwis · Kartoffeln · Tomaten · Äpfel · Eier · Söhne 全对 ✓。",
+    vocab: [
+      { de: "kosten", pos: "Verb", zh: "价格是；花费", example: "Was kostet ein Kilo Orangen?", exampleZh: "一公斤橙子多少钱？", notes: "单数 → **kostet**（Der Käse kostet …）· 复数 → **kosten**（Sechs Eier kosten …）" },
+      { de: "Preis", gender: "m", plural: "-e", zh: "价格", example: "Der Preis ist gut.", exampleZh: "价格很好。" },
+      { de: "Pfund", gender: "n", plural: "-e（数字后不变）", zh: "磅（= 500 克）", example: "Wie viel kostet ein Pfund Brot?", exampleZh: "一磅面包多少钱？", notes: "zwei Pfund（不说 Pfunde）；德国买菜常说 ein Pfund = 500 g" },
+      { de: "Cent", gender: "m", plural: "-(s)（数字后不变）", zh: "分（欧分）", example: "Ein Becher kostet 49 Cent.", exampleZh: "一杯 49 分。", notes: "100 Cent = 1 Euro；fünfzig Cent（不加 s）" },
+      { de: "Sonderangebot", gender: "n", plural: "-e", zh: "特价；特价商品", example: "Vier Kiwis für achtzig Cent – ein Sonderangebot!", exampleZh: "四个猕猴桃 80 分——特价！", notes: "sonder（特别的）+ das Angebot（报价）→ das" },
+      { de: "Prospekt", gender: "m", plural: "-e", zh: "宣传单；广告册", example: "Sehen Sie den Prospekt an.", exampleZh: "请看宣传单。", notes: "超市每周发的打折单" },
+      { de: "Tomatensaft", gender: "m", plural: "Tomatensäfte", zh: "番茄汁", example: "Was kostet eine Flasche Tomatensaft?", exampleZh: "一瓶番茄汁多少钱？", notes: "die Tomate + n + **der** Saft → der" },
+      { de: "Liebe", gender: "f", plural: "（一般不用复数）", zh: "爱", example: "Liebe ist wichtig.", exampleZh: "爱很重要。", notes: "不可数 → viel Liebe" },
+      { de: "wie viel", pos: "Fragewort", zh: "多少", example: "Wie viel kostet eine Flasche Wein?", exampleZh: "一瓶葡萄酒多少钱？", notes: "⚠ 两个词；问价格时 = Was kostet …?；不能只说 Wie kostet" },
+      { de: "viele", pos: "Adj", zh: "很多（+ 可数名词复数）", example: "Ich esse viele Äpfel.", exampleZh: "我吃很多苹果。", notes: "viele Bananen / Orangen / Tomaten；不可数用 viel：viel Obst" },
+      { de: "nur", pos: "Adv", zh: "只；仅仅", example: "Sechs Eier kosten nur zwei Euro.", exampleZh: "六个鸡蛋只要两欧元。" },
+      { de: "für", pos: "Präp", zh: "以（某价格）；为了；给", example: "Vier Kiwis für achtzig Cent!", exampleZh: "四个猕猴桃只要 80 分！" },
+      { de: "aus", pos: "Präp", zh: "来自（产地、国家）", example: "Die Äpfel sind aus Südtirol.", exampleZh: "这些苹果来自南蒂罗尔。", notes: "Ich komme aus China. 也是这个 aus" },
+      { de: "na", pos: "Partikel", zh: "那么；嗯（口语开头）", example: "Na, was brauchst du denn?", exampleZh: "那么，你需要什么呀？", notes: "denn 在问句里是语气词，让问句更自然，不翻译成“因为”" },
+      { de: "einundzwanzig", pos: "Zahl", zh: "21", example: "Das Brötchen kostet einundzwanzig Cent.", exampleZh: "小面包 21 分。", notes: "⚠ eins 去掉 s：**ein**undzwanzig" },
+      { de: "dreißig", pos: "Zahl", zh: "30", example: "Ein Brötchen kostet dreißig Cent.", exampleZh: "一个小面包 30 分。", notes: "⚠ 用 **ß**，不是 dreizig；≠ dreizehn（13）" },
+      { de: "sechzig", pos: "Zahl", zh: "60", example: "Das kostet sechzig Cent.", exampleZh: "这个 60 分。", notes: "⚠ 没有 s：sech-zig（和 sechzehn 一样）" },
+      { de: "siebzig", pos: "Zahl", zh: "70", example: "Das kostet siebzig Cent.", exampleZh: "这个 70 分。", notes: "⚠ 没有 en：sieb-zig（和 siebzehn 一样）" },
+      { de: "hundert", pos: "Zahl", zh: "100", example: "Hundert Cent sind ein Euro.", exampleZh: "100 分是 1 欧元。", notes: "也说 einhundert" }
+    ],
+    phrases: [
+      { de: "Was kostet ein Kilo Orangen?", zh: "一公斤橙子多少钱？" },
+      { de: "Wie viel kostet ein Kilo Hackfleisch?", zh: "一公斤肉末多少钱？" },
+      { de: "Was kosten hundert Gramm Käse?", zh: "100 克奶酪多少钱？" },
+      { de: "Hundert Gramm Käse kosten zwei Euro fünfundvierzig.", zh: "100 克奶酪 2.45 欧。" },
+      { de: "Ein Kilo Hackfleisch kostet sechs Euro neunundneunzig.", zh: "一公斤肉末 6.99 欧。" },
+      { de: "Na, was brauchst du denn?", zh: "那么，你需要什么呀？" },
+      { de: "Ein Becher kostet neunundvierzig Cent, fünf kosten zwei Euro.", zh: "一杯 49 分，五杯两欧元。" },
+      { de: "Nein, danke.", zh: "不了，谢谢。" },
+      { de: "Sechs Eier nur zwei Euro!", zh: "六个鸡蛋只要两欧元！" }
+    ],
+    grammar: [
+      {
+        title: "数字 21–100：个位 + und + 十位",
+        explanation: "**20** zwanzig · **30** drei**ß**ig · **40** vierzig · **50** fünfzig · **60** sech**zig** · **70** sieb**zig** · **80** achtzig · **90** neunzig · **100** (ein)hundert\n" +
+          "**两位数倒着说**，写成一个词：41 = **ein**undvierzig · 85 = fünf**und**achtzig · 99 = neunundneunzig\n" +
+          "⚠ **-zehn = 十几**（dreizehn 13），**-zig = 几十**（dreißig 30）\n" +
+          "🎧 **听的时候先写个位，再在前面补十位**。",
+        examples: ["einundzwanzig", "dreißig", "einundvierzig", "fünfundachtzig", "sechzig", "siebzig", "hundert"]
+      },
+      {
+        title: "价格怎么读",
+        explanation: "德语用**逗号**当小数点：**2,49 €** = **zwei Euro neunundvierzig**（不说 Komma，分的部分不再说 Cent）\n" +
+          "不到 1 欧元：**0,75 €** = fünfundsiebzig Cent\n" +
+          "**1,00 €** = **ein** Euro · **1,09 €** = ein Euro neun · **12,00 €** = zwölf Euro\n" +
+          "Euro、Cent 在数字后**不加复数**：zwei Euro, fünfzig Cent",
+        examples: ["zwei Euro neunundvierzig", "fünfundsiebzig Cent", "ein Euro neun", "sechs Euro neunundneunzig", "zwölf Euro"]
+      },
+      {
+        title: "kostet 还是 kosten？Was 还是 Wie viel？",
+        explanation: "**单数**主语（der/die/das、ein Kilo、eine Flasche、ein Pfund …）→ **kostet**\n" +
+          "**复数**主语（sechs Eier、zehn Brötchen、100 Gramm Käse …）→ **kosten**\n" +
+          "⚠ 看的是主语：**ein Kilo** Orangen → kostet（虽然 Orangen 是复数）\n" +
+          "**Was kostet …?** = **Wie viel kostet …?**（……多少钱？）——**Wie** 后面一定要有 **viel**\n" +
+          "**单位**：1 kg = ein Kilo(gramm) · 100 g = hundert Gramm · 500 g = ein Pfund · 1 l = ein Liter",
+        examples: ["Was kostet eine Packung Kaffee?", "Wie viel kostet ein Pfund Brot?", "Was kosten zehn Brötchen?", "Wie viel kosten sechs Eier?", "Ein Kilo Orangen kostet zwei Euro fünfzig."]
+      },
+      {
+        title: "viel 还是 viele？",
+        explanation: "**viele** + 可数名词**复数**：viele Bananen · viele Äpfel · viele Orangen · viele Tomaten\n" +
+          "**viel** + **不可数**名词：viel Obst · viel Gemüse · viel Liebe · viel Milch",
+        examples: ["Ich esse viele Äpfel.", "Ich esse viel Obst.", "Wir brauchen viel Milch."]
+      },
+      {
+        title: "名词复数（练习册：菜市场价签）",
+        explanation: "die Birne → **Birnen** · die Kiwi → **Kiwis** · die Kartoffel → **Kartoffeln** · die Tomate → **Tomaten**\n" +
+          "der Apfel → **Äpfel** · das Ei → **Eier** · der Sohn → **Söhne** · das Kind → **Kinder**\n" +
+          "数字（2 以上）后面用复数：vier Kiwis · sechs Eier · zwei Söhne\n" +
+          "⚠ 但 **Kilo · Gramm · Liter · Pfund · Euro · Cent** 数字后不变：zwei Kilo, zwei Euro",
+        examples: ["Birnen aus Deutschland", "Vier Kiwis für achtzig Cent!", "Äpfel aus Südtirol", "Sechs Eier nur zwei Euro.", "Sie hat vier Kinder, zwei Söhne und zwei Töchter."]
+      }
+    ],
+    exercises: [
+      { type: "cloze", q: "Was ___ ein Kilo Orangen?", a: ["kostet"], hint: "kosten", explain: "主语 ein Kilo 是单数" },
+      { type: "cloze", q: "Was ___ sechs Eier?", a: ["kosten"], hint: "kosten", explain: "sechs Eier 复数" },
+      { type: "cloze", q: "Was ___ 200 Gramm Käse?", a: ["kosten"], hint: "kosten", explain: "200 Gramm 是复数 → kosten（练习册 27d）" },
+      { type: "cloze", q: "Und wie viel ___ eine Flasche Wein?", a: ["kostet"], hint: "kosten", explain: "练习册 27e：你写成 Kotet，少了 s" },
+      { type: "choice", q: "___ kosten zehn Brötchen?", options: ["Wie viel", "Wie", "Wer"], a: "Wie viel", explain: "Wie 后面要有 viel；也可以说 Was kosten …?" },
+      { type: "choice", q: "2,49 € = ?", options: ["zwei Euro neunundvierzig", "zwei Euro vierundneunzig", "zwei Komma vier neun Euro"], a: "zwei Euro neunundvierzig" },
+      { type: "choice", q: "0,75 € = ?", options: ["fünfundsiebzig Cent", "siebenundfünfzig Cent", "null Euro fünfundsiebzig"], a: "fünfundsiebzig Cent" },
+      { type: "choice", q: "85 = ?", options: ["fünfundachtzig", "achtundfünfzig", "achtzigfünf"], a: "fünfundachtzig", explain: "先个位，再十位" },
+      { type: "choice", q: "16 oder 60? „sechzig“ = ?", options: ["60", "16", "66"], a: "60", explain: "-zig = 几十；-zehn = 十几" },
+      { type: "cloze", q: "30 = ___", a: ["dreißig"], explain: "用 ß，不是 dreizig" },
+      { type: "cloze", q: "21 = ___", a: ["einundzwanzig"], explain: "eins 去掉 s" },
+      { type: "cloze", q: "1,00 € = ___ Euro", a: ["ein"], explain: "不说 eins Euro" },
+      { type: "choice", q: "Ich esse ___ Obst.", options: ["viel", "viele"], a: "viel", explain: "Obst 不可数" },
+      { type: "choice", q: "Ich esse ___ Äpfel.", options: ["viel", "viele"], a: "viele", explain: "Äpfel 是可数复数" },
+      { type: "cloze", q: "das Ei → sechs ___", a: ["Eier"] },
+      { type: "cloze", q: "der Apfel → zwei ___", a: ["Äpfel"] },
+      { type: "choice", q: "eine ___ Saft", options: ["Flasche", "Packung", "Becher"], a: "Flasche", explain: "复习：Flasche 你错过 4 次" },
+      { type: "choice", q: "___ Butter", options: ["der", "die", "das"], a: "die", explain: "复习：错过 3 次" },
+      { type: "choice", q: "___ Mineralwasser", options: ["der", "die", "das"], a: "das", explain: "复习：跟 das Wasser" },
+      { type: "order", q: "100 克奶酪多少钱？", a: "Was kosten 100 Gramm Käse?" },
+      { type: "order", q: "那么，你需要什么呀？", a: "Na, was brauchst du denn?" },
+      { type: "translate", q: "一公斤肉末多少钱？（用 Was）", a: "Was kostet ein Kilo Hackfleisch?" },
+      { type: "translate", q: "六个鸡蛋只要两欧元。", a: "Sechs Eier kosten nur zwei Euro." }
     ]
   }
 ];

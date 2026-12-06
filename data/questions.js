@@ -764,5 +764,60 @@ window.QUESTIONS = [
       { type: "choice", q: "哪句语序对？", options: ["Ich möchte Pfannkuchen backen.", "Ich möchte backen Pfannkuchen.", "Ich backen möchte Pfannkuchen."], a: "Ich möchte Pfannkuchen backen.", explain: "情态动词第 2 位，原形句尾" },
       { type: "translate", q: "你想吃一个苹果吗？", a: "Möchtest du einen Apfel essen?" }
     ]
+  },
+  {
+    id: "2026-12-06-e2-einkaufen-fragen",
+    date: "2026-12-06",
+    q: "课本 E2 购物对话：连续问句怎么问、怎么答？中间有哪些知识点？",
+    answer: "**完整对话在「价格与购物对话」页（preise.html）第 ④⑤ 段，每句都能点读、看逐词释义。**\n\n" +
+      "**一、对话就是一条“问句链”：**\n" +
+      "① 开场（店员）：**Bitte schön?** / **Kann ich Ihnen helfen?**\n" +
+      "② 要东西（顾客）：**Ich möchte** … / **Ich hätte gern** … / **Ich brauche** …\n" +
+      "③ 问数量（店员）：**Wie viel(e) möchten / brauchen Sie denn?**\n" +
+      "④ 回答数量：Ein Kilo. / Drei Birnen. / 100 Gramm Speck.\n" +
+      "⑤ 追问（店员）：**(Möchten Sie) Sonst noch etwas?**\n" +
+      "⑥ 顾客再问：**Haben Sie …?**（有没有）· **Wo finde ich …?**（在哪）· **Was kostet / kosten …?**（多少钱）\n" +
+      "⑦ 结束：**Nein, danke. Das ist alles.** → **Das macht / kostet dann … Euro.**\n\n" +
+      "**二、两种问句，动词位置不同：**\n" +
+      "是非问句：动词**第 1 位**，语调 ↗：**Haben** Sie Eier? · **Möchten** Sie sonst noch etwas? · **Kann** ich Ihnen helfen?\n" +
+      "W-问句：动词**第 2 位**，语调 ↘：Wie viele **möchten** Sie? · Wo **finde** ich Speck? · Was **kostet** ein Pfund Spinat?\n" +
+      "情态动词句：Kann ich Ihnen **helfen**? —— 原形 helfen 放**句尾**。\n\n" +
+      "**三、知识点：**\n" +
+      "• **Ich hätte gern …** = 我想要（最礼貌，购物最常用），和 möchte 一样后面接**第四格**：Ich hätte gern **einen** Kuchen.\n" +
+      "• **möchten 变位**：ich möchte · du möchtest · er/sie möchte（没有 t）· wir möchten · ihr möchtet · sie/Sie möchten\n" +
+      "• **Wie viel / Wie viele**：不可数（Lauch, Brot, Milch）→ Wie viel；可数复数（Birnen, Brötchen）→ Wie viele\n" +
+      "• **kostet / kosten**：ein Pfund Spinat **kostet** · drei Birnen **kosten**\n" +
+      "• **量词后直接跟名词**：ein Pfund Brot（1 磅 = 500 克）· ein Kilo Lauch · 100 Gramm Speck · drei Birnen\n" +
+      "• **没有 → kein**：Nein, tut mir leid. Wir haben **keinen** Speck.（der Speck 做宾语 → keinen）\n" +
+      "• **helfen + 第三格**：Kann ich **Ihnen** helfen?（和 Wie geht es Ihnen? 的 Ihnen 一样）\n" +
+      "• **denn / dann**：问句里的 **denn** 是语气词（呀、呢）；**dann** = 那么：Das macht **dann** 6,40 €.\n" +
+      "• **dann 放句首 → 动词第 2 位**：Dann **nehme** ich ein Pfund Spinat.",
+    examples: [
+      { de: "Bitte schön? Kann ich Ihnen helfen?", zh: "您要点什么？我能帮您吗？\n**Kann** 第 1 位 · **helfen** 句尾 · **Ihnen** 第三格" },
+      { de: "Ich hätte gern drei Birnen.", zh: "我想要三个梨。\n**hätte gern** = 最礼貌的“想要”" },
+      { de: "Wie viele möchten Sie denn?", zh: "您要几个呀？\n**Wie viele**（可数）· **denn** 语气词" },
+      { de: "Wie viel brauchen Sie denn?", zh: "您需要多少呀？\n**Wie viel**（不可数，比如 Lauch）" },
+      { de: "Möchten Sie sonst noch etwas?", zh: "您还要别的吗？\n是非问句：**Möchten** 第 1 位" },
+      { de: "Haben Sie Eier? – Nein, tut mir leid.", zh: "您有鸡蛋吗？——没有，抱歉。" },
+      { de: "Wo finde ich Speck?", zh: "我在哪里能找到培根？\nW-问句：**finde** 第 2 位" },
+      { de: "Nein, danke. Das ist alles.", zh: "不用了，谢谢。就这些。" },
+      { de: "Das macht dann sechs Euro vierzig, bitte.", zh: "那一共 6.40 欧元。\n**dann** = 那么" }
+    ],
+    exercises: [
+      { type: "choice", q: "店员开场说：___ ich Ihnen helfen?", options: ["Kann", "Habe", "Möchte"], a: "Kann", explain: "Kann ich Ihnen helfen? = 我能帮您吗？" },
+      { type: "cloze", q: "Ich hätte ___ Birnen.", a: ["gern"], explain: "Ich hätte gern … = 我想要……" },
+      { type: "choice", q: "___ Brötchen möchten Sie denn?", options: ["Wie viel", "Wie viele", "Was"], a: "Wie viele", explain: "Brötchen 可数 → Wie viele" },
+      { type: "choice", q: "___ Lauch brauchen Sie denn?", options: ["Wie viel", "Wie viele"], a: "Wie viel", explain: "Lauch 这里不可数 → Wie viel" },
+      { type: "cloze", q: "Möchten Sie ___ noch etwas?", a: ["sonst"], hint: "另外" },
+      { type: "choice", q: "Ein Pfund Spinat ___ 1,40 €.", options: ["kostet", "kosten"], a: "kostet", explain: "ein Pfund → 单数" },
+      { type: "choice", q: "Drei Birnen ___ 1,40 €.", options: ["kostet", "kosten"], a: "kosten", explain: "复数 → kosten" },
+      { type: "choice", q: "Nein, tut mir leid. Wir haben ___ Speck.", options: ["kein", "keine", "keinen"], a: "keinen", explain: "der Speck 做宾语 → keinen" },
+      { type: "cloze", q: "Er ___ ein Kilo Lauch.（möchten）", a: ["möchte"], hint: "möchten · er", explain: "er möchte 没有 t" },
+      { type: "order", q: "我在哪里能找到培根？", a: "Wo finde ich Speck?" },
+      { type: "order", q: "您还要别的吗？", a: "Möchten Sie sonst noch etwas?" },
+      { type: "order", q: "那我要一磅菠菜。", a: "Dann nehme ich ein Pfund Spinat.", explain: "Dann 第 1 位 → nehme 第 2 位 → ich" },
+      { type: "translate", q: "不用了，谢谢。就这些。", a: "Nein, danke. Das ist alles." },
+      { type: "translate", q: "您有鸡蛋吗？", a: "Haben Sie Eier?" }
+    ]
   }
 ];

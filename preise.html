@@ -181,6 +181,75 @@ const DIALOGS = [
       w:[["pfff","切（不满的声音）"],["Und","那"],["wie viel","多少"],["kostet","价格是"],["eine Flasche","一瓶"],["Wein","der 葡萄酒"]],
       fix:"e 题你写成 Kotet，少了 s → kostet" },
     { who:"○", de:"12 Euro.", say:"Zwölf Euro.", zh:"12 欧元。", w:[["12 Euro","zwölf Euro"]] }
+  ]},
+  { title: "④ 课本 E2：Auf dem Markt（连续问句）", src: "Kursbuch E2 · Im Obst- und Gemüseladen：3 Birnen 1,40 € · 1 Kilo Lauch 3,60 € · 1 Pfund Spinat 1,40 €（◆ 店员 · ○ 顾客）", lines: [
+    { who:"◆", de:"Guten Tag! Bitte schön? Kann ich Ihnen helfen?", zh:"您好！您要点什么？我能帮您吗？",
+      w:[["Bitte schön?","您要什么？（店员开场）"],["Kann","能（können，情态动词）"],["ich","我"],["Ihnen","您（第三格，helfen + 第三格）"],["helfen","帮助（原形放句尾）"]],
+      fix:"是非问句：动词 Kann 在第 1 位，原形 helfen 放句尾" },
+    { who:"○", de:"Ja, gern. Ich hätte gern Birnen.", zh:"好的。我想要梨。",
+      w:[["Ja, gern","好的，乐意"],["Ich hätte gern","我想要（最礼貌的说法）"],["Birnen","梨（复数）"]] },
+    { who:"◆", de:"Gern. Wie viele möchten Sie denn?", zh:"好的。您要几个呀？",
+      w:[["Wie viele","多少个（可数）"],["möchten","想要（Sie 的形式）"],["Sie","您"],["denn","呀（语气词，问句更自然）"]],
+      fix:"W-问句：Wie viele 第 1 位，动词 möchten 第 2 位" },
+    { who:"○", de:"Drei Birnen, bitte. Was kosten drei Birnen?", zh:"三个梨，谢谢。三个梨多少钱？",
+      w:[["Drei Birnen","三个梨"],["bitte","请"],["Was","什么"],["kosten","价格是（复数主语）"]] },
+    { who:"◆", de:"Drei Birnen kosten 1,40 €. Möchten Sie sonst noch etwas?", say:"Drei Birnen kosten ein Euro vierzig. Möchten Sie sonst noch etwas?", zh:"三个梨 1.40 欧元。您还要别的吗？",
+      w:[["kosten","价格是（复数）"],["1,40 €","ein Euro vierzig"],["Möchten Sie","您想要……吗"],["sonst noch etwas","另外还要点什么"]] },
+    { who:"○", de:"Ja, ich brauche auch noch Lauch. Haben Sie Lauch?", zh:"要，我还需要韭葱。您有韭葱吗？",
+      w:[["ich brauche","我需要"],["auch noch","还（另外）"],["Lauch","der 韭葱（大葱）"],["Haben Sie …?","您有……吗？"]],
+      fix:"Lauch 不加冠词：这里指“一些韭葱”（不可数用法）" },
+    { who:"◆", de:"Ja, natürlich. Wie viel brauchen Sie denn?", zh:"当然有。您需要多少呀？",
+      w:[["natürlich","当然"],["Wie viel","多少（量）"],["brauchen Sie","您需要"]] },
+    { who:"○", de:"Ein Kilo, bitte. Und was kostet ein Pfund Spinat?", zh:"一公斤，谢谢。那一磅菠菜多少钱？",
+      w:[["Ein Kilo","一公斤"],["Und","那；和"],["kostet","价格是（单数主语：ein Pfund）"],["ein Pfund","一磅 = 500 克"],["Spinat","der 菠菜"]] },
+    { who:"◆", de:"Ein Pfund Spinat kostet 1,40 €.", say:"Ein Pfund Spinat kostet ein Euro vierzig.", zh:"一磅菠菜 1.40 欧元。",
+      w:[["Ein Pfund Spinat","一磅菠菜"],["kostet","价格是（单数）"],["1,40 €","ein Euro vierzig"]] },
+    { who:"○", de:"Gut, dann nehme ich ein Pfund Spinat. Haben Sie auch Speck?", zh:"好，那我要一磅菠菜。您也有培根吗？",
+      w:[["Gut","好"],["dann","那么"],["nehme ich","我要（nehmen；dann 在第 1 位 → 动词第 2 位）"],["auch","也"],["Speck","der 培根；咸肉"]] },
+    { who:"◆", de:"Nein, tut mir leid. Wir haben keinen Speck.", zh:"没有，抱歉。我们没有培根。",
+      w:[["Nein","不"],["tut mir leid","抱歉"],["Wir haben","我们有"],["keinen Speck","没有培根（der Speck 做宾语 → keinen）"]] },
+    { who:"○", de:"Schade. Wo finde ich denn Speck?", zh:"可惜。那我在哪里能找到培根呢？",
+      w:[["Schade","可惜"],["Wo","在哪里"],["finde ich","我找到（finden）"],["denn","呢（语气词）"]] },
+    { who:"◆", de:"In der Metzgerei, da drüben. Sonst noch etwas?", zh:"在肉店，就在那边。还要别的吗？",
+      w:[["in der Metzgerei","在肉店（die Metzgerei）"],["da drüben","在那边"],["Sonst noch etwas?","还要别的吗？（短说法）"]] },
+    { who:"○", de:"Nein, danke. Das ist alles. Was macht das?", zh:"不用了，谢谢。就这些。一共多少钱？",
+      w:[["Nein, danke","不用了，谢谢"],["Das ist alles","就这些"],["Was macht das?","一共多少钱？"]] },
+    { who:"◆", de:"Das macht dann 6,40 €, bitte.", say:"Das macht dann sechs Euro vierzig, bitte.", zh:"那一共 6.40 欧元。",
+      w:[["Das macht","一共是"],["dann","那么"],["6,40 €","sechs Euro vierzig"]],
+      fix:"1,40 + 3,60 + 1,40 = 6,40 €" },
+    { who:"○", de:"Hier, bitte. Auf Wiedersehen!", zh:"给您。再见！",
+      w:[["Hier, bitte","给您"],["Auf Wiedersehen","再见"]] }
+  ], note:[
+    "**店员的问句链**：Bitte schön? / Kann ich Ihnen helfen? → Wie viel(e) möchten Sie denn? → (Möchten Sie) Sonst noch etwas? → Das macht dann … Euro.",
+    "**顾客的问句**：Haben Sie …?（有没有）· Wo finde ich …?（在哪）· Was kostet / kosten …?（多少钱）· Was macht das?（一共多少）",
+    "**是非问句动词第 1 位** ↗：Kann ich … helfen? · Möchten Sie …? · Haben Sie …?　**W-问句动词第 2 位** ↘：Wie viele möchten Sie? · Wo finde ich …?"
+  ]},
+  { title: "⑤ 课本 E2b：In der Bäckerei", src: "Kursbuch E2b · 1 Brötchen 0,30 € · 1 Pfund Brot 1,50 € · 顾客要 10 个小面包和 1 磅面包", lines: [
+    { who:"◆", de:"Guten Morgen! Was möchten Sie?", zh:"早上好！您想要什么？",
+      w:[["Guten Morgen","早上好"],["Was","什么"],["möchten Sie","您想要"]] },
+    { who:"○", de:"Guten Morgen! Ich brauche Brötchen.", zh:"早上好！我需要小面包。",
+      w:[["Ich brauche","我需要"],["Brötchen","小面包（复数和单数同形）"]] },
+    { who:"◆", de:"Wie viele Brötchen brauchen Sie denn?", zh:"您需要几个小面包呀？",
+      w:[["Wie viele","多少个"],["Brötchen","小面包"],["brauchen Sie","您需要"],["denn","呀"]] },
+    { who:"○", de:"Zehn Brötchen, bitte. Was kostet ein Brötchen?", zh:"十个，谢谢。一个小面包多少钱？",
+      w:[["Zehn Brötchen","十个小面包"],["kostet","价格是（单数）"],["ein Brötchen","一个小面包"]] },
+    { who:"◆", de:"Ein Brötchen kostet 30 Cent. Zehn Brötchen kosten also 3 Euro.", say:"Ein Brötchen kostet dreißig Cent. Zehn Brötchen kosten also drei Euro.", zh:"一个 30 分，所以十个 3 欧元。",
+      w:[["kostet","单数"],["30 Cent","dreißig Cent"],["kosten","复数"],["also","所以"],["3 Euro","drei Euro"]],
+      fix:"同一句里：ein Brötchen → kostet，zehn Brötchen → kosten" },
+    { who:"◆", de:"Möchten Sie sonst noch etwas?", zh:"您还要别的吗？",
+      w:[["Möchten Sie","您想要……吗"],["sonst noch etwas","另外还要点什么"]] },
+    { who:"○", de:"Ja, ich hätte gern noch ein Pfund Brot.", zh:"要，我还想要一磅面包。",
+      w:[["ich hätte gern","我想要"],["noch","还"],["ein Pfund Brot","一磅面包（量词后不加冠词）"]] },
+    { who:"◆", de:"Gern. Hier, bitte. Sonst noch etwas?", zh:"好的，给您。还要别的吗？",
+      w:[["Gern","好的"],["Hier, bitte","给您"],["Sonst noch etwas?","还要别的吗？"]] },
+    { who:"○", de:"Nein, danke. Das ist alles.", zh:"不用了，谢谢。就这些。",
+      w:[["Das ist alles","就这些"]] },
+    { who:"◆", de:"Das kostet dann 4,50 €, bitte.", say:"Das kostet dann vier Euro fünfzig, bitte.", zh:"那一共 4.50 欧元。",
+      w:[["Das kostet dann","那一共是"],["4,50 €","vier Euro fünfzig"]],
+      fix:"3,00 + 1,50 = 4,50 €；Das macht … 和 Das kostet … 都可以" }
+  ], note:[
+    "**Wie viel 还是 Wie viele？** 可数复数（Brötchen, Birnen）→ **Wie viele**；不可数（Lauch, Brot, Milch）→ **Wie viel**。",
+    "**三种“我要”**：Ich möchte … · Ich hätte gern …（最礼貌）· Ich brauche …（需要），后面都接第四格：Ich hätte gern **einen** Kuchen."
   ]}
 ];
 const SIGNS = [
@@ -233,9 +302,10 @@ function render(){
       <div class="dlg-head"><h2>${4 + di}. ${esc(D.title)}</h2><button data-playall="${di}">▶ 朗读整段</button></div>
       <div class="muted" style="font-size:.85rem">${esc(D.src)} · 点任意词卡单独听</div>
       ${D.lines.map((L, li) => lineHtml(L, di, li)).join("")}
+      ${D.note ? `<div class="tips">${D.note.map(p => `<p>${esc(p).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")}</p>`).join("")}</div>` : ""}
     </div>`).join("")}
     <div class="card">
-      <h2>7. 菜市场的价签（练习册：复数）</h2>
+      <h2>${4 + DIALOGS.length}. 菜市场的价签（练习册：复数）</h2>
       <div class="signs">${SIGNS.map(([d, z, s]) => `<div class="sign" data-say="${esc(s || d)}">${esc(d)} 🔊<small>${esc(z)}</small></div>`).join("")}</div>
       <div class="words" style="margin-left:0;margin-top:12px">${SIGNWORDS.map(([d, z]) => `<div class="chip" data-say="${esc(d)}"><b>${esc(d)}</b><span>${esc(z)}</span></div>`).join("")}</div>
     </div>`;

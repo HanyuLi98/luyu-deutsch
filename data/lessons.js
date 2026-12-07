@@ -2478,5 +2478,139 @@ window.LESSONS = [
       { type: "translate", q: "一公斤肉末多少钱？（用 Was）", a: "Was kostet ein Kilo Hackfleisch?" },
       { type: "translate", q: "六个鸡蛋只要两欧元。", a: "Sechs Eier kosten nur zwei Euro." }
     ]
+  },
+  {
+    id: "2026-12-07",
+    date: "2026-12-07",
+    title: "Essen & Wohnen：Lieblingsessen · 餐具 · MHD · Wohnung und Zimmer · er/sie/es 指物 · Wie gefällt dir …?",
+    topics: ["Was ist dein Lieblingsessen?", "餐具 Besteck / Geschirr", "MHD · kühl und trocken lagern", "Haus / Wohnung / WG · 房间", "in der Stadt / auf dem Land", "der → er · die → sie · das → es（指物）", "Wie gefällt dir …? = Wie findest du …?", "schon ≠ schön · hier / da / dort"],
+    notes: "**今天的重点：**\n" +
+      "① **代词也能指东西**：der Balkon → **er**，die Wohnung → **sie**，das Haus → **es**，die Blumen（复数）→ **sie**。看名词的冠词选代词，不看是不是人。\n" +
+      "② **Wie gefällt dir …?** = **Wie findest du …?**（你觉得……怎么样）。gefallen 的主语是**东西**：Das Zimmer gefällt **mir**. 复数：Die Blumen **gefallen** mir.\n" +
+      "③ **住在哪**：in **einem** Haus / in **einer** Wohnung / in **einer** WG；in **der** Stadt / auf **dem** Land（都是第三格）。\n" +
+      "④ **schon** = 已经，**schön** = 好看——只差两点，意思完全不同。\n\n" +
+      "**📝 笔记要改的地方：**\n" +
+      "• **die Teller** ✗ → **der** Teller（阳性），复数 die Teller。\n" +
+      "• 叉子：**die Gabel**，复数 die **Gabeln**（你写成 Gebeln）。\n" +
+      "• 壶：复数是 die **Kannen**（你写成 die Kanne）。\n" +
+      "• Pfanne、Kanne 是名词，要**大写**。\n" +
+      "• Spezi**a**l**i**tät：中间是 -ali-，不是 Spezialtät。\n" +
+      "• 「Wohnen Sie in der Stadt oder auf **den** Land?」→ auf **dem** Land（das Land 第三格 = dem）。\n" +
+      "• 「… **order** in einer Wohnung」→ **oder**（order 是英语）。\n" +
+      "• 「Ich gehn dann mal」→ **Ich gehe dann mal.**（口语可说 Ich geh dann mal.；gehn 是 gehen 的口语缩写，不配 ich）。\n" +
+      "• 复数「Bibler」→ **Bilder**。\n" +
+      "• beim = bei + dem ✓，**Viel Erfolg beim Deutschlernen!**（Deutschlernen 是名词化，大写，连写）。\n\n" +
+      "**已学过的词（今天没有重复建卡）**：Haus, Küche, Bad, Glas, Tasse, Stadt, Land, schön, hier, finden, zeigen, geschieden —— 练习里会用到它们。",
+    vocab: [
+      { de: "Lieblingsessen", gender: "n", plural: "-", zh: "最喜欢的食物", example: "Was ist dein Lieblingsessen?", exampleZh: "你最喜欢吃什么？", notes: "Liebling-（最喜欢的）+ das Essen" },
+      { de: "Lieblingsgericht", gender: "n", plural: "-e", zh: "最喜欢的一道菜", example: "Mein Lieblingsgericht ist Pizza.", exampleZh: "我最喜欢的菜是披萨。", notes: "das Gericht = 一道菜" },
+      { de: "Spezialität", gender: "f", plural: "-en", zh: "特色菜；特产", example: "Printen sind eine Spezialität aus Aachen.", exampleZh: "Printen 是亚琛的特产。", notes: "拼写：Spezi-a-li-tät" },
+      { de: "Besteck", gender: "n", plural: "-e", zh: "（一套）刀叉餐具", example: "Das Besteck liegt auf dem Tisch.", exampleZh: "刀叉放在桌上。", notes: "一般用单数，总称：Löffel + Gabel + Messer" },
+      { de: "Löffel", gender: "m", plural: "-", zh: "勺子", example: "Ich esse die Suppe mit einem Löffel.", exampleZh: "我用勺子喝汤。" },
+      { de: "Gabel", gender: "f", plural: "-n", zh: "叉子", example: "Die Gabel liegt links.", exampleZh: "叉子放在左边。", notes: "复数 Gabeln（不是 Gebeln）" },
+      { de: "Messer", gender: "n", plural: "-", zh: "刀", example: "Das Messer liegt rechts.", exampleZh: "刀放在右边。" },
+      { de: "Geschirr", gender: "n", zh: "餐具（碗盘杯等）", example: "Das Geschirr ist schmutzig.", exampleZh: "碗盘脏了。", notes: "总称，没有复数" },
+      { de: "Topf", gender: "m", plural: "Töpfe", zh: "锅（汤锅）", example: "Die Suppe ist im Topf.", exampleZh: "汤在锅里。" },
+      { de: "Pfanne", gender: "f", plural: "-n", zh: "平底锅", example: "Ich mache Pfannkuchen in der Pfanne.", exampleZh: "我在平底锅里做煎饼。" },
+      { de: "Kanne", gender: "f", plural: "-n", zh: "壶", example: "Eine Kanne Tee, bitte.", exampleZh: "请来一壶茶。", notes: "复数 Kannen" },
+      { de: "Teller", gender: "m", plural: "-", zh: "盘子", example: "Der Teller ist leer.", exampleZh: "盘子空了。", notes: "**der** Teller（笔记里写成 die，错）" },
+      { de: "Schüssel", gender: "f", plural: "-n", zh: "碗；盆", example: "Der Salat ist in der Schüssel.", exampleZh: "沙拉在碗里。" },
+      { de: "Deckel", gender: "m", plural: "-", zh: "盖子", example: "Wo ist der Deckel vom Topf?", exampleZh: "锅盖在哪儿？" },
+      { de: "Mindesthaltbarkeitsdatum", gender: "n", plural: "Mindesthaltbarkeitsdaten", zh: "保质期（最短保存日期）", example: "Das Mindesthaltbarkeitsdatum steht auf der Packung.", exampleZh: "保质期写在包装上。", notes: "缩写 MHD = mindest（最少）+ haltbar（可保存的）+ -keit + s + Datum（日期）" },
+      { de: "kühl", pos: "Adj", zh: "凉爽的；阴凉的", example: "Kühl und trocken lagern.", exampleZh: "阴凉干燥处存放。", notes: "↔ warm" },
+      { de: "dunkel", pos: "Adj", zh: "暗的；避光的", example: "Kühl und dunkel lagern.", exampleZh: "阴凉避光存放。", notes: "↔ hell" },
+      { de: "trocken", pos: "Adj", zh: "干燥的", example: "Kühl und trocken lagern.", exampleZh: "阴凉干燥处存放。" },
+      { de: "lagern", pos: "Verb", zh: "存放；储存", example: "Bitte kühl und dunkel lagern.", exampleZh: "请阴凉避光存放。", notes: "包装上常见的不定式命令句" },
+      { de: "Wohnung", gender: "f", plural: "-en", zh: "公寓；住宅（楼里的一套）", example: "Die Wohnung ist schön. Sie ist sehr hell.", exampleZh: "这套公寓很漂亮。它很亮。" },
+      { de: "WG", gender: "f", plural: "-s", zh: "合租房", example: "Ich wohne in einer WG.", exampleZh: "我住在合租房里。", notes: "= die Wohngemeinschaft" },
+      { de: "Zimmer", gender: "n", plural: "-", zh: "房间", example: "Wie findest du das Zimmer?", exampleZh: "你觉得这个房间怎么样？" },
+      { de: "Flur", gender: "m", plural: "-e", zh: "走廊；门厅", example: "Die Schuhe sind im Flur.", exampleZh: "鞋在走廊里。" },
+      { de: "Schlafzimmer", gender: "n", plural: "-", zh: "卧室", example: "Das Schlafzimmer ist klein.", exampleZh: "卧室很小。", notes: "schlafen + Zimmer" },
+      { de: "Wohnzimmer", gender: "n", plural: "-", zh: "客厅", example: "Das Wohnzimmer ist groß.", exampleZh: "客厅很大。", notes: "wohnen + Zimmer" },
+      { de: "Balkon", gender: "m", plural: "-e", zh: "阳台", example: "Der Balkon ist fantastisch! Er ist so sonnig.", exampleZh: "阳台太棒了！阳光很好。", notes: "复数也可说 Balkons" },
+      { de: "Blume", gender: "f", plural: "-n", zh: "花", example: "Die Blumen sind wunderschön. Sie sind bunt.", exampleZh: "花很美，五颜六色的。" },
+      { de: "hell", pos: "Adj", zh: "明亮的", example: "Die Wohnung ist sehr hell.", exampleZh: "公寓很明亮。", notes: "↔ dunkel" },
+      { de: "sonnig", pos: "Adj", zh: "阳光充足的", example: "Der Balkon ist so sonnig.", exampleZh: "阳台阳光很充足。", notes: "die Sonne + -ig" },
+      { de: "bunt", pos: "Adj", zh: "彩色的；五颜六色的", example: "Die Blumen sind bunt.", exampleZh: "花是五颜六色的。" },
+      { de: "wunderschön", pos: "Adj", zh: "非常美的", example: "Die Blumen sind wunderschön.", exampleZh: "花非常美。" },
+      { de: "fantastisch", pos: "Adj", zh: "极好的；太棒了", example: "Der Balkon ist fantastisch!", exampleZh: "阳台太棒了！" },
+      { de: "Schreibtischlampe", gender: "f", plural: "-n", zh: "台灯", example: "Wie gefällt dir die Schreibtischlampe?", exampleZh: "你觉得这台灯怎么样？", notes: "der Schreibtisch（书桌）+ die Lampe → 跟最后一个词：die" },
+      { de: "gefallen", pos: "Verb", zh: "使……喜欢", example: "Das Zimmer gefällt mir.", exampleZh: "我喜欢这个房间。", notes: "主语是被喜欢的东西，人用第三格（mir / dir / Ihnen）；a → ä：es gefällt" },
+      { de: "schenken", pos: "Verb", zh: "赠送；送（礼物）", example: "Ich schenke dir Blumen.", exampleZh: "我送你花。" },
+      { de: "glauben", pos: "Verb", zh: "认为；相信", example: "Ich glaube, das Zimmer ist zu klein.", exampleZh: "我觉得这个房间太小了。" },
+      { de: "denken", pos: "Verb", zh: "想；认为", example: "Ich denke, das ist gut.", exampleZh: "我认为这很好。" },
+      { de: "schon", pos: "Adv", zh: "已经", example: "Ich wohne schon in Aachen.", exampleZh: "我已经住在亚琛了。", notes: "≠ schön（好看）" },
+      { de: "Erfolg", gender: "m", plural: "-e", zh: "成功", example: "Viel Erfolg beim Deutschlernen!", exampleZh: "祝你学德语一切顺利！" },
+      { de: "Mond", gender: "m", plural: "-e", zh: "月亮", example: "Der Mond ist hell.", exampleZh: "月亮很亮。" },
+      { de: "Sonne", gender: "f", plural: "-n", zh: "太阳", example: "Die Sonne scheint.", exampleZh: "太阳照耀着。" },
+      { de: "Himmel", gender: "m", plural: "-", zh: "天空", example: "Der Himmel ist blau.", exampleZh: "天空是蓝的。" },
+      { de: "Stern", gender: "m", plural: "-e", zh: "星星", example: "Am Himmel sind viele Sterne.", exampleZh: "天上有很多星星。" },
+      { de: "dort", pos: "Adv", zh: "那里", example: "Dort ist der Balkon.", exampleZh: "那边是阳台。" },
+      { de: "da", pos: "Adv", zh: "那里；这儿（离得近一点）", example: "Da ist die Küche.", exampleZh: "那儿是厨房。", notes: "hier（这里）→ da（近一点的那里）→ dort（远一点的那里）" },
+      { de: "Vorsicht", gender: "f", zh: "小心", example: "Vorsicht! Der Topf ist heiß!", exampleZh: "小心！锅很烫！" },
+      { de: "Achtung", gender: "f", zh: "注意", example: "Achtung! Hier ist eine Stufe.", exampleZh: "注意！这里有台阶。" },
+      { de: "Foto", gender: "n", plural: "-s", zh: "照片", example: "Ich zeige dir ein Foto.", exampleZh: "我给你看一张照片。" },
+      { de: "Bild", gender: "n", plural: "-er", zh: "图画；图片", example: "Das Bild ist schön.", exampleZh: "这幅画很好看。", notes: "复数 Bilder（不是 Bibler）" },
+      { de: "links", pos: "Adv", zh: "左边", example: "Die Gabel liegt links.", exampleZh: "叉子在左边。" },
+      { de: "rechts", pos: "Adv", zh: "右边", example: "Das Messer liegt rechts.", exampleZh: "刀在右边。" },
+      { de: "toll", pos: "Adj", zh: "太棒了；很好", example: "Toll! Das Zimmer ist so hell.", exampleZh: "太棒了！房间这么亮。" },
+      { de: "krass", pos: "Adj", zh: "牛；太厉害了（口语）", example: "Krass! Die Wohnung ist so groß!", exampleZh: "厉害！公寓这么大！", notes: "年轻人口语，正式场合别用" }
+    ],
+    phrases: [
+      { de: "Was ist dein Lieblingsessen?", zh: "你最喜欢吃什么？" },
+      { de: "Was ist Ihr Lieblingsgericht?", zh: "您最喜欢的菜是什么？" },
+      { de: "Mein Lieblingsessen ist Nudeln.", zh: "我最喜欢吃面条。" },
+      { de: "Was essen Sie gern?", zh: "您喜欢吃什么？" },
+      { de: "Kühl und trocken lagern.", zh: "阴凉干燥处存放。" },
+      { de: "Kühl und dunkel lagern.", zh: "阴凉避光存放。" },
+      { de: "Wohnen Sie in einem Haus oder in einer Wohnung?", zh: "您住独栋房子还是公寓？" },
+      { de: "Ich wohne in einer WG.", zh: "我住合租房。" },
+      { de: "Wohnen Sie in der Stadt oder auf dem Land?", zh: "您住城里还是乡下？" },
+      { de: "Wie gefällt dir die Schreibtischlampe? – Ganz schön.", zh: "你觉得这台灯怎么样？——挺好看的。" },
+      { de: "Wie findest du das Zimmer?", zh: "你觉得这个房间怎么样？" },
+      { de: "Ich glaube, die Wohnung ist zu teuer.", zh: "我觉得这公寓太贵了。" },
+      { de: "Ich gehe dann mal.", zh: "那我走了。" },
+      { de: "Viel Erfolg beim Deutschlernen!", zh: "祝你学德语一切顺利！" },
+      { de: "Komm rein!", zh: "进来！" },
+      { de: "Geh raus!", zh: "出去！" },
+      { de: "Boah! Krass! Toll!", zh: "哇！牛！太棒了！" }
+    ],
+    conj: [
+      { de: "gefallen", zh: "使……喜欢", rule: "a → ä（du, er/sie/es）", forms: ["gefalle", "gefällst", "gefällt", "gefallen", "gefallt", "gefallen"], notes: "最常用的是 gefällt（单数东西）和 gefallen（复数东西）：Das Bild gefällt mir. / Die Fotos gefallen mir." }
+    ],
+    grammar: [
+      { title: "代词指东西：der → er · die → sie · das → es · 复数 → sie", explanation: "第二次说到一个东西，用代词代替，**按冠词选**：\n**der** Balkon → **er**\n**die** Wohnung → **sie**\n**das** Haus → **es**\n**die** Blumen（复数）→ **sie**（动词用 sind）", examples: ["Die Wohnung ist schön. Sie ist sehr hell.", "Das Haus ist super. Es ist sehr groß.", "Der Balkon ist fantastisch! Er ist so sonnig.", "Die Blumen sind wunderschön. Sie sind bunt."] },
+      { title: "Wie gefällt dir …? = Wie findest du …?", explanation: "两句意思一样：你觉得……怎么样？\n**finden**：人是主语 → **Ich finde** das Zimmer schön.\n**gefallen**：东西是主语，人用第三格 → Das Zimmer **gefällt mir**.\n东西是复数时用 **gefallen**：Die Blumen **gefallen** mir.\n您：Wie gefällt **Ihnen** …?", examples: ["Wie findest du das Zimmer?", "Wie gefällt dir das Zimmer?", "Das Zimmer gefällt mir.", "Die Fotos gefallen mir."] },
+      { title: "住在哪：in einem Haus / in einer Wohnung · in der Stadt / auf dem Land", explanation: "表示**在哪里**，in / auf 后面用第三格：\nder/das → **dem / einem**\ndie → **der / einer**\nWohnen Sie in **einem** Haus oder in **einer** Wohnung?\nIch wohne in **der** Stadt. / Ich wohne auf **dem** Land.（乡下固定用 auf）", examples: ["Ich wohne in einem Haus.", "Ich wohne in einer Wohnung.", "Ich wohne in einer WG.", "Ich wohne auf dem Land."] },
+      { title: "schon ≠ schön · hier / da / dort", explanation: "**schon** = 已经；**schön** = 好看、美。\n**ganz schön** = 挺好看的、很不错。\n**hier** 这里 → **da** 那里（近）→ **dort** 那里（远）。\n**beim** = bei + dem：Viel Erfolg **beim** Deutschlernen!", examples: ["Ich bin schon hier.", "Das Bild ist ganz schön.", "Hier ist die Küche, da ist das Bad und dort ist das Schlafzimmer."] }
+    ],
+    exercises: [
+      { type: "choice", q: "Der Balkon ist toll. ___ ist sehr sonnig.", options: ["Er", "Sie", "Es"], a: "Er", explain: "der → er" },
+      { type: "choice", q: "Das Zimmer ist klein. ___ ist aber hell.", options: ["Es", "Er", "Sie"], a: "Es", explain: "das → es" },
+      { type: "choice", q: "Die Küche ist neu. ___ ist sehr schön.", options: ["Sie", "Er", "Es"], a: "Sie", explain: "die → sie" },
+      { type: "cloze", q: "Die Blumen sind schön. Sie ___ bunt.", a: ["sind"], explain: "复数 sie → sind" },
+      { type: "cloze", q: "Wie ___ dir die Schreibtischlampe?", a: ["gefällt"], hint: "gefallen", explain: "主语 die Schreibtischlampe 单数 → gefällt" },
+      { type: "cloze", q: "Die Fotos ___ mir sehr.", a: ["gefallen"], hint: "gefallen", explain: "主语 die Fotos 复数" },
+      { type: "cloze", q: "Wie ___ du das Zimmer?", a: ["findest"], hint: "finden", explain: "d 结尾加 e：du findest" },
+      { type: "choice", q: "Wohnen Sie in der Stadt oder auf ___ Land?", options: ["dem", "den", "das"], a: "dem", explain: "das Land 第三格 → dem（笔记里写成 den）" },
+      { type: "choice", q: "Ich wohne in ___ Wohnung.", options: ["einer", "einem", "eine"], a: "einer" },
+      { type: "choice", q: "___ Teller", options: ["der", "die", "das"], a: "der", explain: "笔记里写成 die，错" },
+      { type: "choice", q: "___ Messer", options: ["der", "die", "das"], a: "das" },
+      { type: "choice", q: "___ Gabel", options: ["der", "die", "das"], a: "die" },
+      { type: "cloze", q: "die Gabel → zwei ___", a: ["Gabeln"] },
+      { type: "cloze", q: "der Topf → zwei ___", a: ["Töpfe"] },
+      { type: "cloze", q: "das Bild → zwei ___", a: ["Bilder"] },
+      { type: "cloze", q: "Kühl und ___ lagern.（干燥）", a: ["trocken"] },
+      { type: "choice", q: "Ich wohne ___ in Aachen.（已经）", options: ["schon", "schön"], a: "schon" },
+      { type: "choice", q: "___ Salz", options: ["der", "die", "das"], a: "das", explain: "复习：错过 6 次" },
+      { type: "choice", q: "___ Hunger", options: ["der", "die", "das"], a: "der", explain: "复习：错过 7 次。Ich habe Hunger." },
+      { type: "choice", q: "Die Suppe ist sehr ___. Vorsicht!（辣）", options: ["scharf", "schwierig", "schmutzig"], a: "scharf", explain: "复习 scharf（辣）、schwierig（难）、schmutzig（脏）" },
+      { type: "order", q: "你最喜欢吃什么？", a: "Was ist dein Lieblingsessen?" },
+      { type: "order", q: "您住城里还是乡下？", a: "Wohnen Sie in der Stadt oder auf dem Land?" },
+      { type: "order", q: "祝你学德语一切顺利！", a: "Viel Erfolg beim Deutschlernen!" },
+      { type: "translate", q: "我住在合租房里。", a: "Ich wohne in einer WG." },
+      { type: "translate", q: "这套公寓很漂亮。它很亮。", a: "Die Wohnung ist schön. Sie ist sehr hell." },
+      { type: "translate", q: "我喜欢这个房间。（用 gefallen）", a: "Das Zimmer gefällt mir." }
+    ]
   }
 ];

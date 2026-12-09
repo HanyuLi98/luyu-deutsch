@@ -71,6 +71,15 @@
   .mic.rec { background:var(--bad); border-color:var(--bad); color:#fff; }
   .kbd { font-size:.8rem; color:var(--muted); text-align:center; margin-top:14px; }
   .tip { font-size:.88rem; }
+  /* 照片 */
+  .tile .pic img { display:block; width:100%; height:74px; object-fit:contain; border-radius:8px; }
+  .grid.photos { grid-template-columns:repeat(auto-fill, minmax(165px, 1fr)); }
+  .grid.photos .tile .pic img { height:96px; }
+  .bigpic.photo { width:min(100%, 380px); height:auto; min-height:170px; padding:8px; }
+  .bigpic.photo img { display:block; width:100%; max-height:230px; object-fit:contain; border-radius:14px; }
+  .opts button img { display:block; width:100%; height:108px; object-fit:contain; border-radius:8px; }
+  .answer img { height:1.6em; max-width:4em; object-fit:contain; vertical-align:middle; border-radius:6px; }
+  .topics { display:flex; gap:8px; flex-wrap:wrap; margin:0 0 12px; }
 </style>
 </head>
 <body>
@@ -105,8 +114,18 @@ const PICS = [
   ["量词 · 单位", "die Mengenangaben", [["Packung","📦"],["Gramm","⚖️",null,{ note:"g · 数字后不变" }],["Kilo","🏋️",null,{ note:"kg · 数字后不变" }],["Liter","🫗",null,{ note:"l · 数字后不变" }],
     ["Flasche","🍾"],["Becher","🧋",null,{ zh:"（塑料/纸）杯" }],["Tasse","☕🫖",null,{ zh:"（带把的）杯子" }],["Glas","🫙",null,{ zh:"玻璃杯；玻璃罐" }],["Dose","🥫"],["Eimer","🪣"],
     ["Scheibe","🍞🔪"],["Stück","🍰🔪",null,{ note:"量词时不变：zwei Stück" }],["Tafel","🍫🍫"]]],
-  ["三餐 · 其他", "die Mahlzeiten · Sonstiges", [["Frühstück","🍳"],["Mittagessen","☀️🍽️"],["Abendessen","🌙🍽️"],["Hunger","🤤"],["Lebensmittel","🛒"]]]
+  ["三餐 · 其他", "die Mahlzeiten · Sonstiges", [["Frühstück","🍳"],["Mittagessen","☀️🍽️"],["Abendessen","🌙🍽️"],["Hunger","🤤"],["Lebensmittel","🛒"]]],
+  /* 以下用照片（img/wohnen/），图片路径以 img/ 开头 */
+  ["房间 1 · 生活区", "die Räume im Haus · Teil 1", [["Wohnzimmer","img/wohnen/wohnzimmer.jpg",null,{ note:"fernsehen · chillen · lesen" }],["Schlafzimmer","img/wohnen/schlafzimmer.jpg",null,{ note:"schlafen" }],["Küche","img/wohnen/kueche.jpg",null,{ note:"kochen · backen · essen" }],["Bad","img/wohnen/bad.jpg",null,{ note:"duschen · baden · Zähne putzen" }],["Esszimmer","img/wohnen/esszimmer.jpg",null,{ note:"essen" }],["Flur","img/wohnen/flur.jpg",null,{ note:"Schuhe an- / ausziehen" }],["Kinderzimmer","img/wohnen/kinderzimmer.jpg",null,{ note:"spielen · schlafen" }]]],
+  ["房间 2 · 工作、客人、杂物、户外", "die Räume im Haus · Teil 2", [["Arbeitszimmer","img/wohnen/arbeitszimmer.jpg",null,{ note:"arbeiten" }],["Gästezimmer","img/wohnen/gaestezimmer.jpg",null,{ note:"schlafen · chillen" }],["Keller","img/wohnen/keller.jpg",null,{ note:"die Wäsche waschen" }],["Balkon","img/wohnen/balkon.jpg",null,{ note:"in der Sonne sitzen · Blumen gießen" }],["Terrasse","img/wohnen/terrasse.jpg",null,{ note:"Würstchen grillen · Wäsche trocknen" }],["Abstellraum","img/wohnen/abstellraum.jpg"],["Garage","img/wohnen/garage.jpg",null,{ note:"das Auto parken" }]]],
+  ["餐具 · 刀叉勺", "das Besteck", [["Löffel","img/wohnen/loeffel.jpg"],["Gabel","img/wohnen/gabel.jpg"],["Messer","img/wohnen/messer.jpg"]]],
+  ["餐具 · 锅碗杯盘", "das Geschirr", [["Topf","img/wohnen/topf.jpg"],["Glas","img/wohnen/glas.jpg",null,{ zh:"玻璃杯" }],["Pfanne","img/wohnen/pfanne.jpg"],["Kanne","img/wohnen/kanne.jpg"],["Teller","img/wohnen/teller.jpg"],["Schüssel","img/wohnen/schuessel.jpg"],["Tasse","img/wohnen/tasse.jpg",null,{ zh:"（带把的）杯子" }],["Deckel","img/wohnen/deckel.jpg"]]]
 ];
+/* 主题：食品 / 房间和餐具（首页可以只练一个主题） */
+const TOPICS = { all:"全部", food:"🍎 食品", home:"🏠 房间 + 餐具" };
+const topicOf = cat => /^(房间|餐具)/.test(cat) ? "home" : "food";
+const isImg = p => /^img\//.test(p);
+const P = p => isImg(p) ? `<img src="${esc(p)}" alt="" loading="lazy">` : p;
 const INFO = {};
 (window.LESSONS || []).forEach(L => (L.vocab || []).forEach(v => { if (v.gender) INFO[v.de] = v; }));  // 后面的课覆盖前面的
 function pluralOf(v){
@@ -152,6 +171,7 @@ const MKEY = "deutsch-bilder";
 let mem = { stats:{} };
 try { mem = Object.assign(mem, JSON.parse(localStorage.getItem(MKEY)) || {}); } catch(e) {}
 const saveMem = () => { try { localStorage.setItem(MKEY, JSON.stringify(mem)); } catch(e) {} };
+const POOL = () => { const t = TOPICS[mem.topic] ? mem.topic : "all"; return t === "all" ? WORDS : WORDS.filter(w => topicOf(w.cat) === t); };
 function record(key, ok){ const t = mem.stats[key] || (mem.stats[key] = { seen:0, wrong:0 }); t.seen++; if (!ok) t.wrong++; t.last = Date.now(); saveMem(); }
 function weightPick(items, keyOf, n){
   return items.map(it => { const t = mem.stats[keyOf(it)]; return { it, w:(t ? 1 + 3 * t.wrong - 0.3 * Math.min(t.seen, 3) : 2) + Math.random() * 1.5 }; })
@@ -179,14 +199,17 @@ let S = null;
 /* ================= 首页 ================= */
 function home(){
   S = null;
-  const weak = WORDS.filter(w => ["hear","art","say"].some(m => (mem.stats[m + ":" + w.de] || {}).wrong)).length;
+  const pool = POOL(), cur = TOPICS[mem.topic] ? mem.topic : "all";
+  const weak = pool.filter(w => ["hear","art","say"].some(m => (mem.stats[m + ":" + w.de] || {}).wrong)).length;
   $("#app").innerHTML = `
     <div class="card">
       <h2>先看、再听、再说</h2>
+      <div class="topics">${Object.entries(TOPICS).map(([k, t]) => `<button data-t="${k}" class="${k === cur ? "on" : ""}">${t}</button>`).join("")}
+        <a href="wohnen.html" style="align-self:center;margin-left:auto">🎧 Wohnen 听读测试 →</a></div>
       <p class="tip" style="margin:0 0 10px">按 <b>颜色记词性</b>：<b class="m">蓝 = der</b>　<b class="f">红 = die</b>　<b class="n">绿 = das</b>　<b class="plc">紫 = 只有复数</b>。<br>
       小窍门：把阳性的东西想象成<b class="m">冻成蓝色的冰</b>，阴性的想象成<b class="f">涂成红色</b>，中性的想象成<b class="n">长满绿草</b>，比如“一个蓝色冰冻的苹果 🍎 = <b class="m">der</b> Apfel”，画面越怪越好记。</p>
       <div class="modes">
-        <button class="mode" data-m="look"><b>① 👀 看图学</b><span>${WORDS.length} 个食品名词，按颜色分词性。点一张图就读“冠词 + 单数 + 复数”，先跟着读一遍。</span></button>
+        <button class="mode" data-m="look"><b>① 👀 看图学</b><span>${pool.length} 个名词（${TOPICS[cur]}），按颜色分词性。点一张图就读“冠词 + 单数 + 复数”，先跟着读一遍。</span></button>
         <button class="mode" data-m="hear"><b>② 👂 听 → 选图</b><span>听“der Apfel”，从 4 张图里选对的。练耳朵：听到就能想到东西。</span></button>
         <button class="mode" data-m="art"><b>③ 👂 听 → 选 der / die / das</b><span>只听单词（不带冠词）+ 看图，选冠词。专门练最难的词性。</span></button>
         <button class="mode" data-m="say"><b>④ 🗣 看图 → 说出来</b><span>看图，用德语大声说“冠词 + 名词”。${SR ? "按 🎤 后网页会听你说得对不对（需要联网和麦克风）。" : "这个浏览器不支持语音识别，说完自己对答案。"}</span></button>
@@ -196,15 +219,16 @@ function home(){
     </div>`;
   setTimeout(() => { if (synth && !hasDeVoice()) $("#app").insertAdjacentHTML("afterbegin", `<div class="card" style="border-color:var(--bad)">⚠ 没找到德语声音。请用 <b>Edge</b> 打开本页（自带德语在线语音）。</div>`); }, 800);
   document.querySelectorAll("[data-m]").forEach(b => b.onclick = () => b.dataset.m === "look" ? look() : start(b.dataset.m));
+  document.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { mem.topic = b.dataset.t; saveMem(); home(); });
 }
 
 /* ================= ① 看图学 ================= */
 function look(){
   $("#app").innerHTML = `<div class="topbar"><span>👀 看图学 · 点图片听读音</span><button id="back">返回</button></div>` +
     PICS.map(([cat, catDe]) => {
-      const ws = WORDS.filter(w => w.cat === cat); if (!ws.length) return "";
-      return `<button class="cat" data-say="${esc(catSay(catDe))}"><span class="cz">${esc(cat)}</span><span class="cd">🔊 ${esc(catDe)}</span></button><div class="grid">${ws.map(w => `
-        <div class="tile b${GC[w.g]}" data-de="${esc(w.de)}"><div class="pic">${w.pic}</div>
+      const ws = POOL().filter(w => w.cat === cat); if (!ws.length) return "";
+      return `<button class="cat" data-say="${esc(catSay(catDe))}"><span class="cz">${esc(cat)}</span><span class="cd">🔊 ${esc(catDe)}</span></button><div class="grid${ws.some(w => isImg(w.pic)) ? " photos" : ""}">${ws.map(w => `
+        <div class="tile b${GC[w.g]}" data-de="${esc(w.de)}"><div class="pic">${P(w.pic)}</div>
           <div class="w ${GC[w.g]}">${ART[w.g]} ${esc(w.de)}</div><div class="z">${esc(w.zh)}</div>
           ${w.pl ? `<div class="p">die ${esc(w.pl)}</div>` : ""}${w.syn.length ? `<div class="p">= ${synTxt(w)}</div>` : ""}${w.note ? `<div class="p">${esc(w.note)}</div>` : ""}</div>`).join("")}</div>` +
         (cat === "量词 · 单位" ? combosHtml() : "");
@@ -212,21 +236,22 @@ function look(){
   $("#back").onclick = home; $("#go").onclick = () => start("hear");
   document.querySelectorAll(".cat, .say").forEach(b => b.onclick = () => speak(b.dataset.say));
   document.querySelectorAll(".tile").forEach(t => t.onclick = () => {
-    const w = WORDS.find(x => x.de === t.dataset.de); speak(full(w) + (w.pl ? ". die " + w.pl : "") + w.syn.map(s => ". " + ART[s.g] + " " + s.de).join(""));
+    const w = WORDS.find(x => x.de === t.dataset.de && x.cat === t.dataset.cat) || WORDS.find(x => x.de === t.dataset.de); speak(full(w) + (w.pl ? ". die " + w.pl : "") + w.syn.map(s => ". " + ART[s.g] + " " + s.de).join(""));
   });
 }
 
 /* ================= ②③④ 题目 ================= */
 function makeItem(mode, w){
   if (mode === "hear") {
-    const same = shuffle(WORDS.filter(x => x !== w && x.cat === w.cat && x.pic !== w.pic)).slice(0, 2);
-    const others = shuffle(WORDS.filter(x => x !== w && !same.includes(x) && x.pic !== w.pic)).slice(0, 3 - same.length);
+    const pool = POOL(), diff = x => x !== w && x.pic !== w.pic && x.de !== w.de;  // 同一个词（如 Tasse 两张图）不当干扰项
+    const same = shuffle(pool.filter(x => diff(x) && x.cat === w.cat)).slice(0, 2);
+    const others = shuffle(pool.filter(x => diff(x) && !same.includes(x))).slice(0, 3 - same.length);
     return { mode, w, options:shuffle([w, ...same, ...others]) };
   }
   return { mode, w };
 }
 function start(mode){
-  const pool = mode === "art" ? WORDS : WORDS;
+  const pool = POOL();
   const items = shuffle(weightPick(pool, w => mode + ":" + w.de, ROUND)).map(w => makeItem(mode, w));
   S = { mode, items, i:0, right:0, wrongs:[], fb:null, heard:null };
   render();
@@ -242,17 +267,17 @@ function render(){
     body = `<button class="play" id="play">🔊</button><p class="sub">听到的是哪一个？</p>
       <div class="opts">${it.options.map((o, k) => {
         const cls = !fb ? "" : o === w ? "right" : (fb.pick === o ? "wrong" : "");
-        return `<button data-k="${k}" class="${cls}" ${fb ? "disabled" : ""}><span class="k">${k + 1}</span>${o.pic}</button>`; }).join("")}</div>`;
+        return `<button data-k="${k}" class="${cls}" ${fb ? "disabled" : ""}><span class="k">${k + 1}</span>${P(o.pic)}</button>`; }).join("")}</div>`;
   } else if (it.mode === "art") {
     const opts = ["der","die","das"];
-    body = `<div class="bigpic ${frame}">${w.pic}</div><p class="center" style="margin:4px 0"><button id="play">🔊 ${esc(w.de)}</button></p>
+    body = `<div class="bigpic ${frame}${isImg(w.pic) ? " photo" : ""}">${P(w.pic)}</div><p class="center" style="margin:4px 0"><button id="play">🔊 ${esc(w.de)}</button></p>
       <p class="sub">这个词的冠词是？</p>
       <div class="arts">${opts.map((a, k) => {
         const cls = !fb ? "" : a === ART[w.g] ? "right" : (fb.pick === a ? "wrong" : "");
         const col = a === "der" ? "m" : a === "die" ? "f" : "n";
         return `<button data-a="${a}" class="${col} ${cls}" ${fb ? "disabled" : ""}><span class="k" style="font-size:.7rem;color:var(--muted);display:block">${k + 1}</span>${a}</button>`; }).join("")}</div>`;
   } else {
-    body = `<div class="bigpic ${frame}">${w.pic}</div>
+    body = `<div class="bigpic ${frame}${isImg(w.pic) ? " photo" : ""}">${P(w.pic)}</div>
       <p class="sub">${fb ? "" : "用德语大声说：<b>冠词 + 名词</b>（比如 der Apfel）"}</p>
       ${fb ? "" : `<div class="row" style="justify-content:center;margin-top:14px">
         ${SR ? `<button class="mic primary" id="mic">🎤 按下说话</button>` : ""}
@@ -265,7 +290,7 @@ function render(){
     const head = it.mode === "say" && fb.self ? "说完了，对一下答案：" : fb.ok ? "✓ 对了！" : "✗ 不对，正确答案：";
     fbHtml = `<div class="fb ${fb.self ? "" : fb.ok ? "ok" : "no"}">
       <div class="center" style="font-weight:600">${head}</div>
-      <div class="answer ${GC[w.g]}">${w.pic} ${ART[w.g]} ${esc(w.de)} <button class="spk" id="again">🔊</button></div>
+      <div class="answer ${GC[w.g]}">${P(w.pic)} ${ART[w.g]} ${esc(w.de)} <button class="spk" id="again">🔊</button></div>
       <div class="center muted">${esc(w.zh)}${w.pl ? ` · 复数 die ${esc(w.pl)}` : ""}${w.syn.length ? ` · 也可以说 ${synTxt(w)}` : ""}${w.note ? ` · ${esc(w.note)}` : ""}</div>${said}
       ${fb.hint ? `<p class="center" style="margin:6px 0 0">${fb.hint}</p>` : ""}
       <div class="row" style="justify-content:center;margin-top:12px">
@@ -350,7 +375,7 @@ function finish(){
   $("#app").innerHTML = `<div class="card center"><h2>🎉 这一轮完成！</h2>
     <p style="font-size:1.3rem">${S.right} / ${n}</p>
     ${wr.length ? `<p class="muted">这些要再记一下（点击听）：</p><div class="grid" style="text-align:left">${wr.map(w => `
-      <div class="tile b${GC[w.g]}" data-de="${esc(w.de)}"><div class="pic">${w.pic}</div><div class="w ${GC[w.g]}">${ART[w.g]} ${esc(w.de)}</div><div class="z">${esc(w.zh)}</div></div>`).join("")}</div>` : "<p>全对！太棒了 👏</p>"}
+      <div class="tile b${GC[w.g]}" data-de="${esc(w.de)}"><div class="pic">${P(w.pic)}</div><div class="w ${GC[w.g]}">${ART[w.g]} ${esc(w.de)}</div><div class="z">${esc(w.zh)}</div></div>`).join("")}</div>` : "<p>全对！太棒了 👏</p>"}
     <div class="row" style="justify-content:center;margin-top:16px"><button class="primary" id="again">再来一轮</button><button id="home">返回</button></div></div>`;
   $("#again").onclick = () => start(S.mode); $("#home").onclick = home;
   document.querySelectorAll(".tile").forEach(t => t.onclick = () => speak(full(WORDS.find(x => x.de === t.dataset.de))));

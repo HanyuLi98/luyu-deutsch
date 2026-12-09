@@ -2612,5 +2612,118 @@ window.LESSONS = [
       { type: "translate", q: "这套公寓很漂亮。它很亮。", a: "Die Wohnung ist schön. Sie ist sehr hell." },
       { type: "translate", q: "我喜欢这个房间。（用 gefallen）", a: "Das Zimmer gefällt mir." }
     ]
+  },
+  {
+    id: "2026-12-09",
+    date: "2026-12-09",
+    title: "Räume im Haus：房间 + 在里面做什么 · Lieblingszimmer · nicht 还是 kein",
+    topics: ["14 个房间（看图）", "房间 + 活动：Im Bad dusche ich.", "Wo sind die Personen am liebsten?", "Was ist Ihr Lieblingszimmer?", "Zeit mit der Familie verbringen", "nicht ↔ kein / keine", "否定句：变位动词在第二位"],
+    listen: "wohnen.html",
+    listenTitle: "Wohnen 听读测试",
+    listenDesc: "Wohnen 听读测试：听词选房间、听句子猜房间、听写、听人物短文、阅读理解、朗读，最后给出听力/阅读/朗读成绩",
+    notes: "**今天的重点：**\n" +
+      "① **每个房间做什么**：im Bad → duschen, baden, Hände waschen, die Zähne putzen；in der Küche → kochen, backen, essen；auf dem Balkon → rauchen, in der Sonne sitzen, Kaffee trinken, Blumen gießen；im Keller → die Wäsche waschen；in der Garage → das Auto parken / abstellen。\n" +
+      "② **在哪个房间**用第三格：**im** (= in dem) Wohnzimmer / Bad / Keller / Flur / Garten，**in der** Küche / Garage，**auf dem** Balkon，**auf der** Terrasse。\n" +
+      "③ **nicht 还是 kein**：否定**名词**（前面本来是 ein/eine 或没有冠词）用 **kein/keine**；否定**动词、形容词、整句**用 **nicht**。\n" +
+      "④ kein 跟 ein 一样要变格：Ich habe **keinen** Hunger.（der Hunger → 第四格 keinen）\n" +
+      "⑤ 可分动词：fern|sehen, an|ziehen, aus|ziehen, ab|stellen → Ich **sehe** am Abend **fern**.（前缀放句末）\n\n" +
+      "**📝 笔记要改的地方：**\n" +
+      "• **fernsehen**：f 开头、连写（笔记写成 tern sehen）。\n" +
+      "• **die Kleidung**（衣服），笔记写成 Heidung。\n" +
+      "• 名词都要**大写**：das **W**ohnzimmer, das **S**chlafzimmer, die **K**üche, die **Z**ähne。\n" +
+      "• **in der** Sonne sitzen（两个词，笔记连成 inder）。\n" +
+      "• Blumen **gießen**（ß，笔记写成 gieken）；**Würstchen** grillen。\n" +
+      "• 题目「Was machen **Sie** dort?」→ 这里问的是“他们”，应该小写 **sie**：Was machen **sie** dort?（大写 Sie = 您）\n" +
+      "• 「Mein Lieblingszimmer ist das Wohnzimmer, ich dort Musik hören und lesen kann.」**语序错**。两种改法：\n" +
+      "  → …, **denn ich kann dort** Musik hören und lesen.（denn 后正常语序）\n" +
+      "  → …, **weil ich dort** Musik hören und lesen **kann**.（weil 后动词放最后）\n" +
+      "• 「Ich spreche **English**」→ **Englisch**（English 是英语拼法）。\n" +
+      "• Süßigkeiten（不是 Sübigkeiten）。\n" +
+      "• 笔记里「kein Apfel」作宾语时要变 **keinen**：Ich habe **keinen** Apfel.（Das ist kein Apfel. 是第一格，不变）\n" +
+      "• 小补充：带**定冠词**的名词用 nicht 否定：Das ist **nicht** das Auto von Peter.；kein 只替代 ein/eine 或“无冠词”。\n\n" +
+      "**已学过的词（没有重复建卡）**：Küche, Bad, Flur, Wohnzimmer, Schlafzimmer, Balkon, Garten, Blume, backen, essen, lesen, schlafen, spielen, arbeiten, duschen, waschen, Zahn, putzen, Schuh, anziehen, sitzen, Würstchen, Auto, Musik, hören, Zeit, Familie, heiß, krank, gesund, breit, Englisch, fahren —— 练习和听读测试里都会用到。",
+    vocab: [
+      { de: "Esszimmer", gender: "n", plural: "-", zh: "餐厅（家里吃饭的房间）", example: "Im Esszimmer essen wir zusammen.", exampleZh: "我们在餐厅一起吃饭。", notes: "essen + Zimmer" },
+      { de: "Kinderzimmer", gender: "n", plural: "-", zh: "儿童房", example: "Im Kinderzimmer spielen die Kinder.", exampleZh: "孩子们在儿童房里玩。", notes: "Kinder + Zimmer" },
+      { de: "Arbeitszimmer", gender: "n", plural: "-", zh: "书房；工作室", example: "Ella arbeitet im Arbeitszimmer.", exampleZh: "Ella 在书房工作。", notes: "Arbeit + s + Zimmer" },
+      { de: "Gästezimmer", gender: "n", plural: "-", zh: "客房", example: "Im Gästezimmer schlafen unsere Gäste.", exampleZh: "客人睡在客房里。", notes: "der Gast → die Gäste（客人）" },
+      { de: "Keller", gender: "m", plural: "-", zh: "地下室", example: "Im Keller wasche ich die Wäsche.", exampleZh: "我在地下室洗衣服。" },
+      { de: "Terrasse", gender: "f", plural: "-n", zh: "露台", example: "Auf der Terrasse grillen wir Würstchen.", exampleZh: "我们在露台上烤香肠。", notes: "两个 r、两个 s" },
+      { de: "Abstellraum", gender: "m", plural: "Abstellräume", zh: "储藏室；杂物间", example: "Der Staubsauger ist im Abstellraum.", exampleZh: "吸尘器在储藏室里。", notes: "abstellen（放下）+ der Raum → der" },
+      { de: "Garage", gender: "f", plural: "-n", zh: "车库", example: "Ich parke das Auto in der Garage.", exampleZh: "我把车停在车库里。", notes: "读音像法语：ga-RA-sche" },
+      { de: "Lieblingszimmer", gender: "n", plural: "-", zh: "最喜欢的房间", example: "Was ist Ihr Lieblingszimmer?", exampleZh: "您最喜欢哪个房间？", notes: "Liebling + s + Zimmer" },
+      { de: "Sofa", gender: "n", plural: "-s", zh: "沙发", example: "Stefan liegt auf dem Sofa und sieht fern.", exampleZh: "Stefan 躺在沙发上看电视。" },
+      { de: "Pflanze", gender: "f", plural: "-n", zh: "植物", example: "Ich gieße die Pflanzen auf dem Balkon.", exampleZh: "我在阳台上浇植物。" },
+      { de: "Hand", gender: "f", plural: "Hände", zh: "手", example: "Im Bad wasche ich die Hände.", exampleZh: "我在浴室洗手。", notes: "复数 Hände（a → ä）" },
+      { de: "Kleidung", gender: "f", zh: "衣服（总称）", example: "Im Flur ziehe ich die Kleidung an.", exampleZh: "我在门厅穿衣服。", notes: "总称，只用单数；笔记写成 Heidung" },
+      { de: "Wäsche", gender: "f", zh: "要洗的衣物；洗好的衣物", example: "Ich wasche die Wäsche im Keller.", exampleZh: "我在地下室洗衣服。", notes: "die Wäsche waschen = 洗衣服；die Wäsche trocknen = 晾衣服" },
+      { de: "Hausaufgabe", gender: "f", plural: "-n", zh: "家庭作业", example: "Rabia macht in der Küche Hausaufgaben.", exampleZh: "Rabia 在厨房写作业。", notes: "常用复数：Hausaufgaben machen；缩写 HA" },
+      { de: "Person", gender: "f", plural: "-en", zh: "人（个人）", example: "Wo sind die Personen am liebsten?", exampleZh: "这些人最喜欢待在哪里？" },
+      { de: "Sonntag", gender: "m", plural: "-e", zh: "星期日", example: "Am Sonntag arbeitet er nicht.", exampleZh: "他星期天不工作。", notes: "所有星期都是 der；am Sonntag = 在星期天" },
+      { de: "Cola", gender: "f", plural: "-s", zh: "可乐", example: "Er trinkt keine Cola.", exampleZh: "他不喝可乐。", notes: "南德/奥地利也说 das Cola" },
+      { de: "fernsehen", pos: "Verb", zh: "看电视", example: "Ich sehe im Wohnzimmer fern.", exampleZh: "我在客厅看电视。", notes: "可分动词：ich sehe … fern；e → ie：du siehst fern" },
+      { de: "chillen", pos: "Verb", zh: "放松；休息（口语）", example: "Im Wohnzimmer chille ich.", exampleZh: "我在客厅放松。", notes: "来自英语 chill，年轻人口语" },
+      { de: "kochen", pos: "Verb", zh: "做饭；煮", example: "In der Küche koche ich.", exampleZh: "我在厨房做饭。" },
+      { de: "baden", pos: "Verb", zh: "泡澡", example: "Am Abend bade ich.", exampleZh: "晚上我泡澡。", notes: "duschen 淋浴 ↔ baden 泡澡；d 结尾：du badest, er badet" },
+      { de: "ausziehen", pos: "Verb", zh: "脱（衣服）", example: "Im Flur ziehe ich die Schuhe aus.", exampleZh: "我在门厅脱鞋。", notes: "可分：ich ziehe … aus；↔ anziehen 穿" },
+      { de: "rauchen", pos: "Verb", zh: "抽烟", example: "Auf dem Balkon raucht er.", exampleZh: "他在阳台上抽烟。" },
+      { de: "gießen", pos: "Verb", zh: "浇（花）", example: "Ich gieße die Blumen.", exampleZh: "我浇花。", notes: "ß！du gießt, er gießt" },
+      { de: "grillen", pos: "Verb", zh: "烧烤；烤", example: "Wir grillen Würstchen im Garten.", exampleZh: "我们在花园里烤香肠。" },
+      { de: "trocknen", pos: "Verb", zh: "晾干；弄干", example: "Auf der Terrasse trocknet die Wäsche.", exampleZh: "衣服在露台上晾着。", notes: "trocken（干的）→ trocknen；er trocknet" },
+      { de: "abstellen", pos: "Verb", zh: "（把车）停放；放下", example: "Ich stelle das Auto in der Garage ab.", exampleZh: "我把车停在车库里。", notes: "可分：ich stelle … ab" },
+      { de: "parken", pos: "Verb", zh: "停车", example: "Ich parke das Auto in der Garage.", exampleZh: "我把车停在车库。" },
+      { de: "liegen", pos: "Verb", zh: "躺；位于", example: "Ich liege gern auf dem Sofa.", exampleZh: "我喜欢躺在沙发上。" },
+      { de: "verbringen", pos: "Verb", zh: "度过（时间）", example: "Ich verbringe Zeit mit der Familie.", exampleZh: "我和家人共度时光。", notes: "Zeit mit … verbringen" },
+      { de: "verstehen", pos: "Verb", zh: "懂；理解", example: "Du verstehst mich nicht.", exampleZh: "你不懂我。" }
+    ],
+    phrases: [
+      { de: "Was ist Ihr Lieblingszimmer?", zh: "您最喜欢哪个房间？" },
+      { de: "Mein Lieblingszimmer ist das Wohnzimmer, denn ich kann dort Musik hören und lesen.", zh: "我最喜欢客厅，因为我可以在那里听音乐、看书。" },
+      { de: "Wo sind die Personen am liebsten? Was machen sie dort?", zh: "这些人最喜欢待在哪里？他们在那里做什么？" },
+      { de: "Stefan ist am liebsten im Wohnzimmer. Er liegt auf dem Sofa und sieht fern.", zh: "Stefan 最喜欢待在客厅。他躺在沙发上看电视。" },
+      { de: "Ich verbringe Zeit mit der Familie.", zh: "我和家人共度时光。" },
+      { de: "Im Bad putze ich die Zähne.", zh: "我在浴室刷牙。" },
+      { de: "Auf dem Balkon sitze ich in der Sonne.", zh: "我在阳台上晒太阳。" },
+      { de: "Im Flur ziehe ich die Schuhe aus.", zh: "我在门厅脱鞋。" },
+      { de: "Ich spreche kein Englisch.", zh: "我不会说英语。" },
+      { de: "Ich komme nicht aus China.", zh: "我不是从中国来的。" }
+    ],
+    conj: [
+      { de: "fernsehen", zh: "看电视", rule: "可分动词 · e → ie（du, er/sie/es）", forms: ["sehe fern", "siehst fern", "sieht fern", "sehen fern", "seht fern", "sehen fern"], notes: "句子里 fern 放最后：Ich sehe am Abend fern." }
+    ],
+    grammar: [
+      { title: "房间 + 活动：在哪个房间做什么", explanation: "说“在某个房间”用第三格：\n**im** (= in dem) Wohnzimmer / Schlafzimmer / Bad / Keller / Flur / Garten\n**in der** Küche / Garage\n**auf dem** Balkon，**auf der** Terrasse（阳台、露台用 auf）\n地点放句首时，动词仍在第二位，主语跑到动词后面：\n**Im Bad dusche ich.** = Ich dusche im Bad.", examples: ["Im Wohnzimmer sehe ich fern.", "In der Küche koche ich.", "Auf dem Balkon trinke ich Kaffee.", "Im Keller wasche ich die Wäsche.", "In der Garage parke ich das Auto."] },
+      { title: "nicht 还是 kein / keine", explanation: "**kein / keine** 否定名词——这个名词原来前面是 **ein/eine** 或**没有冠词**：\nIch habe ein Auto. → Ich habe **kein** Auto.\nWir haben Kinder. → Wir haben **keine** Kinder.\n**nicht** 否定动词、形容词、整句，或带定冠词的名词：\nIch schlafe **nicht**. / Das Haus ist **nicht** groß. / Das ist **nicht** das Auto von Peter.\nkein 的词尾跟 ein 一样：第一格 kein / keine / kein / keine（复数）；第四格阳性 **keinen**：Ich habe **keinen** Hunger.", examples: ["Ich habe kein Auto.", "Das ist keine Orange.", "Wir haben keine Kinder.", "Ich habe keinen Hunger.", "Der Kaffee ist nicht heiß.", "Ich bin nicht krank."] },
+      { title: "nicht 放在哪", explanation: "陈述句里**变位动词永远在第二位**，nicht 一般放在后面：\nIch komme aus China. → Ich komme **nicht** aus China.\n否定整句时 nicht 尽量靠后，但在形容词、地点（aus China / nach Frankfurt）、可分前缀和句末的不定式**前面**：\nSie kommt heute **nicht**. / Wir fahren **nicht** nach Frankfurt. / Ich sehe heute **nicht** fern.", examples: ["Ich komme nicht aus China.", "Sie kommt heute nicht.", "Wir fahren nicht nach Frankfurt.", "Am Sonntag arbeitet er nicht.", "Du verstehst mich nicht."] },
+      { title: "可分动词：fern|sehen · an|ziehen · aus|ziehen · ab|stellen", explanation: "前缀要拆开**放到句末**，变位部分在第二位：\nfernsehen → Ich **sehe** am Abend **fern**.\nanziehen → Ich **ziehe** die Schuhe **an**.\nausziehen → Im Flur **ziehe** ich die Schuhe **aus**.\nabstellen → Ich **stelle** das Auto in der Garage **ab**.", examples: ["Ich sehe im Wohnzimmer fern.", "Im Flur ziehe ich die Schuhe aus.", "Ich stelle das Auto in der Garage ab."] },
+      { title: "Lieblings- · am liebsten · denn / weil", explanation: "**Lieblings-** + 名词 = 最喜欢的……，冠词跟最后的名词：das **Lieblingszimmer**, das Lieblingsessen。\n**am liebsten** = 最喜欢（gern → lieber → am liebsten）：Wo bist du **am liebsten**?\n说原因：\n**denn** + 正常语序：…, **denn** ich **kann** dort Musik hören.\n**weil** + 动词放最后：…, **weil** ich dort Musik hören **kann**.", examples: ["Was ist Ihr Lieblingszimmer?", "Mein Lieblingszimmer ist das Wohnzimmer, denn ich kann dort Musik hören.", "Ich bin am liebsten auf dem Balkon."] }
+    ],
+    exercises: [
+      { type: "choice", q: "___ Keller", options: ["der", "die", "das"], a: "der" },
+      { type: "choice", q: "___ Terrasse", options: ["der", "die", "das"], a: "die" },
+      { type: "choice", q: "___ Abstellraum", options: ["der", "die", "das"], a: "der", explain: "跟最后一个词 der Raum" },
+      { type: "choice", q: "___ Garage", options: ["der", "die", "das"], a: "die" },
+      { type: "choice", q: "___ Gästezimmer", options: ["der", "die", "das"], a: "das", explain: "所有 -zimmer 都是 das" },
+      { type: "choice", q: "Ich parke das Auto in ___ Garage.", options: ["der", "dem", "die"], a: "der", explain: "die Garage 第三格 → der" },
+      { type: "choice", q: "Ich sitze gern ___ Balkon.", options: ["auf dem", "im", "in der"], a: "auf dem", explain: "阳台用 auf：auf dem Balkon" },
+      { type: "cloze", q: "___ Bad putze ich die Zähne.", a: ["Im"], explain: "in + dem = im" },
+      { type: "cloze", q: "Ich ___ im Wohnzimmer fern.（看电视）", a: ["sehe"], hint: "fernsehen", explain: "可分动词：sehe 在第二位，fern 放句末" },
+      { type: "cloze", q: "Im Flur ziehe ich die Schuhe ___.（脱）", a: ["aus"] },
+      { type: "cloze", q: "Ich gieße die ___ auf dem Balkon.（花，复数）", a: ["Blumen"] },
+      { type: "choice", q: "Ich habe ___ Auto.", options: ["kein", "keine", "nicht"], a: "kein", explain: "das Auto → kein" },
+      { type: "choice", q: "Der Kaffee ist ___ heiß.", options: ["nicht", "kein", "keine"], a: "nicht", explain: "否定形容词用 nicht" },
+      { type: "choice", q: "Sie hat heute ___ Zeit.", options: ["keine", "kein", "nicht"], a: "keine", explain: "die Zeit → keine" },
+      { type: "choice", q: "Ich habe ___ Hunger.", options: ["keinen", "kein", "keine"], a: "keinen", explain: "复习：der Hunger（你错过 7 次）→ 第四格 keinen" },
+      { type: "choice", q: "Ich brauche ___ Salz.", options: ["kein", "keinen", "keine"], a: "kein", explain: "复习：das Salz（你错过 6 次）" },
+      { type: "choice", q: "Wir haben ___ Butter.", options: ["keine", "kein", "keinen"], a: "keine", explain: "复习：die Butter" },
+      { type: "cloze", q: "Am Sonntag arbeitet er ___.", a: ["nicht"] },
+      { type: "choice", q: "Ich lebe mit ___ Partner zusammen.", options: ["meinem", "meinen", "mein"], a: "meinem", explain: "复习：mit + 第三格，der Partner → meinem（错过 5 次）" },
+      { type: "order", q: "我不是从中国来的。", a: "Ich komme nicht aus China." },
+      { type: "order", q: "我在地下室洗衣服。", a: "Im Keller wasche ich die Wäsche." },
+      { type: "order", q: "您最喜欢哪个房间？", a: "Was ist Ihr Lieblingszimmer?" },
+      { type: "translate", q: "我和家人共度时光。", a: "Ich verbringe Zeit mit der Familie." },
+      { type: "translate", q: "我不会说英语。", a: "Ich spreche kein Englisch." },
+      { type: "translate", q: "我在厨房做饭。", a: "Ich koche in der Küche." }
+    ]
   }
 ];

@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wohnen 听读测试</title>
+<style>
+  :root {
+    --bg:#faf8f3; --card:#fff; --text:#1f2328; --muted:#6b7280; --border:#e6e1d6;
+    --accent:#2f6fdb; --accent-soft:#e8f0ff; --good:#16a34a; --good-soft:#dcfce7; --bad:#dc2626; --bad-soft:#fee2e2; --warn:#d97706; --warn-soft:#fef3c7; --heat0:#ece8df;
+    --m:#2563eb; --f:#db2777; --n:#15803d;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#18181b; --card:#232327; --text:#ececec; --muted:#9a9aa2; --border:#36363c;
+      --accent:#7aa7ff; --accent-soft:#273349; --good:#4ade80; --good-soft:#163a24; --bad:#f87171; --bad-soft:#4a1d1d; --warn:#fbbf24; --warn-soft:#3d2f10; --heat0:#2c2c31;
+      --m:#7aa7ff; --f:#f472b6; --n:#4ade80; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif; line-height:1.5; }
+  .wrap { max-width:760px; margin:0 auto; padding:0 16px 60px; }
+  header { border-bottom:1px solid var(--border); }
+  header .wrap { display:flex; align-items:center; gap:12px; padding-top:10px; padding-bottom:10px; flex-wrap:wrap; }
+  header h1 { font-size:1.1rem; margin:0 auto 0 0; }
+  a { color:var(--accent); }
+  button { font:inherit; cursor:pointer; border:1px solid var(--border); background:var(--card); color:var(--text); border-radius:10px; padding:8px 14px; }
+  button:hover:not(:disabled) { border-color:var(--accent); }
+  button:disabled { cursor:default; }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600; }
+  button.on { background:var(--accent-soft); border-color:var(--accent); }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px 20px; margin-top:16px; }
+  h2 { font-size:1.1rem; margin:0 0 10px; } h3 { font-size:1rem; margin:14px 0 6px; }
+  .muted { color:var(--muted); } .center { text-align:center; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .modes { display:grid; grid-template-columns:repeat(2, 1fr); gap:10px; }
+  .mode { text-align:left; padding:12px 14px; } .mode b { display:block; } .mode span { color:var(--muted); font-size:.86rem; }
+  @media (max-width:520px) { .modes { grid-template-columns:1fr; } }
+  .topbar { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:14px; font-size:.85rem; color:var(--muted); flex-wrap:wrap; }
+  .progress { height:8px; background:var(--heat0); border-radius:4px; overflow:hidden; margin-top:6px; }
+  .progress div { height:100%; background:var(--good); transition:width .25s; }
+  .tag { display:inline-block; font-size:.75rem; padding:1px 8px; border-radius:999px; border:1px solid var(--border); color:var(--muted); }
+  .play { font-size:2.2rem; border-radius:50%; width:88px; height:88px; display:block; margin:10px auto 4px; padding:0; }
+  .q { text-align:center; font-weight:600; margin:10px 0 4px; font-size:1.05rem; }
+  .opts { display:grid; grid-template-columns:repeat(2, 1fr); gap:10px; margin-top:14px; }
+  .opts button { padding:8px; position:relative; }
+  .opts button img { display:block; width:100%; height:112px; object-fit:contain; border-radius:8px; }
+  .opts button .k { position:absolute; left:8px; top:4px; font-size:.75rem; color:var(--muted); }
+  .opts.txt button { text-align:left; padding:12px 14px 12px 28px; }
+  .opts .cap { display:block; font-size:.85rem; margin-top:4px; }
+  .right { border-color:var(--good) !important; background:var(--good-soft) !important; }
+  .wrong { border-color:var(--bad) !important; background:var(--bad-soft) !important; }
+  .passage { background:var(--accent-soft); border-radius:12px; padding:12px 16px; line-height:1.75; font-size:1.02rem; }
+  .fb { margin-top:14px; padding:12px 14px; border-radius:12px; border:1px solid var(--border); }
+  .fb.ok { background:var(--good-soft); border-color:var(--good); } .fb.no { background:var(--bad-soft); border-color:var(--bad); } .fb.mid { background:var(--warn-soft); border-color:var(--warn); }
+  .de { font-size:1.08rem; } .spk { border:0; background:none; padding:0 4px; font-size:1rem; cursor:pointer; }
+  input.dict { font:inherit; font-size:1.3rem; width:100%; padding:10px 12px; border:2px solid var(--border); border-radius:10px; background:var(--card); color:var(--text); text-align:center; }
+  input.dict:focus { outline:none; border-color:var(--accent); }
+  .sent { font-size:1.35rem; font-weight:600; text-align:center; margin:16px 0 8px; }
+  .mic { font-size:1.1rem; padding:12px 22px; } .mic.rec { background:var(--bad); border-color:var(--bad); color:#fff; }
+  .w-ok { color:var(--good); font-weight:600; } .w-no { color:var(--bad); text-decoration:underline wavy; }
+  .bars { display:grid; gap:10px; margin:10px 0; }
+  .bar { display:grid; grid-template-columns:7.5em 1fr 3.5em; gap:10px; align-items:center; font-size:.92rem; }
+  .bar .t { height:12px; background:var(--heat0); border-radius:6px; overflow:hidden; } .bar .t div { height:100%; border-radius:6px; }
+  .big { font-size:2rem; font-weight:700; }
+  .skills { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; }
+  .skill { border:1px solid var(--border); border-radius:12px; padding:10px; text-align:center; }
+  .skill .lv { font-size:.85rem; }
+  ul.miss { padding-left:1.2em; margin:6px 0; } ul.miss li { margin:4px 0; }
+  table.hist { width:100%; border-collapse:collapse; font-size:.88rem; } table.hist td, table.hist th { border-bottom:1px solid var(--border); padding:4px 6px; text-align:center; }
+  .kbd { font-size:.8rem; color:var(--muted); text-align:center; margin-top:12px; }
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>🎧 Wohnen 听读测试</h1><a href="bilder.html">🖼 看图记名词</a><a href="index.html">← 回到每日复习</a></div></header>
+<div class="wrap" id="app"></div>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = (a, n) => shuffle([...a]).slice(0, n);
+const ART = { m:"der", f:"die", n:"das" };
+
+/* ---------- 词和图 ---------- */
+const R = (de, g, f, zh) => ({ de, g, img:"img/wohnen/" + f + ".jpg", zh, full:ART[g] + " " + de });
+const ROOMS = [
+  R("Wohnzimmer","n","wohnzimmer","客厅"), R("Schlafzimmer","n","schlafzimmer","卧室"), R("Küche","f","kueche","厨房"), R("Bad","n","bad","浴室"),
+  R("Esszimmer","n","esszimmer","餐厅"), R("Flur","m","flur","走廊；门厅"), R("Kinderzimmer","n","kinderzimmer","儿童房"), R("Arbeitszimmer","n","arbeitszimmer","书房"),
+  R("Gästezimmer","n","gaestezimmer","客房"), R("Keller","m","keller","地下室"), R("Balkon","m","balkon","阳台"), R("Terrasse","f","terrasse","露台"),
+  R("Abstellraum","m","abstellraum","储藏室"), R("Garage","f","garage","车库")
+];
+const THINGS = [
+  R("Löffel","m","loeffel","勺子"), R("Gabel","f","gabel","叉子"), R("Messer","n","messer","刀"), R("Topf","m","topf","锅"), R("Glas","n","glas","玻璃杯"),
+  R("Pfanne","f","pfanne","平底锅"), R("Kanne","f","kanne","壶"), R("Teller","m","teller","盘子"), R("Schüssel","f","schuessel","碗"), R("Tasse","f","tasse","杯子"), R("Deckel","m","deckel","盖子")
+];
+const ALL = [...ROOMS, ...THINGS];
+const room = de => ROOMS.find(r => r.de === de);
+
+/* B：听句子 → 哪个房间 */
+const SENTS = [
+  ["Ich dusche und putze die Zähne.", "Bad", "我淋浴、刷牙。"],
+  ["Ich koche und backe einen Kuchen.", "Küche", "我做饭、烤蛋糕。"],
+  ["Ich liege auf dem Sofa und sehe fern.", "Wohnzimmer", "我躺在沙发上看电视。"],
+  ["Ich bin müde. Ich schlafe jetzt. Gute Nacht!", "Schlafzimmer", "我累了，现在睡觉。晚安！"],
+  ["Ich wasche die Wäsche.", "Keller", "我洗衣服。"],
+  ["Ich parke das Auto.", "Garage", "我停车。"],
+  ["Ich sitze in der Sonne und gieße die Blumen.", "Balkon", "我晒太阳、浇花。"],
+  ["Wir grillen Würstchen und die Wäsche trocknet.", "Terrasse", "我们烤香肠，衣服在晾着。"],
+  ["Ich ziehe die Schuhe aus.", "Flur", "我脱鞋。"],
+  ["Die Kinder spielen hier.", "Kinderzimmer", "孩子们在这里玩。"],
+  ["Ich arbeite hier am Computer.", "Arbeitszimmer", "我在这里用电脑工作。"],
+  ["Unsere Gäste schlafen hier.", "Gästezimmer", "我们的客人睡在这里。"],
+  ["Wir essen hier zusammen am Tisch.", "Esszimmer", "我们在这里围着桌子一起吃饭。"]
+];
+
+/* D：听人物短文 */
+const PEOPLE = [
+  { name:"Stefan", text:"Hallo, ich bin Stefan. Ich bin am liebsten im Wohnzimmer. Dort liege ich auf dem Sofa und sehe fern. Ich lese nicht gern.",
+    zh:"你好，我是 Stefan。我最喜欢待在客厅。我在那里躺在沙发上看电视。我不喜欢看书。", room:"Wohnzimmer",
+    q2:{ q:"Stefan 喜欢看书吗？", options:["不喜欢", "喜欢"], a:0, why:"Ich lese **nicht** gern." } },
+  { name:"Ella", text:"Ich heiße Ella. Mein Lieblingszimmer ist das Arbeitszimmer. Dort arbeite ich jeden Tag. Ich habe kein Wohnzimmer.",
+    zh:"我叫 Ella。我最喜欢的房间是书房。我每天在那里工作。我没有客厅。", room:"Arbeitszimmer",
+    q2:{ q:"Ella 有客厅吗？", options:["没有", "有"], a:0, why:"Ich habe **kein** Wohnzimmer." } },
+  { name:"Akone", text:"Ich bin Akone. Ich bin am liebsten auf dem Balkon. Dort gieße ich die Blumen und die Pflanzen. Am Morgen trinke ich Kaffee in der Sonne. Ich rauche nicht.",
+    zh:"我是 Akone。我最喜欢待在阳台。我在那里浇花和植物。早上我在阳光下喝咖啡。我不抽烟。", room:"Balkon",
+    q2:{ q:"Akone 早上在阳台做什么？", options:["在阳光下喝咖啡", "抽烟", "烤香肠", "洗衣服"], a:0, why:"Am Morgen trinke ich **Kaffee in der Sonne**. Ich rauche **nicht**." } },
+  { name:"Rabia", text:"Ich heiße Rabia. Ich bin am liebsten in der Küche. Dort koche und esse ich. Ich mache dort auch meine Hausaufgaben.",
+    zh:"我叫 Rabia。我最喜欢待在厨房。我在那里做饭、吃饭。我也在那里写作业。", room:"Küche",
+    q2:{ q:"除了做饭、吃饭，Rabia 在厨房还做什么？", options:["写作业", "看电视", "泡澡", "停车"], a:0, why:"Ich mache dort auch meine **Hausaufgaben**." } }
+];
+
+/* E：阅读理解（不朗读，答完才能点 🔊） */
+const TEXTS = [
+  { title:"Linas WG",
+    text:"Ich heiße Lina und wohne in einer WG in Aachen. Die Wohnung ist nicht groß, aber sie ist sehr hell. Wir haben eine Küche, ein Bad und drei Zimmer. Wir haben kein Wohnzimmer und keinen Balkon. Mein Lieblingszimmer ist die Küche, denn dort kochen und essen wir zusammen. Im Keller waschen wir die Wäsche. Ein Auto habe ich nicht, ich fahre Fahrrad.",
+    zh:"我叫 Lina，住在亚琛的一个合租房里。公寓不大，但很明亮。我们有一个厨房、一个浴室和三个房间。我们没有客厅，也没有阳台。我最喜欢的房间是厨房，因为我们在那里一起做饭吃饭。我们在地下室洗衣服。我没有车，我骑自行车。",
+    qs:[
+      { q:"Lina wohnt in einem Haus.", tf:false, why:"Ich wohne in einer **WG**." },
+      { q:"Die Wohnung ist sehr hell.", tf:true, why:"…aber sie ist sehr **hell**." },
+      { q:"Die WG hat einen Balkon.", tf:false, why:"Wir haben … **keinen** Balkon." },
+      { q:"Was ist Linas Lieblingszimmer?", options:["die Küche", "das Wohnzimmer", "das Bad"], a:0, why:"Mein Lieblingszimmer ist **die Küche**." },
+      { q:"Wo waschen sie die Wäsche?", options:["im Keller", "im Bad", "auf dem Balkon"], a:0, why:"**Im Keller** waschen wir die Wäsche." },
+      { q:"Lina hat ein Auto.", tf:false, why:"Ein Auto habe ich **nicht**." }
+    ] },
+  { title:"Familie Krüger",
+    text:"Familie Krüger wohnt auf dem Land. Das Haus hat ein Wohnzimmer, ein Esszimmer, eine Küche, zwei Bäder, ein Kinderzimmer und ein Gästezimmer. Am Sonntag grillt Herr Krüger im Garten Würstchen. Frau Krüger arbeitet im Arbeitszimmer. Die Kinder spielen nicht im Kinderzimmer, sie spielen am liebsten im Garten. Das Auto steht in der Garage.",
+    zh:"克吕格一家住在乡下。房子有一个客厅、一个餐厅、一个厨房、两个浴室、一个儿童房和一个客房。星期天克吕格先生在花园里烤香肠。克吕格太太在书房工作。孩子们不在儿童房玩，他们最喜欢在花园里玩。车停在车库里。",
+    qs:[
+      { q:"Familie Krüger wohnt in der Stadt.", tf:false, why:"…wohnt **auf dem Land**." },
+      { q:"Das Haus hat ein Gästezimmer.", tf:true, why:"…und **ein Gästezimmer**." },
+      { q:"Wann grillt Herr Krüger?", options:["am Sonntag", "jeden Tag", "am Morgen"], a:0, why:"**Am Sonntag** grillt Herr Krüger…" },
+      { q:"Wo arbeitet Frau Krüger?", options:["im Arbeitszimmer", "in der Küche", "im Garten"], a:0, why:"Frau Krüger arbeitet **im Arbeitszimmer**." },
+      { q:"Wo spielen die Kinder am liebsten?", options:["im Garten", "im Kinderzimmer", "in der Garage"], a:0, why:"Die Kinder spielen **nicht** im Kinderzimmer, sie spielen am liebsten **im Garten**." }
+    ] }
+];
+
+/* F：朗读 */
+const READ = [
+  ["Mein Lieblingszimmer ist das Wohnzimmer.", "我最喜欢的房间是客厅。"],
+  ["Im Bad putze ich die Zähne.", "我在浴室刷牙。"],
+  ["Auf dem Balkon gieße ich die Blumen.", "我在阳台上浇花。"],
+  ["Ich habe kein Auto.", "我没有车。"],
+  ["Ich komme nicht aus China.", "我不是从中国来的。"],
+  ["Im Flur ziehe ich die Schuhe aus.", "我在门厅脱鞋。"],
+  ["Ich verbringe Zeit mit der Familie.", "我和家人共度时光。"],
+  ["Die Wohnung ist nicht groß, aber sie ist hell.", "公寓不大，但很明亮。"]
+];
+
+const SECS = {
+  A:{ name:"听词选图", skill:"listen", desc:"听“das Bad”，从 4 张照片里选。", n:6 },
+  B:{ name:"听句子猜房间", skill:"listen", desc:"听“Ich dusche…”，选在哪个房间。", n:6 },
+  C:{ name:"听写", skill:"listen", desc:"听一个词，写出 冠词 + 名词。", n:5 },
+  D:{ name:"听人物短文", skill:"listen", desc:"听 Stefan、Ella、Akone、Rabia 说自己最喜欢的房间。", n:8 },
+  E:{ name:"阅读理解", skill:"read", desc:"读两篇短文（Lina 的 WG、Krüger 一家），判断对错、选择。", n:11 },
+  F:{ name:"朗读", skill:"speak", desc:"大声读句子，网页用语音识别检查（Edge/Chrome，要联网和麦克风）。", n:5 }
+};
+const SKILL = { listen:"👂 听力", read:"📖 阅读", speak:"🗣 朗读" };
+
+/* ---------- 出题 ---------- */
+function imgOpts(right, from, n = 4){
+  const others = pick(from.filter(x => x.de !== right.de), n - 1);
+  return shuffle([right, ...others]).map(x => ({ img:x.img, label:x.full, zh:x.zh, ok:x === right }));
+}
+function build(sec){
+  const it = [];
+  if (sec === "A") pick(ALL, SECS.A.n).forEach(w => it.push({ sec, kind:"pick", say:w.full, q:"听到的是哪一个？", options:imgOpts(w, ROOMS.includes(w) ? ROOMS : THINGS), ans:w.full, ansZh:w.zh }));
+  if (sec === "B") pick(SENTS, SECS.B.n).forEach(([de, r, zh]) => { const w = room(r); it.push({ sec, kind:"pick", say:de, q:"这句话最可能在哪个房间？", options:imgOpts(w, ROOMS.filter(x => x.de !== "Abstellraum" || r === "Abstellraum")), ans:de, ansZh:zh + " → " + w.full + "（" + w.zh + "）" }); });
+  if (sec === "C") pick(ALL, SECS.C.n).forEach(w => it.push({ sec, kind:"dict", say:w.full, w, ans:w.full, ansZh:w.zh }));
+  if (sec === "D") PEOPLE.forEach(p => {
+    const w = room(p.room);
+    it.push({ sec, kind:"pick", say:p.text, person:p.name, q:`${p.name} 最喜欢待在哪里？`, options:imgOpts(w, ROOMS), ans:p.text, ansZh:p.zh });
+    it.push({ sec, kind:"pick", say:p.text, person:p.name, q:p.q2.q, txt:true, options:shuffle(p.q2.options.map((o, k) => ({ label:o, ok:k === p.q2.a }))), ans:p.text, ansZh:p.zh, why:p.q2.why });
+  });
+  if (sec === "E") TEXTS.forEach(t => t.qs.forEach(q => it.push({ sec, kind:"pick", passage:t, q:q.q, qDe:true, txt:true,
+    options:q.tf !== undefined ? [{ label:"richtig ✓（对）", ok:q.tf }, { label:"falsch ✗（错）", ok:!q.tf }] : shuffle(q.options.map((o, k) => ({ label:o, ok:k === q.a, de:true }))),
+    ans:t.text, ansZh:t.zh, why:q.why })));
+  if (sec === "F") pick(READ, SECS.F.n).forEach(([de, zh]) => it.push({ sec, kind:"speak", ans:de, ansZh:zh }));
+  return it;
+}
+
+/* ---------- 朗读 / 识别 ---------- */
+const synth = window.speechSynthesis;
+let rate = 0.9;
+function speak(t, r){
+  if (!synth) return; synth.cancel();
+  const u = new SpeechSynthesisUtterance(t.replace(/\s*[（(][^）)]*[）)]\s*$/, "")); u.lang = "de-DE"; u.rate = r || rate;
+  const v = synth.getVoices().find(v => /^de/i.test(v.lang)); if (v) u.voice = v;
+  synth.speak(u);
+}
+if (synth) synth.onvoiceschanged = () => {};
+const hasDeVoice = () => synth && synth.getVoices().some(v => /^de/i.test(v.lang));
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const norm = s => s.toLowerCase().replace(/ß/g, "ss").replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/[^a-z ]/g, " ").replace(/\s+/g, " ").trim();
+const bold = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+
+/* ---------- 记录（只存本页，不碰每日复习进度） ---------- */
+const KEY = "deutsch-wohnen";
+let mem = { runs:[] };
+try { mem = Object.assign(mem, JSON.parse(localStorage.getItem(KEY)) || {}); } catch(e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch(e) {} };
+
+let S = null;
+
+/* ---------- 首页 ---------- */
+function home(){
+  S = null;
+  const last = mem.runs.slice(-6).reverse();
+  $("#app").innerHTML = `
+    <div class="card">
+      <h2>测一测：听得懂吗？读得懂吗？读得出来吗？</h2>
+      <p style="margin:0 0 12px">内容全部来自 12-07 / 12-09 的课：14 个房间、餐具、房间里做什么、Lieblingszimmer、nicht / kein。<br>
+      <b>听力题看不到文字</b>，可以重听，但重听次数会记下来。做完给出 👂 听力 · 📖 阅读 · 🗣 朗读 三项成绩和弱项。</p>
+      <button class="primary" id="full" style="width:100%;padding:14px;font-size:1.05rem">▶ 开始完整测试（${Object.values(SECS).reduce((s, x) => s + x.n, 0)} 题，约 10 分钟）</button>
+      <h3>或只练一部分</h3>
+      <div class="modes">${Object.entries(SECS).map(([k, s]) => `<button class="mode" data-s="${k}"><b>${SKILL[s.skill].split(" ")[0]} ${k}. ${s.name}</b><span>${s.desc}（${s.n} 题）</span></button>`).join("")}</div>
+      <p class="muted" style="font-size:.82rem;margin:12px 0 0">记录只存在本页（浏览器里），不影响每日复习进度。${synth ? "" : "<br>⚠ 这个浏览器不能朗读，请用 Edge 打开。"}</p>
+    </div>
+    ${last.length ? `<div class="card"><h2>最近的成绩</h2><table class="hist"><tr><th>日期</th><th>范围</th><th>👂 听力</th><th>📖 阅读</th><th>🗣 朗读</th><th>平均重听</th></tr>
+      ${last.map(r => `<tr><td>${esc(r.date)}</td><td>${esc(r.scope)}</td>${["listen","read","speak"].map(k => `<td>${r[k] == null ? "–" : r[k] + "%"}</td>`).join("")}<td>${r.replays ?? "–"}</td></tr>`).join("")}</table></div>` : ""}`;
+  setTimeout(() => { if (synth && !hasDeVoice()) $("#app").insertAdjacentHTML("afterbegin", `<div class="card" style="border-color:var(--bad)">⚠ 没找到德语声音。请用 <b>Edge</b> 打开本页（自带德语在线语音），听力题才能播放。</div>`); }, 800);
+  $("#full").onclick = () => start(Object.keys(SECS));
+  document.querySelectorAll("[data-s]").forEach(b => b.onclick = () => start([b.dataset.s]));
+}
+function start(secs){
+  const items = secs.flatMap(build);
+  S = { secs, items, i:0, fb:null, plays:0, lastSay:null, scope:secs.length > 1 ? "完整测试" : SECS[secs[0]].name };
+  render();
+}
+
+/* ---------- 做题 ---------- */
+function render(){
+  if (S.i >= S.items.length) return finish();
+  const it = S.items[S.i], fb = it.res, sec = SECS[it.sec];
+  let body = `<div class="row" style="justify-content:space-between"><span class="tag">${SKILL[sec.skill]} · ${it.sec}. ${esc(sec.name)}</span>${it.person ? `<span class="tag">🎧 ${esc(it.person)}</span>` : ""}</div>`;
+  if (it.say) body += `<button class="play" id="play" title="空格键也能播放">🔊</button><p class="center muted" style="margin:0;font-size:.82rem">${it.plays ? `已听 ${it.plays} 次` : "自动播放一次，可以再点"}</p>`;
+  if (it.passage) body += `<h3>📖 ${esc(it.passage.title)}</h3><div class="passage">${esc(it.passage.text)}</div>`;
+  if (it.kind === "pick") {
+    body += `<p class="q">${it.qDe ? `<span class="de">${esc(it.q)}</span>` : esc(it.q)}</p><div class="opts ${it.txt ? "txt" : ""}">${it.options.map((o, k) => {
+      const cls = !fb ? "" : o.ok ? "right" : (fb.pick === k ? "wrong" : "");
+      return `<button data-k="${k}" class="${cls}" ${fb ? "disabled" : ""}><span class="k">${k + 1}</span>${o.img ? `<img src="${esc(o.img)}" alt="">${fb ? `<span class="cap">${esc(o.label)} · ${esc(o.zh)}</span>` : ""}` : esc(o.label)}</button>`; }).join("")}</div>`;
+  } else if (it.kind === "dict") {
+    body += `<p class="q">写出你听到的词（带冠词，如 <i>der Tisch</i>）</p>
+      <input class="dict" id="dict" autocomplete="off" spellcheck="false" ${fb ? `value="${esc(fb.typed)}" disabled` : ""} placeholder="der / die / das + 名词">
+      <p class="muted center" style="font-size:.8rem;margin:6px 0 0">没有 ä ö ü 键可以写 ae oe ue；名词要大写</p>
+      ${fb ? "" : `<div class="center" style="margin-top:12px"><button class="primary" id="check">检查（回车）</button></div>`}`;
+  } else {
+    body += `<p class="q">大声读出这句话：</p><div class="sent">${esc(it.ans)}</div><p class="center muted" style="margin:0">${esc(it.ansZh)}</p>
+      ${fb ? "" : `<div class="row" style="justify-content:center;margin-top:14px">
+        ${SR ? `<button class="mic primary" id="mic">🎤 按下开始读</button>` : ""}<button id="demo">🔊 先听示范</button><button id="skip">跳过（不计分）</button></div>
+        <p class="muted center" id="micmsg" style="font-size:.85rem;min-height:1.3em;margin:10px 0 0">${SR ? "" : "这个浏览器不支持语音识别（请用 Edge / Chrome）。可以跟读示范后点“跳过”。"}</p>`}`;
+  }
+  if (fb) body += feedback(it);
+  $("#app").innerHTML = `
+    <div class="topbar"><span>${esc(S.scope)} · 第 ${S.i + 1} / ${S.items.length} 题</span>
+      <span><button id="slow" class="${rate < 0.8 ? "on" : ""}">🐢 慢速</button> <button id="quit">退出</button></span></div>
+    <div class="progress"><div style="width:${100 * S.i / S.items.length}%"></div></div>
+    <div class="card">${body}</div>
+    <p class="kbd">快捷键：空格 播放 · 1–4 选择 · 回车 下一题</p>`;
+  $("#quit").onclick = () => { if (S.items.some(x => x.res) && confirm("退出前要先看已答题目的成绩吗？")) { S.items = S.items.filter(x => x.res); return finish(); } home(); };
+  $("#slow").onclick = () => { rate = rate < 0.8 ? 0.9 : 0.6; render(); };
+  const p = $("#play"); if (p) p.onclick = () => play(it);
+  document.querySelectorAll("[data-k]").forEach(b => b.onclick = () => choose(+b.dataset.k));
+  const d = $("#dict"); if (d && !fb) { d.focus(); d.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); checkDict(); } }; }
+  const c = $("#check"); if (c) c.onclick = checkDict;
+  const nx = $("#next"); if (nx) nx.onclick = next;
+  const dm = $("#demo"); if (dm) dm.onclick = () => speak(it.ans);
+  const sk = $("#skip"); if (sk) sk.onclick = () => { it.res = { score:null, skipped:true }; render(); };
+  const mic = $("#mic"); if (mic) mic.onclick = () => listen(it);
+  document.querySelectorAll("[data-say]").forEach(b => b.onclick = () => speak(b.dataset.say));
+  // 自动播放：同一段短文连续几题只自动播一次
+  if (!fb && it.say && !it.plays && S.lastSay !== it.say) setTimeout(() => play(it), 300);
+  S.lastSay = it.say || null;
+}
+function play(it){ it.plays = (it.plays || 0) + 1; const t = $(".play + p"); if (t) t.textContent = `已听 ${it.plays} 次`; speak(it.say); }
+function feedback(it){
+  const r = it.res;
+  if (r.skipped) return `<div class="fb"><b>已跳过</b>（不计分）<div class="center" style="margin-top:10px"><button class="primary" id="next">下一题 →</button></div></div>`;
+  const cls = r.score >= 1 ? "ok" : r.score > 0 ? "mid" : "no";
+  const head = r.score >= 1 ? "✓ 对了！" : r.score > 0 ? "◐ 部分正确" : "✗ 不对";
+  let extra = "";
+  if (it.kind === "dict") extra = `<p style="margin:6px 0 0">你写的：<b>${esc(r.typed || "（空）")}</b>　正确：<b class="${it.w.g}" style="color:var(--${it.w.g})">${esc(it.ans)}</b>　${esc(it.ansZh)}</p>${r.note ? `<p style="margin:4px 0 0">${r.note}</p>` : ""}`;
+  else if (it.kind === "speak") extra = `<p style="margin:6px 0 0">网页听到：“${esc(r.heard || "（没听清）")}”</p><p class="de" style="margin:4px 0 0">${r.marks}</p><p class="muted" style="margin:4px 0 0">读对 ${r.hit} / ${r.total} 个词${r.score < 1 ? "。划波浪线的词再听示范跟读几遍。" : ""}</p>`;
+  else {
+    const transcript = it.sec === "E" ? "" : `<p class="de" style="margin:6px 0 0">🔊 原文：${esc(it.ans)} <button class="spk" data-say="${esc(it.ans)}">🔊</button></p>`;
+    extra = `${transcript}${it.why ? `<p style="margin:4px 0 0">关键句：<span class="de">${bold(it.why)}</span></p>` : ""}<p class="muted" style="margin:4px 0 0">${esc(it.sec === "E" ? "全文翻译：" + it.ansZh : it.ansZh)}</p>${it.sec === "E" ? `<p style="margin:4px 0 0"><button class="spk" data-say="${esc(it.passage.text)}">🔊 听全文</button></p>` : ""}`;
+  }
+  return `<div class="fb ${cls}"><b>${head}</b>${extra}<div class="center" style="margin-top:12px"><button class="primary" id="next">下一题 →</button></div></div>`;
+}
+function choose(k){
+  const it = S.items[S.i]; if (it.res) return;
+  it.res = { pick:k, score:it.options[k].ok ? 1 : 0 };
+  render();
+  if (it.sec === "A") speak(it.say);
+}
+function checkDict(){
+  const it = S.items[S.i]; if (it.res) return;
+  const typed = ($("#dict").value || "").trim();
+  const parts = typed.split(/\s+/), art = (parts.length > 1 ? parts[0] : "").toLowerCase(), noun = parts.length > 1 ? parts.slice(1).join(" ") : parts[0] || "";
+  const nounOk = norm(noun) === norm(it.w.de), artOk = art === ART[it.w.g];
+  const capOk = noun.charAt(0) === noun.charAt(0).toUpperCase();
+  let score = nounOk && artOk ? 1 : nounOk ? 0.5 : 0, note = "";
+  if (nounOk && !artOk) note = art ? `⚠ 冠词错了，应该是 <b>${ART[it.w.g]}</b>。` : `⚠ 名词对了，但忘了写冠词 <b>${ART[it.w.g]}</b>。`;
+  else if (!nounOk && norm(noun).replace(/e/g, "") === norm(it.w.de).replace(/e/g, "")) note = "⚠ 差一点：注意变音 ä / ö / ü（可以写 ae / oe / ue）。";
+  if (score === 1 && !capOk) { score = 0.5; note = "⚠ 名词首字母要<b>大写</b>。"; }
+  it.res = { score, typed, note };
+  render(); speak(it.ans);
+}
+let rec = null;
+function listen(it){
+  const msg = $("#micmsg"), btn = $("#mic");
+  if (rec) { try { rec.stop(); } catch(e) {} return; }
+  rec = new SR(); rec.lang = "de-DE"; rec.interimResults = false; rec.maxAlternatives = 3;
+  btn.classList.add("rec"); btn.textContent = "🎤 正在听…（读完再按一下）"; msg.textContent = "请读上面的句子";
+  let got = false;
+  rec.onresult = e => {
+    got = true;
+    const alts = [...e.results[0]].map(a => a.transcript);
+    const target = it.ans.split(/\s+/);
+    // 取匹配词最多的识别结果
+    let best = null;
+    alts.forEach(a => {
+      const said = norm(a).split(" "); const pool = [...said];
+      const marks = target.map(w => { const n = norm(w), j = pool.indexOf(n); if (n && j >= 0) { pool.splice(j, 1); return [w, true]; } return [w, !n]; });
+      const hit = marks.filter(m => m[1]).length;
+      if (!best || hit > best.hit) best = { heard:a, marks, hit };
+    });
+    const total = target.length, ratio = best.hit / total;
+    it.res = { heard:best.heard, hit:best.hit, total, score:ratio >= 0.85 ? 1 : Math.round(ratio * 100) / 100,
+      marks:best.marks.map(([w, ok]) => `<span class="${ok ? "w-ok" : "w-no"}">${esc(w)}</span>`).join(" ") };
+    render();
+  };
+  rec.onerror = e => {
+    msg.textContent = e.error === "not-allowed" ? "麦克风被拒绝了：请在地址栏左边允许麦克风，或点“跳过”。"
+      : e.error === "network" ? "语音识别需要联网，可以点“跳过”。"
+      : e.error === "no-speech" ? "没听到声音，再按一次 🎤 试试。" : "识别出错（" + e.error + "），可以点“跳过”。";
+  };
+  rec.onend = () => { rec = null; const b = $("#mic"); if (b) { b.classList.remove("rec"); b.textContent = "🎤 按下开始读"; } if (!got && msg && msg.textContent === "请读上面的句子") msg.textContent = "没听清，再按一次 🎤 试试。"; };
+  try { rec.start(); } catch(e) { rec = null; msg.textContent = "无法启动语音识别，可以点“跳过”。"; }
+}
+function next(){ S.i++; render(); }
+
+/* ---------- 成绩 ---------- */
+const level = p => p == null ? ["–", "var(--muted)"] : p >= 90 ? ["很棒 ⭐", "var(--good)"] : p >= 75 ? ["良好", "var(--good)"] : p >= 60 ? ["及格，要巩固", "var(--warn)"] : ["需要重点练", "var(--bad)"];
+function pct(items){ const s = items.filter(x => x.res && x.res.score != null); return s.length ? Math.round(100 * s.reduce((a, x) => a + x.res.score, 0) / s.length) : null; }
+function finish(){
+  const its = S.items.filter(x => x.res);
+  const bySkill = k => its.filter(x => SECS[x.sec].skill === k);
+  const sk = { listen:pct(bySkill("listen")), read:pct(bySkill("read")), speak:pct(bySkill("speak")) };
+  const secs = Object.keys(SECS).filter(k => its.some(x => x.sec === k));
+  const secP = Object.fromEntries(secs.map(k => [k, pct(its.filter(x => x.sec === k))]));
+  const heard = its.filter(x => x.say);
+  const replays = heard.length ? Math.round(10 * heard.reduce((a, x) => a + Math.max(0, (x.plays || 1) - 1), 0) / heard.length) / 10 : null;
+  const miss = its.filter(x => x.res.score != null && x.res.score < 1);
+  // 弱项判断
+  const tips = [];
+  if (secP.A != null && secP.A < 80) tips.push("单词听辨偏弱：回到 🖼 看图记名词 → 选「🏠 房间 + 餐具」→ ② 听 → 选图，多练几轮。");
+  if (secP.B != null && secP.B < 80) tips.push("听句子抓关键动词还不稳：重点记 duschen/baden → Bad，kochen/backen → Küche，Wäsche waschen → Keller，parken → Garage，gießen → Balkon。");
+  if (secP.C != null && secP.C < 80) tips.push("听写失分：注意名词大写、ä/ö/ü，以及冠词（所有 -zimmer 都是 das，Keller/Flur/Balkon/Abstellraum 是 der，Küche/Terrasse/Garage 是 die）。");
+  if (secP.D != null && secP.D < 80) tips.push("短文里漏听了否定：听到 nicht / kein / keinen 时意思反过来，可以开 🐢 慢速多听两遍。");
+  if (sk.read != null && sk.read < 80) tips.push("阅读：先找题目里的关键词（Balkon、Auto、wohnt…）在原文的位置，再看它前面有没有 nicht / kein。");
+  if (sk.speak != null && sk.speak < 80) tips.push("朗读：先点 🔊 听示范再跟读；注意 ü（Küche）、ä（Zähne, Gäste）和词尾 -en 别吞掉。");
+  if (replays != null && replays > 1.5) tips.push(`平均每题重听 ${replays} 次：听力底子还在打，正常！下次试试每题最多重听 1 次。`);
+  const date = new Date().toISOString().slice(0, 10);
+  mem.runs.push({ date, scope:S.scope, ...sk, replays, secs:secP }); mem.runs = mem.runs.slice(-30); save();
+  const summary = `【Wohnen 听读测试 ${date}（${S.scope}）】\n` + ["listen","read","speak"].filter(k => sk[k] != null).map(k => `${SKILL[k]} ${sk[k]}%`).join(" · ") +
+    (replays != null ? ` · 平均重听 ${replays} 次` : "") + "\n" + secs.map(k => `${k}.${SECS[k].name} ${secP[k] == null ? "–" : secP[k] + "%"}`).join("；") +
+    (miss.length ? "\n错题：" + miss.map(x => x.kind === "dict" ? `听写 ${x.ans}（写成 ${x.res.typed || "空"}）` : x.kind === "speak" ? `朗读「${x.ans}」${x.res.hit}/${x.res.total}` : x.sec === "A" || x.sec === "B" ? `${x.sec === "A" ? "听词" : "听句"}「${x.ans}」` : `${x.sec}「${x.q}」`).join("；") : "");
+  $("#app").innerHTML = `<div class="card">
+    <h2>🎉 完成！你的听读能力报告</h2>
+    <div class="skills">${["listen","read","speak"].map(k => { const [lv, col] = level(sk[k]); return `<div class="skill"><div>${SKILL[k]}</div><div class="big" style="color:${col}">${sk[k] == null ? "–" : sk[k] + "%"}</div><div class="lv" style="color:${col}">${lv}</div></div>`; }).join("")}</div>
+    <h3>分项</h3>
+    <div class="bars">${secs.map(k => { const p = secP[k], [, col] = level(p); return `<div class="bar"><span>${k}. ${esc(SECS[k].name)}</span><div class="t"><div style="width:${p || 0}%;background:${col}"></div></div><span>${p == null ? "–" : p + "%"}</span></div>`; }).join("")}</div>
+    ${replays != null ? `<p class="muted" style="margin:4px 0">听力题平均每题重听 <b>${replays}</b> 次。</p>` : ""}
+    ${tips.length ? `<h3>建议</h3><ul class="miss">${tips.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : `<p>各项都很好，继续保持 👏</p>`}
+    ${miss.length ? `<h3>错题回顾（点 🔊 再听）</h3><ul class="miss">${miss.map(x => `<li>${x.passage ? `<span class="de">${esc(x.q)}</span>` : esc(x.q || (x.kind === "dict" ? "听写" : "朗读"))} → <span class="de">${x.kind === "pick" && x.sec !== "E" && x.sec !== "D" ? esc(x.ans) : x.kind === "pick" ? bold(x.why || x.options.find(o => o.ok).label) : esc(x.ans)}</span>
+      ${x.sec !== "E" ? `<button class="spk" data-say="${esc(x.kind === "pick" && x.sec === "D" ? x.say : x.ans)}">🔊</button>` : ""}</li>`).join("")}</ul>` : ""}
+    <h3>发给 Claude 分析</h3>
+    <textarea id="sum" readonly style="width:100%;height:110px;font:inherit;font-size:.85rem;padding:8px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text)">${esc(summary)}</textarea>
+    <div class="row" style="justify-content:center;margin-top:14px"><button id="copy">📋 复制结果</button><button class="primary" id="again">再测一次</button><button id="home">返回</button></div></div>`;
+  document.querySelectorAll("[data-say]").forEach(b => b.onclick = () => speak(b.dataset.say));
+  $("#copy").onclick = () => { const t = $("#sum"); t.select(); try { navigator.clipboard.writeText(t.value); } catch(e) { document.execCommand("copy"); } $("#copy").textContent = "✓ 已复制"; };
+  $("#again").onclick = () => start(S.secs); $("#home").onclick = home;
+}
+
+document.addEventListener("keydown", e => {
+  if (!S || S.i >= S.items.length) return;
+  const it = S.items[S.i];
+  if (e.target.tagName === "INPUT" && !it.res) return;
+  if (e.key === "Enter") { const b = $("#next"); if (b) { e.preventDefault(); b.click(); } return; }
+  if (e.key === " " && it.say) { e.preventDefault(); play(it); return; }
+  if (!it.res && it.kind === "pick" && /^[1-4]$/.test(e.key) && it.options[+e.key - 1]) choose(+e.key - 1);
+});
+home();
+</script>
+</body>
+</html>

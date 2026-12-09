@@ -80,6 +80,9 @@
   .opts button img { display:block; width:100%; height:108px; object-fit:contain; border-radius:8px; }
   .answer img { height:1.6em; max-width:4em; object-fit:contain; vertical-align:middle; border-radius:6px; }
   .topics { display:flex; gap:8px; flex-wrap:wrap; margin:0 0 12px; }
+  .acts { display:flex; flex-direction:column; gap:4px; margin-top:6px; }
+  .act { font-size:.8rem; padding:3px 8px; border-radius:8px; text-align:left; line-height:1.3; }
+  .act span { color:var(--muted); font-size:.75rem; }
 </style>
 </head>
 <body>
@@ -116,8 +119,23 @@ const PICS = [
     ["Scheibe","🍞🔪"],["Stück","🍰🔪",null,{ note:"量词时不变：zwei Stück" }],["Tafel","🍫🍫"]]],
   ["三餐 · 其他", "die Mahlzeiten · Sonstiges", [["Frühstück","🍳"],["Mittagessen","☀️🍽️"],["Abendessen","🌙🍽️"],["Hunger","🤤"],["Lebensmittel","🛒"]]],
   /* 以下用照片（img/wohnen/），图片路径以 img/ 开头 */
-  ["房间 1 · 生活区", "die Räume im Haus · Teil 1", [["Wohnzimmer","img/wohnen/wohnzimmer.jpg",null,{ note:"fernsehen · chillen · lesen" }],["Schlafzimmer","img/wohnen/schlafzimmer.jpg",null,{ note:"schlafen" }],["Küche","img/wohnen/kueche.jpg",null,{ note:"kochen · backen · essen" }],["Bad","img/wohnen/bad.jpg",null,{ note:"duschen · baden · Zähne putzen" }],["Esszimmer","img/wohnen/esszimmer.jpg",null,{ note:"essen" }],["Flur","img/wohnen/flur.jpg",null,{ note:"Schuhe an- / ausziehen" }],["Kinderzimmer","img/wohnen/kinderzimmer.jpg",null,{ note:"spielen · schlafen" }]]],
-  ["房间 2 · 工作、客人、杂物、户外", "die Räume im Haus · Teil 2", [["Arbeitszimmer","img/wohnen/arbeitszimmer.jpg",null,{ note:"arbeiten" }],["Gästezimmer","img/wohnen/gaestezimmer.jpg",null,{ note:"schlafen · chillen" }],["Keller","img/wohnen/keller.jpg",null,{ note:"die Wäsche waschen" }],["Balkon","img/wohnen/balkon.jpg",null,{ note:"in der Sonne sitzen · Blumen gießen" }],["Terrasse","img/wohnen/terrasse.jpg",null,{ note:"Würstchen grillen · Wäsche trocknen" }],["Abstellraum","img/wohnen/abstellraum.jpg"],["Garage","img/wohnen/garage.jpg",null,{ note:"das Auto parken" }]]],
+  /* acts：在这个房间做什么（德语，点一下朗读；点图片时也会接着读出来）。[德语, 中文] */
+  ["房间 1 · 生活区", "die Räume im Haus · Teil 1", [
+    ["Wohnzimmer","img/wohnen/wohnzimmer.jpg",null,{ acts:[["fernsehen","看电视"],["chillen","放松"],["ein Buch lesen","看书"]] }],
+    ["Schlafzimmer","img/wohnen/schlafzimmer.jpg",null,{ acts:[["schlafen","睡觉"]] }],
+    ["Küche","img/wohnen/kueche.jpg",null,{ acts:[["kochen","做饭"],["backen","烤"],["essen","吃"]] }],
+    ["Bad","img/wohnen/bad.jpg",null,{ acts:[["duschen","淋浴"],["baden","泡澡"],["Hände waschen","洗手"],["die Zähne putzen","刷牙"]] }],
+    ["Esszimmer","img/wohnen/esszimmer.jpg",null,{ acts:[["essen","吃饭"]] }],
+    ["Flur","img/wohnen/flur.jpg",null,{ acts:[["die Schuhe anziehen","穿鞋"],["die Schuhe ausziehen","脱鞋"],["die Kleidung anziehen","穿衣服"]] }],
+    ["Kinderzimmer","img/wohnen/kinderzimmer.jpg",null,{ acts:[["spielen","玩"],["schlafen","睡觉"]] }]]],
+  ["房间 2 · 工作、客人、杂物、户外", "die Räume im Haus · Teil 2", [
+    ["Arbeitszimmer","img/wohnen/arbeitszimmer.jpg",null,{ acts:[["arbeiten","工作"]] }],
+    ["Gästezimmer","img/wohnen/gaestezimmer.jpg",null,{ acts:[["schlafen","睡觉"],["chillen","放松"]] }],
+    ["Keller","img/wohnen/keller.jpg",null,{ acts:[["die Wäsche waschen","洗衣服"]] }],
+    ["Balkon","img/wohnen/balkon.jpg",null,{ acts:[["rauchen","抽烟"],["in der Sonne sitzen","晒太阳"],["Kaffee trinken","喝咖啡"],["Blumen gießen","浇花"]] }],
+    ["Terrasse","img/wohnen/terrasse.jpg",null,{ acts:[["Würstchen grillen","烤香肠"],["die Wäsche trocknen","晾衣服"]] }],
+    ["Abstellraum","img/wohnen/abstellraum.jpg"],
+    ["Garage","img/wohnen/garage.jpg",null,{ acts:[["das Auto parken","停车"],["das Auto abstellen","把车停放好"]] }]]],
   ["餐具 · 刀叉勺", "das Besteck", [["Löffel","img/wohnen/loeffel.jpg"],["Gabel","img/wohnen/gabel.jpg"],["Messer","img/wohnen/messer.jpg"]]],
   ["餐具 · 锅碗杯盘", "das Geschirr", [["Topf","img/wohnen/topf.jpg"],["Glas","img/wohnen/glas.jpg",null,{ zh:"玻璃杯" }],["Pfanne","img/wohnen/pfanne.jpg"],["Kanne","img/wohnen/kanne.jpg"],["Teller","img/wohnen/teller.jpg"],["Schüssel","img/wohnen/schuessel.jpg"],["Tasse","img/wohnen/tasse.jpg",null,{ zh:"（带把的）杯子" }],["Deckel","img/wohnen/deckel.jpg"]]]
 ];
@@ -135,7 +153,7 @@ function pluralOf(v){
 const WORDS = [];
 PICS.forEach(([cat, , list]) => list.forEach(([de, pic, syn, x]) => {
   const v = INFO[de] || {}; x = x || {}; const g = x.g || v.gender; if (!g) return;
-  WORDS.push({ de, pic, cat, g, zh:x.zh || v.zh, note:x.note || "", pl:g === "pl" || !INFO[de] ? "" : pluralOf(v),
+  WORDS.push({ de, pic, cat, g, zh:x.zh || v.zh, note:x.note || "", acts:x.acts || [], pl:g === "pl" || !INFO[de] ? "" : pluralOf(v),
     syn:(syn || []).map(s => INFO[s]).filter(Boolean).map(s => ({ de:s.de, g:s.gender })) });  // syn：同义词（同一张图），说出来也算对
 }));
 const catSay = de => de.replace(/ · /g, ", ");
@@ -165,6 +183,11 @@ function combosHtml(){
 }
 const full = w => ART[w.g] + " " + w.de;
 const synTxt = w => w.syn.map(s => `<b class="${GC[s.g]}">${ART[s.g]} ${esc(s.de)}</b>`).join(" / ");
+/* 房间里的动作：每个都是可点读的小按钮 */
+const actsHtml = w => w.acts.length ? `<div class="acts">${w.acts.map(([de, zh]) => `<button class="say act" data-say="${esc(de)}" title="${esc(zh)}">🔊 ${esc(de)} <span>${esc(zh)}</span></button>`).join("")}</div>` : "";
+const actsSay = w => w.acts.map(a => ". " + a[0]).join("");
+const sayWord = w => full(w) + actsSay(w);   // 冠词 + 名词，再读动作
+const bindActs = () => document.querySelectorAll(".act").forEach(b => b.onclick = e => { e.stopPropagation(); speak(b.dataset.say); });
 
 /* 记录（只存本页，不影响每日复习进度） */
 const MKEY = "deutsch-bilder";
@@ -230,13 +253,14 @@ function look(){
       return `<button class="cat" data-say="${esc(catSay(catDe))}"><span class="cz">${esc(cat)}</span><span class="cd">🔊 ${esc(catDe)}</span></button><div class="grid${ws.some(w => isImg(w.pic)) ? " photos" : ""}">${ws.map(w => `
         <div class="tile b${GC[w.g]}" data-de="${esc(w.de)}"><div class="pic">${P(w.pic)}</div>
           <div class="w ${GC[w.g]}">${ART[w.g]} ${esc(w.de)}</div><div class="z">${esc(w.zh)}</div>
-          ${w.pl ? `<div class="p">die ${esc(w.pl)}</div>` : ""}${w.syn.length ? `<div class="p">= ${synTxt(w)}</div>` : ""}${w.note ? `<div class="p">${esc(w.note)}</div>` : ""}</div>`).join("")}</div>` +
+          ${w.pl ? `<div class="p">die ${esc(w.pl)}</div>` : ""}${w.syn.length ? `<div class="p">= ${synTxt(w)}</div>` : ""}${w.note ? `<div class="p">${esc(w.note)}</div>` : ""}${actsHtml(w)}</div>`).join("")}</div>` +
         (cat === "量词 · 单位" ? combosHtml() : "");
     }).join("") + `<div class="center" style="margin-top:20px"><button class="primary" id="go">去听 → 选图</button></div>`;
   $("#back").onclick = home; $("#go").onclick = () => start("hear");
   document.querySelectorAll(".cat, .say").forEach(b => b.onclick = () => speak(b.dataset.say));
+  bindActs();
   document.querySelectorAll(".tile").forEach(t => t.onclick = () => {
-    const w = WORDS.find(x => x.de === t.dataset.de && x.cat === t.dataset.cat) || WORDS.find(x => x.de === t.dataset.de); speak(full(w) + (w.pl ? ". die " + w.pl : "") + w.syn.map(s => ". " + ART[s.g] + " " + s.de).join(""));
+    const w = WORDS.find(x => x.de === t.dataset.de && x.cat === t.dataset.cat) || WORDS.find(x => x.de === t.dataset.de); speak(full(w) + (w.pl ? ". die " + w.pl : "") + w.syn.map(s => ". " + ART[s.g] + " " + s.de).join("") + actsSay(w));
   });
 }
 
@@ -291,7 +315,7 @@ function render(){
     fbHtml = `<div class="fb ${fb.self ? "" : fb.ok ? "ok" : "no"}">
       <div class="center" style="font-weight:600">${head}</div>
       <div class="answer ${GC[w.g]}">${P(w.pic)} ${ART[w.g]} ${esc(w.de)} <button class="spk" id="again">🔊</button></div>
-      <div class="center muted">${esc(w.zh)}${w.pl ? ` · 复数 die ${esc(w.pl)}` : ""}${w.syn.length ? ` · 也可以说 ${synTxt(w)}` : ""}${w.note ? ` · ${esc(w.note)}` : ""}</div>${said}
+      <div class="center muted">${esc(w.zh)}${w.pl ? ` · 复数 die ${esc(w.pl)}` : ""}${w.syn.length ? ` · 也可以说 ${synTxt(w)}` : ""}${w.note ? ` · ${esc(w.note)}` : ""}</div>${w.acts.length ? `<div style="max-width:420px;margin:8px auto 0">${actsHtml(w)}</div>` : ""}${said}
       ${fb.hint ? `<p class="center" style="margin:6px 0 0">${fb.hint}</p>` : ""}
       <div class="row" style="justify-content:center;margin-top:12px">
         ${fb.self ? `<button class="primary" id="selfOk">✓ 我说对了</button><button id="selfNo">✗ 没说对</button>`
@@ -307,11 +331,12 @@ function render(){
   $("#quit").onclick = home;
   $("#slow").onclick = () => { rate = rate < 0.8 ? 0.9 : 0.6; render(); };
   const p = $("#play"); if (p) p.onclick = () => sayQ(it);
-  const ag = $("#again"); if (ag) ag.onclick = () => speak(full(w));
+  const ag = $("#again"); if (ag) ag.onclick = () => speak(sayWord(w));
+  bindActs();
   document.querySelectorAll("[data-k]").forEach(b => b.onclick = () => answer(it.options[+b.dataset.k]));
   document.querySelectorAll("[data-a]").forEach(b => b.onclick = () => answer(b.dataset.a));
   const nx = $("#next"); if (nx) nx.onclick = next;
-  const sh = $("#show"); if (sh) sh.onclick = () => { S.fb = { self:true }; S.heard = null; render(); speak(full(w)); };
+  const sh = $("#show"); if (sh) sh.onclick = () => { S.fb = { self:true }; S.heard = null; render(); speak(sayWord(w)); };
   const so = $("#selfOk"); if (so) so.onclick = () => { S.fb.self = false; grade(true); next(); };
   const sn = $("#selfNo"); if (sn) sn.onclick = () => { S.fb.self = false; grade(false); next(); };
   const ov = $("#override"); if (ov) ov.onclick = () => { // 改判：把这题记成对
@@ -331,7 +356,7 @@ function answer(pick){
   grade(ok);
   S.fb = { ok, pick };
   render();
-  speak(full(it.w));
+  speak(sayWord(it.w));
 }
 function next(){ S.i++; S.fb = null; S.heard = null; render(); }
 
@@ -359,7 +384,7 @@ function listen(it){
     const ok = hitWord && hitArt;
     grade(ok);
     S.fb = { ok, hint: ok ? "" : !hitWord ? "单词没听出来，听一遍正确读音再跟读一次。" : wrongArt ? `⚠ 冠词说错了，${esc(said.de)} 应该是 <b class="${GC[said.g]}">${art}</b>。` : `⚠ 单词对了，但没听到冠词，要说 <b class="${GC[said.g]}">${art}</b> ${esc(said.de)}。` };
-    render(); speak(full(w));
+    render(); speak(sayWord(w));
   };
   rec.onerror = e => {
     msg.textContent = e.error === "not-allowed" ? "麦克风被拒绝了：请在地址栏左边允许麦克风，或点“看答案”自己对。"

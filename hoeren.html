@@ -140,8 +140,28 @@ const QA = [
   { de:"Was ist Ihre Muttersprache?", zh:"您的母语是什么？", key:"mutter", f:"Sie", a:[["Meine Muttersprache ist Chinesisch.","我的母语是中文。"]] },
   { de:"Welche Sprachen sprechen Sie?", zh:"您会说哪些语言？", key:"sprachen", f:"Sie", a:[["Ich spreche Chinesisch, Englisch und ein bisschen Deutsch.","我会说中文、英语和一点德语。"]] },
   { de:"Sprichst du Deutsch?", zh:"你会说德语吗？", key:"sprachen", f:"du", a:[["Ja, ich spreche ein bisschen Deutsch.","会，我会说一点德语。"]] },
-  { de:"Wie lange sind Sie in Deutschland?", zh:"您在德国多久了？", key:"seit", f:"Sie", a:[["Ich bin seit fünf Monaten in Deutschland.","我来德国五个月了。"],["Ich bin seit einem Monat in Deutschland.","我来德国一个月了。"]] }
+  { de:"Wie lange sind Sie in Deutschland?", zh:"您在德国多久了？", key:"seit", f:"Sie", a:[["Ich bin seit fünf Monaten in Deutschland.","我来德国五个月了。"],["Ich bin seit einem Monat in Deutschland.","我来德国一个月了。"]] },
+  // ---- 11-23 以后学的问答 ----
+  // grp：回答可以互通的一组问题（②选回答时，同组的回答不会当成错误选项）
+  { de:"Wie ist Ihre Adresse?", zh:"您的地址是什么？", key:"adr", grp:"wohnen", f:"Sie", a:[["Ich wohne in der Wilhelmstraße fünf.","我住在威廉街 5 号。"]] },
+  { de:"Wie ist Ihre Telefonnummer?", zh:"您的电话号码是多少？", key:"tel", f:"Sie", a:[["Meine Telefonnummer ist null eins sieben, elf, zwölf, zwanzig.","我的电话号码是 017 11 12 20。"]], nodict:true },
+  { de:"Wie ist deine Telefonnummer?", zh:"你的电话号码是多少？", key:"tel", f:"du", a:[["Meine Telefonnummer ist null eins sieben, elf, zwölf, zwanzig.","我的电话号码是 017 11 12 20。"]], nodict:true },
+  { de:"Wie geht es Ihnen?", zh:"您好吗？（您过得怎么样？）", key:"geht", f:"Sie", a:[["Danke, gut. Und Ihnen?","谢谢，挺好。您呢？"]] },
+  { de:"Wie geht's dir?", zh:"你好吗？（你过得怎么样？）", key:"geht", f:"du", a:[["Danke, gut. Und dir?","谢谢，挺好。你呢？"],["Es geht.","还行。"],["Nicht so gut.","不太好。"]] },
+  { de:"Haben Sie Geschwister?", zh:"您有兄弟姐妹吗？", key:"geschw", f:"Sie", a:[["Ja, ich habe einen Bruder.","有，我有一个哥哥（弟弟）。"],["Nein, ich habe keine Geschwister.","没有，我没有兄弟姐妹。"]] },
+  { de:"Hast du Geschwister?", zh:"你有兄弟姐妹吗？", key:"geschw", f:"du", a:[["Ja, ich habe eine Schwester.","有，我有一个姐姐（妹妹）。"],["Nein, ich habe keine Geschwister.","没有，我没有兄弟姐妹。"]] },
+  { de:"Wo lebt deine Familie?", zh:"你的家人住在哪里？", key:"fam", f:"du", a:[["Meine Familie lebt in China.","我的家人住在中国。"]] },
+  { de:"Was essen Sie zum Frühstück?", zh:"您早饭吃什么？", key:"frueh", grp:"essen", f:"Sie", a:[["Zum Frühstück esse ich normalerweise ein Brötchen.","早饭我一般吃一个小面包。"],["Ich frühstücke nicht.","我不吃早饭。"]] },
+  { de:"Was isst du zum Frühstück?", zh:"你早饭吃什么？", key:"frueh", grp:"essen", f:"du", a:[["Zum Frühstück esse ich normalerweise ein Brötchen.","早饭我一般吃一个小面包。"],["Ich trinke Kaffee mit Milch und ohne Zucker.","我喝加奶、不加糖的咖啡。"]] },
+  { de:"Was ist dein Lieblingsessen?", zh:"你最喜欢吃什么？", key:"lieb", grp:"essen", f:"du", a:[["Mein Lieblingsessen ist Nudeln.","我最喜欢吃面条。"]] },
+  { de:"Was essen Sie gern?", zh:"您喜欢吃什么？", key:"lieb", grp:"essen", f:"Sie", a:[["Ich esse gern Nudeln.","我喜欢吃面条。"]] },
+  { de:"Wohnen Sie in einem Haus oder in einer Wohnung?", zh:"您住独栋房子还是公寓？", key:"wohnform", grp:"wohnen", f:"Sie", a:[["Ich wohne in einer Wohnung.","我住公寓。"],["Ich wohne in einer WG.","我住合租房。"]] },
+  { de:"Wohnen Sie in der Stadt oder auf dem Land?", zh:"您住城里还是乡下？", key:"stadt", grp:"wohnen", f:"Sie", a:[["Ich wohne in der Stadt.","我住在城里。"]] },
+  { de:"Was ist Ihr Lieblingszimmer?", zh:"您最喜欢哪个房间？", key:"zimmer", f:"Sie", a:[["Mein Lieblingszimmer ist das Wohnzimmer, denn ich kann dort Musik hören und lesen.","我最喜欢客厅，因为我可以在那里听音乐、看书。"]] },
+  { de:"Was ist dein Lieblingszimmer?", zh:"你最喜欢哪个房间？", key:"zimmer", f:"du", a:[["Mein Lieblingszimmer ist die Küche, denn ich koche gern.","我最喜欢厨房，因为我喜欢做饭。"]] }
 ];
+// 原来的 Wo wohnen…？ 也归入 wohnen 组
+QA.forEach(q => { if (q.key === "wo") q.grp = "wohnen"; });
 
 // 听写句子：所有问题 + 回答（去重）
 const DICT = (() => {
@@ -323,7 +343,7 @@ function home(){
     ${!deVoices.length ? `<div class="warnbox">⚠ 没有检测到德语朗读声音——这一页全靠听，必须有德语声音。请用 <b>Microsoft Edge</b> 打开本页（自带德语 Natural 声音），或者在 Windows 设置里安装德语语音包。</div>` : ""}
     <div class="card">
       <h2>自我介绍：先听，再看字</h2>
-      <p class="muted" style="margin:0">所有题目都<b>只放声音、不显示德语</b>，答完才给你看原文。第 1 天和 11-23 学的问答全在这里。</p>
+      <p class="muted" style="margin:0">所有题目都<b>只放声音、不显示德语</b>，答完才给你看原文。从第 1 天到 12-09 学的问答全在这里（地址、电话、Wie geht's、兄弟姐妹、早饭、最爱的菜、住哪里、最喜欢的房间）。</p>
       <div class="row" style="margin-top:10px">${speedBtn()}<span class="muted" style="font-size:.85rem">听不清就先用慢速</span></div>
       <div class="modes">
         <button class="mode" data-mode="mean"><b>① 听问题 → 选意思</b><span>听一句问题，选出中文意思。注意分清 Sie（您）和 du（你）、Wo 和 Woher。</span></button>
@@ -389,8 +409,9 @@ function makeQ(mode, q){
   }
   // reply
   const [ans, ansZh] = q.a[Math.floor(Math.random() * q.a.length)];
-  const okSet = new Set(QA.filter(x => x.key === q.key).flatMap(x => x.a.map(a => a[0])));
-  const others = shuffle(QA.filter(x => x.key !== q.key).flatMap(x => x.a)).filter(a => !okSet.has(a[0]));
+  const g = x => x.grp || x.key;
+  const okSet = new Set(QA.filter(x => g(x) === g(q)).flatMap(x => x.a.map(a => a[0])));
+  const others = shuffle(QA.filter(x => g(x) !== g(q)).flatMap(x => x.a)).filter(a => !okSet.has(a[0]));
   const opts = []; for (const a of others) { if (!opts.some(o => o[0] === a[0])) opts.push(a); if (opts.length === 3) break; }
   const all = shuffle([[ans, ansZh], ...opts]);
   return { mode, de:q.de, zh:q.zh, answer:ans, options:all.map(a => a[0]), optZh:Object.fromEntries(all) };

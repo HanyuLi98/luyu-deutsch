@@ -137,11 +137,18 @@ const PICS = [
     ["Abstellraum","img/wohnen/abstellraum.jpg"],
     ["Garage","img/wohnen/garage.jpg",null,{ acts:[["das Auto parken","停车"],["das Auto abstellen","把车停放好"]] }]]],
   ["餐具 · 刀叉勺", "das Besteck", [["Löffel","img/wohnen/loeffel.jpg"],["Gabel","img/wohnen/gabel.jpg"],["Messer","img/wohnen/messer.jpg"]]],
-  ["餐具 · 锅碗杯盘", "das Geschirr", [["Topf","img/wohnen/topf.jpg"],["Glas","img/wohnen/glas.jpg",null,{ zh:"玻璃杯" }],["Pfanne","img/wohnen/pfanne.jpg"],["Kanne","img/wohnen/kanne.jpg"],["Teller","img/wohnen/teller.jpg"],["Schüssel","img/wohnen/schuessel.jpg"],["Tasse","img/wohnen/tasse.jpg",null,{ zh:"（带把的）杯子" }],["Deckel","img/wohnen/deckel.jpg"]]]
+  ["餐具 · 锅碗杯盘", "das Geschirr", [["Topf","img/wohnen/topf.jpg"],["Glas","img/wohnen/glas.jpg",null,{ zh:"玻璃杯" }],["Pfanne","img/wohnen/pfanne.jpg"],["Kanne","img/wohnen/kanne.jpg"],["Teller","img/wohnen/teller.jpg"],["Schüssel","img/wohnen/schuessel.jpg"],["Tasse","img/wohnen/tasse.jpg",null,{ zh:"（带把的）杯子" }],["Deckel","img/wohnen/deckel.jpg"]]],
+  /* 2026-12-10：家具、纺织品、灯、浴室用品、装饰品、电器（图在 img/haus/） */
+  ["家具", "die Möbel", [["Sofa","img/haus/sofa.jpg"],["Sessel","img/haus/sessel.jpg"],["Tisch","img/haus/tisch.jpg"],["Stuhl","img/haus/stuhl.jpg"],["Bett","img/haus/bett.jpg"],["Schrank","img/haus/schrank.jpg"],["Regal","img/haus/regal.jpg"]]],
+  ["纺织品", "die Textilien", [["Teppich","img/haus/teppich.jpg"],["Gardine","img/haus/gardinen.jpg",null,{ note:"薄纱帘 · 常用复数 die Gardinen" }],["Vorhang","img/haus/vorhaenge.jpg",null,{ note:"厚窗帘 · 常用复数 die Vorhänge" }],["Decke","img/haus/decke.jpg"],["Kissen","img/haus/kissen.jpg"],["Handtuch","img/haus/handtuch.jpg"]]],
+  ["灯 · 插座 · 开关", "das Licht", [["Lampe","img/haus/lampe.jpg"],["Schreibtischlampe","img/haus/schreibtischlampe.jpg"],["Stehlampe","img/haus/stehlampe.jpg"],["Steckdose","img/haus/steckdose.jpg"],["Schalter","img/haus/schalter.jpg"]]],
+  ["浴室用品", "die Badeartikel", [["Spiegel","img/haus/spiegel.jpg"],["Seife","img/haus/seife.jpg"],["Zahnbürste","img/haus/zahnbuerste.jpg"],["Föhn","img/haus/foehn.jpg"]]],
+  ["装饰品", "die Dekoartikel", [["Wanduhr","img/haus/wanduhr.jpg"],["Bild","img/haus/bild.jpg"],["Vase","img/haus/vase.jpg"],["Blume","img/haus/blumen.jpg"],["Pflanze","img/haus/pflanze.jpg"],["Kerze","img/haus/kerze.jpg"],["Dekoobjekt","img/haus/dekoobjekt.jpg"]]],
+  ["电器", "die Geräte", [["Kühlschrank","img/haus/kuehlschrank.jpg"],["Herd","img/haus/herd.jpg"],["Mikrowelle","img/haus/mikrowelle.jpg"],["Wasserkocher","img/haus/wasserkocher.jpg"],["Spülmaschine","img/haus/spuelmaschine.jpg"],["Kaffeemaschine","img/haus/kaffeemaschine.jpg"],["Waschmaschine","img/haus/waschmaschine.jpg"],["Trockner","img/haus/trockner.jpg"],["Fernseher","img/haus/fernseher.jpg"],["Staubsauger","img/haus/staubsauger.jpg"]]]
 ];
-/* 主题：食品 / 房间和餐具（首页可以只练一个主题） */
-const TOPICS = { all:"全部", food:"🍎 食品", home:"🏠 房间 + 餐具" };
-const topicOf = cat => /^(房间|餐具)/.test(cat) ? "home" : "food";
+/* 主题：食品 / 房间和餐具 / 家具和电器（首页可以只练一个主题） */
+const TOPICS = { all:"全部", food:"🍎 食品", home:"🏠 房间 + 餐具", moebel:"🛋 家具 · 用品 · 电器" };
+const topicOf = cat => /^(房间|餐具)/.test(cat) ? "home" : /^(家具|纺织|灯|浴室|装饰|电器)/.test(cat) ? "moebel" : "food";
 const isImg = p => /^img\//.test(p);
 const P = p => isImg(p) ? `<img src="${esc(p)}" alt="" loading="lazy">` : p;
 const INFO = {};

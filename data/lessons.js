@@ -2725,5 +2725,109 @@ window.LESSONS = [
       { type: "translate", q: "我不会说英语。", a: "Ich spreche kein Englisch." },
       { type: "translate", q: "我在厨房做饭。", a: "Ich koche in der Küche." }
     ]
+  },
+  {
+    id: "2026-12-10",
+    date: "2026-12-10",
+    title: "Möbel & Geräte：家具 · 纺织品 · 灯 · 浴室用品 · 装饰品 · 电器 · Gefällt dir …?",
+    topics: ["die Möbel 家具", "die Textilien 纺织品", "das Licht 灯 · 插座 · 开关", "die Badeartikel 浴室用品", "die Dekoartikel 装饰品", "die Geräte 电器", "名词复数", "Gefällt dir …? – Ja, er/sie/es gefällt mir.", "Gefallen dir …? – Ja, sie gefallen mir."],
+    notes: "**今天的重点：**\n" +
+      "① **gefallen 看“东西”是单数还是复数**：一个东西 → **gefällt**；多个东西 → **gefallen**。人用第三格 **dir / Ihnen / mir**。\n" +
+      "  Gefällt dir **die Küche**? → Ja, **sie gefällt** mir. / Nein, sie gefällt mir **nicht**.\n" +
+      "  Gefallen dir **die Bücher**? → Ja, **sie gefallen** mir. / Nein, sie gefallen mir nicht.\n" +
+      "② 回答时用代词指东西：**der → er**，**die → sie**，**das → es**，复数 → **sie**：Gefällt dir der Sessel? – Ja, **er** gefällt mir.\n" +
+      "③ **复合词的冠词跟最后一个词**：der Kühl**schrank**（der Schrank）、die Wand**uhr**（die Uhr）、das Hand**tuch**（das Tuch）、die Steh**lampe**、die Spül**maschine**。\n" +
+      "④ 复数要跟单词一起记（见语法“复数规律”）。\n\n" +
+      "**📝 笔记要改的地方：**\n" +
+      "• 「→ ya, sie gefällt mir」→ 德语是 **Ja**（ya 是西班牙语/英语拼法）。\n" +
+      "• das Handtuch 的复数是 **Handtücher**（有 **ü**，结尾有 **-er**），笔记里少了 r。\n" +
+      "• **die Möbel** 一般只用复数（家具总称）；一件家具说 **das Möbelstück**。所以 Die Möbel **sind** schön.\n" +
+      "• 笔记写 die Gardinen、die Vorhänge 是复数形式，单数是 **die Gardine**（薄纱帘）、**der Vorhang**（厚窗帘，注意是 der！），复数 die Gardinen / die **Vorhänge**。\n" +
+      "• der Kaffeeautomat 的复数 **Kaffeeautomaten** ✓——它是“弱变化名词”，单数第四格也是 **den Kaffeeautomaten**。\n" +
+      "• **die Decke** 还有一个意思：天花板。der **Boden** 是地面/地板（复数 Böden）。\n\n" +
+      "**已学过的词（没有重复建卡，看图页里照样有图）**：Sofa, Tisch, Bett, Regal, Lampe, Schreibtischlampe, Bild, Blume, Pflanze, Kühlschrank, stehen, gefallen。",
+    vocab: [
+      { de: "Möbel", gender: "pl", plural: "（总称，只用复数；一件：das Möbelstück）", zh: "家具", example: "Die Möbel sind neu.", exampleZh: "家具是新的。", notes: "动词用复数：Die Möbel gefallen mir." },
+      { de: "Sessel", gender: "m", plural: "-", zh: "扶手椅；单人沙发", example: "Der Sessel steht im Wohnzimmer.", exampleZh: "扶手椅在客厅里。", notes: "-el 结尾，复数不变：die Sessel" },
+      { de: "Stuhl", gender: "m", plural: "Stühle", zh: "椅子", example: "Am Tisch stehen vier Stühle.", exampleZh: "桌边放着四把椅子。", notes: "u → ü + e" },
+      { de: "Schrank", gender: "m", plural: "Schränke", zh: "柜子；衣柜", example: "Die Kleidung ist im Schrank.", exampleZh: "衣服在柜子里。", notes: "a → ä + e；der Kühlschrank 也跟它变" },
+      { de: "Textilien", gender: "pl", plural: "（只用复数）", zh: "纺织品；布艺", example: "Kissen und Decken sind Textilien.", exampleZh: "靠垫和毯子都是纺织品。" },
+      { de: "Kissen", gender: "n", plural: "-", zh: "靠垫；枕头", example: "Auf dem Sofa liegen drei Kissen.", exampleZh: "沙发上放着三个靠垫。", notes: "-en 结尾，复数不变" },
+      { de: "Decke", gender: "f", plural: "-n", zh: "毯子；被子；天花板", example: "Die Decke liegt auf dem Sofa.", exampleZh: "毯子在沙发上。" },
+      { de: "Handtuch", gender: "n", plural: "Handtücher", zh: "毛巾", example: "Das Handtuch ist im Bad.", exampleZh: "毛巾在浴室里。", notes: "die Hand + das Tuch → das；复数 Handtücher（ü + er）" },
+      { de: "Teppich", gender: "m", plural: "-e", zh: "地毯", example: "Der Teppich liegt auf dem Boden.", exampleZh: "地毯铺在地上。" },
+      { de: "Gardine", gender: "f", plural: "-n", zh: "纱帘（薄窗帘）", example: "Die Gardinen sind weiß.", exampleZh: "纱帘是白色的。", notes: "常用复数 die Gardinen" },
+      { de: "Vorhang", gender: "m", plural: "Vorhänge", zh: "（厚）窗帘", example: "Die Vorhänge sind grau.", exampleZh: "窗帘是灰色的。", notes: "单数是 der！复数 a → ä + e" },
+      { de: "Boden", gender: "m", plural: "Böden", zh: "地面；地板；土壤", example: "Der Teppich liegt auf dem Boden.", exampleZh: "地毯铺在地上。" },
+      { de: "Licht", gender: "n", plural: "-er", zh: "光；灯光（总称）", example: "Das Licht ist an.", exampleZh: "灯开着。" },
+      { de: "Stehlampe", gender: "f", plural: "-n", zh: "落地灯", example: "Die Stehlampe steht neben dem Sofa.", exampleZh: "落地灯在沙发旁边。", notes: "stehen（站）+ die Lampe" },
+      { de: "Steckdose", gender: "f", plural: "-n", zh: "插座", example: "Wo ist die Steckdose?", exampleZh: "插座在哪儿？" },
+      { de: "Schalter", gender: "m", plural: "-", zh: "开关；（银行、邮局的）柜台", example: "Der Schalter ist an der Tür.", exampleZh: "开关在门边。" },
+      { de: "Badeartikel", gender: "m", plural: "-", zh: "洗浴用品", example: "Seife und Handtücher sind Badeartikel.", exampleZh: "肥皂和毛巾都是洗浴用品。", notes: "常用复数：die Badeartikel" },
+      { de: "Spiegel", gender: "m", plural: "-", zh: "镜子", example: "Der Spiegel ist im Bad.", exampleZh: "镜子在浴室里。" },
+      { de: "Seife", gender: "f", plural: "-n", zh: "肥皂", example: "Ich wasche die Hände mit Seife.", exampleZh: "我用肥皂洗手。" },
+      { de: "Zahnbürste", gender: "f", plural: "-n", zh: "牙刷", example: "Ich putze die Zähne mit der Zahnbürste.", exampleZh: "我用牙刷刷牙。", notes: "der Zahn + die Bürste → die" },
+      { de: "Föhn", gender: "m", plural: "-e", zh: "吹风机", example: "Der Föhn ist im Bad.", exampleZh: "吹风机在浴室里。", notes: "也写作 Fön" },
+      { de: "Dekoartikel", gender: "m", plural: "-", zh: "装饰品", example: "Kerzen und Vasen sind Dekoartikel.", exampleZh: "蜡烛和花瓶都是装饰品。", notes: "Deko = Dekoration；常用复数" },
+      { de: "Wanduhr", gender: "f", plural: "-en", zh: "挂钟", example: "Die Wanduhr ist schön.", exampleZh: "这个挂钟很好看。", notes: "die Wand（墙）+ die Uhr" },
+      { de: "Vase", gender: "f", plural: "-n", zh: "花瓶", example: "Die Blumen sind in der Vase.", exampleZh: "花插在花瓶里。" },
+      { de: "Kerze", gender: "f", plural: "-n", zh: "蜡烛", example: "Auf dem Tisch steht eine Kerze.", exampleZh: "桌上放着一支蜡烛。" },
+      { de: "Dekoobjekt", gender: "n", plural: "-e", zh: "装饰摆件", example: "Das Dekoobjekt gefällt mir.", exampleZh: "我喜欢这个装饰摆件。", notes: "das Objekt → das" },
+      { de: "Gerät", gender: "n", plural: "-e", zh: "电器；设备；器具", example: "Der Kühlschrank ist ein Gerät.", exampleZh: "冰箱是一种电器。" },
+      { de: "Herd", gender: "m", plural: "-e", zh: "炉灶", example: "In der Küche steht ein Herd.", exampleZh: "厨房里有一个炉灶。" },
+      { de: "Mikrowelle", gender: "f", plural: "-n", zh: "微波炉", example: "Die Mikrowelle ist neu.", exampleZh: "微波炉是新的。" },
+      { de: "Wasserkocher", gender: "m", plural: "-", zh: "烧水壶；电热水壶", example: "Der Wasserkocher steht in der Küche.", exampleZh: "电热水壶在厨房里。", notes: "das Wasser + kochen + -er → der" },
+      { de: "Waschmaschine", gender: "f", plural: "-n", zh: "洗衣机", example: "Die Waschmaschine ist im Keller.", exampleZh: "洗衣机在地下室。" },
+      { de: "Trockner", gender: "m", plural: "-", zh: "烘干机", example: "Der Trockner ist neben der Waschmaschine.", exampleZh: "烘干机在洗衣机旁边。", notes: "trocken（干的）→ trocknen → der Trockner" },
+      { de: "Spülmaschine", gender: "f", plural: "-n", zh: "洗碗机", example: "Die Spülmaschine ist in der Küche.", exampleZh: "洗碗机在厨房里。", notes: "也叫 der Geschirrspüler" },
+      { de: "Kaffeemaschine", gender: "f", plural: "-n", zh: "咖啡机", example: "Die Kaffeemaschine ist kaputt.", exampleZh: "咖啡机坏了。" },
+      { de: "Kaffeeautomat", gender: "m", plural: "-en", zh: "自动咖啡机；咖啡自动售卖机", example: "Der Kaffeeautomat ist im Flur.", exampleZh: "自动咖啡机在走廊里。", notes: "弱变化：den Kaffeeautomaten；复数 die Kaffeeautomaten" },
+      { de: "Fernseher", gender: "m", plural: "-", zh: "电视机", example: "Der Fernseher steht im Wohnzimmer.", exampleZh: "电视机在客厅里。", notes: "fernsehen（看电视）→ der Fernseher" },
+      { de: "Staubsauger", gender: "m", plural: "-", zh: "吸尘器", example: "Der Staubsauger ist im Abstellraum.", exampleZh: "吸尘器在储藏室里。", notes: "der Staub（灰尘）+ saugen（吸）" }
+    ],
+    phrases: [
+      { de: "Gefällt dir die Küche?", zh: "你喜欢这个厨房吗？" },
+      { de: "Ja, sie gefällt mir.", zh: "是的，我喜欢（它）。" },
+      { de: "Nein, sie gefällt mir nicht.", zh: "不，我不喜欢（它）。" },
+      { de: "Gefallen dir die Bücher?", zh: "你喜欢这些书吗？" },
+      { de: "Ja, sie gefallen mir.", zh: "是的，我喜欢（它们）。" },
+      { de: "Nein, sie gefallen mir nicht.", zh: "不，我不喜欢（它们）。" },
+      { de: "Gefällt Ihnen der Sessel? – Ja, er gefällt mir.", zh: "您喜欢这把扶手椅吗？——是的，我喜欢。" },
+      { de: "Gefällt dir das Sofa? – Nein, es gefällt mir nicht.", zh: "你喜欢这个沙发吗？——不，我不喜欢。" },
+      { de: "Die Möbel gefallen mir sehr.", zh: "我很喜欢这些家具。" }
+    ],
+    grammar: [
+      { title: "Gefällt dir …? / Gefallen dir …?", explanation: "gefallen 的主语是**被喜欢的东西**，人用第三格（mir / dir / Ihnen）。\n东西是**单数** → **gefällt**：Gefällt dir die Küche?\n东西是**复数** → **gefallen**：Gefallen dir die Bücher?\n回答时用代词指东西：**der → er**，**die → sie**，**das → es**，复数 → **sie**。\nJa, **er** gefällt mir.（der Sessel）/ Ja, **sie** gefällt mir.（die Küche）/ Ja, **es** gefällt mir.（das Sofa）/ Ja, **sie gefallen** mir.（die Bücher）\n否定：nicht 放最后 → Nein, sie gefällt mir **nicht**.", examples: ["Gefällt dir die Küche?", "Ja, sie gefällt mir.", "Gefällt Ihnen der Sessel?", "Nein, er gefällt mir nicht.", "Gefallen dir die Bücher?", "Ja, sie gefallen mir."] },
+      { title: "今天名词的复数规律", explanation: "**加 -n / -en**：几乎所有 **-e 结尾的阴性词** → die Lampe**n**, Decke**n**, Vase**n**, Kerze**n**, Seife**n**, Steckdose**n**, Mikrowelle**n**, …maschine**n**；die Wanduhr**en**；der Kaffeeautomat**en**\n**不变（-）**：**-er / -el / -en** 结尾的阳性、中性词 → der Sessel, Spiegel, Schalter, Fernseher, Trockner, Wasserkocher, Staubsauger；das Kissen\n**加 -e**：der Tisch**e**, Teppich**e**, Herd**e**, Föhn**e**；das Regal**e**, Gerät**e**, Dekoobjekt**e**\n**变音 + e**：der Stuhl → St**ü**hl**e**，Schrank → Schr**ä**nk**e**，Kühlschrank → Kühlschr**ä**nk**e**，Vorhang → Vorh**ä**ng**e**\n**加 -er（能变音就变音）**：das Bild**er**, Licht**er**, Handt**ü**ch**er**\n**加 -s**：das Sofa**s**\n复数的冠词**永远是 die**。", examples: ["die Lampen", "die Sessel", "die Tische", "die Stühle", "die Handtücher", "die Sofas"] },
+      { title: "复合词：冠词和复数都跟最后一个词", explanation: "der Kühl**schrank** ← der Schrank → 复数 die Kühlschr**ä**nke\ndie Wand**uhr** ← die Uhr → die Wanduhr**en**\ndas Hand**tuch** ← das Tuch → die Handt**ü**cher\ndie Steh**lampe** / Schreibtisch**lampe** ← die Lampe\ndie Spül**maschine** / Wasch**maschine** / Kaffee**maschine** ← die Maschine\ndie Zahn**bürste** ← die Bürste", examples: ["der Kühlschrank", "die Wanduhr", "das Handtuch", "die Waschmaschine"] },
+      { title: "东西在哪儿：stehen / liegen", explanation: "**竖着放**的东西用 **stehen**：Der Fernseher **steht** im Wohnzimmer. / Auf dem Tisch **steht** eine Kerze.\n**平放、铺着**的东西用 **liegen**：Der Teppich **liegt** auf dem Boden. / Die Decke **liegt** auf dem Sofa.\n不确定时可以用 **ist**：Der Spiegel **ist** im Bad.", examples: ["Der Fernseher steht im Wohnzimmer.", "Der Teppich liegt auf dem Boden.", "Auf dem Sofa liegen drei Kissen.", "Der Spiegel ist im Bad."] }
+    ],
+    exercises: [
+      { type: "choice", q: "___ Sessel", options: ["der", "die", "das"], a: "der" },
+      { type: "choice", q: "___ Kissen", options: ["der", "die", "das"], a: "das" },
+      { type: "choice", q: "___ Vorhang", options: ["der", "die", "das"], a: "der", explain: "复数 die Vorhänge，单数是 der" },
+      { type: "choice", q: "___ Wanduhr", options: ["der", "die", "das"], a: "die", explain: "跟最后一个词：die Uhr" },
+      { type: "choice", q: "___ Handtuch", options: ["der", "die", "das"], a: "das", explain: "跟最后一个词：das Tuch" },
+      { type: "choice", q: "___ Staubsauger", options: ["der", "die", "das"], a: "der" },
+      { type: "cloze", q: "der Stuhl → die ___", a: ["Stühle"], explain: "u → ü + e" },
+      { type: "cloze", q: "der Schrank → die ___", a: ["Schränke"], explain: "a → ä + e" },
+      { type: "cloze", q: "das Handtuch → die ___", a: ["Handtücher"], explain: "u → ü + er" },
+      { type: "cloze", q: "die Kerze → die ___", a: ["Kerzen"] },
+      { type: "cloze", q: "der Fernseher → die ___", a: ["Fernseher"], explain: "-er 结尾，复数不变" },
+      { type: "choice", q: "das Sofa → die ___", options: ["Sofas", "Sofen", "Sofa"], a: "Sofas" },
+      { type: "cloze", q: "___ dir die Küche?", a: ["Gefällt"], hint: "gefallen", explain: "die Küche 单数 → gefällt" },
+      { type: "cloze", q: "___ dir die Bücher?", a: ["Gefallen"], hint: "gefallen", explain: "die Bücher 复数 → gefallen" },
+      { type: "choice", q: "Gefällt dir der Sessel? – Ja, ___ gefällt mir.", options: ["er", "sie", "es"], a: "er", explain: "der → er" },
+      { type: "choice", q: "Gefällt dir das Sofa? – Nein, ___ gefällt mir nicht.", options: ["es", "er", "sie"], a: "es", explain: "das → es" },
+      { type: "choice", q: "Die Möbel ___ mir sehr.", options: ["gefallen", "gefällt", "gefalle"], a: "gefallen", explain: "die Möbel 是复数" },
+      { type: "choice", q: "Der Teppich ___ auf dem Boden.", options: ["liegt", "steht", "sitzt"], a: "liegt", explain: "平铺的东西用 liegen" },
+      { type: "choice", q: "Ich kaufe ___ Flasche Wasser.", options: ["eine", "einen", "ein"], a: "eine", explain: "复习：die Flasche（你错过 4 次）" },
+      { type: "choice", q: "Ich habe ___ Hunger.", options: ["keinen", "kein", "keine"], a: "keinen", explain: "复习：der Hunger（错过 7 次）→ 第四格 keinen" },
+      { type: "order", q: "你喜欢这个厨房吗？", a: "Gefällt dir die Küche?" },
+      { type: "order", q: "不，我不喜欢它们。", a: "Nein, sie gefallen mir nicht." },
+      { type: "order", q: "电视机在客厅里。", a: "Der Fernseher steht im Wohnzimmer." },
+      { type: "translate", q: "您喜欢这把扶手椅吗？", a: "Gefällt Ihnen der Sessel?" },
+      { type: "translate", q: "洗衣机在地下室。", a: "Die Waschmaschine ist im Keller." }
+    ]
   }
 ];

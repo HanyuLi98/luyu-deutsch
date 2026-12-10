@@ -144,11 +144,21 @@ const PICS = [
   ["灯 · 插座 · 开关", "das Licht", [["Lampe","img/haus/lampe.jpg"],["Schreibtischlampe","img/haus/schreibtischlampe.jpg"],["Stehlampe","img/haus/stehlampe.jpg"],["Steckdose","img/haus/steckdose.jpg"],["Schalter","img/haus/schalter.jpg"]]],
   ["浴室用品", "die Badeartikel", [["Spiegel","img/haus/spiegel.jpg"],["Seife","img/haus/seife.jpg"],["Zahnbürste","img/haus/zahnbuerste.jpg"],["Föhn","img/haus/foehn.jpg"]]],
   ["装饰品", "die Dekoartikel", [["Wanduhr","img/haus/wanduhr.jpg"],["Bild","img/haus/bild.jpg"],["Vase","img/haus/vase.jpg"],["Blume","img/haus/blumen.jpg"],["Pflanze","img/haus/pflanze.jpg"],["Kerze","img/haus/kerze.jpg"],["Dekoobjekt","img/haus/dekoobjekt.jpg"]]],
-  ["电器", "die Geräte", [["Kühlschrank","img/haus/kuehlschrank.jpg"],["Herd","img/haus/herd.jpg"],["Mikrowelle","img/haus/mikrowelle.jpg"],["Wasserkocher","img/haus/wasserkocher.jpg"],["Spülmaschine","img/haus/spuelmaschine.jpg"],["Kaffeemaschine","img/haus/kaffeemaschine.jpg"],["Waschmaschine","img/haus/waschmaschine.jpg"],["Trockner","img/haus/trockner.jpg"],["Fernseher","img/haus/fernseher.jpg"],["Staubsauger","img/haus/staubsauger.jpg"]]]
+  ["电器", "die Geräte", [["Kühlschrank","img/haus/kuehlschrank.jpg"],["Herd","img/haus/herd.jpg"],["Mikrowelle","img/haus/mikrowelle.jpg"],["Wasserkocher","img/haus/wasserkocher.jpg"],["Spülmaschine","img/haus/spuelmaschine.jpg"],["Kaffeemaschine","img/haus/kaffeemaschine.jpg"],["Waschmaschine","img/haus/waschmaschine.jpg"],["Trockner","img/haus/trockner.jpg"],["Fernseher","img/haus/fernseher.jpg"],["Staubsauger","img/haus/staubsauger.jpg"]]],
+  /* 总称：每一类东西的“类别词”（汇总表，放在最后） */
+  ["总称 · 类别词", "die Oberbegriffe", [
+    ["Möbel","img/haus/kat-moebel.jpg",null,{ note:"家具 = Sofa, Sessel, Tisch, Stuhl, Bett, Schrank, Regal" }],
+    ["Textilien","img/haus/kat-textilien.jpg",null,{ note:"纺织品 = Teppich, Gardine, Vorhang, Decke, Kissen, Handtuch" }],
+    ["Licht","img/haus/kat-licht.jpg",null,{ note:"灯（总称）= Lampe, Stehlampe … · 作总称一般用单数" }],
+    ["Badeartikel","img/haus/kat-badeartikel.jpg",null,{ note:"洗浴用品 = Spiegel, Seife, Zahnbürste, Föhn · 常用复数" }],
+    ["Dekoartikel","img/haus/kat-dekoartikel.jpg",null,{ note:"装饰品 = Wanduhr, Bild, Vase, Kerze … · 常用复数" }],
+    ["Gerät","img/haus/kat-geraete.jpg",null,{ note:"电器 = Kühlschrank, Herd, Waschmaschine, Fernseher … · 总称说 die Geräte" }],
+    ["Besteck","img/haus/kat-besteck.jpg",null,{ note:"刀叉餐具 = Löffel, Gabel, Messer · 一般用单数" }],
+    ["Geschirr","img/haus/kat-geschirr.jpg",null,{ note:"碗盘餐具 = Teller, Tasse, Topf, Schüssel … · 没有复数" }]]]
 ];
 /* 主题：食品 / 房间和餐具 / 家具和电器（首页可以只练一个主题） */
 const TOPICS = { all:"全部", food:"🍎 食品", home:"🏠 房间 + 餐具", moebel:"🛋 家具 · 用品 · 电器" };
-const topicOf = cat => /^(房间|餐具)/.test(cat) ? "home" : /^(家具|纺织|灯|浴室|装饰|电器)/.test(cat) ? "moebel" : "food";
+const topicOf = cat => /^(房间|餐具)/.test(cat) ? "home" : /^(家具|纺织|灯|浴室|装饰|电器|总称)/.test(cat) ? "moebel" : "food";
 const isImg = p => /^img\//.test(p);
 const P = p => isImg(p) ? `<img src="${esc(p)}" alt="" loading="lazy">` : p;
 const INFO = {};

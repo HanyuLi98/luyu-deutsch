@@ -819,5 +819,57 @@ window.QUESTIONS = [
       { type: "translate", q: "不用了，谢谢。就这些。", a: "Nein, danke. Das ist alles." },
       { type: "translate", q: "您有鸡蛋吗？", a: "Haben Sie Eier?" }
     ]
+  },
+  {
+    id: "2026-12-12-komposita-wohnung",
+    date: "2026-12-12",
+    q: "租房这课的组合词分别是由哪些词组成的？",
+    answer: "**规则：** ① 冠词和复数跟**最后一个词**；② 意思看**最后一个词**，前面的词说明“什么样的”；③ 重音一般在**第一个词**上。\n" +
+      "**连接方式：**\n" +
+      "• 名词 + 名词：das **Haus** + die **Ordnung** → die Hausordnung\n" +
+      "• 名词 + **s** + 名词：**-ung** 结尾的词后面要加 s：die Wohnung**s**anzeige、der Besichtigung**s**termin\n" +
+      "• 动词词干（去掉 -en）+ 名词：**wohn**en + die Fläche → die Wohnfläche\n" +
+      "• 形容词 + 名词：**kalt** + die Miete → die Kaltmiete\n" +
+      "• 介词 + 名词：**neben** + die Kosten → die Nebenkosten\n\n" +
+      "**这课的组合词：**\n" +
+      "die Wohnungsanzeige = die Wohnung（公寓）+ s + die Anzeige（广告）\n" +
+      "der Mietvertrag = die Miete（租金）+ der Vertrag（合同）\n" +
+      "die Kaltmiete = kalt（冷的）+ die Miete　→　不含暖气等杂费\n" +
+      "die Warmmiete = warm（暖的）+ die Miete　→　含暖气等杂费\n" +
+      "die Nebenkosten = neben（旁边、附加）+ die Kosten（费用）\n" +
+      "die Hausordnung = das Haus（房子）+ die Ordnung（秩序）\n" +
+      "die Hausverwaltung = das Haus + die Verwaltung（管理，来自 verwalten）\n" +
+      "die Wohnfläche = wohnen（住）+ die Fläche（面积）\n" +
+      "der Quadratmeter = das Quadrat（正方形）+ der Meter（米）\n" +
+      "der Besichtigungstermin = die Besichtigung（看房）+ s + der Termin（预约）\n" +
+      "die Wohnungsbesichtigung = die Wohnung + s + die Besichtigung\n" +
+      "die Handynummer = das Handy（手机）+ die Nummer（号码）\n" +
+      "die Unterschrift = unter（在下面）+ die Schrift（字）→ 写在下面的名字\n" +
+      "hellgrün = hell（浅、亮）+ grün\n\n" +
+      "**不是组合词，是“词 + 前缀/后缀”：**\n" +
+      "der Mieter / der Vermieter = mieten / vermieten + **-er**（做这件事的人）\n" +
+      "die Besichtigung / die Heizung = besichtigen / heizen + **-ung**（动词 → 阴性名词）\n" +
+      "das Mäppchen = die Mappe（文件夹）+ **-chen**（“小”，a → ä，一律 das）\n" +
+      "unmöbliert = **un-**（不）+ möbliert；vermieten = **ver-** + mieten；unterschreiben = unter + schreiben；überweisen = über + weisen",
+    examples: [
+      { de: "die Wohnungsanzeige", zh: "die Wohnung + s + die Anzeige → die" },
+      { de: "der Mietvertrag", zh: "die Miete + der Vertrag → der" },
+      { de: "die Kaltmiete", zh: "kalt + die Miete" },
+      { de: "die Nebenkosten", zh: "neben + die Kosten（只用复数）" },
+      { de: "die Wohnfläche", zh: "wohnen + die Fläche" },
+      { de: "der Besichtigungstermin", zh: "die Besichtigung + s + der Termin → der" },
+      { de: "die Unterschrift", zh: "unter + die Schrift" }
+    ],
+    exercises: [
+      { type: "choice", q: "___ Besichtigungstermin", options: ["der", "die", "das"], a: "der", explain: "跟最后一个词：der Termin" },
+      { type: "choice", q: "___ Mietvertrag", options: ["der", "die", "das"], a: "der", explain: "die Miete + der Vertrag → der" },
+      { type: "choice", q: "___ Handynummer", options: ["der", "die", "das"], a: "die", explain: "das Handy + die Nummer → die" },
+      { type: "choice", q: "___ Hausordnung", options: ["der", "die", "das"], a: "die", explain: "das Haus + die Ordnung → die" },
+      { type: "cloze", q: "die Wohnung + die Anzeige = die ___", a: ["Wohnungsanzeige"], explain: "-ung 后面加 s" },
+      { type: "cloze", q: "wohnen + die Fläche = die ___", a: ["Wohnfläche"], explain: "动词去掉 -en" },
+      { type: "cloze", q: "kalt + die Miete = die ___", a: ["Kaltmiete"] },
+      { type: "choice", q: "die Nebenkosten = ___ + die Kosten（旁边、附加的费用）", options: ["neben", "nach", "nein"], a: "neben" },
+      { type: "choice", q: "哪个词要加连接的 s？", options: ["Besichtigungstermin", "Mietvertrag", "Hausordnung"], a: "Besichtigungstermin", explain: "die Besichtigung 以 -ung 结尾 → 加 s" }
+    ]
   }
 ];

@@ -163,6 +163,15 @@ const PICS = [
   ["租房 1 · 人 · 广告 · 看房", "die Wohnungssuche", [["Mieter","🧑‍🎓🔑"],["Vermieter","🧔🏠"],["Makler","🤝🏠"],["Hausverwaltung","🏢🔧"],["Zeitung","📰"],["Wohnungsanzeige","📰🏠"],["Besichtigung","👀🏠",null,{ note:"die Wohnungsbesichtigung = 看房" }],["Besichtigungstermin","📅👀"],["Handynummer","📱🔢",null,{ note:"缩写 Handynr." }]]],
   ["租房 2 · 合同 · 钱", "der Mietvertrag · die Miete", [["Mietvertrag","📄🏠"],["Unterschrift","✍️"],["Hausordnung","📋🏠"],["Miete","💶🏠"],["Kaltmiete","🏠❄️",null,{ note:"冷租 · 不含杂费" }],["Nebenkosten","💧⚡🔥🗑️"],["Warmmiete","🏠🔥",null,{ note:"冷租 + 杂费" }],["Kaution","💰🔒",null,{ note:"押金 · 最多 3 个月冷租" }],["Provision","🤝💸"],["Euro","💶",null,{ note:"€ · 数字后不变" }]]],
   ["租房 3 · 杂费 · 面积", "die Nebenkosten · die Wohnfläche", [["Wasser","🚰💧"],["Strom","⚡🔌"],["Heizung","♨️"],["Müll","🗑️"],["Wohnfläche","📐🏠"],["Quadratmeter","📏",null,{ note:"qm / m² · 数字后不变" }]]],
+  /* 动词、形容词没有冠词：g:"adj"（不出冠词题，说的时候不用冠词） */
+  ["租房 4 · 看房 · 装修 · 家具", "besichtigen · lüften · streichen · möbliert", [
+    ["besichtigen","🔍🏠",null,{ g:"adj", note:"die Besichtigung = 看房" }],
+    ["lüften","🪟💨",null,{ g:"adj", note:"开窗通风" }],
+    ["streichen","🖌️🧱",null,{ g:"adj", note:"die Wand streichen 刷墙" }],
+    ["malen","🎨🖼️",null,{ g:"adj", note:"画画 · 口语也指刷墙" }],
+    ["tapezieren","📜🧱",null,{ g:"adj", note:"贴墙纸 · die Tapete 墙纸" }],
+    ["möbliert","🛋️✅",null,{ g:"adj", note:"die Möbel → möbliert" }],
+    ["unmöbliert","🛋️🚫",null,{ g:"adj", note:"un- = 不" }]]],
   ["租房 · 其他", "Sonstiges", [["Mäppchen","✏️👝"]]],
   /* 2026-12-11：颜色（形容词没有冠词：g:"adj"，不出冠词题；图是色块） */
   ["颜色", "die Farben", [["Farbe","🎨"],
@@ -180,7 +189,7 @@ const isImg = p => /^img\//.test(p);
 const P = p => isImg(p) ? `<img src="${esc(p)}" alt="" loading="lazy">` : p;
 const INFO = {};
 const ADJ = {};  // 形容词（颜色），只取中文
-(window.LESSONS || []).forEach(L => (L.vocab || []).forEach(v => { if (v.gender) INFO[v.de] = v; else if (v.pos === "Adj") ADJ[v.de] = v; }));  // 后面的课覆盖前面的
+(window.LESSONS || []).forEach(L => (L.vocab || []).forEach(v => { if (v.gender) INFO[v.de] = v; else ADJ[v.de] = v; }));  // 后面的课覆盖前面的
 function pluralOf(v){
   const p = (v.plural || "").trim(), m = p.match(/^([^（(]*)/), core = (m ? m[1] : p).trim();
   if (!core) return ""; if (core === "-") return v.de; if (core.startsWith("-")) return v.de + core.slice(1); return core;
@@ -337,7 +346,7 @@ function render(){
         return `<button data-a="${a}" class="${col} ${cls}" ${fb ? "disabled" : ""}><span class="k" style="font-size:.7rem;color:var(--muted);display:block">${k + 1}</span>${a}</button>`; }).join("")}</div>`;
   } else {
     body = `<div class="bigpic ${frame}${isImg(w.pic) ? " photo" : ""}">${P(w.pic)}</div>
-      <p class="sub">${fb ? "" : w.g === "adj" ? "用德语大声说出这个<b>颜色</b>（比如 rot）" : "用德语大声说：<b>冠词 + 名词</b>（比如 der Apfel）"}</p>
+      <p class="sub">${fb ? "" : w.g === "adj" ? (w.cat === "颜色" ? "用德语大声说出这个<b>颜色</b>（比如 rot）" : "用德语大声说出这个词（<b>不用冠词</b>）") : "用德语大声说：<b>冠词 + 名词</b>（比如 der Apfel）"}</p>
       ${fb ? "" : `<div class="row" style="justify-content:center;margin-top:14px">
         ${SR ? `<button class="mic primary" id="mic">🎤 按下说话</button>` : ""}
         <button id="show">👀 看答案${SR ? "" : "（先自己说一遍）"}</button></div>

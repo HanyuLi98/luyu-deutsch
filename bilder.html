@@ -154,11 +154,16 @@ const PICS = [
     ["Dekoartikel","img/haus/kat-dekoartikel.jpg",null,{ note:"装饰品 = Wanduhr, Bild, Vase, Kerze … · 常用复数" }],
     ["Gerät","img/haus/kat-geraete.jpg",null,{ note:"电器 = Kühlschrank, Herd, Waschmaschine, Fernseher … · 总称说 die Geräte" }],
     ["Besteck","img/haus/kat-besteck.jpg",null,{ note:"刀叉餐具 = Löffel, Gabel, Messer · 一般用单数" }],
-    ["Geschirr","img/haus/kat-geschirr.jpg",null,{ note:"碗盘餐具 = Teller, Tasse, Topf, Schüssel … · 没有复数" }]]]
+    ["Geschirr","img/haus/kat-geschirr.jpg",null,{ note:"碗盘餐具 = Teller, Tasse, Topf, Schüssel … · 没有复数" }]]],
+  /* 2026-12-11：租房（用 emoji） */
+  ["租房 1 · 人 · 广告 · 看房", "die Wohnungssuche", [["Mieter","🧑‍🎓🔑"],["Vermieter","🧔🏠"],["Makler","🤝🏠"],["Hausverwaltung","🏢🔧"],["Zeitung","📰"],["Wohnungsanzeige","📰🏠"],["Besichtigung","👀🏠",null,{ note:"die Wohnungsbesichtigung = 看房" }],["Besichtigungstermin","📅👀"],["Handynummer","📱🔢",null,{ note:"缩写 Handynr." }]]],
+  ["租房 2 · 合同 · 钱", "der Mietvertrag · die Miete", [["Mietvertrag","📄🏠"],["Unterschrift","✍️"],["Hausordnung","📋🏠"],["Miete","💶🏠"],["Kaltmiete","🏠❄️",null,{ note:"冷租 · 不含杂费" }],["Nebenkosten","💧⚡🔥🗑️"],["Warmmiete","🏠🔥",null,{ note:"冷租 + 杂费" }],["Kaution","💰🔒",null,{ note:"押金 · 最多 3 个月冷租" }],["Provision","🤝💸"],["Euro","💶",null,{ note:"€ · 数字后不变" }]]],
+  ["租房 3 · 杂费 · 面积", "die Nebenkosten · die Wohnfläche", [["Wasser","🚰💧"],["Strom","⚡🔌"],["Heizung","♨️"],["Müll","🗑️"],["Wohnfläche","📐🏠"],["Quadratmeter","📏",null,{ note:"qm / m² · 数字后不变" }]]],
+  ["租房 · 其他", "Sonstiges", [["Mäppchen","✏️👝"]]]
 ];
-/* 主题：食品 / 房间和餐具 / 家具和电器（首页可以只练一个主题） */
-const TOPICS = { all:"全部", food:"🍎 食品", home:"🏠 房间 + 餐具", moebel:"🛋 家具 · 用品 · 电器" };
-const topicOf = cat => /^(房间|餐具)/.test(cat) ? "home" : /^(家具|纺织|灯|浴室|装饰|电器|总称)/.test(cat) ? "moebel" : "food";
+/* 主题：食品 / 房间和餐具 / 家具和电器 / 租房（首页可以只练一个主题） */
+const TOPICS = { all:"全部", food:"🍎 食品", home:"🏠 房间 + 餐具", moebel:"🛋 家具 · 用品 · 电器", miete:"🔑 租房" };
+const topicOf = cat => /^(房间|餐具)/.test(cat) ? "home" : /^(家具|纺织|灯|浴室|装饰|电器|总称)/.test(cat) ? "moebel" : /^租房/.test(cat) ? "miete" : "food";
 const isImg = p => /^img\//.test(p);
 const P = p => isImg(p) ? `<img src="${esc(p)}" alt="" loading="lazy">` : p;
 const INFO = {};

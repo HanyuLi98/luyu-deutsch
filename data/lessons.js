@@ -2829,5 +2829,116 @@ window.LESSONS = [
       { type: "translate", q: "您喜欢这把扶手椅吗？", a: "Gefällt Ihnen der Sessel?" },
       { type: "translate", q: "洗衣机在地下室。", a: "Die Waschmaschine ist im Keller." }
     ]
+  },
+  {
+    id: "2026-12-11",
+    date: "2026-12-11",
+    title: "Wohnung mieten：租房 · 房租 · 看房 · 广告缩写 · die Farben",
+    topics: ["die Miete 房租：Kaltmiete + Nebenkosten = Warmmiete", "mieten / vermieten · der Mieter / der Vermieter", "der Mietvertrag · die Kaution · der Makler", "die Wohnungsbesichtigung 看房", "Wohnungsanzeigen 的缩写", "die Farben 颜色"],
+    notes: "**今天的重点：**\n" +
+      "① **Kaltmiete + Nebenkosten = Warmmiete**：600 € + 400 € = 1000 €。Nebenkosten = Wasser、Strom、Heizung、Müll ……\n" +
+      "② **mieten ↔ vermieten**：der **Mieter**（租客）租房，der **Vermieter**（房东）出租。-er 结尾表示“做这件事的人”，复数不变。\n" +
+      "③ **die Kaution** 押金：德国法律规定最多 **3 个月 Kaltmiete**（冷租，不是暖租）。\n" +
+      "④ **der Makler** 拿 **die Provision**（中介费）。补充：德国租房中介费一般按“几个月冷租”算（最多 2 个月冷租 + 税），而且从 2015 年起是“**谁委托谁付**”，通常是房东付。\n" +
+      "⑤ **überweisen / unterschreiben** 都是**不可分**动词：Ich **überweise** die Miete. / Ich **unterschreibe** den Mietvertrag.\n" +
+      "⑥ 颜色 **rosa, lila, beige, orange, pink** 在名词前一般**不变**：ein **rosa** Kissen, eine **lila** Tasche。\n\n" +
+      "**📝 笔记要改的地方：**\n" +
+      "• 「die Wohnungs-anzeigen」→ 德语复合词**连写**：die **Wohnungsanzeige**，复数 die Wohnungsanzeige**n**。\n" +
+      "• 「der Wohnung Besichtigungstermin」→ 也是一个词：der **Besichtigungstermin**（或 der Wohnungsbesichtigungstermin）。冠词跟最后的 **der Termin**。\n" +
+      "• 你划掉 der 改成 die Besichtigung + die Wohnung 是对的 → **die Wohnungsbesichtigung**（跟最后的 die Besichtigung）。\n" +
+      "• 「die Kantion」→ 拼写是 **Kaution**（au，不是 an）。\n" +
+      "• 「Balk」→ 缩写要加点：**Balk.**\n" +
+      "• silber 作颜色形容词正式写法是 **silbern**（ein silbernes Auto），口语也说 silber。\n\n" +
+      "**已学过的词（没有重复建卡）**：Wohnung, Zimmer, Balkon, Garten, Telefon, Euro, Wasser, schwarz, weiß, rot, blau。笔记里的电器（Kühlschrank … Staubsauger）12-10 已经有了。\n" +
+      "**看图记名词**里新增了主题「🔑 租房」，今天的名词都在里面。",
+    vocab: [
+      { de: "Zeitung", gender: "f", plural: "-en", zh: "报纸", example: "Ich lese die Wohnungsanzeigen in der Zeitung.", exampleZh: "我在报纸上看住房广告。" },
+      { de: "Wohnungsanzeige", gender: "f", plural: "-n", zh: "住房广告；租房广告", example: "Die Wohnungsanzeige ist in der Zeitung.", exampleZh: "住房广告在报纸上。", notes: "die Wohnung + die Anzeige → die；连写，不加连字符" },
+      { de: "Mäppchen", gender: "n", plural: "-", zh: "笔袋；小袋子", example: "Mein Stift ist im Mäppchen.", exampleZh: "我的笔在笔袋里。", notes: "-chen → 一律 das，复数不变" },
+      { de: "Miete", gender: "f", plural: "-n", zh: "房租；租金", example: "Die Miete ist 1000 Euro.", exampleZh: "房租是 1000 欧元。" },
+      { de: "mieten", pos: "Verb", zh: "租；租用", example: "Ich möchte eine Wohnung mieten.", exampleZh: "我想租一套公寓。" },
+      { de: "vermieten", pos: "Verb", zh: "出租", example: "Herr Müller vermietet eine Wohnung.", exampleZh: "米勒先生出租一套公寓。", notes: "ver- 不可分：er vermietet" },
+      { de: "Mieter", gender: "m", plural: "-", zh: "租客；房客", example: "Der Mieter zahlt die Miete.", exampleZh: "租客付房租。", notes: "女：die Mieterin" },
+      { de: "Vermieter", gender: "m", plural: "-", zh: "房东", example: "Der Vermieter wohnt im Erdgeschoss.", exampleZh: "房东住在一楼。", notes: "女：die Vermieterin" },
+      { de: "überweisen", pos: "Verb", zh: "转账；汇款", example: "Ich überweise die Miete.", exampleZh: "我转账付房租。", notes: "不可分：ich überweise, du überweist, er überweist" },
+      { de: "Mietvertrag", gender: "m", plural: "Mietverträge", zh: "租房合同", example: "Ich unterschreibe den Mietvertrag.", exampleZh: "我签租房合同。", notes: "die Miete + der Vertrag → der；复数 a → ä + e" },
+      { de: "unterschreiben", pos: "Verb", zh: "签字；签名（动词）", example: "Bitte unterschreiben Sie hier.", exampleZh: "请您在这里签字。", notes: "不可分：ich unterschreibe" },
+      { de: "Unterschrift", gender: "f", plural: "-en", zh: "签名（名词）", example: "Hier fehlt Ihre Unterschrift.", exampleZh: "这里缺您的签名。" },
+      { de: "Hausordnung", gender: "f", plural: "-en", zh: "楼规；房屋使用规定", example: "Bitte lesen Sie die Hausordnung.", exampleZh: "请您读一下楼规。", notes: "das Haus + die Ordnung → die" },
+      { de: "Kaution", gender: "f", plural: "-en", zh: "押金", example: "Die Kaution ist drei Kaltmieten.", exampleZh: "押金是三个月冷租。", notes: "法律规定最多 3 个月冷租" },
+      { de: "Makler", gender: "m", plural: "-", zh: "房产中介；经纪人", example: "Der Makler zeigt die Wohnung.", exampleZh: "中介带看房子。", notes: "女：die Maklerin" },
+      { de: "Provision", gender: "f", plural: "-en", zh: "佣金；中介费", example: "Der Makler bekommt eine Provision.", exampleZh: "中介拿一笔中介费。" },
+      { de: "Hausverwaltung", gender: "f", plural: "-en", zh: "物业管理公司", example: "Die Heizung ist kaputt. Ich rufe die Hausverwaltung an.", exampleZh: "暖气坏了。我给物业打电话。" },
+      { de: "Kaltmiete", gender: "f", plural: "-n", zh: "冷租；基础房租（不含杂费）", example: "Die Kaltmiete ist 600 Euro.", exampleZh: "冷租是 600 欧元。" },
+      { de: "Nebenkosten", gender: "pl", plural: "（只用复数）", zh: "（房租外的）杂费：水、电、暖气、垃圾……", example: "Die Nebenkosten sind 400 Euro.", exampleZh: "杂费是 400 欧元。", notes: "动词用复数：Die Nebenkosten sind …" },
+      { de: "Warmmiete", gender: "f", plural: "-n", zh: "暖租（冷租 + 杂费）", example: "Die Warmmiete ist 1000 Euro.", exampleZh: "暖租是 1000 欧元。" },
+      { de: "Strom", gender: "m", plural: "（一般不用复数）", zh: "电；电流", example: "Der Strom ist teuer.", exampleZh: "电很贵。" },
+      { de: "Heizung", gender: "f", plural: "-en", zh: "暖气", example: "Die Heizung ist kaputt.", exampleZh: "暖气坏了。" },
+      { de: "Müll", gender: "m", plural: "（不用复数）", zh: "垃圾", example: "Ich bringe den Müll raus.", exampleZh: "我把垃圾拿出去。" },
+      { de: "Wohnfläche", gender: "f", plural: "-n", zh: "住房面积", example: "Die Wohnfläche ist 60 Quadratmeter.", exampleZh: "住房面积是 60 平方米。", notes: "wohnen + die Fläche → die" },
+      { de: "Quadratmeter", gender: "m", plural: "-", zh: "平方米", example: "Die Wohnung hat 60 Quadratmeter.", exampleZh: "这套公寓有 60 平方米。", notes: "缩写 qm 或 m²；数字后不变：60 Quadratmeter" },
+      { de: "Besichtigung", gender: "f", plural: "-en", zh: "参观；看房", example: "Die Besichtigung ist am Montag.", exampleZh: "看房在周一。", notes: "die Wohnungsbesichtigung = 看房" },
+      { de: "besichtigen", pos: "Verb", zh: "参观；实地看（房）", example: "Wir besichtigen heute die Wohnung.", exampleZh: "我们今天去看房。", notes: "be- 不可分" },
+      { de: "Besichtigungstermin", gender: "m", plural: "-e", zh: "看房预约（时间）", example: "Ich habe einen Besichtigungstermin.", exampleZh: "我约了看房。", notes: "die Besichtigung + s + der Termin → der" },
+      { de: "Handynummer", gender: "f", plural: "-n", zh: "手机号", example: "Wie ist Ihre Handynummer?", exampleZh: "您的手机号是多少？", notes: "缩写 Handynr." },
+      { de: "möbliert", pos: "Adj", zh: "带家具的", example: "Die Wohnung ist möbliert.", exampleZh: "这套公寓带家具。" },
+      { de: "unmöbliert", pos: "Adj", zh: "不带家具的", example: "Das Zimmer ist unmöbliert.", exampleZh: "这个房间不带家具。" },
+      { de: "lüften", pos: "Verb", zh: "通风；开窗透气", example: "Bitte lüften Sie jeden Tag.", exampleZh: "请您每天通风。" },
+      { de: "streichen", pos: "Verb", zh: "刷（墙）；粉刷", example: "Wir streichen die Wand weiß.", exampleZh: "我们把墙刷成白色。" },
+      { de: "malen", pos: "Verb", zh: "画画；（口语）刷墙", example: "Das Kind malt ein Bild.", exampleZh: "孩子画一幅画。" },
+      { de: "tapezieren", pos: "Verb", zh: "贴墙纸", example: "Wir tapezieren das Schlafzimmer.", exampleZh: "我们给卧室贴墙纸。" },
+      { de: "hängen", pos: "Verb", zh: "挂着（在哪儿）；挂（某物）", example: "Das Bild hängt an der Wand.", exampleZh: "画挂在墙上。", notes: "er hängt" },
+      { de: "manchmal", pos: "Adv", zh: "有时候；偶尔", example: "Ich koche manchmal.", exampleZh: "我有时候做饭。" },
+      { de: "circa", pos: "Adv", zh: "大约（缩写 ca.）", example: "Die Wohnung hat circa 60 Quadratmeter.", exampleZh: "这套公寓大约 60 平方米。", notes: "≈ ungefähr" },
+      { de: "ungefähr", pos: "Adv", zh: "大约；差不多", example: "Die Miete ist ungefähr 1000 Euro.", exampleZh: "房租大约 1000 欧元。" },
+      { de: "Farbe", gender: "f", plural: "-n", zh: "颜色", example: "Welche Farbe hat das Sofa?", exampleZh: "沙发是什么颜色的？" },
+      { de: "gelb", pos: "Adj", zh: "黄色的", example: "Die Banane ist gelb.", exampleZh: "香蕉是黄色的。" },
+      { de: "orange", pos: "Adj", zh: "橙色的", example: "Die Karotte ist orange.", exampleZh: "胡萝卜是橙色的。", notes: "读法像法语：o-RANSCH" },
+      { de: "grün", pos: "Adj", zh: "绿色的", example: "Die Pflanze ist grün.", exampleZh: "植物是绿色的。" },
+      { de: "hellgrün", pos: "Adj", zh: "浅绿色的", example: "Die Wand ist hellgrün.", exampleZh: "墙是浅绿色的。", notes: "hell- 浅、dunkel- 深：dunkelblau 深蓝" },
+      { de: "grau", pos: "Adj", zh: "灰色的", example: "Die Vorhänge sind grau.", exampleZh: "窗帘是灰色的。" },
+      { de: "braun", pos: "Adj", zh: "棕色的", example: "Der Tisch ist braun.", exampleZh: "桌子是棕色的。" },
+      { de: "beige", pos: "Adj", zh: "米色的；浅卡其色的", example: "Der Teppich ist beige.", exampleZh: "地毯是米色的。" },
+      { de: "rosa", pos: "Adj", zh: "粉红色的", example: "Das Kissen ist rosa.", exampleZh: "靠垫是粉红色的。" },
+      { de: "pink", pos: "Adj", zh: "亮粉色的", example: "Die Tasche ist pink.", exampleZh: "包是亮粉色的。" },
+      { de: "lila", pos: "Adj", zh: "浅紫色的", example: "Die Blume ist lila.", exampleZh: "花是淡紫色的。" },
+      { de: "violett", pos: "Adj", zh: "深紫色的；紫罗兰色的", example: "Die Decke ist violett.", exampleZh: "毯子是深紫色的。" },
+      { de: "silbern", pos: "Adj", zh: "银色的", example: "Der Kühlschrank ist silbern.", exampleZh: "冰箱是银色的。", notes: "口语也说 silber" }
+    ],
+    phrases: [
+      { de: "Ich möchte eine Wohnung mieten.", zh: "我想租一套公寓。" },
+      { de: "Wie hoch ist die Miete?", zh: "房租多少？" },
+      { de: "Die Kaltmiete ist 600 Euro, die Nebenkosten sind 400 Euro.", zh: "冷租 600 欧，杂费 400 欧。" },
+      { de: "Ist die Wohnung möbliert?", zh: "这套公寓带家具吗？" },
+      { de: "Wie groß ist die Wohnung? – Circa 60 Quadratmeter.", zh: "公寓多大？——大约 60 平方米。" },
+      { de: "Ich möchte einen Besichtigungstermin.", zh: "我想约个时间看房。" },
+      { de: "Welche Farbe hat das Sofa? – Es ist grau.", zh: "沙发是什么颜色的？——是灰色的。" }
+    ],
+    grammar: [
+      { title: "房租怎么算", explanation: "**die Kaltmiete**（冷租，基础房租）600 €\n+ **die Nebenkosten**（杂费：das Wasser, der Strom, die Heizung, der Müll …）400 €\n= **die Warmmiete**（暖租）1000 €\n**die Kaution**（押金）最多 = 3 × Kaltmiete = 1800 €", examples: ["Die Kaltmiete ist 600 Euro.", "Die Nebenkosten sind 400 Euro.", "Die Warmmiete ist 1000 Euro.", "Die Kaution ist drei Kaltmieten."] },
+      { title: "mieten ↔ vermieten · -er = 做这件事的人", explanation: "**mieten** 租（进来）→ der **Mieter** 租客\n**vermieten** 出租 → der **Vermieter** 房东\n动词去掉 -en 加 **-er** → 做这件事的人（阳性，复数不变）。女性加 **-in**：die Mieterin, die Vermieterin\n同理：fernsehen → der Fernseher（电器），trocknen → der Trockner", examples: ["Der Mieter mietet eine Wohnung.", "Der Vermieter vermietet eine Wohnung."] },
+      { title: "Wohnungsanzeigen 的缩写", explanation: "**Zi.** = das Zimmer　**Whg.** = die Wohnung　**Balk.** = der Balkon　**Gart.** = der Garten\n**ca.** = circa　**qm / m²** = der Quadratmeter　**€** = der Euro\n**Tel.** = das Telefon　**Handynr.** = die Handynummer\n例：3-Zi.-Whg., ca. 60 qm, Balk., 600 € kalt", examples: ["Drei-Zimmer-Wohnung, circa sechzig Quadratmeter, Balkon, sechshundert Euro kalt."] },
+      { title: "颜色", explanation: "schwarz, weiß, rot, **gelb**, **orange**, blau, **grün**, **grau**, **braun**, **beige**, **rosa**, **pink**, **lila**, **violett**, **silbern**\n问：Welche **Farbe** hat …? → Es ist grau. / Er ist braun.\n浅/深：**hell**grün, **dunkel**blau\n**rosa, lila, beige, orange, pink** 放在名词前一般不变：ein **rosa** Kissen。", examples: ["Welche Farbe hat das Sofa?", "Das Sofa ist grau.", "Die Wand ist hellgrün.", "Das Kissen ist rosa."] }
+    ],
+    exercises: [
+      { type: "choice", q: "___ Mietvertrag", options: ["der", "die", "das"], a: "der", explain: "跟最后一个词：der Vertrag" },
+      { type: "choice", q: "___ Kaution", options: ["der", "die", "das"], a: "die", explain: "-tion 结尾一律 die" },
+      { type: "choice", q: "___ Besichtigungstermin", options: ["der", "die", "das"], a: "der", explain: "跟最后一个词：der Termin" },
+      { type: "choice", q: "___ Mäppchen", options: ["der", "die", "das"], a: "das", explain: "-chen → das" },
+      { type: "cloze", q: "Die Kaltmiete ist 600 Euro, die Nebenkosten sind 400 Euro. Die ___ ist 1000 Euro.", a: ["Warmmiete"] },
+      { type: "cloze", q: "Der Vermieter ___ eine Wohnung.", a: ["vermietet"], hint: "vermieten" },
+      { type: "cloze", q: "Ich ___ die Miete.", a: ["überweise"], hint: "überweisen" },
+      { type: "cloze", q: "Bitte ___ Sie hier.", a: ["unterschreiben"], hint: "签字" },
+      { type: "choice", q: "Die Nebenkosten ___ 400 Euro.", options: ["sind", "ist", "bin"], a: "sind", explain: "Nebenkosten 只有复数" },
+      { type: "choice", q: "Zi. = ?", options: ["das Zimmer", "die Zeitung", "der Zins"], a: "das Zimmer" },
+      { type: "choice", q: "Whg. = ?", options: ["die Wohnung", "der Weg", "das Wasser"], a: "die Wohnung" },
+      { type: "cloze", q: "Welche ___ hat das Sofa? – Es ist grau.", a: ["Farbe"] },
+      { type: "choice", q: "Gefällt dir die Heizung? – Nein, ___ gefällt mir nicht.", options: ["sie", "er", "es"], a: "sie", explain: "复习 12-10：die → sie" },
+      { type: "choice", q: "Ich habe ___ Besichtigungstermin.", options: ["einen", "ein", "eine"], a: "einen", explain: "der Termin → 第四格 einen（复习：Ich habe keinen Hunger.）" },
+      { type: "order", q: "我想租一套公寓。", a: "Ich möchte eine Wohnung mieten." },
+      { type: "order", q: "这套公寓带家具吗？", a: "Ist die Wohnung möbliert?" },
+      { type: "translate", q: "押金是三个月冷租。", a: "Die Kaution ist drei Kaltmieten." },
+      { type: "translate", q: "暖气坏了。", a: "Die Heizung ist kaputt." }
+    ]
   }
 ];

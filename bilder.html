@@ -83,6 +83,9 @@
   .acts { display:flex; flex-direction:column; gap:4px; margin-top:6px; }
   .act { font-size:.8rem; padding:3px 8px; border-radius:8px; text-align:left; line-height:1.3; }
   .act span { color:var(--muted); font-size:.75rem; }
+  /* 颜色色块 */
+  .sw { display:inline-block; width:1.5em; height:1.1em; border-radius:.22em; border:1px solid var(--border); vertical-align:middle; box-shadow:inset 0 0 0 1px rgba(0,0,0,.08); }
+  .adj { color:var(--text); }
 </style>
 </head>
 <body>
@@ -93,12 +96,13 @@
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const ART = { m:"der", f:"die", n:"das", pl:"die" };
-const GC = { m:"m", f:"f", n:"n", pl:"plc" };
+const ART = { m:"der", f:"die", n:"das", pl:"die", adj:"" };
+const GC = { m:"m", f:"f", n:"n", pl:"plc", adj:"adj" };
 const ROUND = 20;
 
 /* 分类：[中文, 德语（带冠词，点击朗读）, [[德语词, 图, 同义词?, 补充信息?], ...]]
    词性、中文、复数从课程数据里读；补充信息 {g, zh, note} 用于课程里没有的词或要加注释的词 */
+const SW = c => `<span class="sw" style="background:${c}"></span>`;   // 颜色色块当“图”
 const PICS = [
   ["水果", "das Obst", [["Apfel","🍎"],["Banane","🍌"],["Birne","🍐"],["Orange","🍊",["Apfelsine"]],["Zitrone","🍋"],["Kiwi","🥝"],["Obst","🍇"]]],
   ["蔬菜", "das Gemüse", [["Tomate","🍅"],["Gurke","🥒"],["Zwiebel","🧅"],["Karotte","🥕",["Möhre"]],["Kartoffel","🥔",["Erdapfel"]],["festkochende Kartoffel","🥔🥗",null,{ zh:"脆土豆", note:"煮不烂 · 做沙拉、炒" }],["mehlige Kartoffel","🥔☁️",null,{ zh:"粉土豆", note:"沙沙的 · 做土豆泥" }],["Salat","🥬"],["Gemüse","🥦"]]],
@@ -159,22 +163,31 @@ const PICS = [
   ["租房 1 · 人 · 广告 · 看房", "die Wohnungssuche", [["Mieter","🧑‍🎓🔑"],["Vermieter","🧔🏠"],["Makler","🤝🏠"],["Hausverwaltung","🏢🔧"],["Zeitung","📰"],["Wohnungsanzeige","📰🏠"],["Besichtigung","👀🏠",null,{ note:"die Wohnungsbesichtigung = 看房" }],["Besichtigungstermin","📅👀"],["Handynummer","📱🔢",null,{ note:"缩写 Handynr." }]]],
   ["租房 2 · 合同 · 钱", "der Mietvertrag · die Miete", [["Mietvertrag","📄🏠"],["Unterschrift","✍️"],["Hausordnung","📋🏠"],["Miete","💶🏠"],["Kaltmiete","🏠❄️",null,{ note:"冷租 · 不含杂费" }],["Nebenkosten","💧⚡🔥🗑️"],["Warmmiete","🏠🔥",null,{ note:"冷租 + 杂费" }],["Kaution","💰🔒",null,{ note:"押金 · 最多 3 个月冷租" }],["Provision","🤝💸"],["Euro","💶",null,{ note:"€ · 数字后不变" }]]],
   ["租房 3 · 杂费 · 面积", "die Nebenkosten · die Wohnfläche", [["Wasser","🚰💧"],["Strom","⚡🔌"],["Heizung","♨️"],["Müll","🗑️"],["Wohnfläche","📐🏠"],["Quadratmeter","📏",null,{ note:"qm / m² · 数字后不变" }]]],
-  ["租房 · 其他", "Sonstiges", [["Mäppchen","✏️👝"]]]
+  ["租房 · 其他", "Sonstiges", [["Mäppchen","✏️👝"]]],
+  /* 2026-12-11：颜色（形容词没有冠词：g:"adj"，不出冠词题；图是色块） */
+  ["颜色", "die Farben", [["Farbe","🎨"],
+    ["schwarz",SW("#111")],["weiß",SW("#fff")],["rot",SW("#e11d2a")],["gelb",SW("#facc15")],
+    ["orange",SW("#f97316"),{ note:"读 o-RANSCH · 名词前不变" }],["blau",SW("#2563eb")],["grün",SW("#16a34a")],["hellgrün",SW("#86efac"),{ note:"hell- 浅 · dunkel- 深" }],
+    ["grau",SW("#9ca3af")],["braun",SW("#8b5a2b")],["beige",SW("#e8d9b5"),{ note:"读 BEHSCH · 名词前不变" }],["rosa",SW("#f9c6d8"),{ note:"名词前不变：ein rosa Kissen" }],
+    ["pink",SW("#ff2d95"),{ note:"名词前不变" }],["lila",SW("#c4a3f0"),{ note:"名词前不变：eine lila Blume" }],["violett",SW("#6d28d9")],
+    ["silbern",SW("linear-gradient(135deg,#9ca3af,#f3f4f6 45%,#9ca3af)"),{ note:"口语也说 silber" }]
+  ].map(([de, pic, x]) => de === "Farbe" ? [de, pic] : [de, pic, null, Object.assign({ g:"adj" }, x)])]
 ];
 /* 主题：食品 / 房间和餐具 / 家具和电器 / 租房（首页可以只练一个主题） */
-const TOPICS = { all:"全部", food:"🍎 食品", home:"🏠 房间 + 餐具", moebel:"🛋 家具 · 用品 · 电器", miete:"🔑 租房" };
-const topicOf = cat => /^(房间|餐具)/.test(cat) ? "home" : /^(家具|纺织|灯|浴室|装饰|电器|总称)/.test(cat) ? "moebel" : /^租房/.test(cat) ? "miete" : "food";
+const TOPICS = { all:"全部", food:"🍎 食品", home:"🏠 房间 + 餐具", moebel:"🛋 家具 · 用品 · 电器", miete:"🔑 租房", farben:"🎨 颜色" };
+const topicOf = cat => /^(房间|餐具)/.test(cat) ? "home" : /^(家具|纺织|灯|浴室|装饰|电器|总称)/.test(cat) ? "moebel" : /^租房/.test(cat) ? "miete" : /^颜色/.test(cat) ? "farben" : "food";
 const isImg = p => /^img\//.test(p);
 const P = p => isImg(p) ? `<img src="${esc(p)}" alt="" loading="lazy">` : p;
 const INFO = {};
-(window.LESSONS || []).forEach(L => (L.vocab || []).forEach(v => { if (v.gender) INFO[v.de] = v; }));  // 后面的课覆盖前面的
+const ADJ = {};  // 形容词（颜色），只取中文
+(window.LESSONS || []).forEach(L => (L.vocab || []).forEach(v => { if (v.gender) INFO[v.de] = v; else if (v.pos === "Adj") ADJ[v.de] = v; }));  // 后面的课覆盖前面的
 function pluralOf(v){
   const p = (v.plural || "").trim(), m = p.match(/^([^（(]*)/), core = (m ? m[1] : p).trim();
   if (!core) return ""; if (core === "-") return v.de; if (core.startsWith("-")) return v.de + core.slice(1); return core;
 }
 const WORDS = [];
 PICS.forEach(([cat, , list]) => list.forEach(([de, pic, syn, x]) => {
-  const v = INFO[de] || {}; x = x || {}; const g = x.g || v.gender; if (!g) return;
+  x = x || {}; const v = (x.g === "adj" ? ADJ[de] : INFO[de]) || {}; const g = x.g || v.gender; if (!g) return;
   WORDS.push({ de, pic, cat, g, zh:x.zh || v.zh, note:x.note || "", acts:x.acts || [], pl:g === "pl" || !INFO[de] ? "" : pluralOf(v),
     syn:(syn || []).map(s => INFO[s]).filter(Boolean).map(s => ({ de:s.de, g:s.gender })) });  // syn：同义词（同一张图），说出来也算对
 }));
@@ -203,7 +216,7 @@ function combosHtml(){
       <div class="row">${list.map(c => `<button class="say" data-say="${esc(c)}">${esc(c)}</button>`).join("")}
       <button class="say pl" data-say="${esc(sayTxt(pl))}">× 2 → ${esc(pl)}</button></div></div>`).join("")}</div>`;
 }
-const full = w => ART[w.g] + " " + w.de;
+const full = w => ART[w.g] ? ART[w.g] + " " + w.de : w.de;
 const synTxt = w => w.syn.map(s => `<b class="${GC[s.g]}">${ART[s.g]} ${esc(s.de)}</b>`).join(" / ");
 /* 房间里的动作：每个都是可点读的小按钮 */
 const actsHtml = w => w.acts.length ? `<div class="acts">${w.acts.map(([de, zh]) => `<button class="say act" data-say="${esc(de)}" title="${esc(zh)}">🔊 ${esc(de)} <span>${esc(zh)}</span></button>`).join("")}</div>` : "";
@@ -254,7 +267,7 @@ function home(){
       <p class="tip" style="margin:0 0 10px">按 <b>颜色记词性</b>：<b class="m">蓝 = der</b>　<b class="f">红 = die</b>　<b class="n">绿 = das</b>　<b class="plc">紫 = 只有复数</b>。<br>
       小窍门：把阳性的东西想象成<b class="m">冻成蓝色的冰</b>，阴性的想象成<b class="f">涂成红色</b>，中性的想象成<b class="n">长满绿草</b>，比如“一个蓝色冰冻的苹果 🍎 = <b class="m">der</b> Apfel”，画面越怪越好记。</p>
       <div class="modes">
-        <button class="mode" data-m="look"><b>① 👀 看图学</b><span>${pool.length} 个名词（${TOPICS[cur]}），按颜色分词性。点一张图就读“冠词 + 单数 + 复数”，先跟着读一遍。</span></button>
+        <button class="mode" data-m="look"><b>① 👀 看图学</b><span>${pool.length} 个词（${TOPICS[cur]}），按颜色分词性。点一张图就读“冠词 + 单数 + 复数”，先跟着读一遍。</span></button>
         <button class="mode" data-m="hear"><b>② 👂 听 → 选图</b><span>听“der Apfel”，从 4 张图里选对的。练耳朵：听到就能想到东西。</span></button>
         <button class="mode" data-m="art"><b>③ 👂 听 → 选 der / die / das</b><span>只听单词（不带冠词）+ 看图，选冠词。专门练最难的词性。</span></button>
         <button class="mode" data-m="say"><b>④ 🗣 看图 → 说出来</b><span>看图，用德语大声说“冠词 + 名词”。${SR ? "按 🎤 后网页会听你说得对不对（需要联网和麦克风）。" : "这个浏览器不支持语音识别，说完自己对答案。"}</span></button>
@@ -274,7 +287,7 @@ function look(){
       const ws = POOL().filter(w => w.cat === cat); if (!ws.length) return "";
       return `<button class="cat" data-say="${esc(catSay(catDe))}"><span class="cz">${esc(cat)}</span><span class="cd">🔊 ${esc(catDe)}</span></button><div class="grid${ws.some(w => isImg(w.pic)) ? " photos" : ""}">${ws.map(w => `
         <div class="tile b${GC[w.g]}" data-de="${esc(w.de)}"><div class="pic">${P(w.pic)}</div>
-          <div class="w ${GC[w.g]}">${ART[w.g]} ${esc(w.de)}</div><div class="z">${esc(w.zh)}</div>
+          <div class="w ${GC[w.g]}">${esc(full(w))}</div><div class="z">${esc(w.zh)}</div>
           ${w.pl ? `<div class="p">die ${esc(w.pl)}</div>` : ""}${w.syn.length ? `<div class="p">= ${synTxt(w)}</div>` : ""}${w.note ? `<div class="p">${esc(w.note)}</div>` : ""}${actsHtml(w)}</div>`).join("")}</div>` +
         (cat === "量词 · 单位" ? combosHtml() : "");
     }).join("") + `<div class="center" style="margin-top:20px"><button class="primary" id="go">去听 → 选图</button></div>`;
@@ -297,7 +310,7 @@ function makeItem(mode, w){
   return { mode, w };
 }
 function start(mode){
-  const pool = POOL();
+  const pool = mode === "art" ? POOL().filter(w => w.g !== "adj") : POOL();   // 颜色没有冠词，不出冠词题
   const items = shuffle(weightPick(pool, w => mode + ":" + w.de, ROUND)).map(w => makeItem(mode, w));
   S = { mode, items, i:0, right:0, wrongs:[], fb:null, heard:null };
   render();
@@ -324,7 +337,7 @@ function render(){
         return `<button data-a="${a}" class="${col} ${cls}" ${fb ? "disabled" : ""}><span class="k" style="font-size:.7rem;color:var(--muted);display:block">${k + 1}</span>${a}</button>`; }).join("")}</div>`;
   } else {
     body = `<div class="bigpic ${frame}${isImg(w.pic) ? " photo" : ""}">${P(w.pic)}</div>
-      <p class="sub">${fb ? "" : "用德语大声说：<b>冠词 + 名词</b>（比如 der Apfel）"}</p>
+      <p class="sub">${fb ? "" : w.g === "adj" ? "用德语大声说出这个<b>颜色</b>（比如 rot）" : "用德语大声说：<b>冠词 + 名词</b>（比如 der Apfel）"}</p>
       ${fb ? "" : `<div class="row" style="justify-content:center;margin-top:14px">
         ${SR ? `<button class="mic primary" id="mic">🎤 按下说话</button>` : ""}
         <button id="show">👀 看答案${SR ? "" : "（先自己说一遍）"}</button></div>
@@ -336,7 +349,7 @@ function render(){
     const head = it.mode === "say" && fb.self ? "说完了，对一下答案：" : fb.ok ? "✓ 对了！" : "✗ 不对，正确答案：";
     fbHtml = `<div class="fb ${fb.self ? "" : fb.ok ? "ok" : "no"}">
       <div class="center" style="font-weight:600">${head}</div>
-      <div class="answer ${GC[w.g]}">${P(w.pic)} ${ART[w.g]} ${esc(w.de)} <button class="spk" id="again">🔊</button></div>
+      <div class="answer ${GC[w.g]}">${P(w.pic)} ${esc(full(w))} <button class="spk" id="again">🔊</button></div>
       <div class="center muted">${esc(w.zh)}${w.pl ? ` · 复数 die ${esc(w.pl)}` : ""}${w.syn.length ? ` · 也可以说 ${synTxt(w)}` : ""}${w.note ? ` · ${esc(w.note)}` : ""}</div>${w.acts.length ? `<div style="max-width:420px;margin:8px auto 0">${actsHtml(w)}</div>` : ""}${said}
       ${fb.hint ? `<p class="center" style="margin:6px 0 0">${fb.hint}</p>` : ""}
       <div class="row" style="justify-content:center;margin-top:12px">
@@ -400,8 +413,8 @@ function listen(it){
     const said = cand.find(c => alts.some(a => pad(a).includes(" " + norm(c.de) + " "))) || cand[0];
     const word = norm(said.de), art = ART[said.g];
     const hitWord = alts.some(a => pad(a).includes(" " + word + " ") || norm(a).replace(/ /g, "").includes(word.replace(/ /g, "")));
-    const hitArt = alts.some(a => pad(a).includes(" " + art + " " + word + " "));
-    const wrongArt = !hitArt && ["der","die","das"].some(x => x !== art && alts.some(a => pad(a).includes(" " + x + " " + word + " ")));
+    const hitArt = !art || alts.some(a => pad(a).includes(" " + art + " " + word + " "));   // 颜色不需要冠词
+    const wrongArt = !hitArt && art && ["der","die","das"].some(x => x !== art && alts.some(a => pad(a).includes(" " + x + " " + word + " ")));
     S.heard = alts[0];
     const ok = hitWord && hitArt;
     grade(ok);
@@ -422,7 +435,7 @@ function finish(){
   $("#app").innerHTML = `<div class="card center"><h2>🎉 这一轮完成！</h2>
     <p style="font-size:1.3rem">${S.right} / ${n}</p>
     ${wr.length ? `<p class="muted">这些要再记一下（点击听）：</p><div class="grid" style="text-align:left">${wr.map(w => `
-      <div class="tile b${GC[w.g]}" data-de="${esc(w.de)}"><div class="pic">${P(w.pic)}</div><div class="w ${GC[w.g]}">${ART[w.g]} ${esc(w.de)}</div><div class="z">${esc(w.zh)}</div></div>`).join("")}</div>` : "<p>全对！太棒了 👏</p>"}
+      <div class="tile b${GC[w.g]}" data-de="${esc(w.de)}"><div class="pic">${P(w.pic)}</div><div class="w ${GC[w.g]}">${esc(full(w))}</div><div class="z">${esc(w.zh)}</div></div>`).join("")}</div>` : "<p>全对！太棒了 👏</p>"}
     <div class="row" style="justify-content:center;margin-top:16px"><button class="primary" id="again">再来一轮</button><button id="home">返回</button></div></div>`;
   $("#again").onclick = () => start(S.mode); $("#home").onclick = home;
   document.querySelectorAll(".tile").forEach(t => t.onclick = () => speak(full(WORDS.find(x => x.de === t.dataset.de))));

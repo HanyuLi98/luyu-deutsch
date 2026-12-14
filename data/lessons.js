@@ -2940,5 +2940,46 @@ window.LESSONS = [
       { type: "translate", q: "押金是三个月冷租。", a: "Die Kaution ist drei Kaltmieten." },
       { type: "translate", q: "暖气坏了。", a: "Die Heizung ist kaputt." }
     ]
+  },
+  {
+    id: "2026-12-14",
+    date: "2026-12-14",
+    title: "Im Zimmer: Tür, Wand, Ecke · Blumentopf · Gedächtnis",
+    topics: ["房间的组成", "复合名词", "复数变音"],
+    notes: "**今天的重点**\n① 房间的组成：das Fenster、die **Tür**、die **Wand**、die **Ecke**\n② 复合名词：die Blume + n + der Topf = **der Blumentopf**（冠词、复数都跟最后一个词：der Topf → die Töpfe → die Blumen**töpfe**）\n③ 复数加变音：die Wand → die **Wände**，der Topf → die **Töpfe**\n④ 词尾规律：**-e** 结尾多为 die（die Ecke）；**-nis** 结尾多为 das（das Gedächtnis）\n\n**📝 笔记要改的地方**\n① „die wände“ → **die Wände**：名词（包括复数）首字母一律大写。\n② „Blumentopf“ 漏了冠词和复数 → **der Blumentopf / die Blumentöpfe**。\n③ „Das Gedächtnis“ 冠词在词表里写小写 **das**；复数 die Gedächtnisse（很少用）。\n④ Tür 那一行冠词有涂改，正确是 **die Tür / die Türen**。\n⑤ 照片最下面一行被切掉了，看不清——请补拍。\n\n已学过的词：Fenster（11-18）、Blume、Topf、Pflanze（没有重复建卡）。",
+    vocab: [
+      { de: "Tür", gender: "f", plural: "-en", zh: "门", example: "Das Zimmer hat eine Tür und zwei Fenster.", exampleZh: "这个房间有一扇门和两扇窗。" },
+      { de: "Wand", gender: "f", plural: "Wände", zh: "墙", example: "Das Bild hängt an der Wand.", exampleZh: "画挂在墙上。", notes: "复数变音：die Wände · an der Wand 在墙上" },
+      { de: "Ecke", gender: "f", plural: "-n", zh: "角落；拐角", example: "Die Pflanze steht in der Ecke.", exampleZh: "植物放在角落里。", notes: "in der Ecke 在（屋里）角落 · an der Ecke 在（街）拐角" },
+      { de: "Blumentopf", gender: "m", plural: "Blumentöpfe", zh: "花盆", example: "Die Blume ist im Blumentopf.", exampleZh: "花在花盆里。", notes: "die Blume + n + der Topf → der Blumentopf" },
+      { de: "Gedächtnis", gender: "n", plural: "-se（很少用）", zh: "记忆；记忆力", example: "Mein Gedächtnis ist nicht gut.", exampleZh: "我的记忆力不好。", notes: "-nis 结尾多为 das" }
+    ],
+    phrases: [
+      { de: "Das Bild hängt an der Wand.", zh: "画挂在墙上。" },
+      { de: "Die Pflanze steht in der Ecke.", zh: "植物放在角落里。" },
+      { de: "Mein Gedächtnis ist nicht gut.", zh: "我的记忆力不好。" }
+    ],
+    grammar: [
+      { title: "复合名词 Blumentopf", explanation: "die **Blume** + n + der **Topf** = **der Blumentopf**\n① 连写成一个词，不加空格或连字符\n② 冠词跟**最后一个词**：der Topf → **der** Blumentopf\n③ 复数也只变最后一个词：die Töpfe → die Blumen**töpfe**\n④ 中间的 **-n** 是连接音（Blume**n**topf），不是复数", examples: ["der Blumentopf", "die Blumentöpfe", "Die Blume ist im Blumentopf."] },
+      { title: "复数加变音（Umlaut）", explanation: "有些名词变复数时 a → **ä**、o → **ö**、u → **ü**：\ndie Wand → die **Wände**\nder Topf → die **Töpfe**\nder Apfel → die **Äpfel**\n复数要和单词一起背！", examples: ["eine Wand, zwei Wände", "ein Topf, zwei Töpfe"] }
+    ],
+    exercises: [
+      { type: "choice", q: "___ Blumentopf", options: ["der", "die", "das"], a: "der", explain: "跟最后一个词：der Topf" },
+      { type: "choice", q: "___ Gedächtnis", options: ["der", "die", "das"], a: "das", explain: "-nis 结尾多为 das" },
+      { type: "choice", q: "___ Ecke", options: ["der", "die", "das"], a: "die", explain: "-e 结尾多为 die" },
+      { type: "choice", q: "___ Tür", options: ["der", "die", "das"], a: "die" },
+      { type: "cloze", q: "Das Zimmer hat zwei ___.（窗户）", a: ["Fenster"], explain: "das Fenster → die Fenster（复数不变）" },
+      { type: "cloze", q: "Die Wohnung hat drei ___.（门）", a: ["Türen"] },
+      { type: "cloze", q: "Die ___ sind weiß.（墙，复数）", a: ["Wände"], explain: "die Wand → die Wände（加变音）" },
+      { type: "choice", q: "ein Blumentopf, zwei ___", options: ["Blumentöpfe", "Blumentopfe", "Blumentopfen"], a: "Blumentöpfe", explain: "der Topf → die Töpfe" },
+      { type: "cloze", q: "Das Bild hängt an der ___.（墙）", a: ["Wand"] },
+      { type: "cloze", q: "Die Pflanze steht in der ___.（角落）", a: ["Ecke"] },
+      { type: "choice", q: "Gefällt dir der Blumentopf? – Ja, ___ gefällt mir.", options: ["er", "sie", "es"], a: "er", explain: "der → er" },
+      { type: "order", q: "这个房间有一扇门和两扇窗。", a: "Das Zimmer hat eine Tür und zwei Fenster." },
+      { type: "translate", q: "我的记忆力不好。", a: "Mein Gedächtnis ist nicht gut." },
+      { type: "choice", q: "___ Hunger", options: ["der", "die", "das"], a: "der", explain: "复习：Hunger 的冠词（错过 7 次）· Ich habe Hunger." },
+      { type: "choice", q: "___ Salz", options: ["der", "die", "das"], a: "das", explain: "复习：Salz 的冠词（错过 6 次）" },
+      { type: "choice", q: "单身的、未婚的 = ?", options: ["ledig", "verheiratet", "geschieden"], a: "ledig", explain: "复习：ledig（错过 5 次）· verheiratet 已婚，geschieden 离婚" }
+    ]
   }
 ];

@@ -274,6 +274,7 @@ const topicOf = cat => /^(房间|餐具)/.test(cat) ? "home" : /^(家具|纺织|
 | 2026-12-09 | 房间 + 活动 · nicht/kein（listen: wohnen.html） |
 | 2026-12-10 | 家具 · 纺织品 · 灯 · 浴室用品 · 装饰品 · 电器 · Gefällt dir …? |
 | 2026-12-11 | 租房（Miete、Kaution、Makler、看房、广告缩写）· 颜色 |
+| 2026-12-14 | Tür · Wand · Ecke · Blumentopf · Gedächtnis · 复合名词 · 复数变音 |
 
 新课加完后顺手更新这张表。
 

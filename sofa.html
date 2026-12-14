@@ -41,7 +41,16 @@
   .ton { margin:4px 0 0 3.4em; font-size:.92rem; }
   .ton b { color:var(--accent); }
   .fix { color:var(--warn); font-size:.88rem; margin:4px 0 0 3.4em; }
-  .hide-zh .zh { display:none; } .hide-ton .ton { display:none; }
+  .hide-zh .zh { display:none; } .hide-ton .ton { display:none; } .hide-words .words { display:none; }
+  .words { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 0 3.4em; }
+  .chip { display:flex; flex-direction:column; align-items:center; border:1px solid var(--border); border-left-width:4px; border-radius:8px; padding:3px 8px; cursor:pointer; background:var(--card); }
+  .chip:hover { border-color:var(--accent); }
+  .chip b { font-size:.98rem; } .chip span { font-size:.75rem; color:var(--muted); text-align:center; }
+  .chip.m { border-left-color:#2f6fdb; } .chip.f { border-left-color:#dc2626; } .chip.n { border-left-color:#16a34a; } .chip.v { border-left-color:#d97706; }
+  .art.m { color:#2f6fdb; } .art.f { color:#dc2626; } .art.n { color:#16a34a; } .art.v { color:#d97706; }
+  @media (prefers-color-scheme: dark) { .art.m { color:#7aa7ff; } .art.f { color:#f87171; } .art.n { color:#4ade80; } .art.v { color:#fbbf24; } }
+  .legend { font-size:.85rem; margin-top:4px; } .legend span { margin-right:10px; }
+  td .art { font-weight:700; }
   table { width:100%; border-collapse:collapse; font-size:.95rem; }
   td, th { text-align:left; padding:6px; border-bottom:1px solid var(--border); vertical-align:top; }
   th { color:var(--muted); font-weight:500; font-size:.85rem; }
@@ -53,6 +62,7 @@
 <header><div class="wrap">
   <h1>🛋 买沙发对话 · 发音</h1>
   <label class="muted" style="font-size:.9rem">语速 <input id="rate" type="range" min="0.5" max="1.1" step="0.05" value="0.8"></label>
+  <button id="tWords" class="on">名词 · 动词</button>
   <button id="tTon" class="on">发音提示</button>
   <button id="tZh" class="on">中文翻译</button>
   <a href="index.html">← 每日复习</a>
@@ -128,6 +138,51 @@ const LINES = [
     ton:"**BIT**-te **SCHÖN**：sch ≈「诗」，ö 圆唇" }
 ];
 
+/* ===== 名词（g = m/f/n）和动词（g = "v"，inf = 原形，forms = ich, du, er/sie/es, wir, ihr, sie/Sie） ===== */
+const NOUNS = {
+  Tag:    { g:"m", pl:"die Tage",   zh:"天；白天", note:"Guten Tag! = 您好" },
+  Sofa:   { g:"n", pl:"die Sofas",  zh:"沙发" },
+  Farbe:  { g:"f", pl:"die Farben", zh:"颜色", note:"Welche Farbe? = 什么颜色？" },
+  Budget: { g:"n", pl:"die Budgets", zh:"预算", note:"法语词，读 bü-DSCHEE" },
+  Euro:   { g:"m", pl:"die Euro",   zh:"欧元", note:"数字后不变：850 Euro" },
+  Kasse:  { g:"f", pl:"die Kassen", zh:"收银台", note:"zur Kasse = 到收银台去" }
+};
+const VERBS = {
+  "möchten": { zh:"想要", forms:["möchte","möchtest","möchte","möchten","möchtet","möchten"], note:"后面接名词或动词原形（原形放句尾）" },
+  "kaufen":  { zh:"买", forms:["kaufe","kaufst","kauft","kaufen","kauft","kaufen"] },
+  "sein":    { zh:"是", forms:["bin","bist","ist","sind","seid","sind"] },
+  "haben":   { zh:"有", forms:["habe","hast","hat","haben","habt","haben"] },
+  "kosten":  { zh:"价格是；花费", forms:["koste","kostest","kostet","kosten","kostet","kosten"], note:"单数东西 kostet · 复数 kosten" },
+  "gefallen":{ zh:"使……喜欢", forms:["gefalle","gefällst","gefällt","gefallen","gefallt","gefallen"], note:"东西做主语：Das Sofa gefällt mir." },
+  "nehmen":  { zh:"拿；要；买下", forms:["nehme","nimmst","nimmt","nehmen","nehmt","nehmen"], note:"e → i，du nimmst / er nimmt" },
+  "mitkommen": { zh:"一起来；跟着来", forms:["komme mit","kommst mit","kommt mit","kommen mit","kommt mit","kommen mit"], note:"可分动词：Kommen Sie bitte mit." }
+};
+/* 每句里出现的词：[句中形式, 词典键] */
+const LINEWORDS = [
+  [["Tag","Tag"]],
+  [["Tag","Tag"]],
+  [["möchte","möchten"],["Sofa","Sofa"],["kaufen","kaufen"]],
+  [["Farbe","Farbe"],["möchten","möchten"]],
+  [["möchte","möchten"],["Sofa","Sofa"]],
+  [["Möchten","möchten"],["Sofa","Sofa"]],
+  [["Sofa","Sofa"],["Budget","Budget"],["ist","sein"],["Euro","Euro"]],
+  [["ist","sein"],["Sofa","Sofa"],["kostet","kosten"],["Euro","Euro"]],
+  [["ist","sein"],["Haben","haben"],["Sofa","Sofa"]],
+  [["ist","sein"],["Sofa","Sofa"],["kostet","kosten"],["Euro","Euro"]],
+  [["Sofa","Sofa"],["gefällt","gefallen"],["nehme","nehmen"]],
+  [["Kommen … mit","mitkommen"],["Kasse","Kasse"]],
+  [],
+  []
+];
+const ART = { m:"der", f:"die", n:"das" };
+function chip([form, key]){
+  const N = NOUNS[key];
+  if (N) return `<div class="chip ${N.g}" data-say="${esc(ART[N.g] + " " + key)}" title="${esc(N.pl)}"><b>${ART[N.g]} ${esc(key)}</b><span>${esc(N.zh)}</span></div>`;
+  const V = VERBS[key];
+  const same = form.toLowerCase() === key;
+  return `<div class="chip v" data-say="${esc(key)}"><b>${esc(form)}</b><span>${same ? "" : "← " + esc(key) + " · "}${esc(V.zh)}</span></div>`;
+}
+
 const RULES = [
   ["ei", "≈「爱」", "ein, kleines, Nein"],
   ["ie", "长「衣」", "Hier, Sie"],
@@ -153,9 +208,24 @@ function render(){
       ${LINES.map((L, i) => `<div class="line" data-i="${i}">
         <div><span class="who ${L.who}">${L.who === "F" ? "Faten" : "Luyu"}</span><span class="de">${esc(L.de)}</span> ${spk(L.say || L.de, L.who)}</div>
         <div class="zh">${esc(L.zh)}</div>
+        ${LINEWORDS[i].length ? `<div class="words">${LINEWORDS[i].map(chip).join("")}</div>` : ""}
         <div class="ton">🗣 ${fmt(L.ton)}</div>
         ${L.fix ? `<div class="fix">💡 ${fmt(L.fix)}</div>` : ""}
       </div>`).join("")}
+    </div>
+    <div class="card">
+      <h2>名词（${Object.keys(NOUNS).length} 个）</h2>
+      <div class="legend muted"><span class="art m">■ der</span><span class="art f">■ die</span><span class="art n">■ das</span>点击单词听发音</div>
+      <table><tr><th>名词</th><th>复数</th><th>中文</th></tr>
+        ${Object.entries(NOUNS).map(([k, N]) => `<tr><td><button class="spk" data-say="${esc(ART[N.g] + " " + k)}" style="font-size:1rem"><span class="art ${N.g}">${ART[N.g]}</span> <b>${esc(k)}</b> 🔊</button></td><td>${esc(N.pl)}</td><td>${esc(N.zh)}${N.note ? `<div class="muted" style="font-size:.85rem">${esc(N.note)}</div>` : ""}</td></tr>`).join("")}
+      </table>
+    </div>
+    <div class="card">
+      <h2>动词（${Object.keys(VERBS).length} 个）</h2>
+      <div class="muted" style="font-size:.85rem">变位顺序：ich · du · er/sie/es · wir · ihr · sie/Sie</div>
+      <table><tr><th>原形</th><th>中文</th><th>变位</th></tr>
+        ${Object.entries(VERBS).map(([k, V]) => `<tr><td><button class="spk" data-say="${esc(k)}" style="font-size:1rem"><b class="art v">${esc(k)}</b> 🔊</button></td><td>${esc(V.zh)}${V.note ? `<div class="muted" style="font-size:.85rem">${esc(V.note)}</div>` : ""}</td><td style="font-size:.9rem">${V.forms.map(esc).join(" · ")}</td></tr>`).join("")}
+      </table>
     </div>
     <div class="card">
       <h2>这段对话里的发音规则</h2>
@@ -175,7 +245,7 @@ function render(){
     k => document.querySelectorAll(".line").forEach(el => el.classList.toggle("reading", +el.dataset.i === k)));
 }
 const tog = (id, cls) => { const b = $(id); b.onclick = () => { b.classList.toggle("on"); document.body.classList.toggle(cls, !b.classList.contains("on")); }; };
-tog("#tTon", "hide-ton"); tog("#tZh", "hide-zh");
+tog("#tWords", "hide-words"); tog("#tTon", "hide-ton"); tog("#tZh", "hide-zh");
 render();
 </script>
 </body>

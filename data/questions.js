@@ -952,5 +952,52 @@ window.QUESTIONS = [
       { type: "translate", q: "您还要别的吗？", a: "Möchten Sie sonst noch etwas?" },
       { type: "translate", q: "我在找一个大沙发。", a: "Ich suche ein großes Sofa." }
     ]
+  },
+  {
+    id: "2026-12-14-sofa-dialog-kurz",
+    date: "2026-12-14",
+    inbox: "mxnhf7ha",
+    q: "沙发对话短版：820 欧元，Luyu 问还要不要靠垫或地毯，Faten 说不用谢谢，两人说再见。",
+    answer: "**完整短版对话：**\n" +
+      "Faten：Hallo, ich möchte ein Sofa ansehen. Haben Sie eins?\n" +
+      "Luyu：Ja, natürlich, ich habe viele. Welche Farbe möchten Sie?\n" +
+      "Faten：Ich möchte ein Sofa in Braun oder Beige.\n" +
+      "Luyu：Möchten Sie ein großes oder ein kleines Sofa? Und wie viel möchten Sie für das Sofa ausgeben?\n" +
+      "Faten：Ich suche ein großes Sofa. Mein Budget ist maximal 850 Euro.\n" +
+      "Luyu：Hier ist ein Sofa in Braun. Es ist groß und sehr weich. Gefällt es Ihnen?\n" +
+      "Faten：Ja, es gefällt mir. Was kostet es?\n" +
+      "Luyu：Es kostet 820 Euro.\n" +
+      "Faten：Gut, ich nehme es.\n" +
+      "Luyu：Brauchen Sie noch Kissen oder einen Teppich?\n" +
+      "Faten：Nein, danke.\n" +
+      "Luyu：Vielen Dank und auf Wiedersehen!\n" +
+      "Faten：Auf Wiedersehen!\n\n" +
+      "**说明：**\n" +
+      "• **820 Euro** = acht**hundert**zwanzig Euro\n" +
+      "• **Gut, ich nehme es.**（好，我要了。）是我加的一句，让对话更自然，可以不说。\n" +
+      "• **Brauchen Sie noch …?** = 您还需要……吗？**noch** = 还\n" +
+      "• 枕头 / 靠垫都是 **das Kissen**，复数不变：die Kissen\n" +
+      "• **einen Teppich**：der Teppich 做宾语 → **einen**（和 Ich möchte **einen** Apfel 一样）\n" +
+      "• **Nein, danke.** = 不用了，谢谢。",
+    examples: [
+      { de: "Hier ist ein Sofa in Braun. Es ist groß und sehr weich. Gefällt es Ihnen?", zh: "Luyu：这是一个棕色的沙发，又大又软。您喜欢吗？" },
+      { de: "Ja, es gefällt mir. Was kostet es?", zh: "Faten：喜欢。多少钱？" },
+      { de: "Es kostet 820 Euro.", zh: "Luyu：820 欧元。\nachthundertzwanzig" },
+      { de: "Gut, ich nehme es.", zh: "Faten：好，我要了。" },
+      { de: "Brauchen Sie noch Kissen oder einen Teppich?", zh: "Luyu：您还需要靠垫或地毯吗？\nder Teppich → **einen** Teppich" },
+      { de: "Nein, danke.", zh: "Faten：不用了，谢谢。" },
+      { de: "Vielen Dank und auf Wiedersehen!", zh: "Luyu：非常感谢，再见！" },
+      { de: "Auf Wiedersehen!", zh: "Faten：再见！" }
+    ],
+    exercises: [
+      { type: "choice", q: "820 Euro 怎么读？", options: ["achthundertzwanzig", "zwanzigachthundert", "achtzwanzig"], a: "achthundertzwanzig", explain: "acht + hundert + zwanzig" },
+      { type: "cloze", q: "___ Sie noch Kissen oder einen Teppich?（brauchen）", a: ["Brauchen"], hint: "brauchen · Sie", explain: "是非问句：动词第 1 位" },
+      { type: "choice", q: "Brauchen Sie noch Kissen oder ___ Teppich?", options: ["ein", "eine", "einen"], a: "einen", explain: "der Teppich 做宾语 → einen" },
+      { type: "cloze", q: "Brauchen Sie ___ Kissen?（还）", a: ["noch"] },
+      { type: "choice", q: "不用了，谢谢。", options: ["Nein, danke.", "Ja, bitte.", "Bitte schön."], a: "Nein, danke." },
+      { type: "order", q: "好，我要了。", a: "Gut, ich nehme es." },
+      { type: "order", q: "您还需要靠垫或地毯吗？", a: "Brauchen Sie noch Kissen oder einen Teppich?" },
+      { type: "translate", q: "非常感谢，再见！", a: "Vielen Dank und auf Wiedersehen!" }
+    ]
   }
 ];

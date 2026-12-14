@@ -999,5 +999,47 @@ window.QUESTIONS = [
       { type: "order", q: "您还需要靠垫或地毯吗？", a: "Brauchen Sie noch Kissen oder einen Teppich?" },
       { type: "translate", q: "非常感谢，再见！", a: "Vielen Dank und auf Wiedersehen!" }
     ]
+  },
+  {
+    id: "2026-12-14-sofa-dialog-aussprache",
+    date: "2026-12-14",
+    inbox: "mxni85df",
+    reading: "sofa.html",
+    q: "买沙发对话（Guten Tag! … Bitte schön!）：显示这一段话的发音。",
+    answer: "**朗读页 sofa.html：每句都能点 🔊 听，下面有发音提示（大写 = 重读音节），还能「▶ 朗读整段」。**\n\n" +
+      "**📝 原文要改的地方：**\n" +
+      "① **Ich nehme es** → 句末加句号：**Ich nehme es.**\n" +
+      "② **Wir machen den Kauf fertig.** 语法没错但不地道，店员一般说：**Kommen Sie bitte mit zur Kasse.**（请跟我到收银台。die Kasse = 收银台）\n" +
+      "③ 其他都对！**ein billigeres Sofa** = 一个更便宜的沙发（billig + **er** = 更便宜，再加 -es）。\n\n" +
+      "**最容易读错的音：**\n" +
+      "• **ei** ≈「爱」（ein, kleines, Nein）· **ie** = 长「衣」（Hier, Sie）· **eu** ≈「奥伊」（Euro, teuer, neun）· **au** ≈「凹」（kaufen, Braun）\n" +
+      "• **z** 读 ts（zu, zwanzig）· **w** 读 v（Welche）· **s + 元音** 读 z（Sofa, Sie, super）\n" +
+      "• 元音后的 **h 不发音**，元音拉长（nehme, Sehr）· 词尾 **-er** 读轻轻的「啊」（oder, teuer）· 词尾 **-g** 读 k（Tag）\n" +
+      "• **Beige / beiges、Budget** 是法语词：Beige ≈「贝-日」，Budget ≈「bü-DSCHEE」（t 不读）\n" +
+      "• 大数字：850 = **ACHT**hundert**FÜNF**zig · 990 = **NEUN**hundert**NEUN**zig · 820 = **ACHT**hundert**ZWAN**zig",
+    examples: [
+      { de: "Guten Tag!", zh: "您好！　GU-ten TAAK：词尾 g 读 k" },
+      { de: "Ich möchte ein Sofa kaufen.", zh: "我想买一个沙发。　MÖCH-te · SO-fa（S 读 z）· KAU-fen" },
+      { de: "Ja, natürlich. Welche Farbe möchten Sie?", zh: "当然。您想要什么颜色？　na-TÜR-lich · W 读 v" },
+      { de: "Ich möchte ein Sofa in Braun oder Beige.", zh: "我想要棕色或米色的沙发。　Beige ≈「贝-日」" },
+      { de: "Möchten Sie ein großes oder ein kleines Sofa?", zh: "您想要大的还是小的？　GRO-ßes · KLEI-nes" },
+      { de: "Ein großes Sofa, bitte. Mein Budget ist maximal achthundertfünfzig Euro.", zh: "大的，谢谢。我的预算最多 850 欧元。　Budget ≈ bü-DSCHEE · Euro：eu ≈「奥伊」" },
+      { de: "Hier ist ein braunes Sofa. Aber es kostet neunhundertneunzig Euro. Ist das okay?", zh: "这是棕色沙发，但要 990 欧元。可以吗？" },
+      { de: "Nein, das ist zu teuer. Haben Sie ein billigeres Sofa?", zh: "不行，太贵了。有更便宜的吗？　zu：z 读 ts · TEU-er" },
+      { de: "Ja, natürlich. Hier ist ein beiges Sofa. Es kostet achthundertzwanzig Euro.", zh: "当然。这是米色沙发，820 欧元。" },
+      { de: "Super! Das Sofa gefällt mir. Ich nehme es.", zh: "太好了！我喜欢。我要了。　NEH-me：h 不发音" },
+      { de: "Sehr gut! Kommen Sie bitte mit zur Kasse.", zh: "很好！请跟我到收银台。" },
+      { de: "Okay, danke! – Bitte schön!", zh: "好的，谢谢！——不客气！　sch ≈「诗」" }
+    ],
+    exercises: [
+      { type: "choice", q: "「ei」怎么读？（例：ein, Nein）", options: ["ai（爱）", "i（衣）", "e（诶）"], a: "ai（爱）", explain: "ei ≈「爱」；ie 才读长「衣」" },
+      { type: "choice", q: "哪个词里的 z 读 ts？", options: ["zu", "Sofa", "Sie"], a: "zu", explain: "德语 z 一律读 ts；Sofa、Sie 里的 s 读 z" },
+      { type: "choice", q: "nehmen 里的 h 不发音（元音后的 h）。哪个词里的 h 也不发音？", options: ["Sehr", "Haben", "Hallo"], a: "Sehr", explain: "元音后的 h 不发音，只让元音拉长；词首的 h 要读出来" },
+      { type: "choice", q: "990 Euro 怎么读？", options: ["neunhundertneunzig", "neunzigneunhundert", "neunneunzig"], a: "neunhundertneunzig" },
+      { type: "cloze", q: "Haben Sie ein ___ Sofa?（更便宜的）", a: ["billigeres"], explain: "billig + er（更）+ es" },
+      { type: "cloze", q: "Kommen Sie bitte mit zur ___.（收银台）", a: ["Kasse"] },
+      { type: "order", q: "我想买一个沙发。", a: "Ich möchte ein Sofa kaufen." },
+      { type: "translate", q: "不行，这太贵了。", a: "Nein, das ist zu teuer." }
+    ]
   }
 ];

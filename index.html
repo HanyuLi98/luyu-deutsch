@@ -798,6 +798,7 @@ const answeredInbox = () => new Set(QUESTIONS.flatMap(Q => [].concat(Q.inbox || 
 function pendingQs(){ const done = answeredInbox(); return (store.inbox || []).filter(x => !x.del && !done.has(x.id)); }
 function qAnswerHtml(Q){
   return `<div class="gram">${fmt(Q.answer)}</div>
+    ${Q.reading ? `<p><a href="${esc(Q.reading)}">📖 打开朗读页（逐句听 + 发音提示）</a></p>` : ""}
     ${(Q.examples||[]).map(x => { const de = typeof x === "string" ? x : x.de;
       return `<div class="ex-line">• ${esc(de)} ${spk(de)}${x.zh ? `<br><span class="muted" style="margin-left:14px">${fmt(x.zh)}</span>` : ""}</div>`; }).join("")}`;
 }

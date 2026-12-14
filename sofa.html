@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>买沙发对话</title>
+<style>
+  :root {
+    --bg:#faf8f3; --card:#fff; --text:#1f2328; --muted:#6b7280; --border:#e6e1d6;
+    --accent:#2f6fdb; --accent-soft:#e8f0ff; --hl:#fff3b0; --warn:#d97706; --warn-soft:#fef3c7; --pink:#c2417a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#18181b; --card:#232327; --text:#ececec; --muted:#9a9aa2; --border:#36363c;
+      --accent:#7aa7ff; --accent-soft:#273349; --hl:#5a4b12; --warn:#fbbf24; --warn-soft:#3d3214; --pink:#f08bb8; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif; line-height:1.55; }
+  .wrap { max-width:760px; margin:0 auto; padding:0 16px 60px; }
+  header { border-bottom:1px solid var(--border); position:sticky; top:0; background:var(--bg); z-index:5; }
+  header .wrap { display:flex; align-items:center; gap:12px; padding-top:10px; padding-bottom:10px; flex-wrap:wrap; }
+  header h1 { font-size:1.1rem; margin:0 auto 0 0; }
+  a { color:var(--accent); }
+  button { font:inherit; cursor:pointer; border:1px solid var(--border); background:var(--card); color:var(--text); border-radius:9px; padding:5px 12px; }
+  button:hover { border-color:var(--accent); }
+  button.on { background:var(--accent-soft); border-color:var(--accent); }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px 18px; margin-top:16px; }
+  h2 { font-size:1.15rem; margin:0 0 8px; }
+  .muted { color:var(--muted); }
+  .warnbox { background:var(--warn-soft); border:1px solid var(--warn); border-radius:12px; padding:10px 14px; margin-top:16px; font-size:.92rem; }
+  .tips { font-size:.92rem; padding:10px 14px; border-radius:10px; background:var(--accent-soft); margin-top:10px; }
+  .tips p { margin:3px 0; }
+  .spk { border:none; background:none; padding:0 4px; font-size:1rem; vertical-align:middle; }
+  .dlg-head { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+  .line { padding:10px 6px; border-bottom:1px dashed var(--border); }
+  .line:last-child { border-bottom:none; }
+  .line.reading { background:var(--hl); border-radius:8px; }
+  .who { display:inline-block; min-width:3.2em; font-weight:700; font-size:.9rem; }
+  .who.F { color:var(--pink); } .who.L { color:var(--accent); }
+  .de { font-size:1.15rem; font-weight:600; }
+  .zh { color:var(--muted); margin:2px 0 0 3.4em; }
+  .ton { margin:4px 0 0 3.4em; font-size:.92rem; }
+  .ton b { color:var(--accent); }
+  .fix { color:var(--warn); font-size:.88rem; margin:4px 0 0 3.4em; }
+  .hide-zh .zh { display:none; } .hide-ton .ton { display:none; }
+  table { width:100%; border-collapse:collapse; font-size:.95rem; }
+  td, th { text-align:left; padding:6px; border-bottom:1px solid var(--border); vertical-align:top; }
+  th { color:var(--muted); font-weight:500; font-size:.85rem; }
+  td.k { font-weight:700; white-space:nowrap; }
+  @media (max-width:560px) { .zh, .ton, .fix { margin-left:0; } }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>🛋 买沙发对话 · 发音</h1>
+  <label class="muted" style="font-size:.9rem">语速 <input id="rate" type="range" min="0.5" max="1.1" step="0.05" value="0.8"></label>
+  <button id="tTon" class="on">发音提示</button>
+  <button id="tZh" class="on">中文翻译</button>
+  <a href="index.html">← 每日复习</a>
+</div></header>
+<main class="wrap" id="app"></main>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+
+/* ===== 朗读（只用德语声音；有两个德语声音时 Faten / Luyu 用不同声音） ===== */
+let deVoices = [];
+function loadVoices(){
+  if (!("speechSynthesis" in window)) return;
+  const sc = v => (/natural/i.test(v.name) ? 4 : 0) + (/online|google/i.test(v.name) ? 2 : 0) + (/de-DE/i.test(v.lang) ? 1 : 0);
+  deVoices = speechSynthesis.getVoices().filter(v => /^de([-_]|$)/i.test(v.lang || "")).sort((a,b) => sc(b) - sc(a));
+}
+if ("speechSynthesis" in window) { loadVoices(); speechSynthesis.onvoiceschanged = () => { const had = deVoices.length; loadVoices(); if (!had && deVoices.length) render(); }; }
+let tok = 0;
+function play(items, onItem){
+  if (!deVoices.length) { alert("没有德语声音：请用 Edge 打开本页，或安装 Windows 德语语音包。"); return; }
+  const my = ++tok; speechSynthesis.cancel(); let i = 0;
+  const step = () => {
+    if (my !== tok) return;
+    if (i >= items.length) { onItem && onItem(-1); return; }
+    const k = i++; onItem && onItem(k);
+    const [text, who] = items[k];
+    const v = (who === "L" && deVoices.length > 1) ? deVoices[1] : deVoices[0];
+    const u = new SpeechSynthesisUtterance(text);
+    u.voice = v; u.lang = v.lang; u.rate = +$("#rate").value;
+    u.onend = () => setTimeout(step, 500); u.onerror = () => setTimeout(step, 0);
+    speechSynthesis.speak(u);
+  };
+  setTimeout(step, 60);
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-say]"); if (b) { e.stopPropagation(); play([[b.dataset.say, b.dataset.who || "F"]]); } });
+const spk = (t, who) => `<button class="spk" title="德语朗读" data-say="${esc(t)}" data-who="${who || "F"}">🔊</button>`;
+
+/* ===== 对话：who F = Faten（顾客）/ L = Luyu（店员）；say = 朗读用（数字写成单词）；ton = 发音提示（大写 = 重音） ===== */
+const LINES = [
+  { who:"F", de:"Guten Tag!", zh:"您好！",
+    ton:"**GU**-ten **TAAK** · Tag 词尾的 g 读成 **k**，a 拉长" },
+  { who:"L", de:"Guten Tag!", zh:"您好！",
+    ton:"同上：GU-ten TAAK" },
+  { who:"F", de:"Ich möchte ein Sofa kaufen.", zh:"我想买一个沙发。",
+    ton:"ich 的 **ch** 像轻轻的「希」· **MÖCH**-te：ö = 嘴圆圆地说 e · ein ≈「爱恩」· **SO**-fa：S 在元音前读 **z** · **KAU**-fen：au ≈「凹」" },
+  { who:"L", de:"Ja, natürlich. Welche Farbe möchten Sie?", zh:"好的，当然。您想要什么颜色？",
+    ton:"Ja ≈「呀」· na-**TÜR**-lich：ü = 嘴圆圆地说 i · **W** 读 v：**VEL**-che · **FAR**-be：r 很轻 · Sie ≈「Zi」" },
+  { who:"F", de:"Ich möchte ein Sofa in Braun oder Beige.", zh:"我想要一个棕色或米色的沙发。",
+    ton:"Braun ≈「布绕恩」· **O**-der：词尾 -er 读成轻轻的「啊」· **Beige** 是法语词 ≈「贝-日」：**ei 读长 e**，ge 读得像「日」，不读「爱」" },
+  { who:"L", de:"Möchten Sie ein großes oder ein kleines Sofa?", zh:"您想要大沙发还是小沙发？",
+    ton:"**GRO**-ßes：o 拉长，ß = 清 s · **KLEI**-nes：ei ≈「爱」· 是非问句，句尾语调上扬 ↗" },
+  { who:"F", de:"Ein großes Sofa, bitte. Mein Budget ist maximal 850 Euro.",
+    say:"Ein großes Sofa, bitte. Mein Budget ist maximal achthundertfünfzig Euro.", zh:"大的，谢谢。我的预算最多 850 欧元。",
+    ton:"**BIT**-te · **Budget** 也是法语词 ≈「bü-**DSCHEE**」，词尾 t 不读 · ma-xi-**MAL** · 850 = **ACHT**-hun-dert-**FÜNF**-zig · **Eu**-ro ≈「奥伊-罗」：eu ≈「奥伊」" },
+  { who:"L", de:"Hier ist ein braunes Sofa. Aber es kostet 990 Euro. Ist das okay?",
+    say:"Hier ist ein braunes Sofa. Aber es kostet neunhundertneunzig Euro. Ist das okay?", zh:"这是一个棕色沙发。但是它要 990 欧元。可以吗？",
+    ton:"Hier：ie = 长「衣」· **A**-ber · **KOS**-tet · 990 = **NEUN**-hun-dert-**NEUN**-zig：eu ≈「奥伊」· o-**KAY**" },
+  { who:"F", de:"Nein, das ist zu teuer. Haben Sie ein billigeres Sofa?", zh:"不行，这太贵了。您有便宜一点的沙发吗？",
+    ton:"zu ≈「促」：**z 读 ts** · **TEU**-er ≈「投伊-啊」· **HA**-ben · **BIL**-li-ge-res：g 读 g（不读 ch）" },
+  { who:"L", de:"Ja, natürlich. Hier ist ein beiges Sofa. Es kostet 820 Euro.",
+    say:"Ja, natürlich. Hier ist ein beiges Sofa. Es kostet achthundertzwanzig Euro.", zh:"当然有。这是一个米色沙发。它要 820 欧元。",
+    ton:"beiges ≈「贝-日斯」（和 Beige 一样）· 820 = **ACHT**-hun-dert-**ZWAN**-zig：zw 读「ts + v」" },
+  { who:"F", de:"Super! Das Sofa gefällt mir. Ich nehme es.", zh:"太好了！我喜欢这个沙发。我要了。",
+    ton:"**SU**-per：S 读 z，u 拉长 · ge-**FÄLLT**：ä ≈ e · **NEH**-me：元音后的 **h 不发音**，只让 e 拉长" },
+  { who:"L", de:"Sehr gut! Kommen Sie bitte mit zur Kasse.", zh:"很好！请跟我到收银台。",
+    ton:"Sehr ≈「zeer」· gut：u 拉长 ≈「古特」· **KOM**-men · **KAS**-se：双写 ss，前面 a 短" },
+  { who:"F", de:"Okay, danke!", zh:"好的，谢谢！",
+    ton:"**DAN**-ke：词尾 e 轻读「呃」" },
+  { who:"L", de:"Bitte schön!", zh:"不客气！",
+    ton:"**BIT**-te **SCHÖN**：sch ≈「诗」，ö 圆唇" }
+];
+
+const RULES = [
+  ["ei", "≈「爱」", "ein, kleines, Nein"],
+  ["ie", "长「衣」", "Hier, Sie"],
+  ["eu", "≈「奥伊」", "Euro, teuer, neun"],
+  ["au", "≈「凹」", "kaufen, Braun"],
+  ["ä · ö · ü", "ä ≈ e；ö = 圆嘴说 e；ü = 圆嘴说 i", "gefällt, möchte, natürlich"],
+  ["z", "读 ts", "zu, zwanzig"],
+  ["w", "读 v", "Welche"],
+  ["s + 元音", "读 z（浊音）", "Sofa, Sie, super"],
+  ["sch", "≈「诗」", "schön"],
+  ["ch（在 i / e / ö / ü 后）", "轻轻的「希」", "ich, möchte, natürlich"],
+  ["元音 + h", "h 不发音，元音拉长", "nehme, Sehr"],
+  ["-er（词尾）", "轻轻的「啊」", "oder, teuer, super"],
+  ["-g（词尾）", "读 k", "Tag"]
+];
+
+function render(){
+  $("#app").innerHTML = `
+    ${!deVoices.length ? `<div class="warnbox">⚠ 没有检测到德语声音：请用 <b>Microsoft Edge</b> 打开本页（自带德语 Natural 声音），或在 Windows 设置里安装德语语音包。</div>` : ""}
+    <div class="card">
+      <div class="dlg-head"><h2>对话：Faten 买沙发</h2><button id="playAll">▶ 朗读整段</button></div>
+      <div class="muted" style="font-size:.85rem">点 🔊 听单句 · <b>大写 = 重读音节</b> · 中文谐音只是近似，以朗读为准</div>
+      ${LINES.map((L, i) => `<div class="line" data-i="${i}">
+        <div><span class="who ${L.who}">${L.who === "F" ? "Faten" : "Luyu"}</span><span class="de">${esc(L.de)}</span> ${spk(L.say || L.de, L.who)}</div>
+        <div class="zh">${esc(L.zh)}</div>
+        <div class="ton">🗣 ${fmt(L.ton)}</div>
+        ${L.fix ? `<div class="fix">💡 ${fmt(L.fix)}</div>` : ""}
+      </div>`).join("")}
+    </div>
+    <div class="card">
+      <h2>这段对话里的发音规则</h2>
+      <table><tr><th>字母</th><th>怎么读</th><th>例子（点击听）</th></tr>
+        ${RULES.map(([k, r, ex]) => `<tr><td class="k">${esc(k)}</td><td>${esc(r)}</td><td>${ex.split(", ").map(w => `<button class="spk" data-say="${esc(w)}" style="font-size:.95rem">${esc(w)} 🔊</button>`).join(" ")}</td></tr>`).join("")}
+      </table>
+    </div>
+    <div class="card">
+      <h2>📝 你写的原文要改的地方</h2>
+      <div class="tips">
+        <p>① <b>Ich nehme es</b> → 句末加句号：<b>Ich nehme es.</b></p>
+        <p>② <b>Wir machen den Kauf fertig.</b> 语法没错，但德国人不这么说。店员一般说：<b>Kommen Sie bitte mit zur Kasse.</b>（请跟我到收银台。）die Kasse = 收银台</p>
+        <p>③ 其他都对！<b>ein billigeres Sofa</b> = 一个更便宜的沙发（billig + er = 更便宜，再加 es）；<b>ein braunes / ein beiges Sofa</b> 和 ein großes Sofa 一样加 -es。</p>
+      </div>
+    </div>`;
+  $("#playAll").onclick = () => play(LINES.map(L => [L.say || L.de, L.who]),
+    k => document.querySelectorAll(".line").forEach(el => el.classList.toggle("reading", +el.dataset.i === k)));
+}
+const tog = (id, cls) => { const b = $(id); b.onclick = () => { b.classList.toggle("on"); document.body.classList.toggle(cls, !b.classList.contains("on")); }; };
+tog("#tTon", "hide-ton"); tog("#tZh", "hide-zh");
+render();
+</script>
+</body>
+</html>

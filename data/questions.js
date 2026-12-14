@@ -871,5 +871,86 @@ window.QUESTIONS = [
       { type: "choice", q: "die Nebenkosten = ___ + die Kosten（旁边、附加的费用）", options: ["neben", "nach", "nein"], a: "neben" },
       { type: "choice", q: "哪个词要加连接的 s？", options: ["Besichtigungstermin", "Mietvertrag", "Hausordnung"], a: "Besichtigungstermin", explain: "die Besichtigung 以 -ung 结尾 → 加 s" }
     ]
+  },
+  {
+    id: "2026-12-14-sofa-dialog",
+    date: "2026-12-14",
+    inbox: "mxngeril",
+    q: "买沙发的对话（Faten 买、Luyu 卖），帮我改错并续写，尽量用学过的内容。",
+    answer: "**一、你写的部分（已改好）：**\n" +
+      "Faten：Hallo, ich möchte ein Sofa ansehen. Haben Sie eins?\n" +
+      "Luyu：Ja, natürlich, ich habe viele. Welche Farbe möchten Sie?\n" +
+      "Faten：Ich möchte ein Sofa in Braun oder Beige.\n" +
+      "Luyu：Möchten Sie ein großes oder ein kleines Sofa? Und wie viel möchten Sie für das Sofa ausgeben?\n" +
+      "Faten：Ich suche ein großes Sofa. Mein Budget ist maximal 850 Euro.\n\n" +
+      "**📝 要改的地方：**\n" +
+      "① **Hello** → **Hallo**（Hello 是英语）\n" +
+      "② **Ja natürlich** → **Ja, natürlich**（Ja 后面加逗号）\n" +
+      "③ **Ich möchte braun oder beige Sofa** ✗ → 缺冠词 ein。最简单的说法：**Ich möchte ein Sofa in Braun oder Beige.**（in + 颜色，颜色当名词要**大写**）\n" +
+      "④ 其他都对！**Haben Sie eins?** 很地道：eins = ein Sofa（代替前面说过的 das Sofa）；**ein großes / ein kleines Sofa** 也对（ein + 形容词 + das 名词 → 形容词加 **-es**，先当固定搭配记）。\n\n" +
+      "**二、续写：**\n" +
+      "Luyu：Hier ist ein Sofa in Braun. Es ist groß und sehr weich. Gefällt es Ihnen?\n" +
+      "Faten：Ja, es gefällt mir. Was kostet es?\n" +
+      "Luyu：Es kostet 990 Euro.\n" +
+      "Faten：Oh, das ist zu teuer. Haben Sie auch ein Sofa für 850 Euro?\n" +
+      "Luyu：Ja, natürlich. Das Sofa hier ist beige. Es kostet nur 820 Euro.\n" +
+      "Faten：Ist es auch groß?\n" +
+      "Luyu：Ja, es ist zwei Meter lang.\n" +
+      "Faten：Super! Das Sofa gefällt mir sehr. Ich nehme es.\n" +
+      "Luyu：Möchten Sie sonst noch etwas? Wir haben auch Kissen und Teppiche.\n" +
+      "Faten：Was kosten die Kissen?\n" +
+      "Luyu：Ein Kissen kostet 15 Euro.\n" +
+      "Faten：Gut, dann nehme ich zwei Kissen.\n" +
+      "Luyu：Das macht dann 850 Euro, bitte.\n" +
+      "Faten：Super, das ist genau mein Budget! Hier, bitte.\n" +
+      "Luyu：Vielen Dank! Auf Wiedersehen!\n" +
+      "Faten：Tschüss!\n\n" +
+      "**三、用到的知识点：**\n" +
+      "• **Gefällt es Ihnen?** —— das Sofa → **es**；顾客用 **Ihnen**（您）；一个东西 → **gefällt**\n" +
+      "• **Was kostet es?**（单数）· **Was kosten die Kissen?**（复数）\n" +
+      "• **zu teuer** = 太贵；teuer ↔ **billig**；groß ↔ klein；weich ↔ hart\n" +
+      "• **nehmen**：ich **nehme**，du nimmst，er nimmt。**Ich nehme es.** = 我买（要）它了。\n" +
+      "• **dann** 放句首 → 动词第 2 位：Gut, dann **nehme** ich zwei Kissen.\n" +
+      "• 购物结尾：Möchten Sie **sonst noch etwas**? → **Das macht dann** … Euro.\n" +
+      "• 大数字：820 = acht**hundert**zwanzig · 850 = achthundertfünfzig · 990 = neunhundertneunzig（hundert 前面加几，后面照 21–99 读）\n" +
+      "• 新词：**ansehen**（看一看，可分动词：Ich sehe das Sofa an.）· **ausgeben**（花钱，可分）· **das Budget**（预算）· **maximal**（最多）· **nur**（只）· **genau**（正好）",
+    examples: [
+      { de: "Hallo, ich möchte ein Sofa ansehen. Haben Sie eins?", zh: "Faten：您好，我想看看沙发。您这儿有吗？\n**eins** = ein Sofa" },
+      { de: "Ja, natürlich, ich habe viele. Welche Farbe möchten Sie?", zh: "Luyu：当然，我有很多。您想要什么颜色？" },
+      { de: "Ich möchte ein Sofa in Braun oder Beige.", zh: "Faten：我想要一个棕色或米色的沙发。\n**in** + 大写的颜色" },
+      { de: "Möchten Sie ein großes oder ein kleines Sofa?", zh: "Luyu：您想要大的还是小的沙发？" },
+      { de: "Und wie viel möchten Sie für das Sofa ausgeben?", zh: "Luyu：您想为沙发花多少钱？" },
+      { de: "Ich suche ein großes Sofa. Mein Budget ist maximal 850 Euro.", zh: "Faten：我在找一个大沙发。我的预算最多 850 欧元。" },
+      { de: "Hier ist ein Sofa in Braun. Es ist groß und sehr weich. Gefällt es Ihnen?", zh: "Luyu：这是一个棕色的沙发，又大又软。您喜欢吗？\ndas Sofa → **es**" },
+      { de: "Ja, es gefällt mir. Was kostet es?", zh: "Faten：喜欢。多少钱？" },
+      { de: "Es kostet 990 Euro.", zh: "Luyu：990 欧元。\nneunhundertneunzig" },
+      { de: "Oh, das ist zu teuer. Haben Sie auch ein Sofa für 850 Euro?", zh: "Faten：哦，太贵了。您也有 850 欧元的沙发吗？" },
+      { de: "Ja, natürlich. Das Sofa hier ist beige. Es kostet nur 820 Euro.", zh: "Luyu：当然。这个沙发是米色的，只要 820 欧元。" },
+      { de: "Ist es auch groß? – Ja, es ist zwei Meter lang.", zh: "Faten：它也大吗？——Luyu：大，有两米长。" },
+      { de: "Super! Das Sofa gefällt mir sehr. Ich nehme es.", zh: "Faten：太好了！我很喜欢这个沙发。我要了。" },
+      { de: "Möchten Sie sonst noch etwas? Wir haben auch Kissen und Teppiche.", zh: "Luyu：您还要别的吗？我们也有靠垫和地毯。" },
+      { de: "Was kosten die Kissen? – Ein Kissen kostet 15 Euro.", zh: "Faten：靠垫多少钱？——Luyu：一个靠垫 15 欧元。\n复数 kosten · 单数 kostet" },
+      { de: "Gut, dann nehme ich zwei Kissen.", zh: "Faten：好，那我要两个靠垫。\n**dann** 句首 → nehme 第 2 位" },
+      { de: "Das macht dann 850 Euro, bitte.", zh: "Luyu：一共 850 欧元。" },
+      { de: "Super, das ist genau mein Budget! Hier, bitte.", zh: "Faten：太好了，正好是我的预算！给您。" },
+      { de: "Vielen Dank! Auf Wiedersehen! – Tschüss!", zh: "Luyu：非常感谢！再见！——Faten：拜拜！" }
+    ],
+    exercises: [
+      { type: "choice", q: "Faten 打招呼：___, ich möchte ein Sofa ansehen.", options: ["Hallo", "Hello"], a: "Hallo", explain: "Hello 是英语，德语写 Hallo" },
+      { type: "choice", q: "我想要一个棕色或米色的沙发。", options: ["Ich möchte ein Sofa in Braun oder Beige.", "Ich möchte braun oder beige Sofa.", "Ich möchte Sofa in braun oder beige."], a: "Ich möchte ein Sofa in Braun oder Beige.", explain: "要有冠词 ein；in 后面的颜色当名词，大写" },
+      { type: "cloze", q: "Hier ist ein Sofa. ___ es Ihnen?（gefallen）", a: ["Gefällt"], hint: "gefallen · 一个东西", explain: "das Sofa 单数 → gefällt，放句首提问" },
+      { type: "choice", q: "Gefällt Ihnen das Sofa? – Ja, ___ gefällt mir.", options: ["er", "sie", "es"], a: "es", explain: "das Sofa → es" },
+      { type: "choice", q: "Was ___ die Kissen?", options: ["kostet", "kosten"], a: "kosten", explain: "die Kissen 复数 → kosten" },
+      { type: "choice", q: "Ein Kissen ___ 15 Euro.", options: ["kostet", "kosten"], a: "kostet", explain: "ein Kissen 单数 → kostet" },
+      { type: "cloze", q: "Das Sofa gefällt mir. Ich ___ es.（nehmen）", a: ["nehme"], hint: "nehmen · ich" },
+      { type: "order", q: "好，那我要两个靠垫。", a: "Gut, dann nehme ich zwei Kissen.", explain: "dann 第 1 位 → nehme 第 2 位 → ich" },
+      { type: "choice", q: "850 Euro 怎么读？", options: ["achthundertfünfzig", "achtfünfzighundert", "fünfzigachthundert"], a: "achthundertfünfzig", explain: "先读 acht + hundert，再读 fünfzig" },
+      { type: "cloze", q: "Oh, das ist zu ___.（贵）", a: ["teuer"], explain: "zu teuer = 太贵" },
+      { type: "choice", q: "teuer ↔ ?", options: ["billig", "leicht", "laut"], a: "billig", explain: "复习：teuer ↔ billig" },
+      { type: "choice", q: "schön ↔ ?", options: ["hässlich", "schmutzig", "schwierig"], a: "hässlich", explain: "复习：hässlich（错过 3 次），注意 ss" },
+      { type: "choice", q: "___ Sofa ist weich.", options: ["Der", "Die", "Das"], a: "Das", explain: "das Sofa，复数 die Sofas" },
+      { type: "translate", q: "您还要别的吗？", a: "Möchten Sie sonst noch etwas?" },
+      { type: "translate", q: "我在找一个大沙发。", a: "Ich suche ein großes Sofa." }
+    ]
   }
 ];

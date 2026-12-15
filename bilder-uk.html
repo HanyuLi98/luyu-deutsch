@@ -87,7 +87,6 @@
 <body>
 <header><div class="wrap"><h1>🖼 Німецькі слова в картинках</h1></div></header>
 <div class="wrap" id="app"></div>
-<script src="data/lessons.js"></script>
 <script>
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -98,7 +97,7 @@ const ROUND = 20;
 
 /* Українська версія bilder.html.
    Категорія: [тема, назва українською, назва німецькою (читається), [[слово, переклад, картинка, додатково?], ...]]
-   Рід і множина беруться з data/lessons.js (за полем de); додатково: { g, note, syn:[синоніми], acts:[[дія, переклад]] }.
+   Сторінка повністю самостійна: рід і множина — у таблиці NOUNS нижче; додатково: { g, note, syn:[синоніми], acts:[[дія, переклад]] }.
    Тексти, що читаються вголос, — лише німецькою. */
 const SW = c => `<span class="sw" style="background:${c}"></span>`;
 const PICS = [
@@ -183,18 +182,46 @@ const PICS = [
 const TOPICS = { all:"Усе", food:"🍎 Їжа", home:"🏠 Кімнати + посуд", moebel:"🛋 Меблі · речі · техніка", miete:"🔑 Оренда", farben:"🎨 Кольори" };
 const isImg = p => /^img\//.test(p);
 const P = p => isImg(p) ? `<img src="${esc(p)}" alt="" loading="lazy">` : p;
-const INFO = {};
-(window.LESSONS || []).forEach(L => (L.vocab || []).forEach(v => { if (v.gender) INFO[v.de] = v; }));
-function pluralOf(v){
-  const p = (v.plural || "").trim(), m = p.match(/^([^（(]*)/), core = (m ? m[1] : p).trim();
-  if (!core) return ""; if (core === "-") return v.de; if (core.startsWith("-")) return v.de + core.slice(1); return core;
-}
+/* Рід і множина: "рід|множина" (m = der, f = die, n = das, pl = лише множина; без "|" — множини немає / не вживається) */
+const NOUNS = {"Apfel":"m|Äpfel","Banane":"f|Bananen","Birne":"f|Birnen","Orange":"f|Orangen","Apfelsine":"f|Apfelsinen","Zitrone":"f|Zitronen","Kiwi":"f|Kiwis","Obst":"n",
+  "Tomate":"f|Tomaten","Gurke":"f|Gurken","Zwiebel":"f|Zwiebeln","Karotte":"f|Karotten","Möhre":"f|Möhren","Kartoffel":"f|Kartoffeln","Erdapfel":"m|Erdäpfel",
+  "festkochende Kartoffel":"f|festkochenden Kartoffeln","mehlige Kartoffel":"f|mehligen Kartoffeln","Salat":"m|Salate","Gemüse":"n",
+  "Suppe":"f|Suppen","Pommes":"pl","Pizza":"f|Pizzen",
+  "Brot":"n|Brote","Brötchen":"n|Brötchen","belegte Brötchen":"n|belegten Brötchen","Kuchen":"m|Kuchen","Torte":"f|Torten","Keks":"m|Kekse","Pfannkuchen":"m|Pfannkuchen",
+  "Marmelade":"f|Marmeladen","Schokolade":"f|Schokoladen","Eis":"n","Praline":"f|Pralinen","Süßigkeiten":"pl","Zucker":"m","Backwaren":"pl",
+  "Käse":"m|Käse","Milch":"f","Butter":"f","Joghurt":"m|Joghurts","Ei":"n|Eier","Milchprodukt":"n|Milchprodukte",
+  "Sahne":"f","saure Sahne":"f","Schmand":"m","Schlagsahne":"f",
+  "Fleisch":"n","Rindfleisch":"n","Schweinefleisch":"n","Hackfleisch":"n","Hähnchen":"n|Hähnchen","Wurst":"f|Würste","Würstchen":"n|Würstchen","Fisch":"m|Fische","Lachs":"m|Lachse",
+  "Kaffee":"m|Kaffees","Tee":"m|Tees","Bier":"n|Biere","Wein":"m|Weine","Saft":"m|Säfte","Mineralwasser":"n","Kakao":"m","Alkohol":"m","Getränk":"n|Getränke",
+  "Salz":"n","Pfeffer":"m","Knoblauch":"m","Gewürz":"n|Gewürze","Kräuter":"pl","Rosmarin":"m","Oregano":"m","Basilikum":"n","Minze":"f",
+  "Reis":"m","Nudel":"f|Nudeln","Mehl":"n","Buchweizen":"m","Couscous":"m","Bulgur":"m","Haferbrei":"m","Getreide":"n",
+  "Packung":"f|Packungen","Gramm":"n|Gramm","Kilo":"n|Kilo","Liter":"m|Liter","Flasche":"f|Flaschen","Becher":"m|Becher","Tasse":"f|Tassen","Glas":"n|Gläser",
+  "Dose":"f|Dosen","Eimer":"m|Eimer","Scheibe":"f|Scheiben","Stück":"n|Stücke","Tafel":"f|Tafeln",
+  "Frühstück":"n|Frühstücke","Mittagessen":"n|Mittagessen","Abendessen":"n|Abendessen","Hunger":"m","Lebensmittel":"n|Lebensmittel",
+  "Wohnzimmer":"n|Wohnzimmer","Schlafzimmer":"n|Schlafzimmer","Küche":"f|Küchen","Bad":"n|Bäder","Esszimmer":"n|Esszimmer","Flur":"m|Flure","Kinderzimmer":"n|Kinderzimmer",
+  "Arbeitszimmer":"n|Arbeitszimmer","Gästezimmer":"n|Gästezimmer","Keller":"m|Keller","Balkon":"m|Balkone","Terrasse":"f|Terrassen","Abstellraum":"m|Abstellräume","Garage":"f|Garagen",
+  "Fenster":"n|Fenster","Tür":"f|Türen","Wand":"f|Wände","Ecke":"f|Ecken",
+  "Löffel":"m|Löffel","Gabel":"f|Gabeln","Messer":"n|Messer","Topf":"m|Töpfe","Pfanne":"f|Pfannen","Kanne":"f|Kannen","Teller":"m|Teller","Schüssel":"f|Schüsseln","Deckel":"m|Deckel",
+  "Sofa":"n|Sofas","Sessel":"m|Sessel","Tisch":"m|Tische","Stuhl":"m|Stühle","Bett":"n|Betten","Schrank":"m|Schränke","Regal":"n|Regale",
+  "Teppich":"m|Teppiche","Gardine":"f|Gardinen","Vorhang":"m|Vorhänge","Decke":"f|Decken","Kissen":"n|Kissen","Handtuch":"n|Handtücher",
+  "Lampe":"f|Lampen","Schreibtischlampe":"f|Schreibtischlampen","Stehlampe":"f|Stehlampen","Steckdose":"f|Steckdosen","Schalter":"m|Schalter",
+  "Spiegel":"m|Spiegel","Seife":"f|Seifen","Zahnbürste":"f|Zahnbürsten","Föhn":"m|Föhne",
+  "Wanduhr":"f|Wanduhren","Bild":"n|Bilder","Vase":"f|Vasen","Blume":"f|Blumen","Pflanze":"f|Pflanzen","Blumentopf":"m|Blumentöpfe","Kerze":"f|Kerzen","Dekoobjekt":"n|Dekoobjekte",
+  "Kühlschrank":"m|Kühlschränke","Herd":"m|Herde","Mikrowelle":"f|Mikrowellen","Wasserkocher":"m|Wasserkocher","Spülmaschine":"f|Spülmaschinen","Kaffeemaschine":"f|Kaffeemaschinen",
+  "Waschmaschine":"f|Waschmaschinen","Trockner":"m|Trockner","Fernseher":"m|Fernseher","Staubsauger":"m|Staubsauger",
+  "Möbel":"pl","Textilien":"pl","Licht":"n|Lichter","Badeartikel":"m|Badeartikel","Dekoartikel":"m|Dekoartikel","Gerät":"n|Geräte","Besteck":"n|Bestecke","Geschirr":"n",
+  "Mieter":"m|Mieter","Vermieter":"m|Vermieter","Makler":"m|Makler","Hausverwaltung":"f|Hausverwaltungen","Zeitung":"f|Zeitungen","Wohnungsanzeige":"f|Wohnungsanzeigen",
+  "Besichtigung":"f|Besichtigungen","Besichtigungstermin":"m|Besichtigungstermine","Handynummer":"f|Handynummern",
+  "Mietvertrag":"m|Mietverträge","Unterschrift":"f|Unterschriften","Hausordnung":"f|Hausordnungen","Miete":"f|Mieten","Kaltmiete":"f|Kaltmieten","Nebenkosten":"pl",
+  "Warmmiete":"f|Warmmieten","Kaution":"f|Kautionen","Provision":"f|Provisionen","Euro":"m|Euros",
+  "Wasser":"n","Strom":"m","Heizung":"f|Heizungen","Müll":"m","Wohnfläche":"f|Wohnflächen","Quadratmeter":"m|Quadratmeter","Mäppchen":"n|Mäppchen","Farbe":"f|Farben"};
+const noun = de => { const s = NOUNS[de]; if (!s) return null; const [g, pl] = s.split("|"); return { g, pl:pl || "" }; };
 const WORDS = [];
 PICS.forEach(([topic, cat, , list]) => list.forEach(([de, uk, pic, x]) => {
-  x = x || {}; const v = INFO[de] || {}; const g = x.g || v.gender;
+  x = x || {}; const n = noun(de); const g = x.g || (n && n.g);
   if (!g) { console.warn("Немає роду для", de); return; }
-  WORDS.push({ de, uk, pic, cat, topic, g, note:x.note || "", acts:x.acts || [], pl:g === "pl" || g === "adj" || !INFO[de] ? "" : pluralOf(v),
-    syn:(x.syn || []).map(s => INFO[s]).filter(Boolean).map(s => ({ de:s.de, g:s.gender })) });
+  WORDS.push({ de, uk, pic, cat, topic, g, note:x.note || "", acts:x.acts || [], pl:g === "pl" || g === "adj" || !n ? "" : n.pl,
+    syn:(x.syn || []).map(s => ({ de:s, n:noun(s) })).filter(s => s.n).map(s => ({ de:s.de, g:s.n.g })) });
 }));
 const catSay = de => de.replace(/ · /g, ", ");
 /* Міра + іменник: [міра, переклад, [приклади], як у множині] */

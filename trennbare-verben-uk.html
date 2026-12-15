@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дієслова з префіксами</title>
+<style>
+  :root {
+    --bg:#faf8f3; --card:#fff; --text:#1f2328; --muted:#6b7280; --border:#e6e1d6;
+    --accent:#2f6fdb; --accent-soft:#e8f0ff; --good:#16a34a; --good-soft:#dcfce7; --bad:#dc2626; --bad-soft:#fee2e2;
+    --v1:#c2410c; --v1-soft:#ffedd5; --v2:#7c3aed; --v2-soft:#ede5ff; --t:#0e7490;
+    --m:#2563eb; --f:#db2777; --n:#15803d;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#18181b; --card:#232327; --text:#ececec; --muted:#9a9aa2; --border:#36363c;
+      --accent:#7aa7ff; --accent-soft:#273349; --good:#4ade80; --good-soft:#163a24; --bad:#f87171; --bad-soft:#4a1d1d;
+      --v1:#fb923c; --v1-soft:#3b2414; --v2:#b794ff; --v2-soft:#2e2147; --t:#67e8f9;
+      --m:#7aa7ff; --f:#f472b6; --n:#4ade80; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; line-height:1.55; }
+  .wrap { max-width:760px; margin:0 auto; padding:0 16px 60px; }
+  header { border-bottom:1px solid var(--border); }
+  header .wrap { display:flex; align-items:center; flex-wrap:wrap; gap:8px 12px; padding-top:10px; padding-bottom:10px; }
+  header h1 { font-size:1.1rem; margin:0 auto 0 0; }
+  a { color:var(--accent); }
+  button { font:inherit; cursor:pointer; border:1px solid var(--border); background:var(--card); color:var(--text); border-radius:10px; padding:8px 14px; }
+  button:hover { border-color:var(--accent); }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600; }
+  button.on { background:var(--accent-soft); border-color:var(--accent); }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px 20px; margin-top:16px; }
+  h2 { font-size:1.15rem; margin:0 0 10px; }
+  h3 { font-size:1rem; margin:16px 0 6px; }
+  .muted { color:var(--muted); } .center { text-align:center; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  nav.toc { display:flex; gap:6px; flex-wrap:wrap; margin-top:14px; }
+  nav.toc a { text-decoration:none; border:1px solid var(--border); background:var(--card); border-radius:999px; padding:4px 12px; font-size:.9rem; }
+  .v1 { color:var(--v1); font-weight:700; } .v2 { color:var(--v2); font-weight:700; } .t { color:var(--t); font-weight:600; }
+  .m { color:var(--m); } .f { color:var(--f); } .n { color:var(--n); }
+  .rule { border-left:4px solid var(--accent); background:var(--accent-soft); border-radius:8px; padding:10px 14px; margin:10px 0; }
+  .say { border:0; background:none; padding:0 4px; font-size:1rem; cursor:pointer; }
+  .sent { display:flex; gap:8px; align-items:flex-start; padding:8px 0; border-top:1px dashed var(--border); cursor:pointer; }
+  .sent:first-of-type { border-top:0; }
+  .sent .de { font-size:1.05rem; }
+  .sent .uk { color:var(--muted); font-size:.9rem; }
+  .sent.playing { background:var(--accent-soft); border-radius:8px; }
+  .slots { display:grid; grid-template-columns:auto auto minmax(0,1fr) auto auto; gap:4px 6px; font-size:.95rem; align-items:start; }
+  .slots div { padding:4px 8px; border-radius:6px; background:var(--bg); white-space:nowrap; }
+  .slots div:nth-child(5n+3) { white-space:normal; }
+  @media (max-width:480px) { .slots { font-size:.85rem; } .slots div { padding:3px 5px; } }
+  .slots .h { background:none; color:var(--muted); font-size:.78rem; padding-bottom:0; }
+  .slots .p2 { background:var(--v1-soft); } .slots .pe { background:var(--v2-soft); }
+  .vocab { display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:8px; }
+  .vw { border:1px solid var(--border); border-radius:10px; padding:8px 12px; cursor:pointer; background:var(--card); }
+  .vw b { font-size:1.02rem; } .vw div { color:var(--muted); font-size:.88rem; }
+  .vw .pre { color:var(--v2); }
+  .conjs { display:grid; grid-template-columns:repeat(auto-fill, minmax(215px, 1fr)); gap:10px; }
+  table.cj { width:100%; border-collapse:collapse; font-size:.95rem; }
+  table.cj caption { text-align:left; font-weight:700; padding:0 0 4px; }
+  table.cj caption span { font-weight:400; color:var(--muted); font-size:.85rem; }
+  table.cj td { padding:3px 4px; border-top:1px solid var(--border); }
+  table.cj td:first-child { color:var(--muted); width:5.5em; }
+  table.cj tr { cursor:pointer; } table.cj tr:hover td { background:var(--accent-soft); }
+  .cjbox { border:1px solid var(--border); border-radius:12px; padding:10px 12px; }
+  /* вправи */
+  .q { font-size:1.15rem; margin:10px 0 4px; }
+  .qhint { color:var(--muted); font-size:.9rem; margin-bottom:10px; }
+  .opts { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:8px; }
+  .opts button { font-size:1.05rem; padding:10px; }
+  .right { border-color:var(--good) !important; background:var(--good-soft) !important; }
+  .wrong { border-color:var(--bad) !important; background:var(--bad-soft) !important; }
+  .fb { margin-top:14px; padding:10px 14px; border-radius:12px; border:1px solid var(--border); }
+  .fb.ok { background:var(--good-soft); border-color:var(--good); } .fb.no { background:var(--bad-soft); border-color:var(--bad); }
+  .built { min-height:48px; border:2px dashed var(--border); border-radius:10px; padding:8px; display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .chip { padding:6px 12px; font-size:1rem; }
+  .progress { height:8px; background:var(--border); border-radius:4px; overflow:hidden; margin-top:6px; }
+  .progress div { height:100%; background:var(--good); transition:width .25s; }
+  .topbar { display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:.85rem; color:var(--muted); }
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>📘 Дієслова з префіксами · müssen</h1><a href="bilder-uk.html">🖼 Слова в картинках</a></div></header>
+<div class="wrap" id="app"></div>
+<script>
+/* Самостійна сторінка (українською). Не читає жодних інших файлів.
+   У реченнях: *…* = дієслово на 2-му місці, _…_ = префікс / інфінітив у кінці, ~…~ = час / місце на початку.
+   say: як читати вголос (якщо відрізняється від написаного, напр. 6:30). */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const plain = s => s.replace(/[*_~]/g, "");
+const mark = s => esc(s).replace(/\*(.+?)\*/g, '<span class="v1">$1</span>').replace(/_(.+?)_/g, '<span class="v2">$1</span>').replace(/~(.+?)~/g, '<span class="t">$1</span>');
+const sayOf = s => s.say || plain(s.de);
+const timeSay = t => t.replace(/(\d+):(\d+)/g, (m, h, mi) => `${+h} Uhr ${+mi}`);   // 6:30 → 6 Uhr 30
+
+/* ---------- Озвучення ---------- */
+const synth = window.speechSynthesis;
+let rate = 0.9, queue = [];
+function speak(t, onend){
+  if (!synth) return; synth.cancel(); queue = [];
+  const u = new SpeechSynthesisUtterance(timeSay(t)); u.lang = "de-DE"; u.rate = rate;
+  const v = synth.getVoices().find(v => /^de/i.test(v.lang)); if (v) u.voice = v;
+  if (onend) u.onend = onend;
+  synth.speak(u);
+}
+if (synth) synth.onvoiceschanged = () => {};
+const hasDeVoice = () => synth && synth.getVoices().some(v => /^de/i.test(v.lang));
+
+/* ---------- Слова ---------- */
+const VERBS = [
+  ["auf|stehen", "вставати (з ліжка)"], ["ein|kaufen", "робити покупки"], ["an|rufen", "телефонувати (комусь)"],
+  ["auf|räumen", "прибирати, наводити лад"], ["fern|sehen", "дивитися телевізор"], ["auf|machen", "відчиняти, відкривати"],
+  ["zu|machen", "зачиняти, закривати"], ["ab|holen", "забирати (когось / щось)"], ["müssen", "мусити, бути змушеним"]
+];
+const WORDS = [
+  ["stehen", "стояти"], ["normalerweise", "зазвичай"], ["morgen", "завтра"], ["der Morgen", "ранок", "m"], ["morgens", "вранці"], ["jeden Morgen", "щоранку"],
+  ["heute Abend", "сьогодні ввечері"], ["den ganzen Tag", "цілий день"], ["der Montag", "понеділок", "m"], ["der Freitag", "п'ятниця", "m"], ["der Samstag", "субота", "m"],
+  ["das Wochenende", "вихідні", "n"], ["am Wochenende", "на вихідних"], ["von Montag bis Freitag", "з понеділка по п'ятницю"],
+  ["der Chef", "начальник, шеф", "m"], ["die Arbeit", "робота", "f"], ["von der Arbeit", "з роботи"], ["außer", "крім"],
+  ["wann?", "коли?"], ["wo?", "де?"], ["wer?", "хто?"], ["mich", "мене (Akkusativ від ich)"]
+];
+
+/* ---------- Відмінювання ---------- */
+const P = ["ich", "du", "er / sie / es", "wir", "ihr", "sie / Sie"];
+const CONJ = [
+  ["aufstehen", "вставати", ["stehe auf","stehst auf","steht auf","stehen auf","steht auf","stehen auf"]],
+  ["einkaufen", "робити покупки", ["kaufe ein","kaufst ein","kauft ein","kaufen ein","kauft ein","kaufen ein"]],
+  ["anrufen", "телефонувати", ["rufe an","rufst an","ruft an","rufen an","ruft an","rufen an"]],
+  ["aufräumen", "прибирати", ["räume auf","räumst auf","räumt auf","räumen auf","räumt auf","räumen auf"]],
+  ["fernsehen", "дивитися телевізор · e → ie", ["sehe fern","siehst fern","sieht fern","sehen fern","seht fern","sehen fern"]],
+  ["aufmachen", "відчиняти", ["mache auf","machst auf","macht auf","machen auf","macht auf","machen auf"]],
+  ["zumachen", "зачиняти", ["mache zu","machst zu","macht zu","machen zu","macht zu","machen zu"]],
+  ["abholen", "забирати", ["hole ab","holst ab","holt ab","holen ab","holt ab","holen ab"]],
+  ["müssen", "мусити · ich / er без закінчення!", ["muss","musst","muss","müssen","müsst","müssen"]]
+];
+
+/* ---------- Речення ---------- */
+const GROUPS = [
+  ["⏰ aufstehen — вставати", [
+    { de:"~Wann~ *stehen* Sie _auf_?", uk:"Коли Ви встаєте?" },
+    { de:"~Wann~ *stehst* du _auf_?", uk:"Коли ти встаєш?" },
+    { de:"Ich *stehe* um 6:30 _auf_.", uk:"Я встаю о 6:30." },
+    { de:"Ich *stehe* jeden Morgen von Montag bis Freitag um 6:30 _auf_.", uk:"Я встаю щоранку з понеділка по п'ятницю о 6:30." },
+    { de:"~Normalerweise~ *stehe* ich morgens um sieben Uhr _auf_.", uk:"Зазвичай я встаю вранці о сьомій." },
+    { de:"Ich *muss* morgen um 6:30 _aufstehen_.", uk:"Завтра я мушу встати о 6:30." }]],
+  ["🛒 einkaufen — робити покупки", [
+    { de:"~Wo~ *kaufen* Sie _ein_?", uk:"Де Ви робите покупки?" },
+    { de:"~Normalerweise~ *kaufe* ich bei REWE _ein_.", uk:"Зазвичай я роблю покупки в REWE." },
+    { de:"~Am Samstag~ *möchte* ich bei ALDI _einkaufen_.", uk:"У суботу я хочу зробити покупки в ALDI." }]],
+  ["📞 anrufen — телефонувати", [
+    { de:"~Wer~ *ruft* _an_?", uk:"Хто телефонує?" },
+    { de:"Mein Freund *ruft* mich _an_.", uk:"Мій друг мені телефонує." },
+    { de:"Ich *muss* meinen Chef _anrufen_.", uk:"Я мушу зателефонувати начальнику." }]],
+  ["🧹 aufräumen — прибирати", [
+    { de:"Oleg *räumt* heute die Küche _auf_.", uk:"Олег сьогодні прибирає кухню." },
+    { de:"~Am Wochenende~ *möchte* Oleg das Wohnzimmer _aufräumen_.", uk:"На вихідних Олег хоче прибрати вітальню." }]],
+  ["📺 fernsehen — дивитися телевізор", [
+    { de:"Nikita *sieht* den ganzen Tag _fern_.", uk:"Нікіта цілий день дивиться телевізор." },
+    { de:"Ich *möchte* heute Abend _fernsehen_.", uk:"Сьогодні ввечері я хочу подивитися телевізор." }]],
+  ["🚪 aufmachen / zumachen — відчиняти / зачиняти", [
+    { de:"Ich *mache* das Fenster _auf_.", uk:"Я відчиняю вікно." },
+    { de:"Ich *mache* die Tür _zu_.", uk:"Я зачиняю двері." },
+    { de:"Oleg, du *musst* das Fenster _aufmachen_.", uk:"Олегу, ти маєш відчинити вікно." },
+    { de:"Nikita, du *musst* die Tür _zumachen_.", uk:"Нікіто, ти маєш зачинити двері." }]],
+  ["🚗 abholen — забирати", [
+    { de:"Mein Mann *holt* mich von der Arbeit _ab_.", uk:"Мій чоловік забирає мене з роботи." },
+    { de:"~Morgen~ *muss* ich mein neues Buch _abholen_.", uk:"Завтра я мушу забрати свою нову книжку." }]],
+  ["➕ außer — крім", [
+    { de:"~Außer Montag~ *arbeite* ich jeden Tag.", uk:"Я працюю щодня, крім понеділка." }]]
+];
+const ALL = GROUPS.flatMap(g => g[1]);
+
+/* ---------- Вправи ---------- */
+const QUIZ = [
+  { type:"choice", q:"Wann ___ du auf?", uk:"Коли ти встаєш?", options:["stehst","steht","stehe"], a:"stehst" },
+  { type:"choice", q:"Ich stehe um 6:30 ___.", uk:"Я встаю о 6:30.", options:["auf","an","ein"], a:"auf", why:"Префікс іде в кінець речення." },
+  { type:"choice", q:"Wo ___ Sie ein?", uk:"Де Ви робите покупки?", options:["kaufen","kauft","kaufe"], a:"kaufen" },
+  { type:"choice", q:"Wer ___ an?", uk:"Хто телефонує?", options:["ruft","rufe","rufen"], a:"ruft", why:"wer → як er: er ruft." },
+  { type:"choice", q:"Oleg ___ heute die Küche auf.", uk:"Олег сьогодні прибирає кухню.", options:["räumt","räume","räumen"], a:"räumt" },
+  { type:"choice", q:"Nikita ___ den ganzen Tag fern.", uk:"Нікіта цілий день дивиться телевізор.", options:["sieht","seht","sehe"], a:"sieht", why:"e → ie: du siehst, er sieht." },
+  { type:"choice", q:"Ich mache die Tür ___.", uk:"Я зачиняю двері.", options:["zu","auf","an"], a:"zu", why:"zumachen — зачиняти, aufmachen — відчиняти." },
+  { type:"choice", q:"Ich ___ morgen um 6:30 aufstehen.", uk:"Завтра я мушу встати о 6:30.", options:["muss","musse","musst"], a:"muss", why:"ich muss — без закінчення." },
+  { type:"choice", q:"Oleg, du ___ das Fenster aufmachen.", uk:"Олегу, ти маєш відчинити вікно.", options:["musst","muss","müssen"], a:"musst" },
+  { type:"choice", q:"Ich muss meinen Chef ___.", uk:"Я мушу зателефонувати начальнику.", options:["anrufen","rufe an","an rufen"], a:"anrufen", why:"Після müssen — інфінітив у кінці, разом з префіксом." },
+  { type:"choice", q:"Normalerweise ___ bei REWE ein.", uk:"Зазвичай я роблю покупки в REWE.", options:["kaufe ich","ich kaufe","ich einkaufe"], a:"kaufe ich", why:"Normalerweise на 1-му місці → дієслово на 2-му, потім ich." },
+  { type:"choice", q:"Mein Freund ruft ___ an.", uk:"Мій друг мені телефонує.", options:["mich","ich","mir"], a:"mich", why:"anrufen + Akkusativ: mich (а українською «мені»)." },
+  { type:"choice", q:"Mein Mann ___ mich von der Arbeit ab.", uk:"Мій чоловік забирає мене з роботи.", options:["holt","hole","holen"], a:"holt" },
+  { type:"order", uk:"Зазвичай я встаю вранці о сьомій.", a:"Normalerweise stehe ich morgens um sieben Uhr auf." },
+  { type:"order", uk:"На вихідних Олег хоче прибрати вітальню.", a:"Am Wochenende möchte Oleg das Wohnzimmer aufräumen." },
+  { type:"order", uk:"Завтра я мушу забрати свою нову книжку.", a:"Morgen muss ich mein neues Buch abholen." },
+  { type:"order", uk:"Я відчиняю вікно.", a:"Ich mache das Fenster auf." }
+];
+
+/* ================= Сторінка ================= */
+function sentHtml(s, i){ return `<div class="sent" data-i="${i}"><button class="say" tabindex="-1">🔊</button><div><div class="de">${mark(s.de)}</div><div class="uk">${esc(s.uk)}</div></div></div>`; }
+function page(){
+  let k = 0;
+  $("#app").innerHTML = `
+  <nav class="toc"><a href="#rules">📏 Правила</a><a href="#words">📒 Слова</a><a href="#conj">🔁 Відмінювання</a><a href="#sents">💬 Речення</a><a href="#quiz">✏️ Вправи</a></nav>
+  <div id="warn"></div>
+  <div class="card">
+    <p style="margin:0">Тема уроку: <b>дієслова з відокремлюваним префіксом</b> (trennbare Verben) і <b>müssen</b>. Натисни на будь-яке німецьке слово чи речення — прозвучить вимова.</p>
+    <p class="muted" style="margin:8px 0 0;font-size:.9rem">Кольори: <span class="v1">дієслово на 2-му місці</span> · <span class="v2">префікс / інфінітив у кінці</span> · <span class="t">слово на 1-му місці</span></p>
+    <div class="row" style="margin-top:10px"><button id="slow">🐢 Повільно</button></div>
+  </div>
+
+  <div class="card" id="rules"><h2>📏 Правила</h2>
+    <h3>1. Префікс іде в кінець речення</h3>
+    <p style="margin:0">auf|stehen, ein|kaufen, an|rufen, auf|räumen, fern|sehen, auf|machen, zu|machen, ab|holen</p>
+    <div class="rule">Змінна частина дієслова стоїть на <span class="v1">2-му місці</span>, а префікс (auf, ein, an, fern, zu, ab) — <span class="v2">у самому кінці</span>.<br>
+      Наголос — на префіксі: <b>AUF</b>stehen, <b>AN</b>rufen, <b>EIN</b>kaufen.</div>
+    ${slots([["Ich","stehe","um 6:30","auf","."],["Wann","stehen","Sie","auf","?"],["Mein Mann","holt","mich von der Arbeit","ab","."]])}
+    <h3>2. müssen + інфінітив у кінці</h3>
+    <div class="rule"><b>müssen</b> (і möchten, wollen, können, dürfen) стоїть на <span class="v1">2-му місці</span> і відмінюється.<br>
+      Друге дієслово — <b>інфінітив</b> — іде <span class="v2">в кінець</span>. Дієслово з префіксом тоді <b>не розділяється</b>:<br>
+      Ich <span class="v1">stehe</span> um 6:30 <span class="v2">auf</span>. → Ich <span class="v1">muss</span> um 6:30 <span class="v2">aufstehen</span>.</div>
+    ${slots([["Ich","muss","morgen um 6:30","aufstehen","."],["Ich","muss","meinen Chef","anrufen","."]])}
+    <p style="margin:8px 0 0" class="muted">Інфінітив → форма для ich: <b class="say-w" data-say="müssen. ich muss">müssen → ich muss</b> · <b class="say-w" data-say="wollen. ich will">wollen → ich will</b> · <b class="say-w" data-say="dürfen. ich darf">dürfen → ich darf</b> · <b class="say-w" data-say="können. ich kann">können → ich kann</b></p>
+    <h3>3. Час на початку → дієслово все одно на 2-му місці</h3>
+    <div class="rule">Якщо на 1-му місці <span class="t">Normalerweise / Morgen / Am Samstag</span>, то дієслово — на 2-му місці, а підмет (ich, Oleg …) — <b>після</b> дієслова.</div>
+    ${slots([["Ich","stehe","normalerweise um sieben Uhr","auf","."],["Normalerweise","stehe","ich um sieben Uhr","auf","."],["Morgen","muss","ich mein neues Buch","abholen","."]])}
+    <h3>4. mich — «мене»</h3>
+    <div class="rule">ich → <b>mich</b> (Akkusativ): Mein Freund ruft <b>mich</b> an. · Mein Mann holt <b>mich</b> ab.<br>
+      Увага: українською «телефонувати <b>мені</b>», а німецькою anrufen + <b>mich</b>.</div>
+  </div>
+
+  <div class="card" id="words"><h2>📒 Слова</h2>
+    <h3>Дієслова (| — де відокремлюється префікс)</h3>
+    <div class="vocab">${VERBS.map(([de, uk]) => { const [pre, rest] = de.includes("|") ? de.split("|") : ["", de];
+      return `<div class="vw" data-say="${esc(pre + rest)}"><b>🔊 ${pre ? `<span class="pre">${esc(pre)}</span>|` : ""}${esc(rest)}</b><div>${esc(uk)}</div></div>`; }).join("")}</div>
+    <h3>Інші слова</h3>
+    <div class="vocab">${WORDS.map(([de, uk, g]) => `<div class="vw" data-say="${esc(de)}"><b class="${g || ""}">🔊 ${esc(de)}</b><div>${esc(uk)}</div></div>`).join("")}</div>
+    <p class="muted" style="font-size:.85rem;margin:8px 0 0"><b>morgen</b> (з малої) = завтра · <b>der Morgen</b> (з великої) = ранок · <b>morgens</b> = вранці. Рід: <b class="m">синій = der</b> · <b class="f">червоний = die</b> · <b class="n">зелений = das</b>. Дні тижня — завжди <b class="m">der</b>.</p>
+  </div>
+
+  <div class="card" id="conj"><h2>🔁 Відмінювання</h2>
+    <p class="muted" style="margin:0 0 10px;font-size:.9rem">Натисни на рядок — прозвучить «ich stehe auf» тощо.</p>
+    <div class="conjs">${CONJ.map(([de, uk, f]) => `<div class="cjbox"><table class="cj"><caption><span class="say-w" data-say="${esc(de)}">🔊 ${esc(de)}</span> <span>${esc(uk)}</span></caption>
+      ${f.map((x, i) => `<tr data-say="${esc(P[i].split(" / ")[0] === "sie" && i === 5 ? "sie " + x : P[i].split(" / ")[0] + " " + x)}"><td>${esc(P[i])}</td><td>${mark(x.includes(" ") ? "*" + x.split(" ")[0] + "* _" + x.split(" ")[1] + "_" : "*" + x + "*")}</td></tr>`).join("")}</table></div>`).join("")}</div>
+  </div>
+
+  <div class="card" id="sents"><h2>💬 Речення з уроку</h2>
+    <div class="row" style="margin-bottom:6px"><button class="primary" id="playAll">▶ Прослухати всі</button><button id="stopAll">⏹ Стоп</button></div>
+    ${GROUPS.map(([title, list]) => `<h3>${esc(title)}</h3>${list.map(s => sentHtml(s, k++)).join("")}`).join("")}
+  </div>
+
+  <div class="card" id="quiz"></div>`;
+
+  document.querySelectorAll(".sent").forEach(el => el.onclick = () => speak(sayOf(ALL[+el.dataset.i])));
+  document.querySelectorAll("[data-say]").forEach(el => el.onclick = e => { e.stopPropagation(); speak(el.dataset.say); });
+  document.querySelectorAll(".say-w").forEach(el => el.style.cursor = "pointer");
+  $("#slow").onclick = () => { rate = rate < 0.8 ? 0.9 : 0.6; $("#slow").classList.toggle("on", rate < 0.8); };
+  $("#playAll").onclick = () => playFrom(0);
+  $("#stopAll").onclick = stopAll;
+  quizStart();
+  setTimeout(() => { if (!synth) $("#warn").innerHTML = `<div class="card" style="border-color:var(--bad)">⚠ Цей браузер не вміє читати вголос. Відкрий сторінку в <b>Edge</b> або Chrome.</div>`;
+    else if (!hasDeVoice()) $("#warn").innerHTML = `<div class="card" style="border-color:var(--bad)">⚠ Не знайдено німецького голосу. Відкрий сторінку в <b>Edge</b> (має вбудований німецький онлайн-голос) або Chrome.</div>`; }, 900);
+}
+function slots(rows){
+  return `<div class="slots"><div class="h">1</div><div class="h">2 · дієслово</div><div class="h">…</div><div class="h">кінець</div><div class="h"></div>` +
+    rows.map(r => `<div>${esc(r[0])}</div><div class="p2 v1">${esc(r[1])}</div><div>${esc(r[2])}</div><div class="pe v2">${esc(r[3])}</div><div><button class="say" data-say="${esc(r[0] + " " + r[1] + " " + r[2] + " " + r[3] + r[4])}">🔊</button></div>`).join("") + `</div>`;
+}
+let playing = false;
+function playFrom(i){
+  document.querySelectorAll(".sent.playing").forEach(e => e.classList.remove("playing"));
+  if (i >= ALL.length) { playing = false; return; }
+  playing = true;
+  const el = document.querySelector(`.sent[data-i="${i}"]`); el.classList.add("playing"); el.scrollIntoView({ block:"center", behavior:"smooth" });
+  speak(sayOf(ALL[i]), () => { if (playing) setTimeout(() => playing && playFrom(i + 1), 700); });
+}
+function stopAll(){ playing = false; if (synth) synth.cancel(); document.querySelectorAll(".sent.playing").forEach(e => e.classList.remove("playing")); }
+
+/* ================= Вправи ================= */
+let Q = null;
+function quizStart(){ Q = { items:shuffle(QUIZ.slice()), i:0, right:0, fb:null, built:[], pool:null }; quizRender(); }
+function quizRender(){
+  const box = $("#quiz");
+  if (Q.i >= Q.items.length) {
+    box.innerHTML = `<h2>✏️ Вправи</h2><div class="center"><p style="font-size:1.3rem;margin:6px 0">🎉 ${Q.right} / ${Q.items.length}</p>
+      <p>${Q.right === Q.items.length ? "Усе правильно! Чудово 👏" : "Добре! Спробуй ще раз — помилок стане менше."}</p><button class="primary" id="qAgain">Ще раз</button></div>`;
+    $("#qAgain").onclick = quizStart; return;
+  }
+  const it = Q.items[Q.i], fb = Q.fb;
+  let body = "";
+  if (it.type === "choice") {
+    body = `<div class="q">${esc(it.q).replace("___", "<b>___</b>")}</div><div class="qhint">${esc(it.uk)}</div>
+      <div class="opts">${it.options.map(o => `<button data-o="${esc(o)}" class="${!fb ? "" : o === it.a ? "right" : fb.pick === o ? "wrong" : ""}" ${fb ? "disabled" : ""}>${esc(o)}</button>`).join("")}</div>`;
+  } else {
+    if (!Q.pool) Q.pool = shuffle(it.a.replace(/\.$/, "").split(" ").map((w, i) => ({ w, i })));
+    body = `<div class="q">Склади речення:</div><div class="qhint">${esc(it.uk)}</div>
+      <div class="built">${Q.built.map((c, k) => `<button class="chip" data-b="${k}" ${fb ? "disabled" : ""}>${esc(c.w)}</button>`).join("")}<span style="align-self:center">.</span></div>
+      <div class="chips">${Q.pool.filter(c => !Q.built.includes(c)).map(c => `<button class="chip" data-p="${c.i}" ${fb ? "disabled" : ""}>${esc(c.w)}</button>`).join("")}</div>
+      ${fb ? "" : `<div class="row" style="margin-top:12px"><button class="primary" id="check" ${Q.built.length === Q.pool.length ? "" : "disabled"}>Перевірити</button><button id="reset">Очистити</button></div>`}`;
+  }
+  const full = it.type === "choice" ? it.q.replace("___", it.a) : it.a;
+  const fbHtml = fb ? `<div class="fb ${fb.ok ? "ok" : "no"}"><b>${fb.ok ? "✓ Правильно!" : "✗ Неправильно. Правильно так:"}</b>
+      <div style="font-size:1.1rem;margin-top:4px">${esc(full)} <button class="say" id="qSay">🔊</button></div>${it.why ? `<div class="muted" style="margin-top:4px">${esc(it.why)}</div>` : ""}
+      <div style="margin-top:10px"><button class="primary" id="qNext">Далі →</button></div></div>` : "";
+  box.innerHTML = `<h2>✏️ Вправи</h2><div class="topbar"><span>${Q.i + 1} / ${Q.items.length}</span><span>✓ ${Q.right}</span></div>
+    <div class="progress"><div style="width:${100 * Q.i / Q.items.length}%"></div></div>${body}${fbHtml}`;
+  box.querySelectorAll("[data-o]").forEach(b => b.onclick = () => quizAnswer(b.dataset.o === it.a, b.dataset.o, full));
+  box.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { Q.built.push(Q.pool.find(c => c.i === +b.dataset.p)); quizRender(); });
+  box.querySelectorAll("[data-b]").forEach(b => b.onclick = () => { Q.built.splice(+b.dataset.b, 1); quizRender(); });
+  const ch = $("#check"); if (ch) ch.onclick = () => quizAnswer(Q.built.map(c => c.w).join(" ") + "." === it.a, null, full);
+  const rs = $("#reset"); if (rs) rs.onclick = () => { Q.built = []; quizRender(); };
+  const qs = $("#qSay"); if (qs) qs.onclick = () => speak(full);
+  const qn = $("#qNext"); if (qn) qn.onclick = () => { Q.i++; Q.fb = null; Q.built = []; Q.pool = null; quizRender(); };
+}
+function quizAnswer(ok, pick, full){ if (Q.fb) return; if (ok) Q.right++; Q.fb = { ok, pick }; quizRender(); speak(full); }
+
+page();
+</script>
+</body>
+</html>

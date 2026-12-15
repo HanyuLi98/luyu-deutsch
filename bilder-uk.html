@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Німецькі слова в картинках</title>
+<style>
+  :root {
+    --bg:#faf8f3; --card:#fff; --text:#1f2328; --muted:#6b7280; --border:#e6e1d6;
+    --accent:#2f6fdb; --accent-soft:#e8f0ff; --good:#16a34a; --good-soft:#dcfce7; --bad:#dc2626; --bad-soft:#fee2e2; --heat0:#ece8df;
+    --m:#2563eb; --m-soft:#e0ebff; --f:#db2777; --f-soft:#fde4f0; --n:#15803d; --n-soft:#dcf5e3; --pl:#7c3aed; --pl-soft:#ede5ff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#18181b; --card:#232327; --text:#ececec; --muted:#9a9aa2; --border:#36363c;
+      --accent:#7aa7ff; --accent-soft:#273349; --good:#4ade80; --good-soft:#163a24; --bad:#f87171; --bad-soft:#4a1d1d; --heat0:#2c2c31;
+      --m:#7aa7ff; --m-soft:#1f2c47; --f:#f472b6; --f-soft:#45192f; --n:#4ade80; --n-soft:#163a24; --pl:#b794ff; --pl-soft:#2e2147; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; line-height:1.5; }
+  .wrap { max-width:760px; margin:0 auto; padding:0 16px 60px; }
+  header { border-bottom:1px solid var(--border); }
+  header .wrap { display:flex; align-items:center; gap:12px; padding-top:10px; padding-bottom:10px; }
+  header h1 { font-size:1.1rem; margin:0 auto 0 0; }
+  a { color:var(--accent); }
+  button { font:inherit; cursor:pointer; border:1px solid var(--border); background:var(--card); color:var(--text); border-radius:10px; padding:8px 14px; }
+  button:hover { border-color:var(--accent); }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600; }
+  button.on { background:var(--accent-soft); border-color:var(--accent); }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px 20px; margin-top:16px; }
+  h2 { font-size:1.1rem; margin:0 0 10px; }
+  .muted { color:var(--muted); } .center { text-align:center; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .modes { display:grid; gap:10px; }
+  .mode { text-align:left; padding:14px 16px; } .mode b { display:block; font-size:1.05rem; } .mode span { color:var(--muted); font-size:.9rem; }
+  .m { color:var(--m); } .f { color:var(--f); } .n { color:var(--n); } .plc { color:var(--pl); }
+  .bm { border-color:var(--m) !important; background:var(--m-soft) !important; }
+  .bf { border-color:var(--f) !important; background:var(--f-soft) !important; }
+  .bn { border-color:var(--n) !important; background:var(--n-soft) !important; }
+  .bplc { border-color:var(--pl) !important; background:var(--pl-soft) !important; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(110px, 1fr)); gap:10px; }
+  .tile { border:2px solid var(--border); border-radius:14px; padding:10px 6px 8px; text-align:center; cursor:pointer; background:var(--card); }
+  .tile .pic { font-size:2.6rem; line-height:1.2; }
+  .tile .w { font-weight:600; font-size:.95rem; word-break:break-word; }
+  .tile .z { color:var(--muted); font-size:.78rem; }
+  .tile .p { color:var(--muted); font-size:.75rem; }
+  .cat { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px; width:100%; text-align:left; margin:20px 0 10px; padding:10px 14px; border-width:2px; border-radius:12px; }
+  .combo { padding:8px 0; border-top:1px dashed var(--border); } .combo .cu { margin-bottom:6px; }
+  .combo .say { padding:5px 10px; font-size:.92rem; } .combo .say.pl { color:var(--muted); border-style:dashed; }
+  .cat .cz { font-weight:700; } .cat .cd { color:var(--accent); font-weight:600; }
+  .topbar { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:14px; font-size:.85rem; color:var(--muted); }
+  .progress { height:8px; background:var(--heat0); border-radius:4px; overflow:hidden; margin-top:6px; }
+  .progress div { height:100%; background:var(--good); transition:width .25s; }
+  .bigpic { font-size:6rem; line-height:1.15; text-align:center; margin:14px auto 6px; width:170px; height:170px; display:flex; align-items:center; justify-content:center;
+    border:4px solid var(--border); border-radius:24px; background:var(--card); }
+  .play { font-size:2.4rem; border-radius:50%; width:96px; height:96px; display:block; margin:18px auto 6px; padding:0; }
+  .sub { text-align:center; color:var(--muted); }
+  .opts { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:18px; }
+  .opts button { font-size:3.4rem; padding:10px 4px; line-height:1.2; }
+  .opts button .k { display:block; font-size:.75rem; color:var(--muted); line-height:1; }
+  .arts { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:18px; }
+  .arts button { font-size:1.5rem; font-weight:700; padding:14px 4px; border-width:2px; }
+  .right { border-color:var(--good) !important; background:var(--good-soft) !important; }
+  .wrong { border-color:var(--bad) !important; background:var(--bad-soft) !important; }
+  .fb { margin-top:16px; padding:12px 14px; border-radius:12px; border:1px solid var(--border); }
+  .fb.ok { background:var(--good-soft); border-color:var(--good); } .fb.no { background:var(--bad-soft); border-color:var(--bad); }
+  .answer { font-size:1.9rem; font-weight:700; text-align:center; margin:6px 0 2px; }
+  .spk { border:0; background:none; padding:0 4px; font-size:1rem; cursor:pointer; }
+  .mic { font-size:1.2rem; padding:12px 22px; }
+  .mic.rec { background:var(--bad); border-color:var(--bad); color:#fff; }
+  .kbd { font-size:.8rem; color:var(--muted); text-align:center; margin-top:14px; }
+  .tip { font-size:.88rem; }
+  .tile .pic img { display:block; width:100%; height:74px; object-fit:contain; border-radius:8px; }
+  .grid.photos { grid-template-columns:repeat(auto-fill, minmax(165px, 1fr)); }
+  .grid.photos .tile .pic img { height:96px; }
+  .bigpic.photo { width:min(100%, 380px); height:auto; min-height:170px; padding:8px; }
+  .bigpic.photo img { display:block; width:100%; max-height:230px; object-fit:contain; border-radius:14px; }
+  .opts button img { display:block; width:100%; height:108px; object-fit:contain; border-radius:8px; }
+  .answer img { height:1.6em; max-width:4em; object-fit:contain; vertical-align:middle; border-radius:6px; }
+  .topics { display:flex; gap:8px; flex-wrap:wrap; margin:0 0 12px; }
+  .acts { display:flex; flex-direction:column; gap:4px; margin-top:6px; }
+  .act { font-size:.8rem; padding:3px 8px; border-radius:8px; text-align:left; line-height:1.3; }
+  .act span { color:var(--muted); font-size:.75rem; }
+  .sw { display:inline-block; width:1.5em; height:1.1em; border-radius:.22em; border:1px solid var(--border); vertical-align:middle; box-shadow:inset 0 0 0 1px rgba(0,0,0,.08); }
+  .adj { color:var(--text); }
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>🖼 Німецькі слова в картинках</h1></div></header>
+<div class="wrap" id="app"></div>
+<script src="data/lessons.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const ART = { m:"der", f:"die", n:"das", pl:"die", adj:"" };
+const GC = { m:"m", f:"f", n:"n", pl:"plc", adj:"adj" };
+const ROUND = 20;
+
+/* Українська версія bilder.html.
+   Категорія: [тема, назва українською, назва німецькою (читається), [[слово, переклад, картинка, додатково?], ...]]
+   Рід і множина беруться з data/lessons.js (за полем de); додатково: { g, note, syn:[синоніми], acts:[[дія, переклад]] }.
+   Тексти, що читаються вголос, — лише німецькою. */
+const SW = c => `<span class="sw" style="background:${c}"></span>`;
+const PICS = [
+  ["food", "Фрукти", "das Obst", [["Apfel","яблуко","🍎"],["Banane","банан","🍌"],["Birne","груша","🍐"],["Orange","апельсин","🍊",{ syn:["Apfelsine"] }],["Zitrone","лимон","🍋"],["Kiwi","ківі","🥝"],["Obst","фрукти","🍇"]]],
+  ["food", "Овочі", "das Gemüse", [["Tomate","помідор","🍅"],["Gurke","огірок","🥒"],["Zwiebel","цибуля","🧅"],["Karotte","морква","🥕",{ syn:["Möhre"] }],["Kartoffel","картопля","🥔",{ syn:["Erdapfel"] }],
+    ["festkochende Kartoffel","щільна картопля","🥔🥗",{ note:"не розварюється · для салату, смаження" }],["mehlige Kartoffel","розсипчаста картопля","🥔☁️",{ note:"розварюється · для пюре" }],["Salat","салат","🥬"],["Gemüse","овочі","🥦"]]],
+  ["food", "Страви · перекуси", "die Gerichte", [["Suppe","суп","🍲"],["Pommes","картопля фрі","🍟"],["Pizza","піца","🍕"]]],
+  ["food", "Випічка · солодощі", "die Backwaren · die Süßigkeiten", [["Brot","хліб","🍞"],["Brötchen","булочка","🥯"],["belegte Brötchen","бутерброди (булочки з начинкою)","🥪",{ note:"ein belegtes Brötchen" }],["Kuchen","пиріг","🍰"],["Torte","торт","🎂"],["Keks","печиво","🍪"],["Pfannkuchen","млинець","🥞"],["Marmelade","варення, джем","🍓🫙"],["Schokolade","шоколад","🍫"],["Eis","морозиво","🍨"],["Praline","шоколадна цукерка","🍫🎁"],["Süßigkeiten","солодощі","🍭"],["Zucker","цукор","🍬"],["Backwaren","випічка","🥐🍞"]]],
+  ["food", "Молочні продукти · яйця", "die Milchprodukte · die Eier", [["Käse","сир","🧀"],["Milch","молоко","🥛"],["Butter","вершкове масло","🧈"],["Joghurt","йогурт","🍓🥛"],["Ei","яйце","🥚"],["Milchprodukt","молочний продукт","🧀🥛"]]],
+  ["food", "Вершки (від нежирних до жирних)", "die Sahne", [
+    ["Sahne","вершки (загальна назва)","🍶",{ note:"загальна назва для всіх вершків" }],
+    ["saure Sahne","сметана","🍶🍋",{ g:"f", note:"близько 10% жиру · кисла" }],
+    ["Schmand","густа сметана","🍶🥄",{ note:"близько 20–29% жиру · густа" }],
+    ["Schlagsahne","вершки для збивання","🍦",{ note:"близько 30% жиру · можна збити" }]]],
+  ["food", "М'ясо · риба", "das Fleisch · der Fisch", [["Fleisch","м'ясо","🥩"],["Rindfleisch","яловичина","🐄🥩"],["Schweinefleisch","свинина","🐖🥩"],["Hackfleisch","фарш","🥩🔪",{ note:"усі слова на -fleisch — das" }],["Hähnchen","курка","🍗"],["Wurst","ковбаса","🌭"],["Würstchen","сосиска","🌭🤏",{ note:"-chen → завжди das" }],["Fisch","риба","🐟"],["Lachs","лосось","🍣"]]],
+  ["food", "Напої", "die Getränke", [["Kaffee","кава","☕"],["Tee","чай","🍵"],["Bier","пиво","🍺"],["Wein","вино","🍷"],["Saft","сік","🧃"],["Mineralwasser","мінеральна вода","💧"],["Kakao","какао","🍫🥛"],["Alkohol","алкоголь","🍸"],["Getränk","напій","🥤"]]],
+  ["food", "Спеції · трави", "die Gewürze · die Kräuter", [["Salz","сіль","🧂"],["Pfeffer","перець","🧂⚫"],["Knoblauch","часник","🧄"],["Gewürz","спеція","🌶️"],["Kräuter","трави, зелень","🌿"],["Rosmarin","розмарин","🌲🌿"],["Oregano","орегано","🍕🌿"],["Basilikum","базилік","🍅🌿"],["Minze","м'ята","🍃"]]],
+  ["food", "Крупи · борошно", "das Getreide", [["Reis","рис","🍚"],["Nudel","макарони, локшина","🍝"],["Mehl","борошно","🌾🛍️"],["Buchweizen","гречка","🌰🌾"],["Couscous","кускус","🟡🍚"],["Bulgur","булгур","🌾🥙"],["Haferbrei","вівсяна каша","🥣"],["Getreide","зерно, злаки","🌾"]]],
+  ["food", "Міри · одиниці", "die Mengenangaben", [["Packung","пачка, упаковка","📦"],["Gramm","грам","⚖️",{ note:"g · після числа не змінюється" }],["Kilo","кілограм","🏋️",{ note:"kg · після числа не змінюється" }],["Liter","літр","🫗",{ note:"l · після числа не змінюється" }],
+    ["Flasche","пляшка","🍾"],["Becher","стаканчик (пластиковий / паперовий)","🧋"],["Tasse","чашка (з ручкою)","☕🫖"],["Glas","склянка; скляна банка","🫙"],["Dose","бляшанка, консервна банка","🥫"],["Eimer","відро","🪣"],
+    ["Scheibe","скибка","🍞🔪"],["Stück","шматок","🍰🔪",{ note:"як міра не змінюється: zwei Stück" }],["Tafel","плитка (шоколаду)","🍫🍫"]]],
+  ["food", "Їжа протягом дня · інше", "die Mahlzeiten · Sonstiges", [["Frühstück","сніданок","🍳"],["Mittagessen","обід","☀️🍽️"],["Abendessen","вечеря","🌙🍽️"],["Hunger","голод","🤤"],["Lebensmittel","продукти харчування","🛒"]]],
+  /* Кімнати (фото в img/wohnen/); acts: що тут робити */
+  ["home", "Кімнати 1 · житлова частина", "die Räume im Haus · Teil 1", [
+    ["Wohnzimmer","вітальня","img/wohnen/wohnzimmer.jpg",{ acts:[["fernsehen","дивитися телевізор"],["chillen","відпочивати"],["ein Buch lesen","читати книжку"]] }],
+    ["Schlafzimmer","спальня","img/wohnen/schlafzimmer.jpg",{ acts:[["schlafen","спати"]] }],
+    ["Küche","кухня","img/wohnen/kueche.jpg",{ acts:[["kochen","готувати їжу"],["backen","пекти"],["essen","їсти"]] }],
+    ["Bad","ванна кімната","img/wohnen/bad.jpg",{ acts:[["duschen","приймати душ"],["baden","приймати ванну"],["Hände waschen","мити руки"],["die Zähne putzen","чистити зуби"]] }],
+    ["Esszimmer","їдальня","img/wohnen/esszimmer.jpg",{ acts:[["essen","їсти"]] }],
+    ["Flur","коридор","img/wohnen/flur.jpg",{ acts:[["die Schuhe anziehen","взуватися"],["die Schuhe ausziehen","роззуватися"],["die Kleidung anziehen","одягатися"]] }],
+    ["Kinderzimmer","дитяча кімната","img/wohnen/kinderzimmer.jpg",{ acts:[["spielen","гратися"],["schlafen","спати"]] }]]],
+  ["home", "Кімнати 2 · робота, гості, комора, надворі", "die Räume im Haus · Teil 2", [
+    ["Arbeitszimmer","кабінет","img/wohnen/arbeitszimmer.jpg",{ acts:[["arbeiten","працювати"]] }],
+    ["Gästezimmer","гостьова кімната","img/wohnen/gaestezimmer.jpg",{ acts:[["schlafen","спати"],["chillen","відпочивати"]] }],
+    ["Keller","підвал","img/wohnen/keller.jpg",{ acts:[["die Wäsche waschen","прати білизну"]] }],
+    ["Balkon","балкон","img/wohnen/balkon.jpg",{ acts:[["rauchen","курити"],["in der Sonne sitzen","сидіти на сонці"],["Kaffee trinken","пити каву"],["Blumen gießen","поливати квіти"]] }],
+    ["Terrasse","тераса","img/wohnen/terrasse.jpg",{ acts:[["Würstchen grillen","смажити сосиски на грилі"],["die Wäsche trocknen","сушити білизну"]] }],
+    ["Abstellraum","комора","img/wohnen/abstellraum.jpg"],
+    ["Garage","гараж","img/wohnen/garage.jpg",{ acts:[["das Auto parken","паркувати машину"],["das Auto abstellen","ставити машину"]] }]]],
+  ["home", "Кімнати 3 · вікна, двері, стіни", "die Teile vom Zimmer", [["Fenster","вікно","🪟"],["Tür","двері","🚪"],["Wand","стіна","🧱"],["Ecke","кут","📐",{ note:"in der Ecke — у куті" }]]],
+  ["home", "Столові прибори", "das Besteck", [["Löffel","ложка","img/wohnen/loeffel.jpg"],["Gabel","виделка","img/wohnen/gabel.jpg"],["Messer","ніж","img/wohnen/messer.jpg"]]],
+  ["home", "Посуд", "das Geschirr", [["Topf","каструля","img/wohnen/topf.jpg"],["Glas","склянка","img/wohnen/glas.jpg"],["Pfanne","сковорода","img/wohnen/pfanne.jpg"],["Kanne","глечик, кавник","img/wohnen/kanne.jpg"],["Teller","тарілка","img/wohnen/teller.jpg"],["Schüssel","миска","img/wohnen/schuessel.jpg"],["Tasse","чашка (з ручкою)","img/wohnen/tasse.jpg"],["Deckel","кришка","img/wohnen/deckel.jpg"]]],
+  /* Меблі, текстиль, світло, ванна, декор, техніка (фото в img/haus/) */
+  ["moebel", "Меблі", "die Möbel", [["Sofa","диван","img/haus/sofa.jpg"],["Sessel","крісло","img/haus/sessel.jpg"],["Tisch","стіл","img/haus/tisch.jpg"],["Stuhl","стілець","img/haus/stuhl.jpg"],["Bett","ліжко","img/haus/bett.jpg"],["Schrank","шафа","img/haus/schrank.jpg"],["Regal","полиця, стелаж","img/haus/regal.jpg"]]],
+  ["moebel", "Текстиль", "die Textilien", [["Teppich","килим","img/haus/teppich.jpg"],["Gardine","тюль (легка фіранка)","img/haus/gardinen.jpg",{ note:"часто множина: die Gardinen" }],["Vorhang","штора (щільна)","img/haus/vorhaenge.jpg",{ note:"часто множина: die Vorhänge" }],["Decke","ковдра","img/haus/decke.jpg"],["Kissen","подушка","img/haus/kissen.jpg"],["Handtuch","рушник","img/haus/handtuch.jpg"]]],
+  ["moebel", "Світло · розетки · вимикачі", "das Licht", [["Lampe","лампа","img/haus/lampe.jpg"],["Schreibtischlampe","настільна лампа","img/haus/schreibtischlampe.jpg"],["Stehlampe","торшер","img/haus/stehlampe.jpg"],["Steckdose","розетка","img/haus/steckdose.jpg"],["Schalter","вимикач","img/haus/schalter.jpg"]]],
+  ["moebel", "Речі для ванної", "die Badeartikel", [["Spiegel","дзеркало","img/haus/spiegel.jpg"],["Seife","мило","img/haus/seife.jpg"],["Zahnbürste","зубна щітка","img/haus/zahnbuerste.jpg"],["Föhn","фен","img/haus/foehn.jpg"]]],
+  ["moebel", "Декор", "die Dekoartikel", [["Wanduhr","настінний годинник","img/haus/wanduhr.jpg"],["Bild","картина","img/haus/bild.jpg"],["Vase","ваза","img/haus/vase.jpg"],["Blume","квітка","img/haus/blumen.jpg"],["Pflanze","рослина","img/haus/pflanze.jpg"],["Blumentopf","вазон, горщик для квітів","🪴"],["Kerze","свічка","img/haus/kerze.jpg"],["Dekoobjekt","декоративна річ","img/haus/dekoobjekt.jpg"]]],
+  ["moebel", "Побутова техніка", "die Geräte", [["Kühlschrank","холодильник","img/haus/kuehlschrank.jpg"],["Herd","плита","img/haus/herd.jpg"],["Mikrowelle","мікрохвильовка","img/haus/mikrowelle.jpg"],["Wasserkocher","електрочайник","img/haus/wasserkocher.jpg"],["Spülmaschine","посудомийна машина","img/haus/spuelmaschine.jpg"],["Kaffeemaschine","кавоварка","img/haus/kaffeemaschine.jpg"],["Waschmaschine","пральна машина","img/haus/waschmaschine.jpg"],["Trockner","сушильна машина","img/haus/trockner.jpg"],["Fernseher","телевізор","img/haus/fernseher.jpg"],["Staubsauger","пилосос","img/haus/staubsauger.jpg"]]],
+  ["moebel", "Загальні назви", "die Oberbegriffe", [
+    ["Möbel","меблі","img/haus/kat-moebel.jpg",{ note:"= Sofa, Sessel, Tisch, Stuhl, Bett, Schrank, Regal" }],
+    ["Textilien","текстиль","img/haus/kat-textilien.jpg",{ note:"= Teppich, Gardine, Vorhang, Decke, Kissen, Handtuch" }],
+    ["Licht","світло, освітлення","img/haus/kat-licht.jpg",{ note:"= Lampe, Stehlampe … · зазвичай однина" }],
+    ["Badeartikel","речі для ванної","img/haus/kat-badeartikel.jpg",{ note:"= Spiegel, Seife, Zahnbürste, Föhn · зазвичай множина" }],
+    ["Dekoartikel","декор, прикраси","img/haus/kat-dekoartikel.jpg",{ note:"= Wanduhr, Bild, Vase, Kerze … · зазвичай множина" }],
+    ["Gerät","прилад, техніка","img/haus/kat-geraete.jpg",{ note:"= Kühlschrank, Herd, Waschmaschine, Fernseher … · разом: die Geräte" }],
+    ["Besteck","столові прибори","img/haus/kat-besteck.jpg",{ note:"= Löffel, Gabel, Messer · зазвичай однина" }],
+    ["Geschirr","посуд","img/haus/kat-geschirr.jpg",{ note:"= Teller, Tasse, Topf, Schüssel … · немає множини" }]]],
+  /* Оренда житла */
+  ["miete", "Оренда 1 · люди · оголошення · огляд", "die Wohnungssuche", [["Mieter","орендар","🧑‍🎓🔑"],["Vermieter","орендодавець","🧔🏠"],["Makler","маклер, ріелтор","🤝🏠"],["Hausverwaltung","управління будинку","🏢🔧"],["Zeitung","газета","📰"],["Wohnungsanzeige","оголошення про квартиру","📰🏠"],["Besichtigung","огляд (квартири)","👀🏠",{ note:"die Wohnungsbesichtigung = огляд квартири" }],["Besichtigungstermin","час огляду","📅👀"],["Handynummer","номер мобільного","📱🔢",{ note:"скорочено: Handynr." }]]],
+  ["miete", "Оренда 2 · договір · гроші", "der Mietvertrag · die Miete", [["Mietvertrag","договір оренди","📄🏠"],["Unterschrift","підпис","✍️"],["Hausordnung","правила будинку","📋🏠"],["Miete","орендна плата","💶🏠"],["Kaltmiete","оренда без комунальних","🏠❄️"],["Nebenkosten","комунальні платежі","💧⚡🔥🗑️"],["Warmmiete","оренда з комунальними","🏠🔥",{ note:"Kaltmiete + Nebenkosten" }],["Kaution","застава","💰🔒",{ note:"максимум 3 × Kaltmiete" }],["Provision","комісія (маклера)","🤝💸"],["Euro","євро","💶",{ note:"€ · після числа не змінюється" }]]],
+  ["miete", "Оренда 3 · комунальні · площа", "die Nebenkosten · die Wohnfläche", [["Wasser","вода","🚰💧"],["Strom","електроенергія","⚡🔌"],["Heizung","опалення","♨️"],["Müll","сміття","🗑️"],["Wohnfläche","житлова площа","📐🏠"],["Quadratmeter","квадратний метр","📏",{ note:"qm / m² · після числа не змінюється" }]]],
+  /* Дієслова й прикметники без артикля: g:"adj" */
+  ["miete", "Оренда 4 · огляд · ремонт · меблі", "besichtigen · lüften · streichen · möbliert", [
+    ["besichtigen","оглядати (квартиру)","🔍🏠",{ g:"adj", note:"die Besichtigung = огляд" }],
+    ["lüften","провітрювати","🪟💨",{ g:"adj", note:"відчинити вікно" }],
+    ["streichen","фарбувати","🖌️🧱",{ g:"adj", note:"die Wand streichen — фарбувати стіну" }],
+    ["malen","малювати","🎨🖼️",{ g:"adj", note:"розмовне: також фарбувати стіни" }],
+    ["tapezieren","клеїти шпалери","📜🧱",{ g:"adj", note:"die Tapete — шпалери" }],
+    ["möbliert","мебльований","🛋️✅",{ g:"adj", note:"die Möbel → möbliert" }],
+    ["unmöbliert","без меблів","🛋️🚫",{ g:"adj", note:"un- = не-" }]]],
+  ["miete", "Оренда · інше", "Sonstiges", [["Mäppchen","пенал","✏️👝"]]],
+  /* Кольори (прикметники без артикля; картинка — кольоровий квадрат) */
+  ["farben", "Кольори", "die Farben", [["Farbe","колір","🎨"],
+    ["schwarz","чорний",SW("#111")],["weiß","білий",SW("#fff")],["rot","червоний",SW("#e11d2a")],["gelb","жовтий",SW("#facc15")],
+    ["orange","помаранчевий",SW("#f97316"),{ note:"читається о-РАНШ · перед іменником не змінюється" }],["blau","синій",SW("#2563eb")],["grün","зелений",SW("#16a34a")],["hellgrün","світло-зелений",SW("#86efac"),{ note:"hell- світло- · dunkel- темно-" }],
+    ["grau","сірий",SW("#9ca3af")],["braun","коричневий",SW("#8b5a2b")],["beige","бежевий",SW("#e8d9b5"),{ note:"читається БЕШ · перед іменником не змінюється" }],["rosa","рожевий",SW("#f9c6d8"),{ note:"перед іменником не змінюється: ein rosa Kissen" }],
+    ["pink","яскраво-рожевий",SW("#ff2d95"),{ note:"перед іменником не змінюється" }],["lila","бузковий",SW("#c4a3f0"),{ note:"перед іменником не змінюється: eine lila Blume" }],["violett","фіолетовий",SW("#6d28d9")],
+    ["silbern","срібний",SW("linear-gradient(135deg,#9ca3af,#f3f4f6 45%,#9ca3af)"),{ note:"розмовне також: silber" }]
+  ].map(([de, uk, pic, x]) => de === "Farbe" ? [de, uk, pic] : [de, uk, pic, Object.assign({ g:"adj" }, x)])]
+];
+const TOPICS = { all:"Усе", food:"🍎 Їжа", home:"🏠 Кімнати + посуд", moebel:"🛋 Меблі · речі · техніка", miete:"🔑 Оренда", farben:"🎨 Кольори" };
+const isImg = p => /^img\//.test(p);
+const P = p => isImg(p) ? `<img src="${esc(p)}" alt="" loading="lazy">` : p;
+const INFO = {};
+(window.LESSONS || []).forEach(L => (L.vocab || []).forEach(v => { if (v.gender) INFO[v.de] = v; }));
+function pluralOf(v){
+  const p = (v.plural || "").trim(), m = p.match(/^([^（(]*)/), core = (m ? m[1] : p).trim();
+  if (!core) return ""; if (core === "-") return v.de; if (core.startsWith("-")) return v.de + core.slice(1); return core;
+}
+const WORDS = [];
+PICS.forEach(([topic, cat, , list]) => list.forEach(([de, uk, pic, x]) => {
+  x = x || {}; const v = INFO[de] || {}; const g = x.g || v.gender;
+  if (!g) { console.warn("Немає роду для", de); return; }
+  WORDS.push({ de, uk, pic, cat, topic, g, note:x.note || "", acts:x.acts || [], pl:g === "pl" || g === "adj" || !INFO[de] ? "" : pluralOf(v),
+    syn:(x.syn || []).map(s => INFO[s]).filter(Boolean).map(s => ({ de:s.de, g:s.gender })) });
+}));
+const catSay = de => de.replace(/ · /g, ", ");
+/* Міра + іменник: [міра, переклад, [приклади], як у множині] */
+const COMBOS = [
+  ["eine Packung", "пачка, упаковка", ["eine Packung Nudeln", "eine Packung Reis", "eine Packung Butter", "eine Packung Kekse", "eine Packung Zucker"], "zwei Packungen"],
+  ["Gramm", "грам", ["100 Gramm Käse", "250 Gramm Butter", "500 Gramm Hackfleisch"], "500 Gramm (без змін)"],
+  ["ein Kilo", "кілограм", ["ein Kilo Kartoffeln", "ein Kilo Äpfel", "ein Kilo Tomaten", "ein Kilo Mehl"], "zwei Kilo (без змін)"],
+  ["ein Liter", "літр", ["ein Liter Milch", "ein Liter Wasser", "ein Liter Saft"], "zwei Liter (без змін)"],
+  ["eine Flasche", "пляшка", ["eine Flasche Wasser", "eine Flasche Wein", "eine Flasche Bier", "eine Flasche Saft"], "zwei Flaschen"],
+  ["ein Becher", "стаканчик (пластиковий / паперовий)", ["ein Becher Joghurt", "ein Becher Sahne", "ein Becher Schmand", "ein Becher Kaffee"], "zwei Becher (без змін)"],
+  ["eine Tasse", "чашка (з ручкою)", ["eine Tasse Kaffee", "eine Tasse Tee"], "zwei Tassen"],
+  ["ein Glas", "склянка / скляна банка", ["ein Glas Wasser", "ein Glas Wein", "ein Glas Marmelade"], "zwei Gläser"],
+  ["eine Dose", "бляшанка", ["eine Dose Tomaten", "eine Dose Bier", "eine Dose Cola"], "zwei Dosen"],
+  ["ein Eimer", "відро", ["ein Eimer Wasser"], "zwei Eimer (без змін)"],
+  ["eine Scheibe", "скибка", ["eine Scheibe Brot", "eine Scheibe Käse", "eine Scheibe Wurst"], "zwei Scheiben"],
+  ["ein Stück", "шматок", ["ein Stück Kuchen", "ein Stück Torte", "ein Stück Butter"], "zwei Stück (без змін)"],
+  ["eine Tafel", "плитка", ["eine Tafel Schokolade"], "zwei Tafeln"]
+];
+const sayTxt = s => s.replace(/\s*\(.*?\)/g, "").trim();
+function combosHtml(){
+  return `<div class="card" style="margin-top:12px"><h2>🔊 Міра + іменник (натисни — прочитає)</h2>
+    <p class="tip muted" style="margin:0 0 10px">Після міри іменник іде <b>одразу</b> — без артикля і без von. <b>Gramm · Kilo · Liter · Stück · Becher · Eimer</b> у множині не змінюються, інші — так.<br>Чоловічий рід у знахідному відмінку — einen: Ich kaufe <b>einen</b> Liter Milch.</p>
+    ${COMBOS.map(([u, uk, list, pl]) => `<div class="combo"><div class="cu"><b>${esc(u)}</b> <span class="muted">${esc(uk)}</span></div>
+      <div class="row">${list.map(c => `<button class="say" data-say="${esc(c)}">${esc(c)}</button>`).join("")}
+      <button class="say pl" data-say="${esc(sayTxt(pl))}">× 2 → ${esc(pl)}</button></div></div>`).join("")}</div>`;
+}
+const full = w => ART[w.g] ? ART[w.g] + " " + w.de : w.de;
+const synTxt = w => w.syn.map(s => `<b class="${GC[s.g]}">${ART[s.g]} ${esc(s.de)}</b>`).join(" / ");
+const actsHtml = w => w.acts.length ? `<div class="acts">${w.acts.map(([de, uk]) => `<button class="say act" data-say="${esc(de)}" title="${esc(uk)}">🔊 ${esc(de)} <span>${esc(uk)}</span></button>`).join("")}</div>` : "";
+const actsSay = w => w.acts.map(a => ". " + a[0]).join("");
+const sayWord = w => full(w) + actsSay(w);
+const bindActs = () => document.querySelectorAll(".act").forEach(b => b.onclick = e => { e.stopPropagation(); speak(b.dataset.say); });
+
+/* Результати зберігаються лише в цьому браузері */
+const MKEY = "deutsch-bilder-uk";
+let mem = { stats:{} };
+try { mem = Object.assign(mem, JSON.parse(localStorage.getItem(MKEY)) || {}); } catch(e) {}
+const saveMem = () => { try { localStorage.setItem(MKEY, JSON.stringify(mem)); } catch(e) {} };
+const POOL = () => { const t = TOPICS[mem.topic] ? mem.topic : "all"; return t === "all" ? WORDS : WORDS.filter(w => w.topic === t); };
+function record(key, ok){ const t = mem.stats[key] || (mem.stats[key] = { seen:0, wrong:0 }); t.seen++; if (!ok) t.wrong++; t.last = Date.now(); saveMem(); }
+function weightPick(items, keyOf, n){
+  return items.map(it => { const t = mem.stats[keyOf(it)]; return { it, w:(t ? 1 + 3 * t.wrong - 0.3 * Math.min(t.seen, 3) : 2) + Math.random() * 1.5 }; })
+    .sort((a,b) => b.w - a.w).slice(0, n).map(x => x.it);
+}
+
+/* Озвучення (німецький голос) */
+const synth = window.speechSynthesis;
+let rate = 0.9;
+function speak(t, r){
+  if (!synth) return; synth.cancel();
+  const u = new SpeechSynthesisUtterance(t); u.lang = "de-DE"; u.rate = r || rate;
+  const v = synth.getVoices().find(v => /^de/i.test(v.lang)); if (v) u.voice = v;
+  synth.speak(u);
+}
+if (synth) synth.onvoiceschanged = () => {};
+const hasDeVoice = () => synth && synth.getVoices().some(v => /^de/i.test(v.lang));
+
+/* Розпізнавання мовлення (Edge / Chrome) */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const norm = s => s.toLowerCase().replace(/ß/g, "ss").replace(/[^a-zäöü ]/g, " ").replace(/\s+/g, " ").trim();
+
+let S = null;
+
+/* ================= Головна ================= */
+function home(){
+  S = null;
+  const pool = POOL(), cur = TOPICS[mem.topic] ? mem.topic : "all";
+  const weak = pool.filter(w => ["hear","art","say"].some(m => (mem.stats[m + ":" + w.de] || {}).wrong)).length;
+  $("#app").innerHTML = `
+    <div class="card">
+      <h2>Спочатку дивись, потім слухай, потім говори</h2>
+      <div class="topics">${Object.entries(TOPICS).map(([k, t]) => `<button data-t="${k}" class="${k === cur ? "on" : ""}">${t}</button>`).join("")}</div>
+      <p class="tip" style="margin:0 0 10px">Рід запам'ятовуй <b>за кольором</b>: <b class="m">синій = der</b> · <b class="f">червоний = die</b> · <b class="n">зелений = das</b> · <b class="plc">фіолетовий = лише множина</b>.<br>
+      Порада: уяви речі чоловічого роду <b class="m">замерзлими в синій лід</b>, жіночого — <b class="f">пофарбованими в червоне</b>, середнього — <b class="n">зарослими зеленою травою</b>. Наприклад, «синє замерзле яблуко 🍎 = <b class="m">der</b> Apfel». Що дивніша картинка, то краще запам'ятовується.</p>
+      <div class="modes">
+        <button class="mode" data-m="look"><b>① 👀 Дивитися й вчити</b><span>${pool.length} слів (${TOPICS[cur]}), рід позначено кольором. Натисни на картинку — прозвучить «артикль + однина + множина». Повторюй уголос.</span></button>
+        <button class="mode" data-m="hear"><b>② 👂 Слухати → обрати картинку</b><span>Слухаєш «der Apfel» і обираєш правильну з 4 картинок. Тренує слух.</span></button>
+        <button class="mode" data-m="art"><b>③ 👂 Слухати → обрати der / die / das</b><span>Чуєш лише слово (без артикля) і бачиш картинку — обери артикль. Тренує найважче: рід.</span></button>
+        <button class="mode" data-m="say"><b>④ 🗣 Картинка → сказати</b><span>Дивишся на картинку й уголос кажеш німецькою «артикль + іменник». ${SR ? "Натисни 🎤 — сторінка перевірить, чи правильно (потрібні інтернет і мікрофон)." : "Цей браузер не розпізнає мовлення — скажи і звір відповідь сам(а)."}</span></button>
+      </div>
+      <p class="muted" style="font-size:.82rem;margin:12px 0 0">${ROUND} завдань у раунді, слова з помилками з'являються частіше${weak ? ` (зараз слів із помилками: ${weak})` : ""}. Результати зберігаються лише в цьому браузері.
+      ${synth ? "" : "<br>⚠ Цей браузер не вміє читати вголос — відкрий сторінку в Edge або Chrome."}</p>
+    </div>`;
+  setTimeout(() => { if (synth && !hasDeVoice() && !S) $("#app").insertAdjacentHTML("afterbegin", `<div class="card" style="border-color:var(--bad)">⚠ Не знайдено німецького голосу. Відкрий сторінку в <b>Edge</b> (має вбудований німецький онлайн-голос) або Chrome.</div>`); }, 800);
+  document.querySelectorAll("[data-m]").forEach(b => b.onclick = () => b.dataset.m === "look" ? look() : start(b.dataset.m));
+  document.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { mem.topic = b.dataset.t; saveMem(); home(); });
+}
+
+/* ================= ① Дивитися й вчити ================= */
+function look(){
+  $("#app").innerHTML = `<div class="topbar"><span>👀 Дивитися й вчити · натисни на картинку</span><button id="back">Назад</button></div>` +
+    PICS.map(([, cat, catDe]) => {
+      const ws = POOL().filter(w => w.cat === cat); if (!ws.length) return "";
+      return `<button class="cat" data-say="${esc(catSay(catDe))}"><span class="cz">${esc(cat)}</span><span class="cd">🔊 ${esc(catDe)}</span></button><div class="grid${ws.some(w => isImg(w.pic)) ? " photos" : ""}">${ws.map(w => `
+        <div class="tile b${GC[w.g]}" data-de="${esc(w.de)}" data-cat="${esc(w.cat)}"><div class="pic">${P(w.pic)}</div>
+          <div class="w ${GC[w.g]}">${esc(full(w))}</div><div class="z">${esc(w.uk)}</div>
+          ${w.pl ? `<div class="p">die ${esc(w.pl)}</div>` : ""}${w.syn.length ? `<div class="p">= ${synTxt(w)}</div>` : ""}${w.note ? `<div class="p">${esc(w.note)}</div>` : ""}${actsHtml(w)}</div>`).join("")}</div>` +
+        (catDe === "die Mengenangaben" ? combosHtml() : "");
+    }).join("") + `<div class="center" style="margin-top:20px"><button class="primary" id="go">Далі: слухати → обрати картинку</button></div>`;
+  $("#back").onclick = home; $("#go").onclick = () => start("hear");
+  document.querySelectorAll(".cat, .say").forEach(b => b.onclick = () => speak(b.dataset.say));
+  bindActs();
+  document.querySelectorAll(".tile").forEach(t => t.onclick = () => {
+    const w = WORDS.find(x => x.de === t.dataset.de && x.cat === t.dataset.cat) || WORDS.find(x => x.de === t.dataset.de); speak(full(w) + (w.pl ? ". die " + w.pl : "") + w.syn.map(s => ". " + ART[s.g] + " " + s.de).join("") + actsSay(w));
+  });
+}
+
+/* ================= ②③④ Завдання ================= */
+function makeItem(mode, w){
+  if (mode === "hear") {
+    const pool = POOL(), diff = x => x !== w && x.pic !== w.pic && x.de !== w.de;
+    const same = shuffle(pool.filter(x => diff(x) && x.cat === w.cat)).slice(0, 2);
+    const others = shuffle(pool.filter(x => diff(x) && !same.includes(x))).slice(0, 3 - same.length);
+    return { mode, w, options:shuffle([w, ...same, ...others]) };
+  }
+  return { mode, w };
+}
+function start(mode){
+  const pool = mode === "art" ? POOL().filter(w => w.g !== "adj") : POOL();
+  if (!pool.length) { mem.topic = "all"; saveMem(); return start(mode); }
+  const items = shuffle(weightPick(pool, w => mode + ":" + w.de, ROUND)).map(w => makeItem(mode, w));
+  S = { mode, items, i:0, right:0, wrongs:[], fb:null, heard:null };
+  render();
+}
+const NAME = { hear:"② Слухати → картинка", art:"③ Слухати → артикль", say:"④ Картинка → сказати" };
+function sayQ(it){ if (it.mode === "hear") speak(full(it.w)); else if (it.mode === "art") speak(it.w.de); }
+function render(){
+  if (S.i >= S.items.length) return finish();
+  const it = S.items[S.i], w = it.w, fb = S.fb;
+  const frame = fb ? "b" + GC[w.g] : "";
+  let body = "";
+  if (it.mode === "hear") {
+    body = `<button class="play" id="play">🔊</button><p class="sub">Що ти почув(ла)?</p>
+      <div class="opts">${it.options.map((o, k) => {
+        const cls = !fb ? "" : o === w ? "right" : (fb.pick === o ? "wrong" : "");
+        return `<button data-k="${k}" class="${cls}" ${fb ? "disabled" : ""}><span class="k">${k + 1}</span>${P(o.pic)}</button>`; }).join("")}</div>`;
+  } else if (it.mode === "art") {
+    const opts = ["der","die","das"];
+    body = `<div class="bigpic ${frame}${isImg(w.pic) ? " photo" : ""}">${P(w.pic)}</div><p class="center" style="margin:4px 0"><button id="play">🔊 ${esc(w.de)}</button></p>
+      <p class="sub">Який артикль у цього слова?</p>
+      <div class="arts">${opts.map((a, k) => {
+        const cls = !fb ? "" : a === ART[w.g] ? "right" : (fb.pick === a ? "wrong" : "");
+        const col = a === "der" ? "m" : a === "die" ? "f" : "n";
+        return `<button data-a="${a}" class="${col} ${cls}" ${fb ? "disabled" : ""}><span class="k" style="font-size:.7rem;color:var(--muted);display:block">${k + 1}</span>${a}</button>`; }).join("")}</div>`;
+  } else {
+    body = `<div class="bigpic ${frame}${isImg(w.pic) ? " photo" : ""}">${P(w.pic)}</div>
+      <p class="sub">${fb ? "" : w.g === "adj" ? (w.topic === "farben" ? "Скажи уголос німецькою цей <b>колір</b> (наприклад, rot)" : "Скажи уголос це слово німецькою (<b>без артикля</b>)") : "Скажи уголос німецькою: <b>артикль + іменник</b> (наприклад, der Apfel)"}</p>
+      ${fb ? "" : `<div class="row" style="justify-content:center;margin-top:14px">
+        ${SR ? `<button class="mic primary" id="mic">🎤 Натисни й говори</button>` : ""}
+        <button id="show">👀 Показати відповідь${SR ? "" : " (спочатку скажи сам(а))"}</button></div>
+        <p class="muted center" id="micmsg" style="font-size:.85rem;min-height:1.3em;margin:10px 0 0"></p>`}`;
+  }
+  let fbHtml = "";
+  if (fb) {
+    const said = it.mode === "say" && S.heard != null ? `<p class="center muted" style="margin:4px 0">Сторінка почула: «${esc(S.heard || "(нерозбірливо)")}»</p>` : "";
+    const head = it.mode === "say" && fb.self ? "Сказав(ла)? Звір відповідь:" : fb.ok ? "✓ Правильно!" : "✗ Неправильно. Правильна відповідь:";
+    fbHtml = `<div class="fb ${fb.self ? "" : fb.ok ? "ok" : "no"}">
+      <div class="center" style="font-weight:600">${head}</div>
+      <div class="answer ${GC[w.g]}">${P(w.pic)} ${esc(full(w))} <button class="spk" id="again">🔊</button></div>
+      <div class="center muted">${esc(w.uk)}${w.pl ? ` · множина: die ${esc(w.pl)}` : ""}${w.syn.length ? ` · також: ${synTxt(w)}` : ""}${w.note ? ` · ${esc(w.note)}` : ""}</div>${w.acts.length ? `<div style="max-width:420px;margin:8px auto 0">${actsHtml(w)}</div>` : ""}${said}
+      ${fb.hint ? `<p class="center" style="margin:6px 0 0">${fb.hint}</p>` : ""}
+      <div class="row" style="justify-content:center;margin-top:12px">
+        ${fb.self ? `<button class="primary" id="selfOk">✓ Я сказав(ла) правильно</button><button id="selfNo">✗ Неправильно</button>`
+          : `${it.mode === "say" && !fb.ok ? `<button id="override">Насправді я сказав(ла) правильно</button>` : ""}<button class="primary" id="next">Далі →</button>`}
+      </div></div>`;
+  }
+  $("#app").innerHTML = `
+    <div class="topbar"><span>${NAME[it.mode]} · ${S.i + 1} / ${S.items.length}</span>
+      <span><button id="slow" class="${rate < 0.8 ? "on" : ""}">🐢 Повільно</button> <button id="quit">Вийти</button></span></div>
+    <div class="progress"><div style="width:${100 * S.i / S.items.length}%"></div></div>
+    <div class="card">${body}${fbHtml}</div>
+    <p class="kbd">Клавіші: ${it.mode === "say" ? "пробіл — відповідь · Enter — далі" : `пробіл — прослухати ще раз · ${it.mode === "art" ? "1–3" : "1–4"} — вибір · Enter — далі`}</p>`;
+  $("#quit").onclick = home;
+  $("#slow").onclick = () => { rate = rate < 0.8 ? 0.9 : 0.6; render(); };
+  const p = $("#play"); if (p) p.onclick = () => sayQ(it);
+  const ag = $("#again"); if (ag) ag.onclick = () => speak(sayWord(w));
+  bindActs();
+  document.querySelectorAll("[data-k]").forEach(b => b.onclick = () => answer(it.options[+b.dataset.k]));
+  document.querySelectorAll("[data-a]").forEach(b => b.onclick = () => answer(b.dataset.a));
+  const nx = $("#next"); if (nx) nx.onclick = next;
+  const sh = $("#show"); if (sh) sh.onclick = () => { S.fb = { self:true }; S.heard = null; render(); speak(sayWord(w)); };
+  const so = $("#selfOk"); if (so) so.onclick = () => { S.fb.self = false; grade(true); next(); };
+  const sn = $("#selfNo"); if (sn) sn.onclick = () => { S.fb.self = false; grade(false); next(); };
+  const ov = $("#override"); if (ov) ov.onclick = () => {
+    const t = mem.stats["say:" + w.de]; if (t && t.wrong) t.wrong--; saveMem();
+    S.wrongs = S.wrongs.filter(x => x !== w); S.right++; next(); };
+  const mic = $("#mic"); if (mic) mic.onclick = () => listen(it);
+  if (!fb && it.mode !== "say") setTimeout(() => sayQ(it), 250);
+}
+function grade(ok){
+  const it = S.items[S.i];
+  record(it.mode + ":" + it.w.de, ok);
+  if (ok) S.right++; else S.wrongs.push(it.w);
+}
+function answer(pick){
+  const it = S.items[S.i]; if (S.fb) return;
+  const ok = it.mode === "hear" ? pick === it.w : pick === ART[it.w.g];
+  grade(ok);
+  S.fb = { ok, pick };
+  render();
+  speak(sayWord(it.w));
+}
+function next(){ S.i++; S.fb = null; S.heard = null; render(); }
+
+/* Розпізнавання: «артикль + іменник» */
+let rec = null;
+const MSG_ASK = "Скажи: артикль + іменник";
+function listen(it){
+  const msg = $("#micmsg"), btn = $("#mic");
+  if (rec) { try { rec.stop(); } catch(e) {} return; }
+  rec = new SR(); rec.lang = "de-DE"; rec.interimResults = false; rec.maxAlternatives = 5;
+  btn.classList.add("rec"); btn.textContent = "🎤 Слухаю… (натисни ще раз, щоб завершити)"; msg.textContent = MSG_ASK;
+  let got = false, failed = false;
+  rec.onresult = e => {
+    got = true;
+    const alts = [...e.results[0]].map(a => a.transcript);
+    const w = it.w;
+    const cand = [{ de:w.de, g:w.g }, ...w.syn];
+    const pad = a => " " + norm(a) + " ";
+    const said = cand.find(c => alts.some(a => pad(a).includes(" " + norm(c.de) + " "))) || cand[0];
+    const word = norm(said.de), art = ART[said.g];
+    const hitWord = alts.some(a => pad(a).includes(" " + word + " ") || norm(a).replace(/ /g, "").includes(word.replace(/ /g, "")));
+    const hitArt = !art || alts.some(a => pad(a).includes(" " + art + " " + word + " "));
+    const wrongArt = !hitArt && art && ["der","die","das"].some(x => x !== art && alts.some(a => pad(a).includes(" " + x + " " + word + " ")));
+    S.heard = alts[0];
+    const ok = hitWord && hitArt;
+    grade(ok);
+    S.fb = { ok, hint: ok ? "" : !hitWord ? "Слово не розпізнано. Послухай правильну вимову і повтори ще раз." : wrongArt ? `⚠ Неправильний артикль: ${esc(said.de)} — це <b class="${GC[said.g]}">${art}</b>.` : `⚠ Слово правильне, але артикля не чути. Треба сказати: <b class="${GC[said.g]}">${art}</b> ${esc(said.de)}.` };
+    render(); speak(sayWord(w));
+  };
+  rec.onerror = e => {
+    failed = true;
+    msg.textContent = e.error === "not-allowed" ? "Мікрофон заблоковано: дозволь його зліва від адреси або натисни «Показати відповідь»."
+      : e.error === "network" ? "Для розпізнавання потрібен інтернет. Можна натиснути «Показати відповідь»."
+      : e.error === "no-speech" ? "Нічого не чути, натисни 🎤 ще раз." : "Помилка розпізнавання (" + e.error + "). Можна натиснути «Показати відповідь».";
+  };
+  rec.onend = () => { rec = null; const b = $("#mic"); if (b) { b.classList.remove("rec"); b.textContent = "🎤 Натисни й говори"; } if (!got && !failed && msg && msg.textContent === MSG_ASK) msg.textContent = "Не розібрала, натисни 🎤 ще раз."; };
+  try { rec.start(); } catch(e) { rec = null; msg.textContent = "Не вдалося запустити розпізнавання. Можна натиснути «Показати відповідь»."; }
+}
+
+function finish(){
+  const n = S.items.length, wr = [...new Set(S.wrongs)];
+  $("#app").innerHTML = `<div class="card center"><h2>🎉 Раунд завершено!</h2>
+    <p style="font-size:1.3rem">${S.right} / ${n}</p>
+    ${wr.length ? `<p class="muted">Ці слова варто повторити (натисни, щоб послухати):</p><div class="grid" style="text-align:left">${wr.map(w => `
+      <div class="tile b${GC[w.g]}" data-de="${esc(w.de)}"><div class="pic">${P(w.pic)}</div><div class="w ${GC[w.g]}">${esc(full(w))}</div><div class="z">${esc(w.uk)}</div></div>`).join("")}</div>` : "<p>Усе правильно! Чудово 👏</p>"}
+    <div class="row" style="justify-content:center;margin-top:16px"><button class="primary" id="again">Ще раунд</button><button id="home">Назад</button></div></div>`;
+  $("#again").onclick = () => start(S.mode); $("#home").onclick = home;
+  document.querySelectorAll(".tile").forEach(t => t.onclick = () => speak(full(WORDS.find(x => x.de === t.dataset.de))));
+}
+
+document.addEventListener("keydown", e => {
+  if (!S || S.i >= S.items.length || e.target.tagName === "INPUT") return;
+  const it = S.items[S.i];
+  if (e.key === "Enter") { const b = $("#next") || $("#selfOk"); if (b) { e.preventDefault(); b.click(); } return; }
+  if (e.key === " ") { e.preventDefault(); if (it.mode === "say") { const b = $("#show"); if (b) b.click(); else speak(full(it.w)); } else sayQ(it); return; }
+  if (!S.fb && /^[1-4]$/.test(e.key)) {
+    const k = +e.key - 1;
+    if (it.mode === "hear" && it.options[k]) answer(it.options[k]);
+    if (it.mode === "art" && k < 3) answer(["der","die","das"][k]);
+  }
+});
+home();
+</script>
+</body>
+</html>

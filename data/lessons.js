@@ -2981,5 +2981,80 @@ window.LESSONS = [
       { type: "choice", q: "___ Salz", options: ["der", "die", "das"], a: "das", explain: "复习：Salz 的冠词（错过 6 次）" },
       { type: "choice", q: "单身的、未婚的 = ?", options: ["ledig", "verheiratet", "geschieden"], a: "ledig", explain: "复习：ledig（错过 5 次）· verheiratet 已婚，geschieden 离婚" }
     ]
+  },
+  {
+    id: "2026-12-15",
+    date: "2026-12-15",
+    title: "Trennbare Verben: aufstehen, einkaufen, anrufen · müssen",
+    topics: ["可分动词变位", "müssen + 原形", "Wann? Wo?", "mich（第四格）"],
+    notes: "**今天的重点**\n① 可分动词：变位的部分在第 2 位，**前缀放句末**：Ich **stehe** um 6:30 **auf**. / Ich **kaufe** bei REWE **ein**.\n② 情态动词 **müssen**（必须）：ich **muss** … + **原形放句末**，这时可分动词**不拆开**：Ich muss morgen um 6:30 **aufstehen**.\n③ 问句：**Wann** stehen Sie auf? / **Wo** kaufen Sie ein? / **Wer** ruft an?\n④ normalerweise、am Samstag、morgen 放句首 → 动词仍在第 2 位，主语挪到动词后：**Normalerweise stehe ich** um sieben Uhr auf.\n⑤ mich = 我（第四格）：Mein Freund ruft **mich** an. / Mein Mann holt **mich** ab.\n\n**📝 笔记要改的地方**\n① „Mantag“ → **Montag**。\n② „Ich stehe jeden Morgen, von Montag bis Freitag …“ → 中间**不要逗号**：Ich stehe jeden Morgen von Montag bis Freitag um 6:30 auf.\n③ „Wer rufe an?“ → **Wer ruft an?**：wer 当主语时动词用第三人称单数（和 er 一样）。\n④ „Ich muss meinen chef anrufen“ → **Chef**：名词首字母大写。\n⑤ „auBer“ → **außer**：ß 是一个字母，别写成大写 B。\n⑥ „Am wochenende“ → **Am Wochenende**（名词大写）。\n⑦ „Nikita sieht den ganzen Tag fern“ 的中文不是「今天看电视了」，而是「Nikita **一整天**都在看电视」（den ganzen Tag = 一整天）。\n⑧ 最后一行 „müssen/will/dürfen/kann“ 把原形和变位混在一起了。原形是 **müssen / wollen / dürfen / können**；ich 的形式是 ich **muss / will / darf / kann**。\n⑨ „von der Arbeiten“ 你已经改成 **von der Arbeit** 了，对 ✔。\n\n已学过的词：aufstehen、stehen、kaufen、machen、sehen、fernsehen（变位表在 12-10）、normalerweise、Freund、Mann、Buch、neu、Fenster、Tür、Küche、Wohnzimmer、Samstag、Morgen、Abend、Tag、Uhr、Arbeit、bis、ganz（没有重复建卡）。",
+    vocab: [
+      { de: "einkaufen", pos: "Verb", zh: "购物；采购（可分）", example: "Normalerweise kaufe ich bei REWE ein.", exampleZh: "我通常在 REWE 买东西。", notes: "ein 放句末：ich kaufe … ein" },
+      { de: "anrufen", pos: "Verb", zh: "打电话（可分）", example: "Mein Freund ruft mich an.", exampleZh: "我男朋友给我打电话。", notes: "jemanden anrufen：给某人打电话（第四格：mich, dich, meinen Chef）" },
+      { de: "aufräumen", pos: "Verb", zh: "收拾；整理（可分）", example: "Oleg räumt heute die Küche auf.", exampleZh: "Oleg 今天收拾厨房。" },
+      { de: "aufmachen", pos: "Verb", zh: "打开（可分）", example: "Ich mache das Fenster auf.", exampleZh: "我打开窗户。", notes: "↔ zumachen" },
+      { de: "zumachen", pos: "Verb", zh: "关上；合上（可分）", example: "Ich mache die Tür zu.", exampleZh: "我关上门。", notes: "↔ aufmachen；变位同 aufmachen：ich mache … zu" },
+      { de: "abholen", pos: "Verb", zh: "接（人）；领取（东西）（可分）", example: "Mein Mann holt mich von der Arbeit ab.", exampleZh: "我丈夫下班来接我。", notes: "Morgen muss ich mein neues Buch abholen. 明天我得去取我的新书。" },
+      { de: "müssen", pos: "Verb", zh: "必须；得（情态动词）", example: "Ich muss morgen um 6:30 aufstehen.", exampleZh: "我明天必须 6:30 起床。", notes: "ich/er **muss**（没有词尾 -e / -t！）· 原形放句末" },
+      { de: "morgen", pos: "Adv", zh: "明天", example: "Morgen muss ich mein neues Buch abholen.", exampleZh: "明天我得去取我的新书。", notes: "小写 morgen = 明天；大写 der Morgen = 早晨" },
+      { de: "morgens", pos: "Adv", zh: "每天早上；在早上", example: "Normalerweise stehe ich morgens um sieben Uhr auf.", exampleZh: "我通常早上七点起床。", notes: "= jeden Morgen" },
+      { de: "Montag", gender: "m", plural: "-e", zh: "星期一", example: "Ich stehe von Montag bis Freitag um 6:30 auf.", exampleZh: "我周一到周五 6:30 起床。", notes: "星期几都是 der · am Montag 在周一" },
+      { de: "Freitag", gender: "m", plural: "-e", zh: "星期五", example: "Von Montag bis Freitag arbeite ich.", exampleZh: "周一到周五我上班。" },
+      { de: "Wochenende", gender: "n", plural: "-n", zh: "周末", example: "Am Wochenende möchte Oleg das Wohnzimmer aufräumen.", exampleZh: "周末 Oleg 想收拾客厅。", notes: "die Woche + n + das Ende → das Wochenende（跟最后一个词）· am Wochenende 在周末" },
+      { de: "Chef", gender: "m", plural: "-s", zh: "老板；上司", example: "Ich muss meinen Chef anrufen.", exampleZh: "我必须给老板打电话。", notes: "女上司：die Chefin" },
+      { de: "außer", pos: "Präp", zh: "除……之外", example: "Außer Montag arbeite ich jeden Tag.", exampleZh: "除了周一我每天都工作。" }
+    ],
+    phrases: [
+      { de: "Wann stehen Sie auf?", zh: "您什么时候起床？" },
+      { de: "Wann stehst du auf?", zh: "你什么时候起床？" },
+      { de: "Ich stehe jeden Morgen um halb sieben auf.", zh: "我每天早上六点半起床。" },
+      { de: "Wo kaufen Sie ein?", zh: "您在哪里买东西？" },
+      { de: "Am Samstag möchte ich bei ALDI einkaufen.", zh: "周六我想去 ALDI 买东西。" },
+      { de: "Wer ruft an?", zh: "谁打来的电话？" },
+      { de: "Nikita sieht den ganzen Tag fern.", zh: "Nikita 一整天都在看电视。" },
+      { de: "Ich möchte heute Abend fernsehen.", zh: "我今天晚上想看电视。" },
+      { de: "Oleg, du musst das Fenster aufmachen.", zh: "Oleg，你得把窗户打开。" },
+      { de: "Nikita, du musst die Tür zumachen.", zh: "Nikita，你得把门关上。" }
+    ],
+    conj: [
+      { de: "aufstehen", zh: "起床", rule: "可分动词 · 规则", forms: ["stehe auf", "stehst auf", "steht auf", "stehen auf", "steht auf", "stehen auf"] },
+      { de: "einkaufen", zh: "购物", rule: "可分动词 · 规则", forms: ["kaufe ein", "kaufst ein", "kauft ein", "kaufen ein", "kauft ein", "kaufen ein"] },
+      { de: "anrufen", zh: "打电话", rule: "可分动词 · 规则", forms: ["rufe an", "rufst an", "ruft an", "rufen an", "ruft an", "rufen an"] },
+      { de: "aufräumen", zh: "收拾", rule: "可分动词 · 规则", forms: ["räume auf", "räumst auf", "räumt auf", "räumen auf", "räumt auf", "räumen auf"] },
+      { de: "aufmachen", zh: "打开", rule: "可分动词 · 规则（zumachen 同理）", forms: ["mache auf", "machst auf", "macht auf", "machen auf", "macht auf", "machen auf"] },
+      { de: "abholen", zh: "接；取", rule: "可分动词 · 规则", forms: ["hole ab", "holst ab", "holt ab", "holen ab", "holt ab", "holen ab"] },
+      { de: "müssen", zh: "必须", rule: "情态动词 · ich/er 没有词尾", forms: ["muss", "musst", "muss", "müssen", "müsst", "müssen"], notes: "单数 ü → u：ich muss, du musst, er muss" }
+    ],
+    grammar: [
+      { title: "可分动词：前缀放句末", explanation: "auf|stehen、ein|kaufen、an|rufen、auf|räumen、auf|machen、zu|machen、ab|holen、fern|sehen\n① 变位的部分在**第 2 位**，前缀（auf / ein / an / zu / ab / fern）放到**句末**\n② 问句也一样：**Wann stehen** Sie **auf**? **Wo kaufen** Sie **ein**?\n③ 重音在前缀上：**AUF**stehen、**AN**rufen", examples: ["Ich stehe um 6:30 auf.", "Oleg räumt heute die Küche auf.", "Wo kaufen Sie ein?", "Mein Mann holt mich von der Arbeit ab."] },
+      { title: "müssen + 原形放句末", explanation: "情态动词（müssen、möchten、wollen、können、dürfen）= **动词 1**，放第 2 位并变位；\n另一个动词 = **动词 2**，用**原形**放**句末**。\n可分动词做动词 2 时**不拆开**，连在一起放句末：\nIch stehe um 6:30 **auf**. → Ich **muss** um 6:30 **aufstehen**.\nmüssen：ich **muss**, du **musst**, er **muss**, wir **müssen**, ihr **müsst**, sie **müssen**", examples: ["Ich muss morgen um 6:30 aufstehen.", "Ich muss meinen Chef anrufen.", "Am Wochenende möchte Oleg das Wohnzimmer aufräumen.", "Nikita, du musst die Tür zumachen."] },
+      { title: "时间放句首：动词还在第 2 位", explanation: "**Normalerweise** / **Morgen** / **Am Samstag** 放句首时，动词仍是第 2 个成分，主语挪到动词后面：\nIch stehe normalerweise um sieben Uhr auf.\n→ **Normalerweise stehe ich** um sieben Uhr auf.\n时间词：jeden Morgen（每天早上）、morgens（早上）、morgen（明天）、heute Abend（今晚）、am Wochenende（周末）、von Montag bis Freitag（周一到周五）", examples: ["Normalerweise stehe ich morgens um sieben Uhr auf.", "Morgen muss ich mein neues Buch abholen.", "Am Samstag möchte ich bei ALDI einkaufen."] }
+    ],
+    exercises: [
+      { type: "cloze", q: "Wann ___ du auf?（aufstehen）", a: ["stehst"] },
+      { type: "cloze", q: "Ich stehe um 6:30 ___.", a: ["auf"], explain: "前缀放句末" },
+      { type: "cloze", q: "Wo ___ Sie ein?（einkaufen）", a: ["kaufen"] },
+      { type: "cloze", q: "Wer ___ an?（anrufen）", a: ["ruft"], explain: "wer 做主语 → 第三人称单数，像 er" },
+      { type: "cloze", q: "Oleg ___ heute die Küche auf.（aufräumen）", a: ["räumt"] },
+      { type: "cloze", q: "Nikita ___ den ganzen Tag fern.（fernsehen）", a: ["sieht"], explain: "e → ie：er sieht" },
+      { type: "cloze", q: "Mein Mann ___ mich von der Arbeit ab.（abholen）", a: ["holt"] },
+      { type: "cloze", q: "Ich mache die Tür ___.（关上）", a: ["zu"] },
+      { type: "cloze", q: "Ich ___ morgen um 6:30 aufstehen.（müssen）", a: ["muss"], explain: "ich muss（没有 -e）" },
+      { type: "cloze", q: "Oleg, du ___ das Fenster aufmachen.（müssen）", a: ["musst"] },
+      { type: "cloze", q: "Ich muss meinen Chef ___.（打电话）", a: ["anrufen"], explain: "情态动词后用原形，可分动词不拆开" },
+      { type: "choice", q: "Ich muss morgen um 6:30 ___.", options: ["aufstehen", "stehe auf", "auf stehen"], a: "aufstehen", explain: "müssen + 原形放句末，连写" },
+      { type: "choice", q: "Normalerweise ___ bei REWE ein.", options: ["kaufe ich", "ich kaufe", "ich einkaufe"], a: "kaufe ich", explain: "normalerweise 在句首 → 动词第 2 位，主语在后" },
+      { type: "choice", q: "Mein Freund ruft ___ an.（我）", options: ["mich", "ich", "mir"], a: "mich", explain: "anrufen + 第四格：mich" },
+      { type: "choice", q: "星期一 = ?", options: ["Montag", "Freitag", "Samstag"], a: "Montag" },
+      { type: "choice", q: "___ Wochenende", options: ["der", "die", "das"], a: "das", explain: "跟最后一个词：das Ende" },
+      { type: "order", q: "我通常早上七点起床。", a: "Normalerweise stehe ich morgens um sieben Uhr auf." },
+      { type: "order", q: "周末 Oleg 想收拾客厅。", a: "Am Wochenende möchte Oleg das Wohnzimmer aufräumen." },
+      { type: "order", q: "明天我得去取我的新书。", a: "Morgen muss ich mein neues Buch abholen." },
+      { type: "translate", q: "我今天晚上想看电视。", a: "Ich möchte heute Abend fernsehen." },
+      { type: "translate", q: "我打开窗户。", a: "Ich mache das Fenster auf." },
+      { type: "cloze", q: "Das Essen ist sehr ___.（辣）", a: ["scharf"], explain: "复习：scharf（错过 4 次）" },
+      { type: "choice", q: "困难的 = ?", options: ["schwierig", "einfach", "schmutzig"], a: "schwierig", explain: "复习：schwierig（错过 4 次）· einfach 简单，schmutzig 脏" },
+      { type: "choice", q: "___ Butter", options: ["der", "die", "das"], a: "die", explain: "复习：Butter 的冠词（错过 3 次）" }
+    ]
   }
 ];

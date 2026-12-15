@@ -254,7 +254,7 @@ const topicOf = cat => /^(房间|餐具)/.test(cat) ? "home" : /^(家具|纺织|
 
 ---
 
-## 11. 课程时间线（截至 2026-12-11）
+## 11. 课程时间线（截至 2026-12-15）
 
 | 课 id | 内容 |
 |---|---|
@@ -275,6 +275,7 @@ const topicOf = cat => /^(房间|餐具)/.test(cat) ? "home" : /^(家具|纺织|
 | 2026-12-10 | 家具 · 纺织品 · 灯 · 浴室用品 · 装饰品 · 电器 · Gefällt dir …? |
 | 2026-12-11 | 租房（Miete、Kaution、Makler、看房、广告缩写）· 颜色 |
 | 2026-12-14 | Tür · Wand · Ecke · Blumentopf · Gedächtnis · 复合名词 · 复数变音 |
+| 2026-12-15 | 可分动词（aufstehen, einkaufen, anrufen, aufräumen, auf-/zumachen, abholen）· müssen + 原形 · 时间词前置 |
 
 新课加完后顺手更新这张表。
 

@@ -43,7 +43,7 @@
 | `preise.html` | 价格与购物对话（朗读页） |
 | `wohnen.html` | 🎧 Wohnen 听读测试（房间、家具） |
 | `trennbare-verben.html` | 📘 12-15 课学习页（语法、单词、变位、例句朗读、练习），独立页面，不读 lessons.js |
-| `trennbare-verben-uebung.html` | ✏️ 12-15 课练习版：听音选意思、德↔中、拼写/听写、人称变位、句子里的变位（有/没有情态动词）、句子选择+连词成句、综合；错题加权，localStorage 键 `deutsch-trennbar-uebung` |
+| `trennbare-verben-uebung.html` | ✏️ 12-15 课练习版：⭐ 重点（9 个动词 + 变位表）= 拼写选择（单词 / 前缀 / 变位）、语法题（哪一句对、句末前缀、规则）、重点综合，可用 `#spw` `#spc` `#gram` `#focus` 直接进入；其他：听音选意思、德↔中、拼写/听写、人称变位、句子里的变位（有/没有情态动词）、句子选择+连词成句、综合；错题加权，localStorage 键 `deutsch-trennbar-uebung` |
 | `bilder-uk.html`、`trennbare-verben-uk.html` | 🇺🇦 给乌克兰同学的**乌克兰语版**（完全独立：数据写在页面里、不读 lessons.js；原有页面**不要**链接到它们；localStorage 键 `deutsch-bilder-uk`） |
 | `img/wohnen/`、`img/haus/` | 看图页用的小照片（每张约 5–15 KB 的 jpg） |
 | `tools/serve.ps1` | 本地预览用的 PowerShell 静态服务器（见第 9 节） |

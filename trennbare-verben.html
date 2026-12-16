@@ -63,6 +63,7 @@
   table.cj tr { cursor:pointer; } table.cj tr:hover td { background:var(--accent-soft); }
   .cjbox { border:1px solid var(--border); border-radius:12px; padding:10px 12px; }
   .fix li { margin:4px 0; }
+  a.go { display:inline-block; text-decoration:none; border:1px solid var(--accent); background:var(--accent-soft); border-radius:10px; padding:6px 12px; font-weight:600; }
   .q { font-size:1.15rem; margin:10px 0 4px; }
   .qhint { color:var(--muted); font-size:.9rem; margin-bottom:10px; }
   .opts { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:8px; }
@@ -231,6 +232,7 @@ function page(){
     <h3>动词（| 是前缀拆开的地方）</h3>
     <div class="vocab">${VERBS.map(([de, zh]) => { const [pre, rest] = de.includes("|") ? de.split("|") : ["", de];
       return `<div class="vw" data-say="${esc(pre + rest)}"><b>🔊 ${pre ? `<span class="pre">${esc(pre)}</span>|` : ""}${esc(rest)}</b><div>${esc(zh)}</div></div>`; }).join("")}</div>
+    <div class="row" style="margin-top:10px"><a class="go" href="trennbare-verben-uebung.html#spw">✏️ 练这 9 个动词：拼写选择 + 选前缀 →</a></div>
     <h3>其他词</h3>
     <div class="vocab">${WORDS.map(([de, zh, g]) => `<div class="vw" data-say="${esc(de)}"><b class="${g || ""}">🔊 ${esc(de)}</b><div>${esc(zh)}</div></div>`).join("")}</div>
     <p class="muted" style="font-size:.85rem;margin:8px 0 0">小写 <b>morgen</b> = 明天 · 大写 <b>der Morgen</b> = 早晨 · <b>morgens</b> = 早上。词性：<b class="m">蓝 = der</b> · <b class="f">红 = die</b> · <b class="n">绿 = das</b>。星期几都是 <b class="m">der</b>。</p>
@@ -240,6 +242,7 @@ function page(){
     <p class="muted" style="margin:0 0 10px;font-size:.9rem">点一行就读，比如 “ich stehe auf”。</p>
     <div class="conjs">${CONJ.map(([de, zh, f]) => `<div class="cjbox"><table class="cj"><caption><span class="say-w" data-say="${esc(de)}">🔊 ${esc(de)}</span> <span>${esc(zh)}</span></caption>
       ${f.map((x, i) => `<tr data-say="${esc(P[i].split(" / ")[0] + " " + x)}"><td>${esc(P[i])}</td><td>${mark(x.includes(" ") ? "*" + x.split(" ")[0] + "* _" + x.split(" ")[1] + "_" : "*" + x + "*")}</td></tr>`).join("")}</table></div>`).join("")}</div>
+    <div class="row" style="margin-top:12px"><a class="go" href="trennbare-verben-uebung.html#spc">✏️ 变位拼写选择 →</a><a class="go" href="trennbare-verben-uebung.html#gram">📐 语法题 →</a><a class="go" href="trennbare-verben-uebung.html#focus">⭐ 重点综合 →</a></div>
   </div>
 
   <div class="card" id="sents"><h2>💬 课上的例句</h2>

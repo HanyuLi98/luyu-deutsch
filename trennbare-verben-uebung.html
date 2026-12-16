@@ -45,6 +45,7 @@
   .opts { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:8px; margin-top:8px; }
   .opts button { font-size:1.05rem; padding:10px; }
   .opts .k { color:var(--muted); font-size:.75rem; margin-right:6px; }
+  .opts.one { grid-template-columns:1fr; } .opts.one button { text-align:left; }
   .right { border-color:var(--good) !important; background:var(--good-soft) !important; }
   .wrong { border-color:var(--bad) !important; background:var(--bad-soft) !important; }
   input.ans { font:inherit; font-size:1.1rem; padding:8px 10px; border:2px solid var(--border); border-radius:10px; background:var(--bg); color:var(--text); }
@@ -134,6 +135,8 @@ const REST = { aufstehen:"um 6:30", einkaufen:"bei REWE", anrufen:"meinen Chef",
 // 主语：[句首写法, 句中写法, 人称序号]
 const SUBJ = [["Ich","ich",0],["Du","du",1],["Oleg","Oleg",2],["Nikita","Nikita",2],["Mein Mann","mein Mann",2],["Wir","wir",3],["Ihr","ihr",4],["Oleg und Nikita","Oleg und Nikita",5],["Sie","Sie",5]];
 const FRONT = ["Normalerweise","Morgen","Am Samstag","Am Wochenende"];
+// 生成句子时不用 „Sie“：句首的 Sie 也可能是“她”（sie holt …），会出现两个对的答案
+const SUBJ_S = SUBJ.filter(x => x[0] !== "Sie");
 // 句子题（选择 + 连词成句）
 const SENT = [
   { type:"choice", q:"Wann ___ du auf?", zh:"你什么时候起床？", options:["stehst","steht","stehe"], a:"stehst" },
@@ -152,6 +155,41 @@ const SENT = [
   { type:"order", zh:"我丈夫下班来接我。", a:"Mein Mann holt mich von der Arbeit ab." },
   { type:"order", zh:"我必须给老板打电话。", a:"Ich muss meinen Chef anrufen." },
   { type:"order", zh:"您什么时候起床？", a:"Wann stehen Sie auf?" }
+];
+
+/* ---------- 重点：9 个动词（学习页的单词卡 + 变位表） ---------- */
+const FOCUS = [...SEP, "müssen"];
+const PREFIX = { aufstehen:["auf","stehen"], einkaufen:["ein","kaufen"], anrufen:["an","rufen"], aufräumen:["auf","räumen"], fernsehen:["fern","sehen"],
+  aufmachen:["auf","machen"], zumachen:["zu","machen"], abholen:["ab","holen"] };
+// 常见拼错（选择题的干扰项）
+const SPELL_WRONG = {
+  aufstehen:["aufstehn","auf stehen","afstehen"], einkaufen:["einkauffen","ein kaufen","ainkaufen"], anrufen:["anruffen","an rufen","anrüfen"],
+  aufräumen:["aufraumen","auf räumen","aufreumen"], fernsehen:["fernsehn","fern sehen","färnsehen"], aufmachen:["aufmahen","auf machen","aufmachn"],
+  zumachen:["zumahen","zu machen","zümachen"], abholen:["abhohlen","ab holen","apholen"], müssen:["müßen","mussen","müsen"]
+};
+// 变位拼错：把正确形式改错一点
+const MIS = [[/räum/,"raum"],[/sieh/,"seh"],[/müss/,"müs"],[/muss/,"mus"],[/hol/,"hohl"],[/ruf/,"ruff"],[/kauf/,"kauff"],[/mach/,"mah"],[/steh/,"ste"]];
+function conjWrong(v, i){
+  const c = CONJ[v][i], pre = PREFIX[v], out = new Set();
+  const struct = pre ? shuffle([pre[0] + c.split(" ")[0], pre[0] + " " + c.split(" ")[0]]) : [];   // 连写 / 前缀放前面
+  const mis = MIS.find(([re]) => re.test(c));
+  const cand = [struct[0], mis ? c.replace(mis[0], mis[1]) : null, ...shuffle(CONJ[v].filter(x => x !== c)), ...struct];
+  for (const x of cand) { if (out.size >= 3) break; if (x && x !== c) out.add(x); }
+  return [...out];
+}
+const RULES = [
+  { q:"可分动词在句子里，前缀放在哪里？", options:["句末","第 2 位","句首","紧跟在主语后面"], a:"句末", after:"Ich stehe um 6:30 auf." },
+  { q:"情态动词（müssen …）后面的第二个动词用什么形式、放在哪里？", options:["原形，放句末","变位，放句末","原形，放第 2 位","拆开，前缀放句末"], a:"原形，放句末", after:"Ich muss um 6:30 aufstehen." },
+  { q:"Ich muss meinen Chef anrufen. —— anrufen 为什么不拆开？", options:["前面有情态动词 muss，它用原形放句末","因为 Chef 是名词","因为这是问句","因为 anrufen 不是可分动词"], a:"前面有情态动词 muss，它用原形放句末", after:"Ich muss meinen Chef anrufen." },
+  { q:"哪个动词的 du / er 形式要把 e 变成 ie？", options:["fernsehen","aufstehen","aufmachen","abholen"], a:"fernsehen", after:"du siehst fern. er sieht fern.", why:"du siehst fern, er sieht fern；其他人称不变：ich sehe fern, ihr seht fern。" },
+  { q:"aufstehen 的重音在哪里？", options:["AUFstehen","aufSTEhen","aufsteHEN"], a:"AUFstehen", after:"aufstehen", why:"可分动词的重音都在前缀上：AUFstehen, ANrufen, EINkaufen。" },
+  { q:"规则可分动词里，哪两个人称的变位总是一样？", options:["er / ihr","ich / du","du / ihr","ich / wir"], a:"er / ihr", after:"er steht auf. ihr steht auf.", why:"er steht auf = ihr steht auf（都是 -t）；wir 和 sie / Sie 也一样（都是 -en）。" },
+  { q:"下面哪个是情态动词？", options:["müssen","aufstehen","einkaufen","abholen"], a:"müssen", after:"müssen" },
+  { q:"zumachen（关上）的反义词是？", options:["aufmachen","aufstehen","anrufen","abholen"], a:"aufmachen", after:"zumachen. aufmachen." },
+  { q:"müssen 的 ich / er 形式是？", options:["muss","musst","müsst","musse"], a:"muss", after:"ich muss. er muss.", why:"单数 ü → u，而且 ich / er 没有词尾：ich muss, er muss。" },
+  { q:"Normalerweise 放在句首时，哪一句对？", options:["Normalerweise stehe ich um sieben Uhr auf.","Normalerweise ich stehe um sieben Uhr auf.","Normalerweise stehe auf ich um sieben Uhr.","Normalerweise ich aufstehe um sieben Uhr."], a:"Normalerweise stehe ich um sieben Uhr auf.", why:"动词仍在第 2 位，主语 ich 放到动词后面，前缀 auf 放句末。" },
+  { q:"Wer ___ an?（谁打来的电话？）", options:["ruft","rufe","rufen","rufst"], a:"ruft", after:"Wer ruft an?", why:"wer 做主语 → 动词和 er 一样：ruft。" },
+  { q:"„auf|stehen“ 里的 | 表示什么？", options:["前缀在这里拆开","这里要写空格","这是两个单词","后半部分要大写"], a:"前缀在这里拆开", after:"aufstehen. Ich stehe auf.", why:"原形连写 aufstehen；变位时拆开：ich stehe … auf。" }
 ];
 
 /* ---------- 记录 ---------- */
@@ -180,7 +218,7 @@ const GEN = {
       answers:[[CONJ[verb][i]]], after:`${p.replace(/（.*）/, "")} ${CONJ[verb][i]}`, show:`${p.replace(/（.*）/, "")} ${CONJ[verb][i]}`, why:CONJ_TIP[verb] }; },
   // ⑤ 句子里的变位：有 / 没有情态动词
   satz: ([verb, modal]) => {
-    const [S, s, i] = pick(SUBJ), front = Math.random() < 0.4 ? pick(FRONT) : "";
+    const [S, s, i] = pick(SUBJ_S), front = Math.random() < 0.4 ? pick(FRONT) : "";
     const rest = REST[verb];
     const v1 = modal ? CONJ[modal][i] : CONJ[verb][i].split(" ")[0];
     const v2 = modal ? verb : CONJ[verb][i].split(" ")[1];
@@ -190,13 +228,60 @@ const GEN = {
     return { type:"input", key:`z:${verb}:${modal || "-"}:${i}`, tag:modal ? "🧩 句子：情态动词 + 可分动词" : "🧩 句子：可分动词", tpl,
       sub:`（${modal ? modal + " + " : ""}${verb}）${modal ? ZH[modal] + " + " : ""}${ZH[verb]}` + (front ? " · 注意：" + front + " 在句首" : ""),
       answers:[[v1], [v2]], after:full, show:full, why, mark:[v1, v2] }; },
+  // ⭐ 拼写选择：单词 / 前缀 / 变位
+  spw: v => ({ type:"choice", key:"sw:" + v, tag:"🔡 拼写选择", head:ZH[v], sub:"哪个拼写是对的？", options:shuffle([v, ...SPELL_WRONG[v]]), a:v, after:v, show:`${v} = ${ZH[v]}`,
+    why:PREFIX[v] ? `原形要连写：${PREFIX[v][0]}|${PREFIX[v][1]} → ${v}` : CONJ_TIP[v] }),
+  spp: v => { const [p, r] = PREFIX[v];
+    return { type:"choice", key:"sp:" + v, tag:"🔡 选前缀", head:`___|${r}`, sub:`意思：${ZH[v]}`, options:shuffle([p, ...shuffle(["auf","ein","an","zu","ab","fern"].filter(x => x !== p)).slice(0, 3)]),
+      a:p, after:v, show:`${p}|${r} → ${v} = ${ZH[v]}` }; },
+  spc: ([v, i]) => { const p = pick(PERS_SHOW[i]), pp = p.replace(/（.*）/, ""), c = CONJ[v][i];
+    return { type:"choice", key:`sc:${v}:${i}`, tag:"🔡 变位拼写选择", head:`${p} + ${v}`, sub:`${ZH[v]} · 选出正确的形式`, options:shuffle([c, ...conjWrong(v, i)]), a:c,
+      after:`${pp} ${c}`, show:`${pp} ${c}`, why:CONJ_TIP[v] || (PREFIX[v] ? `变位的 ${c.split(" ")[0]} 在前，前缀 ${PREFIX[v][0]} 分开写在后面。` : "") }; },
+  // ⭐ 语法：哪一句对（有 / 没有情态动词）
+  gsent: ([verb, modal]) => {
+    const [S, s, i] = pick(SUBJ_S), front = Math.random() < 0.35 ? pick(FRONT) : "";
+    const rest = REST[verb], [pre, inf] = PREFIX[verb], form = CONJ[verb][i], stem = form.split(" ")[0];
+    const base = CONJ[modal || verb], wi = pick([0,1,2,3,4,5].filter(k => base[k] !== base[i]));
+    const mk = (v1, mid) => front ? `${front} ${v1} ${s} ${mid}.` : `${S} ${v1} ${mid}.`;
+    let correct, wrongs, why;
+    if (!modal) {
+      correct = mk(stem, `${rest} ${pre}`);
+      wrongs = [mk(pre + stem, rest), mk(stem, `${pre} ${rest}`), mk(CONJ[verb][wi].split(" ")[0], `${rest} ${pre}`)];
+      if (front) wrongs.push(`${front} ${s} ${stem} ${rest} ${pre}.`);
+      why = `${verb} 拆开：${stem} 在第 2 位，${pre} 放句末`;
+    } else {
+      const m = CONJ[modal][i];
+      correct = mk(m, `${rest} ${verb}`);
+      wrongs = [mk(m, `${rest} ${form}`), mk(m, `${rest} ${pre} ${inf}`), mk(CONJ[modal][wi], `${rest} ${verb}`), mk(m, `${verb} ${rest}`)];
+      if (front) wrongs.push(`${front} ${s} ${m} ${rest} ${verb}.`);
+      why = `${modal} 在第 2 位变位（${PERS[i]} → ${m}），${verb} 用原形、连写、放句末`;
+    }
+    if (front) why += `；${front} 在句首，主语放到动词后面`;
+    wrongs = shuffle([...new Set(wrongs.filter(w => w !== correct))]).slice(0, 3);
+    return { type:"choice", key:`g:${verb}:${modal || "-"}`, tag:modal ? "📐 语法：情态动词 + 可分动词" : "📐 语法：可分动词", head:"哪一句是对的？",
+      sub:`${modal ? modal + " + " : ""}${verb}（${modal ? ZH[modal] + " + " : ""}${ZH[verb]}）`, options:shuffle([correct, ...wrongs]), a:correct, after:correct, show:correct, why:why + "。" }; },
+  gpre: verb => { const [S, , i] = pick(SUBJ_S), stem = CONJ[verb][i].split(" ")[0], pre = PREFIX[verb][0], q = `${S} ${stem} ${REST[verb]} ___.`;
+    return { type:"choice", key:"gp:" + verb, tag:"📐 语法：句末放哪个前缀？", head:q, sub:`意思：${ZH[verb]}`, options:shuffle([pre, ...shuffle(["auf","ein","an","zu","ab","fern"].filter(x => x !== pre)).slice(0, 3)]),
+      a:pre, after:q.replace("___", pre), show:q.replace("___", pre), why:`${verb} → ${stem} … ${pre}` }; },
+  grule: r => ({ type:"choice", key:"gr:" + r.q, tag:"📐 语法规则", head:r.q, options:shuffle(r.options.slice()), a:r.a, after:r.after || r.a, show:r.a, why:r.why }),
   sent: q => q.type === "choice"
     ? { type:"choice", key:"x:" + q.q, tag:"📝 句子选择", head:q.q, isDe:true, sub:q.zh, options:shuffle(q.options.slice()), a:q.a, after:q.q.replace("___", q.a), show:q.q.replace("___", q.a), why:q.why }
     : { type:"order", key:"o:" + q.a, tag:"📝 连词成句", sub:q.zh, a:q.a, after:q.a, show:q.a }
 };
 const satzPool = () => SEP.flatMap(v => [[v, null], [v, null], ...MODALS.map(m => [v, m])]);
 const conjPool = () => Object.keys(CONJ).flatMap(v => [0,1,2,3,4,5].map(i => [v, i]));
+const spwPool = () => [...FOCUS.map(v => ["w", v]), ...SEP.map(v => ["p", v])];
+const spwKey = ([k, v]) => (k === "w" ? "sw:" : "sp:") + v;
+const focusConj = () => FOCUS.flatMap(v => [0,1,2,3,4,5].map(i => [v, i]));
+const gramPool = () => [...SEP.flatMap(v => [["s", [v, null]], ["s", [v, "müssen"]], ["s", [v, "möchten"]]]), ...SEP.map(v => ["p", v]), ...RULES.map(r => ["r", r])];
+const gramKey = ([k, x]) => k === "s" ? `g:${x[0]}:${x[1] || "-"}` : k === "p" ? "gp:" + x : "gr:" + x.q;
+const gramMake = ([k, x]) => k === "s" ? GEN.gsent(x) : k === "p" ? GEN.gpre(x) : GEN.grule(x);
 const MODES = {
+  focus:  { name:"⭐ 重点综合", desc:"只练学习页上的 9 个动词和变位表：拼写选择 + 变位 + 语法题混在一起（20 题）。", make:() => shuffle([
+    ...MODES.spw.make(5), ...MODES.spc.make(6), ...weighted(focusConj(), ([v, i]) => `c:${v}:${i}`, 3).map(GEN.conj), ...MODES.gram.make(6)]), keys:["sw:","sp:","sc:","g:","gp:","gr:"] },
+  spw:    { name:"🔡 拼写选择：单词 + 前缀", desc:"看中文，从几个相似的拼写里选对的（aufstehen / aufstehn / auf stehen …）；或者选出缺的前缀 ___|stehen。", make:n => weighted(spwPool(), spwKey, n).map(([k, v]) => k === "w" ? GEN.spw(v) : GEN.spp(v)), keys:["sw:","sp:"] },
+  spc:    { name:"🔡 拼写选择：变位", desc:"「du + aufstehen」→ 从 stehst auf / aufstehst / auf stehst / stest auf … 里选对的。练人称词尾、前缀分开、变音。", make:n => weighted(focusConj(), ([v, i]) => `sc:${v}:${i}`, n).map(GEN.spc), keys:["sc:"] },
+  gram:   { name:"📐 语法题", desc:"哪一句是对的（有 / 没有情态动词、时间词在句首）、句末放哪个前缀、语法规则。", make:n => weighted(gramPool(), gramKey, n).map(gramMake), keys:["g:","gp:","gr:"] },
   listen: { name:"① 🔊 听音 → 选意思", desc:"听德语，选中文意思。练读音和词义。", make:n => weighted(VOCAB, v => "l:" + v.de, n).map(GEN.listen), keys:["l:"] },
   mean:   { name:"② 🔤 意思：德 ↔ 中", desc:"看德语选中文，或看中文选德语。", make:n => weighted(VOCAB, v => "dz:" + v.de, n).map(v => Math.random() < .5 ? GEN.dz(v) : GEN.zd(v)), keys:["dz:","zd:"] },
   spell:  { name:"③ ✍️ 拼写：看中文写 / 听写", desc:"自己写出单词和情态动词的原形，注意 ä ö ü ß 和大小写。", make:n => weighted(VOCAB, v => "s:" + v.de, n).map(v => Math.random() < .5 ? GEN.spell(v) : GEN.dict(v)), keys:["s:","d:"] },
@@ -207,7 +292,7 @@ const MODES = {
     const per = { listen:3, mean:3, spell:4, conj:4, satz:4, sent:2 };
     return shuffle(Object.entries(per).flatMap(([m, k]) => MODES[m].make(k))); }, keys:[""] }
 };
-const ROUND = { mix:20 };
+const ROUND = { mix:20, focus:20 };
 
 /* ---------- 判分 ---------- */
 const norm = s => s.replace(/\s+/g, " ").trim().replace(/[.!?]$/, "").trim();
@@ -232,13 +317,16 @@ let S = null;
 function home(){
   S = null;
   const wrongOf = prefixes => Object.entries(mem.stats).filter(([k, t]) => t.wrong >= 1 && prefixes.some(p => k.startsWith(p))).length;
+  const modeBtns = ks => ks.map(k => { const m = MODES[k], w = wrongOf(m.keys);
+    return `<button class="mode" data-m="${k}">${w ? `<span class="cnt">${w} 个常错</span>` : ""}<b>${m.name}</b><span>${esc(m.desc)}</span></button>`; }).join("");
   $("#app").innerHTML = `
     <div id="warn"></div>
     <div class="card">
-      <h2>选一种练习</h2>
-      <p class="muted" style="margin:0 0 12px;font-size:.9rem">内容来自 12-15 课：可分动词 aufstehen, einkaufen, anrufen, aufräumen, fernsehen, aufmachen, zumachen, abholen + 情态动词 müssen（还有 möchten, wollen, können, dürfen）。每轮 15 题（综合 20 题），错过的题会多出现。</p>
-      <div class="modes">${Object.entries(MODES).map(([k, m]) => { const w = wrongOf(m.keys);
-        return `<button class="mode" data-m="${k}">${w ? `<span class="cnt">${w} 个常错</span>` : ""}<b>${m.name}</b><span>${esc(m.desc)}</span></button>`; }).join("")}</div>
+      <h2>⭐ 重点：9 个动词 + 变位表</h2>
+      <p class="muted" style="margin:0 0 12px;font-size:.9rem">aufstehen, einkaufen, anrufen, aufräumen, fernsehen, aufmachen, zumachen, abholen + müssen。每轮 15 题（综合 20 题），错过的题会多出现。</p>
+      <div class="modes">${modeBtns(["focus","spw","spc","gram","conj","satz"])}</div>
+      <h2 style="margin-top:22px">其他练习</h2>
+      <div class="modes">${modeBtns(["listen","mean","spell","sent","mix"])}</div>
       <div class="row" style="margin-top:14px"><button id="slow" class="${rate < 0.8 ? "on" : ""}">🐢 慢速朗读</button>
         <button id="reset" style="margin-left:auto">清空本页记录</button></div>
       <p class="muted" style="font-size:.8rem;margin:10px 0 0">记录只存在本页（这个浏览器），不影响每日复习进度。</p>
@@ -267,7 +355,7 @@ function render(){
   if (it.head) body += `<div class="head${it.type === "input" && !it.tpl ? " big" : ""}">${esc(it.head).replace("___", "<b>___</b>")}</div>`;
   if (it.sub) body += `<div class="sub${it.headDe || it.play || (it.head && !it.tpl && it.type === "input") ? " center" : ""}">${esc(it.sub)}</div>`;
   if (it.type === "choice") {
-    body += `<div class="opts">${it.options.map((o, k) => `<button data-o="${k}" class="${!fb ? "" : o === it.a ? "right" : fb.pick === o ? "wrong" : ""}" ${fb ? "disabled" : ""}><span class="k">${k + 1}</span>${esc(o)}</button>`).join("")}</div>`;
+    body += `<div class="opts${it.options.some(o => o.length > 18) ? " one" : ""}">${it.options.map((o, k) => `<button data-o="${k}" class="${!fb ? "" : o === it.a ? "right" : fb.pick === o ? "wrong" : ""}" ${fb ? "disabled" : ""}><span class="k">${k + 1}</span>${esc(o)}</button>`).join("")}</div>`;
   } else if (it.type === "input") {
     if (it.tpl) {
       let n = 0;
@@ -298,7 +386,7 @@ function render(){
     <div class="progress"><div style="width:${100 * S.i / S.items.length}%"></div></div>
     <div class="card">${body}</div>
     <p class="kbd">${it.type === "choice" ? "快捷键：1–4 选择 · " : it.type === "input" ? "快捷键：回车 检查 · " : ""}回车 下一题${it.play ? " · 空格 再听（输入框外）" : ""}</p>`;
-  $("#quit").onclick = home;
+  $("#quit").onclick = () => { if (location.hash) history.replaceState(null, "", location.pathname); home(); };
   $("#slow").onclick = () => { rate = rate < 0.8 ? 0.9 : 0.6; $("#slow").classList.toggle("on", rate < 0.8); };
   const pl = $("#play"); if (pl) pl.onclick = () => speak(it.play);
   const hs = $("#hsay"); if (hs) hs.onclick = () => speak(it.headDe);
@@ -363,7 +451,9 @@ document.addEventListener("keydown", e => {
   if (e.key === " " && it.play) { e.preventDefault(); speak(it.play); return; }
   if (!S.fb && it.type === "choice" && /^[1-4]$/.test(e.key) && it.options[+e.key - 1]) answerChoice(it.options[+e.key - 1]);
 });
-home();
+/* 学习页可以用 #spw / #spc / #gram / #focus 直接进入某个练习 */
+const startHash = location.hash.slice(1);
+if (MODES[startHash]) start(startHash); else home();
 </script>
 </body>
 </html>

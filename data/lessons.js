@@ -2952,7 +2952,8 @@ window.LESSONS = [
       { de: "Wand", gender: "f", plural: "Wände", zh: "墙", example: "Das Bild hängt an der Wand.", exampleZh: "画挂在墙上。", notes: "复数变音：die Wände · an der Wand 在墙上" },
       { de: "Ecke", gender: "f", plural: "-n", zh: "角落；拐角", example: "Die Pflanze steht in der Ecke.", exampleZh: "植物放在角落里。", notes: "in der Ecke 在（屋里）角落 · an der Ecke 在（街）拐角" },
       { de: "Blumentopf", gender: "m", plural: "Blumentöpfe", zh: "花盆", example: "Die Blume ist im Blumentopf.", exampleZh: "花在花盆里。", notes: "die Blume + n + der Topf → der Blumentopf" },
-      { de: "Gedächtnis", gender: "n", plural: "-se（很少用）", zh: "记忆；记忆力", example: "Mein Gedächtnis ist nicht gut.", exampleZh: "我的记忆力不好。", notes: "-nis 结尾多为 das" }
+      { de: "Gedächtnis", gender: "n", plural: "-se（很少用）", zh: "记忆；记忆力", example: "Mein Gedächtnis ist nicht gut.", exampleZh: "我的记忆力不好。", notes: "-nis 结尾多为 das" },
+      { de: "Einkaufszettel", gender: "m", plural: "-", zh: "购物清单", example: "Ich schreibe einen Einkaufszettel.", exampleZh: "我写一张购物清单。", notes: "der Einkauf（购物）+ s + der Zettel（纸条）→ der Einkaufszettel，连写" }
     ],
     phrases: [
       { de: "Das Bild hängt an der Wand.", zh: "画挂在墙上。" },

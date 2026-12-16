@@ -1041,5 +1041,41 @@ window.QUESTIONS = [
       { type: "order", q: "我想买一个沙发。", a: "Ich möchte ein Sofa kaufen." },
       { type: "translate", q: "不行，这太贵了。", a: "Nein, das ist zu teuer." }
     ]
+  },
+  {
+    id: "2026-12-16-satzklammer-zeit",
+    date: "2026-12-16",
+    inbox: "mxpzeor3",
+    q: "Normalerweise stehe ich morgens um sieben Uhr auf. ich 后面的部分 morgens um sieben Uhr auf 为什么要这么排序？",
+    answer: "**这句话有三条规则同时在起作用：**\n\n" +
+      "Normalerweise（第 1 位）→ **stehe**（第 2 位）→ ich（第 3 位）→ morgens um sieben Uhr（中间）→ **auf**（句末）\n\n" +
+      "**① 动词永远在第 2 位**\n" +
+      "Normalerweise 放在句首占了第 1 位 → 动词 stehe 第 2 位 → 主语 ich 只能挪到动词**后面**（第 3 位）。\n" +
+      "对比：**Ich** stehe normalerweise … auf.（主语在前，正常语序）\n\n" +
+      "**② 可分动词：前缀跑到句末**\n" +
+      "aufstehen 拆成 stehe … **auf**。auf 永远在**最后**，像一个夹子，把中间的内容夹住（叫「框形结构」）。\n" +
+      "所以 auf 不能放在中间：stehe auf morgens … ❌\n\n" +
+      "**③ 中间的时间：先大后小**\n" +
+      "morgens（早上，大范围）→ um sieben Uhr（七点，具体时间点），和中文「早上七点」顺序一样。\n" +
+      "再比如：**heute um acht Uhr**（今天八点）、**am Montag um neun Uhr**（星期一九点）。\n\n" +
+      "**口诀：动词第二、前缀最后、时间先大后小。**\n\n" +
+      "📝 你记的句子末尾用了中文句号「。」，德语要用 **.**",
+    examples: [
+      { de: "Normalerweise stehe ich morgens um sieben Uhr auf.", zh: "我通常早上七点起床。（副词在句首 → 动词 → 主语）" },
+      { de: "Ich stehe normalerweise morgens um sieben Uhr auf.", zh: "同上，主语在句首的版本" },
+      { de: "Morgens stehe ich um sieben Uhr auf.", zh: "早上我七点起床。（时间放句首，动词还是第 2 位）" },
+      { de: "Heute kaufe ich bei REWE ein.", zh: "今天我在 REWE 买东西。（ein 在句末）" },
+      { de: "Am Montag rufe ich meine Mutter an.", zh: "星期一我给妈妈打电话。（an 在句末）" }
+    ],
+    exercises: [
+      { type: "order", q: "我通常早上七点起床。", a: "Normalerweise stehe ich morgens um sieben Uhr auf." },
+      { type: "order", q: "早上我七点起床。", a: "Morgens stehe ich um sieben Uhr auf." },
+      { type: "choice", q: "Normalerweise ___ ich morgens um sieben Uhr auf.", options: ["stehe", "ich stehe", "stehen"], a: "stehe", explain: "副词在句首 → 动词第 2 位，主语 ich 在动词后" },
+      { type: "choice", q: "哪句语序对？", options: ["Ich stehe morgens um sieben Uhr auf.", "Ich stehe auf morgens um sieben Uhr.", "Ich aufstehe morgens um sieben Uhr."], a: "Ich stehe morgens um sieben Uhr auf.", explain: "可分动词的前缀 auf 放句末" },
+      { type: "choice", q: "哪句的时间顺序对？（先大后小）", options: ["Ich stehe morgens um sieben Uhr auf.", "Ich stehe um sieben Uhr morgens auf."], a: "Ich stehe morgens um sieben Uhr auf.", explain: "morgens（大范围）在前，um sieben Uhr（具体时间）在后" },
+      { type: "cloze", q: "Heute kaufe ich bei REWE ___.（einkaufen）", a: ["ein"], explain: "kaufe 第 2 位，前缀 ein 放句末" },
+      { type: "cloze", q: "Am Montag ___ ich meine Mutter an.（anrufen）", a: ["rufe"], explain: "Am Montag 在句首 → rufe 第 2 位 → ich" },
+      { type: "translate", q: "今天我八点起床。", a: "Heute stehe ich um acht Uhr auf." }
+    ]
   }
 ];

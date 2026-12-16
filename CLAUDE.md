@@ -43,6 +43,7 @@
 | `preise.html` | 价格与购物对话（朗读页） |
 | `wohnen.html` | 🎧 Wohnen 听读测试（房间、家具） |
 | `trennbare-verben.html` | 📘 12-15 课学习页（语法、单词、变位、例句朗读、练习），独立页面，不读 lessons.js |
+| `trennbare-verben-uebung.html` | ✏️ 12-15 课练习版：听音选意思、德↔中、拼写/听写、人称变位、句子里的变位（有/没有情态动词）、句子选择+连词成句、综合；错题加权，localStorage 键 `deutsch-trennbar-uebung` |
 | `bilder-uk.html`、`trennbare-verben-uk.html` | 🇺🇦 给乌克兰同学的**乌克兰语版**（完全独立：数据写在页面里、不读 lessons.js；原有页面**不要**链接到它们；localStorage 键 `deutsch-bilder-uk`） |
 | `img/wohnen/`、`img/haus/` | 看图页用的小照片（每张约 5–15 KB 的 jpg） |
 | `tools/serve.ps1` | 本地预览用的 PowerShell 静态服务器（见第 9 节） |
@@ -51,7 +52,7 @@
 | `deutsch-progress.json` | **个人进度文件，已被 `.gitignore` 排除，绝不能加入仓库** |
 | `德语名词 + 量词总表.docx` | 用户自己的文件，未跟踪；**没让你提交就别提交** |
 
-各专项页的记录只存在**本页自己的 localStorage**（键名：`deutsch-bilder`、`deutsch-hoeren-v1`、`deutsch-zahlen-v1`、`deutsch-antonyme-v1`、`deutsch-wohnen`、`deutsch-nomen`），**不碰**主复习进度 `deutsch-srs-v1`。
+各专项页的记录只存在**本页自己的 localStorage**（键名：`deutsch-bilder`、`deutsch-trennbar-uebung`、`deutsch-hoeren-v1`、`deutsch-zahlen-v1`、`deutsch-antonyme-v1`、`deutsch-wohnen`、`deutsch-nomen`），**不碰**主复习进度 `deutsch-srs-v1`。
 
 ---
 
@@ -277,7 +278,7 @@ const topicOf = cat => /^(房间|餐具)/.test(cat) ? "home" : /^(家具|纺织|
 | 2026-12-10 | 家具 · 纺织品 · 灯 · 浴室用品 · 装饰品 · 电器 · Gefällt dir …? |
 | 2026-12-11 | 租房（Miete、Kaution、Makler、看房、广告缩写）· 颜色 |
 | 2026-12-14 | Tür · Wand · Ecke · Blumentopf · Gedächtnis · 复合名词 · 复数变音 |
-| 2026-12-15 | 可分动词（aufstehen, einkaufen, anrufen, aufräumen, auf-/zumachen, abholen）· müssen + 原形 · 时间词前置（reading: trennbare-verben.html） |
+| 2026-12-15 | 可分动词（aufstehen, einkaufen, anrufen, aufräumen, auf-/zumachen, abholen）· müssen + 原形 · 时间词前置（reading: trennbare-verben.html · listen: trennbare-verben-uebung.html） |
 
 新课加完后顺手更新这张表。
 

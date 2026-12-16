@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>可分动词 · 情态动词练习</title>
+<style>
+  :root {
+    --bg:#faf8f3; --card:#fff; --text:#1f2328; --muted:#6b7280; --border:#e6e1d6;
+    --accent:#2f6fdb; --accent-soft:#e8f0ff; --good:#16a34a; --good-soft:#dcfce7; --bad:#dc2626; --bad-soft:#fee2e2; --warn-soft:#fef3c7;
+    --v1:#c2410c; --v2:#7c3aed; --m:#2563eb; --f:#db2777; --n:#15803d;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#18181b; --card:#232327; --text:#ececec; --muted:#9a9aa2; --border:#36363c;
+      --accent:#7aa7ff; --accent-soft:#273349; --good:#4ade80; --good-soft:#163a24; --bad:#f87171; --bad-soft:#4a1d1d; --warn-soft:#3b3214;
+      --v1:#fb923c; --v2:#b794ff; --m:#7aa7ff; --f:#f472b6; --n:#4ade80; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif; line-height:1.6; }
+  .wrap { max-width:760px; margin:0 auto; padding:0 16px 60px; }
+  header { border-bottom:1px solid var(--border); }
+  header .wrap { display:flex; align-items:center; flex-wrap:wrap; gap:8px 12px; padding-top:10px; padding-bottom:10px; }
+  header h1 { font-size:1.1rem; margin:0 auto 0 0; }
+  a { color:var(--accent); }
+  button { font:inherit; cursor:pointer; border:1px solid var(--border); background:var(--card); color:var(--text); border-radius:10px; padding:8px 14px; }
+  button:hover:not(:disabled) { border-color:var(--accent); }
+  button:disabled { cursor:default; }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600; }
+  button.on { background:var(--accent-soft); border-color:var(--accent); }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px 20px; margin-top:16px; }
+  h2 { font-size:1.15rem; margin:0 0 10px; }
+  .muted { color:var(--muted); } .center { text-align:center; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .modes { display:grid; gap:10px; }
+  .mode { text-align:left; padding:12px 16px; } .mode b { display:block; font-size:1.03rem; } .mode span { color:var(--muted); font-size:.88rem; }
+  .mode .cnt { float:right; color:var(--bad); font-size:.8rem; }
+  .topbar { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:14px; font-size:.85rem; color:var(--muted); }
+  .progress { height:8px; background:var(--border); border-radius:4px; overflow:hidden; margin-top:6px; }
+  .progress div { height:100%; background:var(--good); transition:width .25s; }
+  .tag { display:inline-block; font-size:.78rem; color:var(--accent); background:var(--accent-soft); border-radius:999px; padding:1px 10px; margin-bottom:6px; }
+  .head { font-size:1.35rem; font-weight:600; margin:4px 0; }
+  .head.big { font-size:1.8rem; text-align:center; }
+  .sub { color:var(--muted); font-size:.92rem; margin-bottom:10px; }
+  .play { font-size:2.2rem; border-radius:50%; width:84px; height:84px; display:block; margin:8px auto; padding:0; }
+  .opts { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:8px; margin-top:8px; }
+  .opts button { font-size:1.05rem; padding:10px; }
+  .opts .k { color:var(--muted); font-size:.75rem; margin-right:6px; }
+  .right { border-color:var(--good) !important; background:var(--good-soft) !important; }
+  .wrong { border-color:var(--bad) !important; background:var(--bad-soft) !important; }
+  input.ans { font:inherit; font-size:1.1rem; padding:8px 10px; border:2px solid var(--border); border-radius:10px; background:var(--bg); color:var(--text); }
+  input.ans:focus { outline:none; border-color:var(--accent); }
+  input.wide { width:100%; }
+  input.blank { width:9.5em; max-width:100%; padding:4px 8px; margin:2px 0; }
+  .tpl { font-size:1.2rem; line-height:2.2; }
+  .umlaut { display:flex; gap:6px; margin-top:8px; }
+  .umlaut button { padding:4px 12px; font-size:1.05rem; }
+  .fb { margin-top:14px; padding:10px 14px; border-radius:12px; border:1px solid var(--border); }
+  .fb.ok { background:var(--good-soft); border-color:var(--good); } .fb.no { background:var(--bad-soft); border-color:var(--bad); }
+  .fb .corr { font-size:1.15rem; font-weight:600; margin-top:4px; }
+  .fb .hint { margin-top:4px; padding:4px 8px; border-radius:6px; background:var(--warn-soft); display:inline-block; }
+  .say { border:0; background:none; padding:0 4px; font-size:1rem; cursor:pointer; }
+  .built { min-height:48px; border:2px dashed var(--border); border-radius:10px; padding:8px; display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .chip { padding:6px 12px; font-size:1rem; }
+  .kbd { font-size:.8rem; color:var(--muted); text-align:center; margin-top:12px; }
+  .wl { display:grid; gap:6px; text-align:left; margin-top:10px; }
+  .wl div { border:1px solid var(--border); border-radius:10px; padding:6px 10px; }
+  .v1 { color:var(--v1); font-weight:700; } .v2 { color:var(--v2); font-weight:700; }
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>✏️ 可分动词 · 情态动词练习</h1><a href="trennbare-verben.html">📘 学习页</a><a href="index.html">← 回到每日复习</a></div></header>
+<div class="wrap" id="app"></div>
+<script>
+/* 2026-12-15 课的练习页。独立页面，不读其他文件。
+   记录只存在本页 localStorage（deutsch-trennbar-uebung），不碰每日复习进度。朗读的只有德语。 */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const timeSay = t => t.replace(/(\d+):(\d+)/g, (m, h, mi) => `${+h} Uhr ${+mi}`);
+
+/* ---------- 朗读 ---------- */
+const synth = window.speechSynthesis;
+let rate = 0.9;
+function speak(t){
+  if (!synth || !t) return; synth.cancel();
+  const u = new SpeechSynthesisUtterance(timeSay(t)); u.lang = "de-DE"; u.rate = rate;
+  const v = synth.getVoices().find(v => /^de/i.test(v.lang)); if (v) u.voice = v;
+  synth.speak(u);
+}
+if (synth) synth.onvoiceschanged = () => {};
+const hasDeVoice = () => synth && synth.getVoices().some(v => /^de/i.test(v.lang));
+
+/* ---------- 数据 ---------- */
+// t: v = 可分动词, mv = 情态动词, w = 其他词（名词带冠词）
+const VOCAB = [
+  { de:"aufstehen", zh:"起床", t:"v" }, { de:"einkaufen", zh:"购物；采购", t:"v" }, { de:"anrufen", zh:"（给某人）打电话", t:"v" },
+  { de:"aufräumen", zh:"收拾；整理", t:"v" }, { de:"fernsehen", zh:"看电视", t:"v" }, { de:"aufmachen", zh:"打开", t:"v" },
+  { de:"zumachen", zh:"关上；合上", t:"v" }, { de:"abholen", zh:"接（人）；取（东西）", t:"v" }, { de:"stehen", zh:"站", t:"v" },
+  { de:"müssen", zh:"必须；得", t:"mv" }, { de:"möchten", zh:"想要", t:"mv" }, { de:"wollen", zh:"要；打算", t:"mv" },
+  { de:"können", zh:"能；会", t:"mv" }, { de:"dürfen", zh:"可以；被允许", t:"mv" },
+  { de:"normalerweise", zh:"通常", t:"w" }, { de:"morgen", zh:"明天", t:"w" }, { de:"der Morgen", zh:"早晨", t:"w" }, { de:"morgens", zh:"（每天）早上", t:"w" },
+  { de:"jeden Morgen", zh:"每天早上", t:"w" }, { de:"heute Abend", zh:"今天晚上", t:"w" }, { de:"den ganzen Tag", zh:"一整天", t:"w" },
+  { de:"der Montag", zh:"星期一", t:"w" }, { de:"der Freitag", zh:"星期五", t:"w" }, { de:"der Samstag", zh:"星期六", t:"w" },
+  { de:"das Wochenende", zh:"周末", t:"w" }, { de:"der Chef", zh:"老板；上司", t:"w" }, { de:"die Arbeit", zh:"工作", t:"w" },
+  { de:"außer", zh:"除……之外", t:"w" }, { de:"wann", zh:"什么时候", t:"w" }, { de:"wo", zh:"在哪里", t:"w" }, { de:"wer", zh:"谁", t:"w" },
+  { de:"mich", zh:"我（第四格）", t:"w" }
+];
+const PERS = ["ich", "du", "er/sie/es", "wir", "ihr", "sie/Sie"];
+const PERS_SHOW = [["ich"], ["du"], ["er", "sie（她）", "es", "Oleg", "Nikita"], ["wir"], ["ihr"], ["sie（他们）", "Sie（您）"]];
+const CONJ = {
+  aufstehen: ["stehe auf","stehst auf","steht auf","stehen auf","steht auf","stehen auf"],
+  einkaufen: ["kaufe ein","kaufst ein","kauft ein","kaufen ein","kauft ein","kaufen ein"],
+  anrufen:   ["rufe an","rufst an","ruft an","rufen an","ruft an","rufen an"],
+  aufräumen: ["räume auf","räumst auf","räumt auf","räumen auf","räumt auf","räumen auf"],
+  fernsehen: ["sehe fern","siehst fern","sieht fern","sehen fern","seht fern","sehen fern"],
+  aufmachen: ["mache auf","machst auf","macht auf","machen auf","macht auf","machen auf"],
+  zumachen:  ["mache zu","machst zu","macht zu","machen zu","macht zu","machen zu"],
+  abholen:   ["hole ab","holst ab","holt ab","holen ab","holt ab","holen ab"],
+  müssen:    ["muss","musst","muss","müssen","müsst","müssen"],
+  möchten:   ["möchte","möchtest","möchte","möchten","möchtet","möchten"],
+  wollen:    ["will","willst","will","wollen","wollt","wollen"],
+  können:    ["kann","kannst","kann","können","könnt","können"],
+  dürfen:    ["darf","darfst","darf","dürfen","dürft","dürfen"]
+};
+const CONJ_TIP = { fernsehen:"e → ie：du siehst, er sieht", müssen:"ich / er 没有词尾：ich muss, er muss", möchten:"ich / er 都是 möchte",
+  wollen:"单数 o → i：ich will, er will", können:"单数 ö → a：ich kann, er kann", dürfen:"单数 ü → a：ich darf, er darf" };
+const ZH = Object.fromEntries(VOCAB.map(v => [v.de, v.zh]));
+const SEP = ["aufstehen","einkaufen","anrufen","aufräumen","fernsehen","aufmachen","zumachen","abholen"];
+const MODALS = ["müssen","möchten","wollen","können","dürfen"];
+const REST = { aufstehen:"um 6:30", einkaufen:"bei REWE", anrufen:"meinen Chef", aufräumen:"die Küche", fernsehen:"den ganzen Tag",
+  aufmachen:"das Fenster", zumachen:"die Tür", abholen:"das Buch" };
+// 主语：[句首写法, 句中写法, 人称序号]
+const SUBJ = [["Ich","ich",0],["Du","du",1],["Oleg","Oleg",2],["Nikita","Nikita",2],["Mein Mann","mein Mann",2],["Wir","wir",3],["Ihr","ihr",4],["Oleg und Nikita","Oleg und Nikita",5],["Sie","Sie",5]];
+const FRONT = ["Normalerweise","Morgen","Am Samstag","Am Wochenende"];
+// 句子题（选择 + 连词成句）
+const SENT = [
+  { type:"choice", q:"Wann ___ du auf?", zh:"你什么时候起床？", options:["stehst","steht","stehe"], a:"stehst" },
+  { type:"choice", q:"Ich stehe um 6:30 ___.", zh:"我 6:30 起床。", options:["auf","an","ein"], a:"auf", why:"前缀放句末。" },
+  { type:"choice", q:"Wer ___ an?", zh:"谁打来的电话？", options:["ruft","rufe","rufen"], a:"ruft", why:"wer 做主语 → 和 er 一样：er ruft。" },
+  { type:"choice", q:"Ich muss morgen um 6:30 ___.", zh:"我明天必须 6:30 起床。", options:["aufstehen","stehe auf","auf stehen"], a:"aufstehen", why:"情态动词 + 原形放句末，可分动词不拆开、连写。" },
+  { type:"choice", q:"Normalerweise ___ bei REWE ein.", zh:"我通常在 REWE 买东西。", options:["kaufe ich","ich kaufe","ich einkaufe"], a:"kaufe ich", why:"Normalerweise 在第 1 位 → 动词第 2 位，主语放后面。" },
+  { type:"choice", q:"Mein Freund ruft ___ an.", zh:"我男朋友给我打电话。", options:["mich","ich","mir"], a:"mich", why:"anrufen + 第四格：mich。" },
+  { type:"choice", q:"Nikita ___ den ganzen Tag fern.", zh:"Nikita 一整天都在看电视。", options:["sieht","seht","siehst"], a:"sieht", why:"e → ie：er sieht。" },
+  { type:"choice", q:"Am Wochenende ___ Oleg das Wohnzimmer aufräumen.", zh:"周末 Oleg 想收拾客厅。", options:["möchte","möchtet","möchten"], a:"möchte" },
+  { type:"choice", q:"Oleg, du musst das Fenster ___.", zh:"Oleg，你得把窗户打开。", options:["aufmachen","machst auf","auf machen"], a:"aufmachen" },
+  { type:"choice", q:"Ich ___ die Tür zu.", zh:"我关上门。", options:["mache","mach","machst"], a:"mache" },
+  { type:"order", zh:"我通常早上七点起床。", a:"Normalerweise stehe ich morgens um sieben Uhr auf." },
+  { type:"order", zh:"周末 Oleg 想收拾客厅。", a:"Am Wochenende möchte Oleg das Wohnzimmer aufräumen." },
+  { type:"order", zh:"明天我得去取我的新书。", a:"Morgen muss ich mein neues Buch abholen." },
+  { type:"order", zh:"我丈夫下班来接我。", a:"Mein Mann holt mich von der Arbeit ab." },
+  { type:"order", zh:"我必须给老板打电话。", a:"Ich muss meinen Chef anrufen." },
+  { type:"order", zh:"您什么时候起床？", a:"Wann stehen Sie auf?" }
+];
+
+/* ---------- 记录 ---------- */
+const MKEY = "deutsch-trennbar-uebung";
+let mem = { stats:{} };
+try { mem = Object.assign(mem, JSON.parse(localStorage.getItem(MKEY)) || {}); } catch(e) {}
+const saveMem = () => { try { localStorage.setItem(MKEY, JSON.stringify(mem)); } catch(e) {} };
+function record(key, ok){ const t = mem.stats[key] || (mem.stats[key] = { seen:0, wrong:0 }); t.seen++; if (!ok) t.wrong++; else if (t.wrong > 0 && t.seen > 2) t.wrong -= 0.5; t.last = Date.now(); saveMem(); }
+const weight = key => { const t = mem.stats[key]; return (t ? 1 + 3 * t.wrong - 0.3 * Math.min(t.seen, 3) : 2) + Math.random() * 1.5; };
+const weighted = (list, keyOf, n) => list.map(x => ({ x, w:weight(keyOf(x)) })).sort((a, b) => b.w - a.w).slice(0, n).map(o => o.x);
+
+/* ---------- 出题 ---------- */
+const distract = (v, n, field, sameType) => shuffle(VOCAB.filter(x => x !== v && x[field] !== v[field] && (!sameType || x.t === v.t))).slice(0, n).map(x => x[field]);
+const GEN = {
+  // ① 听音 → 选意思
+  listen: v => ({ type:"choice", key:"l:" + v.de, tag:"🔊 听音选意思", play:v.de, sub:"听到的词是什么意思？", options:shuffle([v.zh, ...distract(v, 3, "zh")]), a:v.zh, after:v.de, show:`${v.de} = ${v.zh}` }),
+  // ② 德 → 中 / 中 → 德
+  dz: v => ({ type:"choice", key:"dz:" + v.de, tag:"🇩🇪 → 🇨🇳 选意思", headDe:v.de, sub:"这个词的中文意思是？", options:shuffle([v.zh, ...distract(v, 3, "zh")]), a:v.zh, after:v.de, show:`${v.de} = ${v.zh}` }),
+  zd: v => ({ type:"choice", key:"zd:" + v.de, tag:"🇨🇳 → 🇩🇪 选德语", head:v.zh, sub:"德语怎么说？", options:shuffle([v.de, ...distract(v, 3, "de", v.t !== "w")]), a:v.de, after:v.de, show:`${v.zh} = ${v.de}` }),
+  // ③ 拼写：看中文写 / 听写
+  spell: v => ({ type:"input", key:"s:" + v.de, tag:"✍️ 看中文写德语", head:v.zh, sub:v.t === "w" && /^(der|die|das) /.test(v.de) ? "名词连冠词一起写（如 der Montag）" : "写出德语（原形）", answers:[[v.de]], after:v.de, show:v.de }),
+  dict: v => ({ type:"input", key:"d:" + v.de, tag:"🎧 听写", play:v.de, sub:"听到什么就写什么" + (/^(der|die|das) /.test(v.de) ? "（连冠词）" : ""), answers:[[v.de]], after:v.de, show:`${v.de} = ${v.zh}` }),
+  // ④ 变位：人称 + 动词
+  conj: ([verb, i]) => { const p = pick(PERS_SHOW[i]);
+    return { type:"input", key:`c:${verb}:${i}`, tag:"🔁 变位", head:`${p} + ${verb}`, sub:`${ZH[verb]} · 写出 ${p.replace(/（.*）/, "")} 的形式` + (CONJ[verb][i].includes(" ") ? "（可分动词：前缀也要写，如 stehe auf）" : ""),
+      answers:[[CONJ[verb][i]]], after:`${p.replace(/（.*）/, "")} ${CONJ[verb][i]}`, show:`${p.replace(/（.*）/, "")} ${CONJ[verb][i]}`, why:CONJ_TIP[verb] }; },
+  // ⑤ 句子里的变位：有 / 没有情态动词
+  satz: ([verb, modal]) => {
+    const [S, s, i] = pick(SUBJ), front = Math.random() < 0.4 ? pick(FRONT) : "";
+    const rest = REST[verb];
+    const v1 = modal ? CONJ[modal][i] : CONJ[verb][i].split(" ")[0];
+    const v2 = modal ? verb : CONJ[verb][i].split(" ")[1];
+    const tpl = front ? `${front} ___ ${s} ${rest} ___.` : `${S} ___ ${rest} ___.`;
+    const full = tpl.replace("___", v1).replace("___", v2);
+    const why = modal ? `${modal} 在第 2 位变位（${PERS[i]} ${CONJ[modal][i]}），${verb} 用原形放句末、不拆开。` : `${verb} 拆开：${v1} 在第 2 位，${v2} 放句末。`;
+    return { type:"input", key:`z:${verb}:${modal || "-"}:${i}`, tag:modal ? "🧩 句子：情态动词 + 可分动词" : "🧩 句子：可分动词", tpl,
+      sub:`（${modal ? modal + " + " : ""}${verb}）${modal ? ZH[modal] + " + " : ""}${ZH[verb]}` + (front ? " · 注意：" + front + " 在句首" : ""),
+      answers:[[v1], [v2]], after:full, show:full, why, mark:[v1, v2] }; },
+  sent: q => q.type === "choice"
+    ? { type:"choice", key:"x:" + q.q, tag:"📝 句子选择", head:q.q, isDe:true, sub:q.zh, options:shuffle(q.options.slice()), a:q.a, after:q.q.replace("___", q.a), show:q.q.replace("___", q.a), why:q.why }
+    : { type:"order", key:"o:" + q.a, tag:"📝 连词成句", sub:q.zh, a:q.a, after:q.a, show:q.a }
+};
+const satzPool = () => SEP.flatMap(v => [[v, null], [v, null], ...MODALS.map(m => [v, m])]);
+const conjPool = () => Object.keys(CONJ).flatMap(v => [0,1,2,3,4,5].map(i => [v, i]));
+const MODES = {
+  listen: { name:"① 🔊 听音 → 选意思", desc:"听德语，选中文意思。练读音和词义。", make:n => weighted(VOCAB, v => "l:" + v.de, n).map(GEN.listen), keys:["l:"] },
+  mean:   { name:"② 🔤 意思：德 ↔ 中", desc:"看德语选中文，或看中文选德语。", make:n => weighted(VOCAB, v => "dz:" + v.de, n).map(v => Math.random() < .5 ? GEN.dz(v) : GEN.zd(v)), keys:["dz:","zd:"] },
+  spell:  { name:"③ ✍️ 拼写：看中文写 / 听写", desc:"自己写出单词和情态动词的原形，注意 ä ö ü ß 和大小写。", make:n => weighted(VOCAB, v => "s:" + v.de, n).map(v => Math.random() < .5 ? GEN.spell(v) : GEN.dict(v)), keys:["s:","d:"] },
+  conj:   { name:"④ 🔁 变位：人称 + 动词", desc:"8 个可分动词 + 5 个情态动词（müssen, möchten, wollen, können, dürfen），每个人称都考。", make:n => weighted(conjPool(), ([v, i]) => `c:${v}:${i}`, n).map(GEN.conj), keys:["c:"] },
+  satz:   { name:"⑤ 🧩 句子里的变位", desc:"填两个空：没有情态动词时可分动词拆开；有情态动词时它变位、可分动词原形放句末。有时时间词在句首。", make:n => weighted(satzPool(), ([v, m]) => `z:${v}:${m || "-"}`, n).map(GEN.satz), keys:["z:"] },
+  sent:   { name:"⑥ 📝 句子：选择 + 连词成句", desc:"课上的句子：选对的形式、排对语序。", make:n => weighted(SENT, q => q.type === "choice" ? "x:" + q.q : "o:" + q.a, n).map(GEN.sent), keys:["x:","o:"] },
+  mix:    { name:"🎯 综合练习", desc:"以上所有题型混在一起，错过的题会多出现。", make:n => {
+    const per = { listen:3, mean:3, spell:4, conj:4, satz:4, sent:2 };
+    return shuffle(Object.entries(per).flatMap(([m, k]) => MODES[m].make(k))); }, keys:[""] }
+};
+const ROUND = { mix:20 };
+
+/* ---------- 判分 ---------- */
+const norm = s => s.replace(/\s+/g, " ").trim().replace(/[.!?]$/, "").trim();
+const umlautize = s => s.replace(/ae/g, "ä").replace(/oe/g, "ö").replace(/ue/g, "ü").replace(/Ae/g, "Ä").replace(/Oe/g, "Ö").replace(/Ue/g, "Ü").replace(/ss/g, "ß");
+const deUml = s => s.replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss").replace(/Ä/g, "A").replace(/Ö/g, "O").replace(/Ü/g, "U");
+function checkOne(given, accepted){
+  const g = norm(given);
+  if (!g) return { ok:false, hint:"" };
+  for (const a of accepted) {
+    const A = norm(a);
+    if (g === A) return { ok:true };
+    if (g.toLowerCase() === A.toLowerCase()) return { ok:false, hint:"差一点：注意大小写（名词首字母大写，动词小写）。" };
+    if (umlautize(g) === A || deUml(g) === deUml(A)) return { ok:false, hint:"差一点：注意变音 ä / ö / ü / ß。" };
+    if (deUml(g).toLowerCase() === deUml(A).toLowerCase()) return { ok:false, hint:"差一点：注意变音 ä / ö / ü / ß 和大小写。" };
+    if (g.replace(/ /g, "") === A.replace(/ /g, "")) return { ok:false, hint:A.includes(" ") ? "差一点：这里要分开写（前缀和动词之间有空格）。" : "差一点：这里要连写，不能拆开。" };
+  }
+  return { ok:false, hint:"" };
+}
+
+/* ================= 首页 ================= */
+let S = null;
+function home(){
+  S = null;
+  const wrongOf = prefixes => Object.entries(mem.stats).filter(([k, t]) => t.wrong >= 1 && prefixes.some(p => k.startsWith(p))).length;
+  $("#app").innerHTML = `
+    <div id="warn"></div>
+    <div class="card">
+      <h2>选一种练习</h2>
+      <p class="muted" style="margin:0 0 12px;font-size:.9rem">内容来自 12-15 课：可分动词 aufstehen, einkaufen, anrufen, aufräumen, fernsehen, aufmachen, zumachen, abholen + 情态动词 müssen（还有 möchten, wollen, können, dürfen）。每轮 15 题（综合 20 题），错过的题会多出现。</p>
+      <div class="modes">${Object.entries(MODES).map(([k, m]) => { const w = wrongOf(m.keys);
+        return `<button class="mode" data-m="${k}">${w ? `<span class="cnt">${w} 个常错</span>` : ""}<b>${m.name}</b><span>${esc(m.desc)}</span></button>`; }).join("")}</div>
+      <div class="row" style="margin-top:14px"><button id="slow" class="${rate < 0.8 ? "on" : ""}">🐢 慢速朗读</button>
+        <button id="reset" style="margin-left:auto">清空本页记录</button></div>
+      <p class="muted" style="font-size:.8rem;margin:10px 0 0">记录只存在本页（这个浏览器），不影响每日复习进度。</p>
+    </div>`;
+  document.querySelectorAll("[data-m]").forEach(b => b.onclick = () => start(b.dataset.m));
+  $("#slow").onclick = () => { rate = rate < 0.8 ? 0.9 : 0.6; home(); };
+  $("#reset").onclick = () => { if (confirm("清空本页的练习记录？（不影响每日复习进度）")) { mem = { stats:{} }; saveMem(); home(); } };
+  setTimeout(() => { const w = $("#warn"); if (!w) return;
+    if (!synth) w.innerHTML = `<div class="card" style="border-color:var(--bad)">⚠ 这个浏览器不能朗读，请用 <b>Edge</b> 或 Chrome 打开。</div>`;
+    else if (!hasDeVoice()) w.innerHTML = `<div class="card" style="border-color:var(--bad)">⚠ 没找到德语声音。请用 <b>Edge</b> 打开本页（自带德语在线语音）。</div>`; }, 900);
+}
+
+/* ================= 做题 ================= */
+let lastInput = null;
+function start(mode, items){
+  items = items || MODES[mode].make(ROUND[mode] || 15);
+  S = { mode, items, i:0, right:0, wrongs:[], fb:null, built:[], pool:null };
+  render();
+}
+function render(){
+  if (S.i >= S.items.length) return finish();
+  const it = S.items[S.i], fb = S.fb;
+  let body = `<span class="tag">${esc(it.tag)}</span>`;
+  if (it.play) body += `<button class="play" id="play">🔊</button>`;
+  if (it.headDe) body += `<div class="head big">${esc(it.headDe)} <button class="say" id="hsay">🔊</button></div>`;
+  if (it.head) body += `<div class="head${it.type === "input" && !it.tpl ? " big" : ""}">${esc(it.head).replace("___", "<b>___</b>")}</div>`;
+  if (it.sub) body += `<div class="sub${it.headDe || it.play || (it.head && !it.tpl && it.type === "input") ? " center" : ""}">${esc(it.sub)}</div>`;
+  if (it.type === "choice") {
+    body += `<div class="opts">${it.options.map((o, k) => `<button data-o="${k}" class="${!fb ? "" : o === it.a ? "right" : fb.pick === o ? "wrong" : ""}" ${fb ? "disabled" : ""}><span class="k">${k + 1}</span>${esc(o)}</button>`).join("")}</div>`;
+  } else if (it.type === "input") {
+    if (it.tpl) {
+      let n = 0;
+      body += `<div class="tpl">${esc(it.tpl).replace(/___/g, () => { const k = n++; const st = fb ? (fb.res[k].ok ? "right" : "wrong") : "";
+        return `<input class="ans blank ${st}" data-b="${k}" autocomplete="off" autocapitalize="off" spellcheck="false" ${fb ? "disabled" : ""} value="${esc(fb ? fb.given[k] : (S.draft || [])[k] || "")}">`; })}</div>`;
+    } else {
+      const st = fb ? (fb.res[0].ok ? "right" : "wrong") : "";
+      body += `<input class="ans wide ${st}" data-b="0" autocomplete="off" autocapitalize="off" spellcheck="false" ${fb ? "disabled" : ""} value="${esc(fb ? fb.given[0] : "")}" placeholder="在这里输入德语">`;
+    }
+    if (!fb) body += `<div class="umlaut">${["ä","ö","ü","ß"].map(c => `<button data-u="${c}" tabindex="-1">${c}</button>`).join("")}<button class="primary" id="check" style="margin-left:auto">检查</button></div>`;
+  } else {
+    if (!S.pool) S.pool = shuffle(it.a.replace(/[.?!]$/, "").split(" ").map((w, i) => ({ w, i })));
+    const end = it.a.slice(-1);
+    body += `<div class="built">${S.built.map((c, k) => `<button class="chip" data-rm="${k}" ${fb ? "disabled" : ""}>${esc(c.w)}</button>`).join("")}<span style="align-self:center">${esc(end)}</span></div>
+      <div class="chips">${S.pool.filter(c => !S.built.includes(c)).map(c => `<button class="chip" data-p="${c.i}" ${fb ? "disabled" : ""}>${esc(c.w)}</button>`).join("")}</div>
+      ${fb ? "" : `<div class="row" style="margin-top:12px"><button class="primary" id="check" ${S.built.length === S.pool.length ? "" : "disabled"}>检查</button><button id="clear">清空</button></div>`}`;
+  }
+  if (fb) {
+    const hint = fb.hint ? `<div class="hint">${esc(fb.hint)}</div>` : "";
+    body += `<div class="fb ${fb.ok ? "ok" : "no"}"><b>${fb.ok ? "✓ 对了！" : "✗ 不对，正确答案："}</b>
+      <div class="corr">${markAns(it)} <button class="say" id="again">🔊</button></div>${hint}
+      ${it.why ? `<div class="muted" style="margin-top:4px">${esc(it.why)}</div>` : ""}
+      <div style="margin-top:10px"><button class="primary" id="next">下一题 →</button></div></div>`;
+  }
+  $("#app").innerHTML = `
+    <div class="topbar"><span>${esc(MODES[S.mode] ? MODES[S.mode].name : "错题重练")} · 第 ${S.i + 1} / ${S.items.length} 题 · ✓ ${S.right}</span>
+      <span><button id="slow" class="${rate < 0.8 ? "on" : ""}">🐢</button> <button id="quit">退出</button></span></div>
+    <div class="progress"><div style="width:${100 * S.i / S.items.length}%"></div></div>
+    <div class="card">${body}</div>
+    <p class="kbd">${it.type === "choice" ? "快捷键：1–4 选择 · " : it.type === "input" ? "快捷键：回车 检查 · " : ""}回车 下一题${it.play ? " · 空格 再听（输入框外）" : ""}</p>`;
+  $("#quit").onclick = home;
+  $("#slow").onclick = () => { rate = rate < 0.8 ? 0.9 : 0.6; $("#slow").classList.toggle("on", rate < 0.8); };
+  const pl = $("#play"); if (pl) pl.onclick = () => speak(it.play);
+  const hs = $("#hsay"); if (hs) hs.onclick = () => speak(it.headDe);
+  const ag = $("#again"); if (ag) ag.onclick = () => speak(it.after);
+  const nx = $("#next"); if (nx) nx.onclick = next;
+  document.querySelectorAll("[data-o]").forEach(b => b.onclick = () => answerChoice(it.options[+b.dataset.o]));
+  const inputs = [...document.querySelectorAll("input.ans")];
+  inputs.forEach(inp => { inp.onfocus = () => lastInput = inp; inp.oninput = () => { S.draft = inputs.map(x => x.value); }; });
+  if (inputs.length && !fb) { (inputs.find(x => !x.value) || inputs[0]).focus(); }
+  document.querySelectorAll("[data-u]").forEach(b => b.onmousedown = e => { e.preventDefault(); const inp = lastInput && document.contains(lastInput) ? lastInput : inputs[0]; if (!inp) return;
+    const s = inp.selectionStart ?? inp.value.length, en = inp.selectionEnd ?? s; inp.value = inp.value.slice(0, s) + b.dataset.u + inp.value.slice(en);
+    inp.selectionStart = inp.selectionEnd = s + 1; inp.focus(); S.draft = inputs.map(x => x.value); });
+  document.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { S.built.push(S.pool.find(c => c.i === +b.dataset.p)); render(); });
+  document.querySelectorAll("[data-rm]").forEach(b => b.onclick = () => { S.built.splice(+b.dataset.rm, 1); render(); });
+  const cl = $("#clear"); if (cl) cl.onclick = () => { S.built = []; render(); };
+  const ck = $("#check"); if (ck) ck.onclick = () => it.type === "order" ? answerOrder() : answerInput(inputs);
+  if (!fb && it.play && !S.played) { S.played = true; setTimeout(() => speak(it.play), 250); }
+  if (fb && $("#next")) $("#next").focus();
+}
+function markAns(it){
+  if (it.mark) { let k = 0; return esc(it.tpl).replace(/___/g, () => `<span class="${k === 0 ? "v1" : "v2"}">${esc(it.mark[k++])}</span>`); }
+  return esc(it.show);
+}
+function grade(ok){ const it = S.items[S.i]; record(it.key, ok); if (ok) S.right++; else S.wrongs.push(it); }
+function answerChoice(p){ const it = S.items[S.i]; if (S.fb) return; const ok = p === it.a; grade(ok); S.fb = { ok, pick:p }; render(); speak(it.after); }
+function answerInput(inputs){
+  const it = S.items[S.i]; if (S.fb) return;
+  const given = inputs.map(x => x.value);
+  if (given.every(g => !g.trim())) { inputs[0].focus(); return; }
+  const res = it.answers.map((acc, k) => checkOne(given[k] || "", acc));
+  const ok = res.every(r => r.ok);
+  grade(ok); S.fb = { ok, given, res, hint:(res.find(r => r.hint) || {}).hint || "" }; S.draft = null; render(); speak(it.after);
+}
+function answerOrder(){
+  const it = S.items[S.i]; if (S.fb) return;
+  const ok = S.built.map(c => c.w).join(" ") === it.a.replace(/[.?!]$/, "");
+  grade(ok); S.fb = { ok }; render(); speak(it.after);
+}
+function next(){ S.i++; S.fb = null; S.built = []; S.pool = null; S.played = false; S.draft = null; render(); }
+function finish(){
+  const n = S.items.length, wr = S.wrongs;
+  $("#app").innerHTML = `<div class="card center"><h2>🎉 这一轮完成！</h2>
+    <p style="font-size:1.4rem;margin:4px 0">${S.right} / ${n}</p>
+    ${wr.length ? `<p class="muted" style="margin:10px 0 0">错的题（点 🔊 再听一遍）：</p><div class="wl">${wr.map((it, k) => `<div>${markAns(it)} <button class="say" data-w="${k}">🔊</button>${it.why ? `<div class="muted" style="font-size:.85rem">${esc(it.why)}</div>` : ""}</div>`).join("")}</div>` : "<p>全对！太棒了 👏</p>"}
+    <div class="row" style="justify-content:center;margin-top:16px">${wr.length ? `<button class="primary" id="redo">只练错题（${wr.length}）</button>` : ""}
+      <button class="${wr.length ? "" : "primary"}" id="again">再来一轮</button><button id="home">返回</button></div></div>`;
+  document.querySelectorAll("[data-w]").forEach(b => b.onclick = () => speak(wr[+b.dataset.w].after));
+  const rd = $("#redo"); if (rd) rd.onclick = () => start(S.mode, shuffle(wr.map(it => it.type === "choice" ? Object.assign({}, it, { options:shuffle(it.options.slice()) }) : Object.assign({}, it))));
+  $("#again").onclick = () => start(S.mode); $("#home").onclick = home;
+}
+document.addEventListener("keydown", e => {
+  if (!S || S.i >= S.items.length) return;
+  const it = S.items[S.i], inInput = e.target.tagName === "INPUT";
+  if (e.key === "Enter") {
+    e.preventDefault();
+    if (S.fb) { next(); return; }
+    if (it.type === "input") answerInput([...document.querySelectorAll("input.ans")]);
+    else if (it.type === "order") { const c = $("#check"); if (c && !c.disabled) c.click(); }
+    return;
+  }
+  if (inInput) return;
+  if (e.key === " " && it.play) { e.preventDefault(); speak(it.play); return; }
+  if (!S.fb && it.type === "choice" && /^[1-4]$/.test(e.key) && it.options[+e.key - 1]) answerChoice(it.options[+e.key - 1]);
+});
+home();
+</script>
+</body>
+</html>

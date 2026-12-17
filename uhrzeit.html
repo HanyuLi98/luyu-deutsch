@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wie spät ist es? · 说时间</title>
+<style>
+  :root {
+    --bg:#faf8f3; --card:#fff; --text:#1f2328; --muted:#6b7280; --border:#e6e1d6;
+    --accent:#2f6fdb; --accent-soft:#e8f0ff; --good:#16a34a; --good-soft:#dcfce7; --bad:#dc2626; --bad-soft:#fee2e2;
+    --v1:#c2410c; --v1-soft:#ffedd5; --v2:#7c3aed; --v2-soft:#ede5ff; --t:#0e7490;
+    --m:#2563eb; --f:#db2777; --n:#15803d; --face:#fffdf7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#18181b; --card:#232327; --text:#ececec; --muted:#9a9aa2; --border:#36363c;
+      --accent:#7aa7ff; --accent-soft:#273349; --good:#4ade80; --good-soft:#163a24; --bad:#f87171; --bad-soft:#4a1d1d;
+      --v1:#fb923c; --v1-soft:#3b2414; --v2:#b794ff; --v2-soft:#2e2147; --t:#67e8f9;
+      --m:#7aa7ff; --f:#f472b6; --n:#4ade80; --face:#1e1e22; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif; line-height:1.6; }
+  .wrap { max-width:760px; margin:0 auto; padding:0 16px 60px; }
+  header { border-bottom:1px solid var(--border); }
+  header .wrap { display:flex; align-items:center; flex-wrap:wrap; gap:8px 12px; padding-top:10px; padding-bottom:10px; }
+  header h1 { font-size:1.1rem; margin:0 auto 0 0; }
+  a { color:var(--accent); }
+  button { font:inherit; cursor:pointer; border:1px solid var(--border); background:var(--card); color:var(--text); border-radius:10px; padding:8px 14px; }
+  button:hover { border-color:var(--accent); }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600; }
+  button.on { background:var(--accent-soft); border-color:var(--accent); }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px 20px; margin-top:16px; }
+  h2 { font-size:1.15rem; margin:0 0 10px; }
+  h3 { font-size:1rem; margin:16px 0 6px; }
+  .muted { color:var(--muted); }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  nav.toc { display:flex; gap:6px; flex-wrap:wrap; margin-top:14px; }
+  nav.toc a { text-decoration:none; border:1px solid var(--border); background:var(--card); border-radius:999px; padding:4px 12px; font-size:.9rem; }
+  .v1 { color:var(--v1); font-weight:700; } .v2 { color:var(--v2); font-weight:700; } .t { color:var(--t); font-weight:700; }
+  .m { color:var(--m); } .f { color:var(--f); } .n { color:var(--n); }
+  .rule { border-left:4px solid var(--accent); background:var(--accent-soft); border-radius:8px; padding:10px 14px; margin:10px 0; }
+  .say { border:0; background:none; padding:0 4px; font-size:1rem; cursor:pointer; }
+  [data-say] { cursor:pointer; }
+  /* 钟表 */
+  .clockbox { display:flex; gap:18px; align-items:center; flex-wrap:wrap; }
+  .clockbox svg { width:200px; height:200px; flex:none; }
+  .clockinfo { flex:1; min-width:220px; }
+  .digital { font-size:2rem; font-weight:700; font-variant-numeric:tabular-nums; }
+  .colloq { font-size:1.35rem; margin:4px 0; }
+  .official { color:var(--muted); }
+  .face { fill:var(--face); stroke:var(--text); stroke-width:3; }
+  .tick { stroke:var(--muted); stroke-width:1.5; } .tick.big { stroke:var(--text); stroke-width:3; }
+  .num { fill:var(--text); font-size:15px; text-anchor:middle; dominant-baseline:central; font-family:inherit; }
+  .hh { stroke:var(--text); stroke-width:6; stroke-linecap:round; } .mh { stroke:var(--accent); stroke-width:4; stroke-linecap:round; }
+  .q1 { fill:var(--v1-soft); }
+  /* 表 */
+  table.tt { width:100%; border-collapse:collapse; font-size:.95rem; }
+  table.tt td, table.tt th { padding:5px 6px; border-top:1px solid var(--border); text-align:left; }
+  table.tt th { color:var(--muted); font-weight:400; font-size:.82rem; }
+  table.tt tr[data-say]:hover td { background:var(--accent-soft); }
+  table.tt td.dig { font-variant-numeric:tabular-nums; font-weight:600; width:4.5em; }
+  .prep { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); gap:10px; }
+  .prep > div { border:1px solid var(--border); border-radius:12px; padding:10px 12px; }
+  .prep b.big { font-size:1.3rem; }
+  .prep ul { margin:6px 0 0; padding-left:18px; }
+  .vocab { display:grid; grid-template-columns:repeat(auto-fill, minmax(165px, 1fr)); gap:8px; }
+  .vw { border:1px solid var(--border); border-radius:10px; padding:8px 12px; background:var(--card); }
+  .vw b { font-size:1.02rem; } .vw div { color:var(--muted); font-size:.88rem; }
+  .conjs { display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:10px; }
+  .cjbox { border:1px solid var(--border); border-radius:12px; padding:10px 12px; }
+  table.cj { width:100%; border-collapse:collapse; font-size:.95rem; }
+  table.cj caption { text-align:left; font-weight:700; padding:0 0 4px; }
+  table.cj caption span { font-weight:400; color:var(--muted); font-size:.85rem; }
+  table.cj td { padding:3px 4px; border-top:1px solid var(--border); }
+  table.cj td:first-child { color:var(--muted); width:5.5em; }
+  table.cj tr:hover td { background:var(--accent-soft); }
+  .sent { display:flex; gap:8px; align-items:flex-start; padding:8px 0; border-top:1px dashed var(--border); cursor:pointer; }
+  .sent .de { font-size:1.05rem; } .sent .zh { color:var(--muted); font-size:.9rem; }
+  .sent.playing { background:var(--accent-soft); border-radius:8px; }
+  .fix li { margin:4px 0; }
+  a.go { display:inline-block; text-decoration:none; border:1px solid var(--accent); background:var(--accent-soft); border-radius:10px; padding:6px 12px; font-weight:600; }
+  @media (max-width:480px) { .clockbox svg { width:170px; height:170px; margin:0 auto; } .digital { font-size:1.7rem; } }
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>🕐 Wie spät ist es?（2026-12-17）</h1><a href="uhrzeit-uebung.html">✏️ 出题练习</a><a href="index.html">← 回到每日复习</a></div></header>
+<div class="wrap" id="app"></div>
+<script>
+/* 2026-12-17 课的学习页（中文）。独立页面，不读其他文件，不存记录。朗读的只有德语。 */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ---------- 朗读 ---------- */
+const synth = window.speechSynthesis;
+let rate = 0.9;
+function speak(t, onend){
+  if (!synth) return; synth.cancel();
+  const u = new SpeechSynthesisUtterance(t); u.lang = "de-DE"; u.rate = rate;
+  const v = synth.getVoices().find(v => /^de/i.test(v.lang)); if (v) u.voice = v;
+  if (onend) u.onend = onend;
+  synth.speak(u);
+}
+if (synth) synth.onvoiceschanged = () => {};
+const hasDeVoice = () => synth && synth.getVoices().some(v => /^de/i.test(v.lang));
+
+/* ---------- 时间 → 德语 ---------- */
+const ONES = ["null","eins","zwei","drei","vier","fünf","sechs","sieben","acht","neun","zehn","elf","zwölf","dreizehn","vierzehn","fünfzehn","sechzehn","siebzehn","achtzehn","neunzehn"];
+const TENS = { 2:"zwanzig", 3:"dreißig", 4:"vierzig", 5:"fünfzig" };
+function num(n){ if (n < 20) return ONES[n]; const t = Math.floor(n / 10), o = n % 10; return o ? (o === 1 ? "ein" : ONES[o]) + "und" + TENS[t] : TENS[t]; }
+const h12 = h => (h % 12) || 12;
+const hw = h => num(h12(h));
+/* 口语说法（1–12 点） */
+function colloq(h, m){
+  const H = hw(h), N = hw(h + 1);
+  if (m === 0) return (h12(h) === 1 ? "ein" : H) + " Uhr";
+  if (m <= 3) return "kurz nach " + H;
+  if (m === 15) return "Viertel nach " + H;
+  if (m <= 20) return num(m) + " nach " + H;
+  if (m < 30) return num(30 - m) + " vor halb " + N;
+  if (m === 30) return "halb " + N;
+  if (m < 40) return num(m - 30) + " nach halb " + N;
+  if (m === 45) return "Viertel vor " + N;
+  if (m >= 57) return "kurz vor " + N;
+  return num(60 - m) + " vor " + N;
+}
+/* 正式说法（0–23 点） */
+const official = (h, m) => (h === 1 ? "ein" : num(h)) + " Uhr" + (m ? " " + num(m) : "");
+const dig = (h, m) => h + ":" + String(m).padStart(2, "0");
+
+/* ---------- 钟表 SVG ---------- */
+function clockSvg(h, m, opts = {}){
+  const c = 100, r = 90;
+  const pt = (deg, len) => [c + len * Math.sin(deg * Math.PI / 180), c - len * Math.cos(deg * Math.PI / 180)];
+  let s = `<svg viewBox="0 0 200 200" role="img" aria-label="${dig(h, m)}"><circle class="face" cx="100" cy="100" r="${r}"/>`;
+  if (opts.quarters) [[0,90],[90,180],[180,270],[270,360]].forEach(([a, b], i) => {
+    if (i % 2) return; const [x1, y1] = pt(a, 80), [x2, y2] = pt(b, 80);
+    s += `<path class="q1" d="M100 100 L${x1} ${y1} A80 80 0 0 1 ${x2} ${y2} Z"/>`;
+  });
+  for (let i = 0; i < 60; i++) { const big = i % 5 === 0; const [x1, y1] = pt(i * 6, r - 3), [x2, y2] = pt(i * 6, r - (big ? 13 : 8)); s += `<line class="tick${big ? " big" : ""}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`; }
+  for (let i = 1; i <= 12; i++) { const [x, y] = pt(i * 30, r - 26); s += `<text class="num" x="${x}" y="${y}">${i}</text>`; }
+  const [hx, hy] = pt(((h % 12) + m / 60) * 30, 48), [mx, my] = pt(m * 6, 72);
+  s += `<line class="hh" x1="100" y1="100" x2="${hx}" y2="${hy}"/><line class="mh" x1="100" y1="100" x2="${mx}" y2="${my}"/><circle cx="100" cy="100" r="5" fill="var(--text)"/></svg>`;
+  return s;
+}
+
+/* ---------- 内容 ---------- */
+const NOTE_TIMES = [[7,15],[6,45],[10,15],[9,45],[15,15],[17,45],[18,30],[19,15],[7,10],[8,50],[11,10],[14,50],[16,20],[7,40],[9,20],[8,40],[10,30],[10,5],[9,55],[15,58],
+  [10,3],[11,25],[15,25],[7,25],[9,25],[10,35],[12,35],[6,35],[17,35]];
+const PATTERN = [[0,"… Uhr","整点"],[5,"fünf nach …","过 5 分"],[10,"zehn nach …","过 10 分"],[15,"Viertel nach …","过一刻"],[20,"zwanzig nach …","过 20 分"],
+  [25,"fünf vor halb (+1)","差 5 分到半点"],[30,"halb (+1)","半点 → 下一个钟点！"],[35,"fünf nach halb (+1)","过半点 5 分"],[40,"zwanzig vor (+1)","差 20 分"],
+  [45,"Viertel vor (+1)","差一刻"],[50,"zehn vor (+1)","差 10 分"],[55,"fünf vor (+1)","差 5 分"]];
+const MONTHS = [["Januar","一月"],["Februar","二月"],["März","三月"],["April","四月"],["Mai","五月"],["Juni","六月"],["Juli","七月"],["August","八月"],["September","九月"],["Oktober","十月"],["November","十一月"],["Dezember","十二月"]];
+const SEASONS = [["Frühling","春天","🌸"],["Sommer","夏天","☀️"],["Herbst","秋天","🍂"],["Winter","冬天","❄️"]];
+const DAYS = [["Montag","周一"],["Dienstag","周二"],["Mittwoch","周三"],["Donnerstag","周四"],["Freitag","周五"],["Samstag","周六"],["Sonntag","周日"]];
+const WORDS = [
+  ["die Uhrzeit","钟点；时间","f"],["die Uhr","点钟；钟表","f"],["die Stunde","小时","f"],["die Minute","分钟","f"],["das Viertel","一刻钟","n"],["halb","半"],
+  ["nach","过……；在……之后"],["vor","差……；在……之前"],["kurz nach / kurz vor","刚过 / 快到"],["von … bis …","从……到……"],["der Unterricht","课；上课","m"],
+  ["anfangen","开始（可分）"],["wissen","知道"],["spazieren gehen","去散步"],["erzählen","讲；讲述"],["zeigen","给……看"],["der Wecker","闹钟","m"],["wecken","叫醒"],
+  ["der Wettbewerb","比赛；竞赛","m"],["endlich","终于；总算"],["die Jahreszeit","季节","f"],["usw. = und so weiter","等等"]
+];
+const P = ["ich","du","er / sie / es","wir","ihr","sie / Sie"];
+const CONJ = [
+  ["anfangen","开始 · a → ä",["fange an","fängst an","fängt an","fangen an","fangt an","fangen an"],"du / er 变音，ihr 不变：ihr fangt an"],
+  ["wissen","知道 · 单数不规则",["weiß","weißt","weiß","wissen","wisst","wissen"],"ich / er 都是 weiß，没有词尾"]
+];
+const SENTS = [
+  ["❓ 问时间 · 问上课", [
+    { de:"Wie spät ist es?", zh:"几点了？" },
+    { de:"Es ist Viertel nach sieben.", zh:"七点一刻（7:15）。" },
+    { de:"Wann fängt der Unterricht an?", zh:"课几点开始？" },
+    { de:"Der Unterricht fängt um halb neun an.", zh:"课八点半开始。" },
+    { de:"Bis wann haben wir Unterricht?", zh:"我们上课上到几点？" },
+    { de:"Bis wann geht der Unterricht?", zh:"课上到几点结束？" },
+    { de:"Von Montag bis Freitag habe ich Unterricht, von halb neun bis halb eins.", zh:"我周一到周五上课，从八点半到十二点半。" }]],
+  ["📅 im / am / um", [
+    { de:"Im Januar ist es kalt.", zh:"一月很冷。" },
+    { de:"Im Sommer ist es heiß.", zh:"夏天很热。" },
+    { de:"Am Montag stehe ich um sechs Uhr auf.", zh:"周一我六点起床。" },
+    { de:"Am Nachmittag gehe ich spazieren.", zh:"下午我去散步。" },
+    { de:"Am Samstag um zehn Uhr kaufe ich ein.", zh:"周六十点我去买东西。" }]],
+  ["⏰ 其他", [
+    { de:"Der Wecker weckt mich um sechs Uhr.", zh:"闹钟六点叫醒我。" },
+    { de:"Ich weiß es nicht.", zh:"我不知道。" },
+    { de:"Weißt du, wie spät es ist?", zh:"你知道几点了吗？" },
+    { de:"Endlich ist Freitag!", zh:"终于到周五了！" },
+    { de:"Erzählen Sie bitte!", zh:"请您讲讲！" }]]
+];
+const ALL = SENTS.flatMap(g => g[1]);
+
+/* ================= 页面 ================= */
+let ch = 7, cm = 15;
+function clockRender(){
+  $("#clk").innerHTML = clockSvg(ch, cm, { quarters:true });
+  $("#cDig").textContent = dig(ch, cm);
+  $("#cCol").innerHTML = `Es ist <b>${esc(colloq(ch, cm))}</b>. <button class="say" id="cSay">🔊</button>`;
+  $("#cOff").textContent = "正式：" + official(ch, cm);
+  $("#cSay").onclick = () => speak("Es ist " + colloq(ch, cm) + ".");
+}
+function step(d){ let t = (ch * 60 + cm + d + 1440) % 1440; ch = Math.floor(t / 60); cm = t % 60; clockRender(); }
+
+function page(){
+  let k = 0;
+  $("#app").innerHTML = `
+  <nav class="toc"><a href="#clock">🕐 拨钟</a><a href="#rules">📏 说时间</a><a href="#prep">📅 im/am/um</a><a href="#words">📒 单词</a><a href="#conj">🔁 变位</a><a href="#notes">🗒 笔记里的时间</a><a href="#sents">💬 例句</a><a href="#fix">📝 笔记更正</a></nav>
+  <div id="warn"></div>
+  <div class="card">
+    <p style="margin:0">今天的主题：<b>说时间</b>（Wie spät ist es?）、<b>im / am / um</b>、<b>anfangen</b> 和 <b>wissen</b> 的变位。点任何德语都会朗读。</p>
+    <div class="row" style="margin-top:10px"><button id="slow">🐢 慢速</button><a class="go" href="uhrzeit-uebung.html">✏️ 去做题 →</a></div>
+  </div>
+
+  <div class="card" id="clock"><h2>🕐 拨钟试试</h2>
+    <div class="clockbox"><div id="clk"></div>
+      <div class="clockinfo"><div class="digital" id="cDig"></div><div class="colloq" id="cCol"></div><div class="official" id="cOff"></div>
+        <div class="row" style="margin-top:10px"><button data-st="-60">−1 时</button><button data-st="-5">−5 分</button><button data-st="-1">−1 分</button><button data-st="1">+1 分</button><button data-st="5">+5 分</button><button data-st="60">+1 时</button></div>
+        <div class="row" style="margin-top:8px"><button id="rnd">🎲 随机</button></div>
+      </div></div>
+    <p class="muted" style="font-size:.88rem;margin:10px 0 0">钟面分成 4 块，每块 = <b>ein Viertel</b>（15 分钟）。1 Stunde = 60 Minuten。</p>
+  </div>
+
+  <div class="card" id="rules"><h2>📏 怎么说时间</h2>
+    <div class="rule">问：<b data-say="Wie spät ist es?">🔊 Wie spät ist es?</b> / <b data-say="Wie viel Uhr ist es?">Wie viel Uhr ist es?</b> → 答：<b>Es ist …</b><br>
+      <span class="v1">nach</span> = 过……　<span class="v2">vor</span> = 差……　<span class="t">halb</span> = 半（<b>说下一个钟点！</b>）</div>
+    <table class="tt"><tr><th>分钟</th><th>说法</th><th>意思</th><th>例：7 点多</th></tr>
+      ${PATTERN.map(([m, p, zh]) => { const ex = colloq(7, m); return `<tr data-say="Es ist ${esc(ex)}."><td class="dig">:${String(m).padStart(2, "0")}</td><td>${esc(p)}</td><td class="muted">${esc(zh)}</td><td>🔊 ${dig(7, m)} = <b>${esc(ex)}</b></td></tr>`; }).join("")}</table>
+    <h3>⚠ halb 最容易错</h3>
+    <div class="rule"><b data-say="halb sieben">🔊 halb sieben</b> = <b>6:30</b>（「往七点走了一半」），不是 7:30！<br>12:30 = <b>halb eins</b> · 18:30 = <b>halb sieben</b> · 10:30 = <b>halb elf</b></div>
+    <h3>差一两分钟：kurz</h3>
+    <div class="rule"><b data-say="kurz nach zehn">🔊 kurz nach zehn</b> = 刚过十点（10:01–10:03）· <b data-say="kurz vor vier">🔊 kurz vor vier</b> = 快四点了（3:57–3:59）<br>
+      也可以说准确的：<span data-say="drei nach zehn">drei nach zehn</span>（10:03）、<span data-say="zwei vor vier">zwei vor vier</span>（15:58）。</div>
+    <h3>口语 vs 正式</h3>
+    <div class="rule">口语只用 <b>1–12 点</b>：18:30 = halb sieben。<br>车站、广播、电视用<b>正式说法</b>（0–24 点）：18:30 = <b data-say="achtzehn Uhr dreißig">🔊 achtzehn Uhr dreißig</b>，7:15 = <b data-say="sieben Uhr fünfzehn">🔊 sieben Uhr fünfzehn</b>。<br>
+      整点：<b>ein</b> Uhr（不是 eins Uhr），但 halb <b>eins</b>、Viertel nach <b>eins</b>。</div>
+  </div>
+
+  <div class="card" id="prep"><h2>📅 im / am / um + 时间</h2>
+    <div class="prep">
+      <div><b class="big t">im</b> + 月份 / 季节<ul><li data-say="im Januar">im Januar</li><li data-say="im März">im März</li><li data-say="im Winter">im Winter</li><li data-say="im Sommer">im Sommer</li></ul></div>
+      <div><b class="big v1">am</b> + 星期 / 一天的时段<ul><li data-say="am Montag">am Montag</li><li data-say="am Wochenende">am Wochenende</li><li data-say="am Morgen">am Morgen</li><li data-say="am Nachmittag">am Nachmittag</li><li data-say="am Abend">am Abend</li></ul>
+        <div class="muted" style="font-size:.85rem">例外：<b data-say="in der Nacht">in der Nacht</b>（夜里）</div></div>
+      <div><b class="big v2">um</b> + 钟点<ul><li data-say="um acht Uhr">um 8 Uhr</li><li data-say="um halb neun">um halb neun</li><li data-say="um Viertel nach sieben">um Viertel nach sieben</li></ul></div>
+    </div>
+    <div class="rule" style="margin-top:12px"><b>von … bis …</b> = 从……到……：<span data-say="von Montag bis Freitag">🔊 von Montag bis Freitag</span> · <span data-say="von halb neun bis halb eins">🔊 von 8:30 bis 12:30</span><br>
+      <b>Bis wann …?</b> = 到几点？<span data-say="Bis wann geht der Unterricht?">🔊 Bis wann geht der Unterricht?</span><br>
+      时间放句首，动词还在第 2 位：<span data-say="Am Nachmittag gehe ich spazieren."><span class="t">Am Nachmittag</span> <span class="v1">gehe</span> ich <span class="v2">spazieren</span>.</span></div>
+    <h3>月份（都是 der）</h3>
+    <div class="vocab">${MONTHS.map(([de, zh], i) => `<div class="vw" data-say="im ${de}"><b class="m">🔊 ${de}</b><div>${zh} · ${i + 1} 月</div></div>`).join("")}</div>
+    <h3>季节（都是 der）· die Jahreszeit</h3>
+    <div class="vocab">${SEASONS.map(([de, zh, e]) => `<div class="vw" data-say="im ${de}"><b class="m">${e} ${de}</b><div>${zh}</div></div>`).join("")}</div>
+    <h3>星期（都是 der）<span class="muted" style="font-weight:400;font-size:.85rem"> · 补充：周二、三、四、日 课上还没讲，先认一认</span></h3>
+    <div class="vocab">${DAYS.map(([de, zh]) => `<div class="vw" data-say="am ${de}"><b class="m">🔊 ${de}</b><div>${zh}</div></div>`).join("")}</div>
+  </div>
+
+  <div class="card" id="words"><h2>📒 其他单词</h2>
+    <div class="vocab">${WORDS.map(([de, zh, g]) => `<div class="vw" data-say="${esc(de.split(" = ")[0].replace("…", ""))}"><b class="${g || ""}">🔊 ${esc(de)}</b><div>${esc(zh)}</div></div>`).join("")}</div>
+    <p class="muted" style="font-size:.85rem;margin:8px 0 0">词性：<b class="m">蓝 = der</b> · <b class="f">红 = die</b> · <b class="n">绿 = das</b>。der Wecker 来自 wecken（叫醒）+ -er。</p>
+  </div>
+
+  <div class="card" id="conj"><h2>🔁 变位表</h2>
+    <div class="conjs">${CONJ.map(([de, zh, f, note]) => `<div class="cjbox"><table class="cj"><caption><span data-say="${de}">🔊 ${de}</span> <span>${esc(zh)}</span></caption>
+      ${f.map((x, i) => `<tr data-say="${esc(P[i].split(" / ")[0] + " " + x)}"><td>${esc(P[i])}</td><td>${x.includes(" ") ? `<span class="v1">${x.split(" ")[0]}</span> … <span class="v2">${x.split(" ")[1]}</span>` : `<span class="v1">${x}</span>`}</td></tr>`).join("")}</table>
+      <div class="muted" style="font-size:.85rem;margin-top:6px">${esc(note)}</div></div>`).join("")}</div>
+    <div class="rule">Der Unterricht <span class="v1">fängt</span> um 8:30 <span class="v2">an</span>. — 可分动词：变位的部分第 2 位，<b>an</b> 放句末。</div>
+  </div>
+
+  <div class="card" id="notes"><h2>🗒 笔记里的时间（点一行就读）</h2>
+    <table class="tt">${NOTE_TIMES.map(([h, m]) => `<tr data-say="${esc(colloq(h, m))}"><td class="dig">${dig(h, m)}</td><td>🔊 <b>${esc(colloq(h, m))}</b></td><td class="muted">${esc(official(h, m))}</td></tr>`).join("")}</table>
+  </div>
+
+  <div class="card" id="sents"><h2>💬 例句</h2>
+    <div class="row" style="margin-bottom:6px"><button class="primary" id="playAll">▶ 全部播放</button><button id="stopAll">⏹ 停止</button></div>
+    ${SENTS.map(([title, list]) => `<h3>${esc(title)}</h3>${list.map(s => `<div class="sent" data-i="${k++}"><button class="say" tabindex="-1">🔊</button><div><div class="de">${esc(s.de)}</div><div class="zh">${esc(s.zh)}</div></div></div>`).join("")}`).join("")}
+  </div>
+
+  <div class="card" id="fix"><h2>📝 笔记里要改的地方</h2>
+    <ol class="fix">
+      <li>„<b>das</b> Wettbewerb“ → <b>der</b> Wettbewerb（复数 die Wettbewerbe）</li>
+      <li>„Mörz“ → <b>März</b>（ä）</li>
+      <li>„usw“ → <b>usw.</b>（缩写加点，= und so weiter）</li>
+      <li>„geheich“ → <b>gehe ich</b>（分开写）</li>
+      <li>„Der <b>u</b>nterricht“ → <b>Unterricht</b>，„1 <b>s</b>tunde“ → <b>Stunde</b>（名词大写）</li>
+      <li>„viertel nach sieben“ → <b>Viertel</b> nach sieben（Viertel 是名词，大写）</li>
+      <li>„10:03 = kurz nach 4“ → <b>kurz nach zehn</b>（或 drei nach zehn）</li>
+      <li>12:35 你已改成 fünf nach halb <b>eins</b> ✔ · ihr <b>fangt</b> an 是对的 ✔（ihr 没有变音）</li>
+    </ol>
+  </div>`;
+
+  clockRender();
+  document.querySelectorAll("[data-st]").forEach(b => b.onclick = () => step(+b.dataset.st));
+  $("#rnd").onclick = () => { ch = Math.floor(Math.random() * 24); cm = [0,5,10,15,20,25,30,35,40,45,50,55,2,58][Math.floor(Math.random() * 14)]; clockRender(); speak("Es ist " + colloq(ch, cm) + "."); };
+  document.querySelectorAll(".sent").forEach(el => el.onclick = () => speak(ALL[+el.dataset.i].de));
+  document.querySelectorAll("[data-say]").forEach(el => el.onclick = e => { e.stopPropagation(); speak(el.dataset.say); });
+  $("#slow").onclick = () => { rate = rate < 0.8 ? 0.9 : 0.6; $("#slow").classList.toggle("on", rate < 0.8); };
+  $("#playAll").onclick = () => playFrom(0);
+  $("#stopAll").onclick = stopAll;
+  setTimeout(() => { if (!synth) $("#warn").innerHTML = `<div class="card" style="border-color:var(--bad)">⚠ 这个浏览器不能朗读，请用 <b>Edge</b> 或 Chrome 打开。</div>`;
+    else if (!hasDeVoice()) $("#warn").innerHTML = `<div class="card" style="border-color:var(--bad)">⚠ 没找到德语声音。请用 <b>Edge</b> 打开本页（自带德语在线语音）。</div>`; }, 900);
+}
+let playing = false;
+function playFrom(i){
+  document.querySelectorAll(".sent.playing").forEach(e => e.classList.remove("playing"));
+  if (i >= ALL.length) { playing = false; return; }
+  playing = true;
+  const el = document.querySelector(`.sent[data-i="${i}"]`); el.classList.add("playing"); el.scrollIntoView({ block:"center", behavior:"smooth" });
+  speak(ALL[i].de, () => { if (playing) setTimeout(() => playing && playFrom(i + 1), 700); });
+}
+function stopAll(){ playing = false; if (synth) synth.cancel(); document.querySelectorAll(".sent.playing").forEach(e => e.classList.remove("playing")); }
+
+page();
+</script>
+</body>
+</html>

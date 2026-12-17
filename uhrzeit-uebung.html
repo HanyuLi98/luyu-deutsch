@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uhrzeit · 出题练习</title>
+<style>
+  :root {
+    --bg:#faf8f3; --card:#fff; --text:#1f2328; --muted:#6b7280; --border:#e6e1d6;
+    --accent:#2f6fdb; --accent-soft:#e8f0ff; --good:#16a34a; --good-soft:#dcfce7; --bad:#dc2626; --bad-soft:#fee2e2;
+    --v1:#c2410c; --v1-soft:#ffedd5; --face:#fffdf7;
+    --m:#2563eb; --f:#db2777; --n:#15803d;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#18181b; --card:#232327; --text:#ececec; --muted:#9a9aa2; --border:#36363c;
+      --accent:#7aa7ff; --accent-soft:#273349; --good:#4ade80; --good-soft:#163a24; --bad:#f87171; --bad-soft:#4a1d1d;
+      --v1:#fb923c; --v1-soft:#3b2414; --face:#1e1e22; --m:#7aa7ff; --f:#f472b6; --n:#4ade80; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif; line-height:1.6; }
+  .wrap { max-width:760px; margin:0 auto; padding:0 16px 60px; }
+  header { border-bottom:1px solid var(--border); }
+  header .wrap { display:flex; align-items:center; flex-wrap:wrap; gap:8px 12px; padding-top:10px; padding-bottom:10px; }
+  header h1 { font-size:1.1rem; margin:0 auto 0 0; }
+  a { color:var(--accent); }
+  button { font:inherit; cursor:pointer; border:1px solid var(--border); background:var(--card); color:var(--text); border-radius:10px; padding:8px 14px; }
+  button:hover:not(:disabled) { border-color:var(--accent); }
+  button:disabled { cursor:default; }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600; }
+  button.on { background:var(--accent-soft); border-color:var(--accent); }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px 20px; margin-top:16px; }
+  h2 { font-size:1.15rem; margin:0 0 10px; }
+  .muted { color:var(--muted); } .center { text-align:center; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .modes { display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:8px; }
+  .modes button { text-align:left; padding:10px 12px; }
+  .modes button b { display:block; } .modes button span { color:var(--muted); font-size:.85rem; }
+  .q { font-size:1.2rem; margin:10px 0 4px; }
+  .qhint { color:var(--muted); font-size:.9rem; margin-bottom:10px; }
+  .big { font-size:2.4rem; font-weight:700; text-align:center; font-variant-numeric:tabular-nums; margin:6px 0; }
+  .clockq { display:flex; justify-content:center; } .clockq svg { width:190px; height:190px; }
+  .opts { display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:8px; }
+  .opts button { font-size:1.05rem; padding:10px; }
+  .opts.digits button { font-size:1.4rem; font-variant-numeric:tabular-nums; }
+  .right { border-color:var(--good) !important; background:var(--good-soft) !important; }
+  .wrong { border-color:var(--bad) !important; background:var(--bad-soft) !important; }
+  .fb { margin-top:14px; padding:10px 14px; border-radius:12px; border:1px solid var(--border); }
+  .fb.ok { background:var(--good-soft); border-color:var(--good); } .fb.no { background:var(--bad-soft); border-color:var(--bad); }
+  .built { min-height:48px; border:2px dashed var(--border); border-radius:10px; padding:8px; display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; align-items:center; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .chip { padding:6px 12px; font-size:1rem; }
+  .progress { height:8px; background:var(--border); border-radius:4px; overflow:hidden; margin-top:6px; }
+  .progress div { height:100%; background:var(--good); transition:width .25s; }
+  .topbar { display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:.85rem; color:var(--muted); }
+  .playbig { font-size:1.6rem; padding:12px 26px; }
+  .face { fill:var(--face); stroke:var(--text); stroke-width:3; }
+  .tick { stroke:var(--muted); stroke-width:1.5; } .tick.big { stroke:var(--text); stroke-width:3; }
+  .num { fill:var(--text); font-size:15px; text-anchor:middle; dominant-baseline:central; font-family:inherit; }
+  .hh { stroke:var(--text); stroke-width:6; stroke-linecap:round; } .mh { stroke:var(--accent); stroke-width:4; stroke-linecap:round; }
+  .weak { font-size:.85rem; color:var(--muted); margin-top:10px; }
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>✏️ Uhrzeit 出题练习</h1><a href="uhrzeit.html">📘 学习页</a><a href="index.html">← 回到每日复习</a></div></header>
+<div class="wrap" id="app"></div>
+<script>
+/* 2026-12-17 课的出题页。题目都是程序随机生成的；错题记在本页自己的 localStorage（deutsch-uhrzeit-uebung），错得多的会更常出现。 */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = a => a[Math.floor(Math.random() * a.length)];
+
+/* ---------- 记录 ---------- */
+const KEY = "deutsch-uhrzeit-uebung";
+let rec = { wrong:{}, seen:0, right:0 };
+try { const r = JSON.parse(localStorage.getItem(KEY) || "null"); if (r && r.wrong) rec = r; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(rec)); } catch (e) {} };
+
+/* ---------- 朗读 ---------- */
+const synth = window.speechSynthesis;
+let rate = 0.9;
+function speak(t){
+  if (!synth) return; synth.cancel();
+  const u = new SpeechSynthesisUtterance(t); u.lang = "de-DE"; u.rate = rate;
+  const v = synth.getVoices().find(v => /^de/i.test(v.lang)); if (v) u.voice = v;
+  synth.speak(u);
+}
+if (synth) synth.onvoiceschanged = () => {};
+
+/* ---------- 时间 → 德语（和学习页一样） ---------- */
+const ONES = ["null","eins","zwei","drei","vier","fünf","sechs","sieben","acht","neun","zehn","elf","zwölf","dreizehn","vierzehn","fünfzehn","sechzehn","siebzehn","achtzehn","neunzehn"];
+const TENS = { 2:"zwanzig", 3:"dreißig", 4:"vierzig", 5:"fünfzig" };
+function num(n){ if (n < 20) return ONES[n]; const t = Math.floor(n / 10), o = n % 10; return o ? (o === 1 ? "ein" : ONES[o]) + "und" + TENS[t] : TENS[t]; }
+const h12 = h => (((h % 12) + 12) % 12) || 12;
+const hw = h => num(h12(h));
+function colloq(h, m){
+  const H = hw(h), N = hw(h + 1);
+  if (m === 0) return (h12(h) === 1 ? "ein" : H) + " Uhr";
+  if (m <= 3) return "kurz nach " + H;
+  if (m === 15) return "Viertel nach " + H;
+  if (m <= 20) return num(m) + " nach " + H;
+  if (m < 30) return num(30 - m) + " vor halb " + N;
+  if (m === 30) return "halb " + N;
+  if (m < 40) return num(m - 30) + " nach halb " + N;
+  if (m === 45) return "Viertel vor " + N;
+  if (m >= 57) return "kurz vor " + N;
+  return num(60 - m) + " vor " + N;
+}
+const dig = (h, m) => h + ":" + String(m).padStart(2, "0");
+function clockSvg(h, m){
+  const c = 100, r = 90;
+  const pt = (deg, len) => [c + len * Math.sin(deg * Math.PI / 180), c - len * Math.cos(deg * Math.PI / 180)];
+  let s = `<svg viewBox="0 0 200 200" role="img" aria-label="Uhr"><circle class="face" cx="100" cy="100" r="${r}"/>`;
+  for (let i = 0; i < 60; i++) { const big = i % 5 === 0; const [x1, y1] = pt(i * 6, r - 3), [x2, y2] = pt(i * 6, r - (big ? 13 : 8)); s += `<line class="tick${big ? " big" : ""}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`; }
+  for (let i = 1; i <= 12; i++) { const [x, y] = pt(i * 30, r - 26); s += `<text class="num" x="${x}" y="${y}">${i}</text>`; }
+  const [hx, hy] = pt(((h % 12) + m / 60) * 30, 48), [mx, my] = pt(m * 6, 72);
+  return s + `<line class="hh" x1="100" y1="100" x2="${hx}" y2="${hy}"/><line class="mh" x1="100" y1="100" x2="${mx}" y2="${my}"/><circle cx="100" cy="100" r="5" fill="var(--text)"/></svg>`;
+}
+
+/* ---------- 时间题的取样（错过的时间更常出现） ---------- */
+const MINS = [0,5,10,15,20,25,30,35,40,45,50,55,0,15,30,45,25,35,2,58];
+function randTime(from12){
+  const weak = Object.keys(rec.wrong).filter(k => /^t:/.test(k) && rec.wrong[k] > 0);
+  if (weak.length && Math.random() < 0.35) { const [, h, m] = pick(weak).split(":").map(Number); return [from12 ? h12(h) : h, m]; }
+  return [from12 ? 1 + Math.floor(Math.random() * 12) : Math.floor(Math.random() * 24), pick(MINS)];
+}
+function nearTimes(h, m){
+  const c = [[h - 1, m], [h + 1, m], [h, (m + 30) % 60]];
+  if (m && m !== 30) c.push([h, 60 - m], [h + 1, 60 - m], [h - 1, 60 - m]);
+  if (m === 15 || m === 45) c.push([h, 30]);
+  if (m === 25 || m === 35) c.push([h, m === 25 ? 35 : 25], [h, m === 25 ? 55 : 5]);
+  return c.map(([a, b]) => [((a % 24) + 24) % 24, b]);
+}
+function distractTimes(h, m, n, useDigits){
+  const right = colloq(h, m), seenP = new Set([right]), seenD = new Set([dig(h, m)]), out = [];
+  const add = ([a, b]) => { if (useDigits) a = h12(a); const p = colloq(a, b), d = dig(a, b); if (seenP.has(p) || seenD.has(d)) return; seenP.add(p); seenD.add(d); out.push([a, b]); };
+  shuffle(nearTimes(h, m)).forEach(add);
+  let guard = 0; while (out.length < n && guard++ < 50) add([useDigits ? 1 + Math.floor(Math.random() * 12) : Math.floor(Math.random() * 24), pick(MINS)]);
+  return out.slice(0, n);
+}
+
+/* ---------- 其他题库 ---------- */
+const PREP = [["Januar","im","一月"],["März","im","三月"],["Juli","im","七月"],["Dezember","im","十二月"],["Winter","im","冬天"],["Sommer","im","夏天"],["Frühling","im","春天"],["Herbst","im","秋天"],
+  ["Montag","am","周一"],["Freitag","am","周五"],["Samstag","am","周六"],["Wochenende","am","周末"],["Morgen","am","早上"],["Nachmittag","am","下午"],["Abend","am","晚上"],["Nacht","in der","夜里（例外）"],
+  ["acht Uhr","um","八点"],["halb neun","um","八点半"],["Viertel nach sieben","um","七点一刻"],["zehn vor neun","um","八点五十"]];
+const P = ["ich","du","er","wir","ihr","Sie"];
+const PZH = ["我","你","他","我们","你们","您"];
+const CONJ = { anfangen:["fange an","fängst an","fängt an","fangen an","fangt an","fangen an"], wissen:["weiß","weißt","weiß","wissen","wisst","wissen"] };
+const CONJ_S = [
+  { q:"Der Unterricht ___ um 8:30 an.", zh:"课 8:30 开始。", options:["fängt","fangt","fange"], a:"fängt", why:"er/sie/es fängt —— a → ä" },
+  { q:"Wann ___ du an?", zh:"你什么时候开始？", options:["fängst","fangst","fängt"], a:"fängst" },
+  { q:"Wir ___ um neun Uhr an.", zh:"我们九点开始。", options:["fangen","fängen","fangt"], a:"fangen" },
+  { q:"Ihr ___ morgen an.", zh:"你们明天开始。", options:["fangt","fängt","fangen"], a:"fangt", why:"ihr 没有变音：ihr fangt an" },
+  { q:"Wann fängt der Unterricht ___?", zh:"课什么时候开始？", options:["an","auf","ein"], a:"an", why:"前缀 an 放句末" },
+  { q:"Ich ___ es nicht.", zh:"我不知道。", options:["weiß","wisse","weißt"], a:"weiß", why:"ich weiß —— 没有词尾" },
+  { q:"___ du das?", zh:"你知道这个吗？", options:["Weißt","Weiß","Wisst"], a:"Weißt" },
+  { q:"Er ___ das nicht.", zh:"他不知道这个。", options:["weiß","weißt","wisst"], a:"weiß", why:"er weiß —— 和 ich 一样，没有 -t" },
+  { q:"Wir ___ es.", zh:"我们知道。", options:["wissen","weißen","wisst"], a:"wissen" },
+  { q:"Ihr ___ das.", zh:"你们知道这个。", options:["wisst","weißt","wissen"], a:"wisst" }
+];
+const SENTS = [
+  ["Am Nachmittag gehe ich spazieren.","下午我去散步。"],["Bis wann geht der Unterricht?","课上到几点结束？"],["Bis wann haben wir Unterricht?","我们上课上到几点？"],
+  ["Der Unterricht fängt um halb neun an.","课八点半开始。"],["Wann fängt der Unterricht an?","课什么时候开始？"],["Von Montag bis Freitag habe ich Unterricht.","我周一到周五上课。"],
+  ["Wie spät ist es?","几点了？"],["Es ist Viertel nach sieben.","现在七点一刻。"],["Es ist fünf vor halb zwölf.","现在 11:25。"],["Der Wecker weckt mich um sechs Uhr.","闹钟六点叫醒我。"],
+  ["Im Winter ist es kalt.","冬天很冷。"],["Ich weiß es nicht.","我不知道。"],["Am Samstag um zehn Uhr kaufe ich ein.","周六十点我去买东西。"],["Endlich ist Freitag!","终于到周五了！"]
+];
+const WORDS = [["Januar","一月"],["Februar","二月"],["März","三月"],["April","四月"],["Mai","五月"],["Juni","六月"],["Juli","七月"],["August","八月"],["September","九月"],["Oktober","十月"],["November","十一月"],["Dezember","十二月"],
+  ["Frühling","春天"],["Sommer","夏天"],["Herbst","秋天"],["Winter","冬天"],["die Stunde","小时"],["die Minute","分钟"],["das Viertel","一刻钟"],["halb","半"],["der Unterricht","课"],
+  ["anfangen","开始"],["wissen","知道"],["spazieren gehen","去散步"],["erzählen","讲；讲述"],["zeigen","给……看"],["der Wecker","闹钟"],["wecken","叫醒"],["der Wettbewerb","比赛"],["endlich","终于"],["die Jahreszeit","季节"]];
+const ARTS = [["Wettbewerb","der"],["Wecker","der"],["Unterricht","der"],["Viertel","das"],["Stunde","die"],["Minute","die"],["Uhrzeit","die"],["Jahreszeit","die"],["Winter","der"],["Januar","der"],["Montag","der"],["Nacht","die"]];
+
+/* ---------- 题目生成：返回 { key, kind, html, options, a, say, why, digits } ---------- */
+const GEN = {
+  clock(){ const [h, m] = randTime(true); const opts = shuffle([colloq(h, m), ...distractTimes(h, m, 3, true).map(([a, b]) => colloq(a, b))]);
+    return { key:`t:${h}:${m}`, kind:"choice", html:`<div class="q">Wie spät ist es?</div><div class="qhint">看钟，选德语说法（短针 = 时，长针 = 分）</div><div class="clockq">${clockSvg(h, m)}</div>`,
+      options:opts, a:colloq(h, m), say:"Es ist " + colloq(h, m) + ".", why:dig(h, m) + " = " + colloq(h, m) }; },
+  read(){ const [h, m] = randTime(false); const opts = shuffle([colloq(h, m), ...distractTimes(h, m, 3, false).map(([a, b]) => colloq(a, b))]);
+    return { key:`t:${h}:${m}`, kind:"choice", html:`<div class="q">怎么说？</div><div class="big">${dig(h, m)}</div><div class="qhint">口语用 1–12 点${h > 12 ? `（${h}:… = ${h12(h)} 点多）` : ""}</div>`,
+      options:opts, a:colloq(h, m), say:"Es ist " + colloq(h, m) + ".", why:whyTime(h, m) }; },
+  hear(){ const [h, m] = randTime(true); const opts = shuffle([dig(h, m), ...distractTimes(h, m, 3, true).map(([a, b]) => dig(a, b))]);
+    return { key:`t:${h}:${m}`, kind:"choice", digits:true, listen:"Es ist " + colloq(h, m) + ".", html:`<div class="q">🎧 听，选钟点</div><div class="center"><button class="primary playbig" id="play">🔊</button></div><div class="qhint center">听不清就再点一次 🔊</div>`,
+      options:opts, a:dig(h, m), say:"Es ist " + colloq(h, m) + ".", why:dig(h, m) + " = " + colloq(h, m) }; },
+  build(){ const [h, m] = randTime(false); const right = colloq(h, m), toks = right.split(" ");
+    const extra = shuffle(["nach","vor","halb","Viertel","kurz", hw(h), hw(h + 1), hw(h - 1), hw(h + 2)].filter(t => !toks.includes(t))).slice(0, 3);
+    return { key:`t:${h}:${m}`, kind:"chips", html:`<div class="q">拼出说法：</div><div class="big">${dig(h, m)}</div>`, tokens:shuffle([...toks, ...extra]), a:right, say:"Es ist " + right + ".", why:whyTime(h, m) }; },
+  prep(){ const [w, a, zh] = pick(weighted(PREP.map(p => ["p:" + p[0], p])));
+    return { key:"p:" + w, kind:"choice", html:`<div class="q"><b>___</b> ${esc(w)}</div><div class="qhint">${esc(zh)}</div>`, options:w === "Nacht" ? ["in der","am","im","um"] : ["im","am","um"], a, say:a + " " + w,
+      why:a === "im" ? "im + 月份 / 季节" : a === "am" ? "am + 星期 / 一天的时段" : a === "um" ? "um + 钟点" : "例外：in der Nacht" }; },
+  conj(){
+    if (Math.random() < 0.5) { const s = pick(weighted(CONJ_S.map(s => ["s:" + s.q, s])));
+      return { key:"s:" + s.q, kind:"choice", html:`<div class="q">${esc(s.q).replace("___", "<b>___</b>")}</div><div class="qhint">${esc(s.zh)}</div>`, options:shuffle(s.options.slice()), a:s.a, say:s.q.replace("___", s.a), why:s.why }; }
+    const v = pick(Object.keys(CONJ)), i = Math.floor(Math.random() * 6), f = CONJ[v];
+    return { key:`c:${v}:${i}`, kind:"choice", html:`<div class="q">${P[i]} <b>___</b></div><div class="qhint">${v}（${PZH[i]}${v === "wissen" ? "知道" : "开始"}）</div>`,
+      options:shuffle([...new Set(f)]), a:f[i], say:P[i] + " " + f[i], why:`${v}：` + f.map((x, k) => P[k] + " " + x).join(" · ") }; },
+  sent(){ const [de, zh] = pick(weighted(SENTS.map(s => ["o:" + s[0], s]))); const end = de.slice(-1);
+    return { key:"o:" + de, kind:"order", html:`<div class="q">连词成句：</div><div class="qhint">${esc(zh)}</div>`, tokens:shuffle(de.slice(0, -1).split(" ")), end, a:de, say:de }; },
+  words(){
+    if (Math.random() < 0.3) { const [w, a] = pick(weighted(ARTS.map(x => ["a:" + x[0], x])));
+      return { key:"a:" + w, kind:"choice", html:`<div class="q"><b>___</b> ${esc(w)}</div><div class="qhint">选词性</div>`, options:["der","die","das"], a, say:a + " " + w, why:w === "Wettbewerb" ? "der Wettbewerb（笔记写成 das 了）" : "" }; }
+    const [de, zh] = pick(weighted(WORDS.map(x => ["w:" + x[0], x]))); const opts = shuffle([de, ...shuffle(WORDS.filter(x => x[0] !== de)).slice(0, 3).map(x => x[0])]);
+    return { key:"w:" + de, kind:"choice", html:`<div class="q">${esc(zh)} = ?</div>`, options:opts, a:de, say:de }; }
+};
+function whyTime(h, m){
+  const N = hw(h + 1);
+  if (m === 30) return `halb + 下一个钟点：${dig(h, m)} = halb ${N}`;
+  if (m > 20 && m < 30) return `${dig(h, m)}：离 halb ${N}（${h12(h)}:30）还差 ${30 - m} 分 → ${colloq(h, m)}`;
+  if (m > 30 && m < 40) return `${dig(h, m)}：过了 halb ${N}（${h12(h)}:30）${m - 30} 分 → ${colloq(h, m)}`;
+  if (m > 40) return `${dig(h, m)}：离 ${h12(h + 1)} 点还差 ${60 - m} 分 → ${colloq(h, m)}`;
+  return `${dig(h, m)} = ${colloq(h, m)}`;
+}
+/* 错过的条目权重更高 */
+function weighted(pairs){ const out = []; pairs.forEach(([k, v]) => { const n = 1 + Math.min(4, rec.wrong[k] || 0) * 2; for (let i = 0; i < n; i++) out.push(v); }); return out; }
+
+const MODES = [
+  ["clock","🕐 看钟选说法","看指针，选 Es ist …"],["read","🔢 数字 → 说法","看 18:30，选 halb sieben"],["hear","🎧 听音选钟点","听德语，选 6:45 / 7:15 …"],
+  ["build","🧩 拼说法","用词块拼出 fünf vor halb zwölf"],["prep","📅 im / am / um","im Januar · am Montag · um 8 Uhr"],["conj","🔁 anfangen · wissen","变位 + 句子里的变位"],
+  ["sent","💬 连词成句","Am Nachmittag gehe ich spazieren."],["words","📒 单词 · 词性","月份、季节、新词、der/die/das"],["mix","🏆 综合","所有题型混合"]
+];
+
+/* ================= 页面 ================= */
+let S = null;
+function menu(){
+  location.hash = "";
+  const weak = Object.entries(rec.wrong).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]).slice(0, 6)
+    .map(([k, n]) => { const p = k.split(":"); return (p[0] === "t" ? dig(+p[1], +p[2]) : k.slice(2)) + `（${n}）`; });
+  $("#app").innerHTML = `<div class="card"><p style="margin:0">选一种题型，每轮 <b>10 题</b>。时间题是随机出的，错过的会更常出现。</p>
+      <div class="row" style="margin-top:10px"><button id="slow">🐢 慢速朗读</button></div>
+      ${rec.seen ? `<div class="weak">已答 ${rec.seen} 题 · 对 ${rec.right} 题${weak.length ? " · 常错：" + esc(weak.join("、")) : ""}</div>` : ""}</div>
+    <div class="card"><div class="modes">${MODES.map(([id, t, d]) => `<button data-m="${id}"><b>${t}</b><span>${esc(d)}</span></button>`).join("")}</div></div>`;
+  document.querySelectorAll("[data-m]").forEach(b => b.onclick = () => start(b.dataset.m));
+  slowBtn();
+}
+function slowBtn(){ const b = $("#slow"); if (!b) return; b.classList.toggle("on", rate < 0.8); b.onclick = () => { rate = rate < 0.8 ? 0.9 : 0.6; b.classList.toggle("on", rate < 0.8); }; }
+function start(mode){
+  location.hash = mode;
+  S = { mode, n:10, i:0, right:0, cur:null, fb:null, built:[], wrongs:[] };
+  next();
+}
+function next(){
+  const m = S.mode === "mix" ? pick(MODES.slice(0, -1))[0] : S.mode;
+  S.cur = GEN[m](); S.fb = null; S.built = [];
+  render();
+  if (S.cur.listen) setTimeout(() => speak(S.cur.listen), 250);
+}
+function render(){
+  if (S.i >= S.n) {
+    $("#app").innerHTML = `<div class="card center"><h2>🎉 ${S.right} / ${S.n}</h2><p>${S.right === S.n ? "全对！太棒了 👏" : "不错！错的会在下一轮更常出现。"}</p>
+      ${S.wrongs.length ? `<div style="text-align:left;margin:10px auto;max-width:480px"><b>这轮错的：</b><ul>${S.wrongs.map(w => `<li>${esc(w)}</li>`).join("")}</ul></div>` : ""}
+      <div class="row" style="justify-content:center"><button class="primary" id="again">再来一轮</button><button id="back">换题型</button></div></div>`;
+    $("#again").onclick = () => start(S.mode); $("#back").onclick = menu; return;
+  }
+  const q = S.cur, fb = S.fb, title = MODES.find(x => x[0] === S.mode)[1];
+  let body = q.html;
+  if (q.kind === "choice") {
+    body += `<div class="opts${q.digits ? " digits" : ""}">${q.options.map(o => `<button data-o="${esc(o)}" class="${!fb ? "" : o === q.a ? "right" : fb.pick === o ? "wrong" : ""}" ${fb ? "disabled" : ""}>${esc(o)}</button>`).join("")}</div>`;
+  } else {
+    const used = new Set(S.built);
+    body += `<div class="built">${S.built.map((ti, k) => `<button class="chip" data-b="${k}" ${fb ? "disabled" : ""}>${esc(q.tokens[ti])}</button>`).join("")}${q.kind === "order" ? `<span>${esc(q.end)}</span>` : ""}</div>
+      <div class="chips">${q.tokens.map((t, ti) => used.has(ti) ? "" : `<button class="chip" data-p="${ti}" ${fb ? "disabled" : ""}>${esc(t)}</button>`).join("")}</div>
+      ${fb ? "" : `<div class="row" style="margin-top:12px"><button class="primary" id="check" ${S.built.length ? "" : "disabled"}>检查</button><button id="reset">清空</button></div>`}`;
+  }
+  const fbHtml = fb ? `<div class="fb ${fb.ok ? "ok" : "no"}"><b>${fb.ok ? "✓ 对了！" : "✗ 不对，正确答案："}</b>
+      <div style="font-size:1.1rem;margin-top:4px">${esc(q.kind === "choice" && q.digits ? q.a + " = " + q.say : q.say)} <button class="say" id="qSay" style="border:0;background:none">🔊</button></div>
+      ${q.why ? `<div class="muted" style="margin-top:4px">${esc(q.why)}</div>` : ""}
+      <div style="margin-top:10px"><button class="primary" id="qNext">下一题 →</button></div></div>` : "";
+  $("#app").innerHTML = `<div class="card"><div class="topbar"><span>${title} · 第 ${S.i + 1} / ${S.n} 题</span><span>✓ ${S.right} <button id="quit" style="padding:2px 10px;margin-left:8px">退出</button></span></div>
+    <div class="progress"><div style="width:${100 * S.i / S.n}%"></div></div>${body}${fbHtml}</div>`;
+  $("#quit").onclick = menu;
+  const pl = $("#play"); if (pl) pl.onclick = () => speak(q.listen);
+  document.querySelectorAll("[data-o]").forEach(b => b.onclick = () => answer(b.dataset.o === q.a, b.dataset.o));
+  document.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { S.built.push(+b.dataset.p); render(); });
+  document.querySelectorAll("[data-b]").forEach(b => b.onclick = () => { S.built.splice(+b.dataset.b, 1); render(); });
+  const ch = $("#check"); if (ch) ch.onclick = () => { const s = S.built.map(i => q.tokens[i]).join(" ") + (q.end || ""); answer(s === q.a, null); };
+  const rs = $("#reset"); if (rs) rs.onclick = () => { S.built = []; render(); };
+  const qs = $("#qSay"); if (qs) qs.onclick = () => speak(q.say);
+  const qn = $("#qNext"); if (qn) { qn.onclick = () => { S.i++; S.i >= S.n ? render() : next(); }; qn.focus(); }
+}
+function answer(ok, pickO){
+  if (S.fb) return;
+  const k = S.cur.key;
+  rec.seen++;
+  if (ok) { S.right++; rec.right++; if (rec.wrong[k]) rec.wrong[k] = Math.max(0, rec.wrong[k] - 1); }
+  else { rec.wrong[k] = (rec.wrong[k] || 0) + 1; S.wrongs.push(S.cur.kind === "choice" && S.cur.digits ? S.cur.a + " = " + S.cur.say : S.cur.say); }
+  save();
+  S.fb = { ok, pick:pickO };
+  render(); speak(S.cur.say);
+}
+
+const h0 = location.hash.slice(1);
+if (GEN[h0] || h0 === "mix") start(h0); else menu();
+</script>
+</body>
+</html>

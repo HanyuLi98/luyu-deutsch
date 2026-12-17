@@ -1077,5 +1077,45 @@ window.QUESTIONS = [
       { type: "cloze", q: "Am Montag ___ ich meine Mutter an.（anrufen）", a: ["rufe"], explain: "Am Montag 在句首 → rufe 第 2 位 → ich" },
       { type: "translate", q: "今天我八点起床。", a: "Heute stehe ich um acht Uhr auf." }
     ]
+  },
+  {
+    id: "2026-12-17-vormittag-nachmittag",
+    date: "2026-12-17",
+    inbox: "mxruxqoc",
+    q: "既然口语里面是用 1–12 点表达这个时段，那怎么分清说的是上午还是下午呢？",
+    answer: "德语没有 AM / PM，有三种办法：\n\n" +
+      "**① 加一个「时段词」**（最常用）\n" +
+      "**morgens** 早上 · **vormittags** 上午 · **mittags** 中午 · **nachmittags** 下午 · **abends** 晚上 · **nachts** 夜里\n" +
+      "放在钟点**后面**或**前面**都行：\n" +
+      "um acht Uhr **abends** = 晚上八点 · **morgens** um acht Uhr = 早上八点\n" +
+      "Es ist halb drei **nachmittags**. = 现在下午两点半。\n\n" +
+      "**② 靠语境**（口语里大多数时候）\n" +
+      "Der Unterricht fängt um halb neun an. —— 没人会以为是晚上 8:30。\n" +
+      "Ich stehe um sieben Uhr auf. —— 起床当然是早上。\n" +
+      "所以只要不会误会，德国人就直接说 halb neun、Viertel nach sieben。\n\n" +
+      "**③ 用正式的 24 小时制**（要绝对清楚的时候）\n" +
+      "车票、广播、约医生、上班时间：**zwanzig Uhr** = 20:00，**fünfzehn Uhr dreißig** = 15:30。\n" +
+      "写下来的时间也基本都用 24 小时制：14:30、20:00。\n\n" +
+      "**小提醒**\n" +
+      "· 词尾 **-s** 的 morgens / abends 是「（每天）早上 / 晚上」，和昨天学的 morgens 一样\n" +
+      "· 这几个也可以说 **am Morgen / am Vormittag / am Nachmittag / am Abend**，但 **in der Nacht**（夜里是例外）\n" +
+      "· 12:00 = **zwölf Uhr mittags**，0:00 = **Mitternacht**（午夜）",
+    examples: [
+      { de: "Ich sehe um acht Uhr abends fern.", zh: "我晚上八点看电视。" },
+      { de: "Morgens um acht Uhr habe ich Unterricht.", zh: "早上八点我有课。" },
+      { de: "Es ist halb drei nachmittags.", zh: "现在下午两点半。" },
+      { de: "Um drei Uhr nachmittags gehe ich spazieren.", zh: "下午三点我去散步。" },
+      { de: "Der Zug fährt um zwanzig Uhr.", zh: "火车 20:00 开。（正式说法，不会弄错）" }
+    ],
+    exercises: [
+      { type: "choice", q: "上午 = ?", options: ["vormittags", "nachmittags", "abends"], a: "vormittags", explain: "vor = 之前 → 中午之前 = 上午；nach = 之后 → 下午" },
+      { type: "choice", q: "晚上八点（口语）", options: ["um acht Uhr abends", "um acht Uhr morgens", "um zwanzig Uhr abends"], a: "um acht Uhr abends", explain: "口语用 1–12 点 + abends；正式说 zwanzig Uhr 时就不用再加 abends" },
+      { type: "choice", q: "15:00（正式说法）", options: ["fünfzehn Uhr", "drei Uhr", "fünf Uhr"], a: "fünfzehn Uhr" },
+      { type: "cloze", q: "Ich sehe um acht Uhr ___ fern.（晚上）", a: ["abends"] },
+      { type: "cloze", q: "Es ist halb drei ___.（下午）", a: ["nachmittags"] },
+      { type: "cloze", q: "___ um acht Uhr habe ich Unterricht.（早上）", a: ["Morgens"], explain: "时段词放句首，动词 habe 还在第 2 位" },
+      { type: "order", q: "下午三点我去散步。", a: "Um drei Uhr nachmittags gehe ich spazieren." },
+      { type: "translate", q: "火车 20:00 开。", a: "Der Zug fährt um zwanzig Uhr." }
+    ]
   }
 ];
